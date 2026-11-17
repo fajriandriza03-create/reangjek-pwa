@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#059669" />
+  <meta name="description" content="ReangJek - Aplikasi Ojek Online, Kuliner, Belanja & Kurir Lokal Kabupaten Indramayu" />
+  <title>ReangJek • Super App Lokal Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .hero-landing {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 20px 24px;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.22), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(5, 150, 105, 0.18), transparent 50%),
+        var(--bg-primary);
+    }
+    .brand-emblem {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 26px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 12px 28px rgba(5, 150, 105, 0.35);
+      margin-bottom: 18px;
+    }
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 24px;
+    }
+    .service-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .btn-google {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 20px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.32);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn-google:active {
+      transform: scale(0.98);
+    }
+    .btn-google:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .google-icon-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="hero-landing">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+          <span class="badge badge-emerald">Kabupaten Indramayu • 31 Kecamatan</span>
+          <button type="button" id="btnToggleTheme" class="btn-icon" aria-label="Ganti Tema">🌓</button>
+        </div>
+
+        <div class="brand-emblem">RJ</div>
+
+        <h1 style="font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 10px;">
+          Sugeng Rawuh ning <span style="color: var(--emerald-500);">ReangJek</span>
+        </h1>
+        <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
+          Aplikasi mobilitas, kuliner, belanja harian, dan kirim paket karya warga Indramayu. Cepat, aman, dan transparan.
+        </p>
+
+        <div class="service-pills">
+          <span class="service-pill">🏍️ ReangBike</span>
+          <span class="service-pill">🚗 ReangCar</span>
+          <span class="service-pill">🍜 ReangFood</span>
+          <span class="service-pill">🛒 ReangMart</span>
+          <span class="service-pill">🛍️ ReangJastip</span>
+          <span class="service-pill">📦 ReangExpress</span>
+        </div>
+
+        <div class="card" style="padding: 16px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--emerald-500);">
+            💳 Pembayaran Praktis & Fleksibel
+          </div>
+          <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+            Mendukung pembayaran <strong>Cash (Tunai)</strong>, <strong>Transfer Bank (TF)</strong>, dan <strong>QRIS Resmi ReangJek</strong> dengan pelacakan langsung <strong>RJ-Maps</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div id="authStatusBox" class="alert alert-info" style="display:none; margin-bottom: 14px;"></div>
+
+        <button type="button" id="btnGoogleLogin" class="btn-google">
+          <span class="google-icon-box">G</span>
+          <span>Masuk dengan Akun Google</span>
+        </button>
+
+        <button type="button" id="btnInstallPwa" class="btn btn-outline" style="width:100%; margin-top: 10px; display:none;">
+          📲 Pasang Aplikasi ReangJek di HP
+        </button>
+
+        <p style="text-align:center; font-size: 11px; color: var(--text-muted); margin-top: 14px;">
+          Otomatis mengarahkan ke Dashboard Customer, Driver, Resto, Admin Ops, atau Super Admin sesuai peran akun Anda.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Firebase Compat SDK (Hanya Auth, Zero-Frontend-DB) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+  <script src="/assets/js/utils/pwa.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btnLogin = document.getElementById('btnGoogleLogin');
+      const statusBox = document.getElementById('authStatusBox');
+      const btnTheme = document.getElementById('btnToggleTheme');
+
+      btnTheme.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('rj_theme', next);
+      });
+
+      function showStatus(msg, isError = false) {
+        statusBox.style.display = 'block';
+        statusBox.className = isError ? 'alert alert-danger' : 'alert alert-info';
+        statusBox.textContent = msg;
+      }
+
+      // Pantau status sesi login Google
+      firebase.auth().onAuthStateChanged(async (firebaseUser) => {
+        if (!firebaseUser) {
+          btnLogin.disabled = false;
+          return;
+        }
+
+        try {
+          btnLogin.disabled = true;
+          showStatus('Memverifikasi sesi & peran akun ReangJek...');
+          const res = await window.ReangApi.get('/api/auth/session');
+          if (res.ok && res.data?.redirectUrl) {
+            localStorage.setItem('rj_user_profile', JSON.stringify(res.data.user));
+            window.location.replace(res.data.redirectUrl);
+          }
+        } catch (err) {
+          btnLogin.disabled = false;
+          showStatus(err.message || 'Gagal sinkronisasi sesi. Silakan coba masuk ulang.', true);
+        }
+      });
+
+      btnLogin.addEventListener('click', async () => {
+        try {
+          btnLogin.disabled = true;
+          showStatus('Membuka jendela login Google...');
+          await window.ReangAuth.signInWithGoogle();
+        } catch (err) {
+          btnLogin.disabled = false;
+          showStatus(err.message || 'Login Google dibatalkan atau gagal.', true);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

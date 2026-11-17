@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Setelan Operasional Driver • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">⚙️ Setelan Mitra Driver</div>
+        <span class="topbar-subtitle">Filter Layanan, Uang Modal & Tujuan Searah</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-danger" onclick="window.ReangAuth.signOut()">Keluar</button>
+    </header>
+
+    <main class="page-content">
+      <form id="formDriverSettings">
+        <!-- Preferensi Order & Uang Modal -->
+        <div class="card card-glow">
+          <div class="section-title">🎛️ Kontrol Order & Modal Belanja</div>
+
+          <div class="form-group">
+            <label class="form-label">Batas Maksimal Uang Modal Belanja Tunai (Rp)</label>
+            <input type="number" id="setMaxModal" class="form-control" min="0" step="10000" value="100000" />
+            <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">
+              Sistem hanya menampilkan order ReangFood/Mart/Jastip tunai di bawah batas modal Anda.
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:0;">
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:700; font-size:13px;">
+              <input type="checkbox" id="setTurboAccept" style="width:18px; height:18px;" />
+              <span>⚡ Aktifkan Mode Order Turbo (Ambil otomatis order masuk)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Filter Jenis Layanan -->
+        <div class="card">
+          <div class="section-title">📋 Filter Jenis Layanan Aktif</div>
+          <div id="serviceCheckboxes" class="grid-2" style="font-size:12px;"></div>
+        </div>
+
+        <!-- Fitur Tujuan Searah (My Destination) -->
+        <div class="card">
+          <div class="section-title">🧭 Tujuan Searah (My Destination)</div>
+          <div class="form-group" style="margin-bottom:6px;">
+            <label class="form-label">Alamat Arah Pulang / Tujuan Searah di Indramayu</label>
+            <input type="text" id="setDestAddress" class="form-control" placeholder="Kosongkan jika menerima semua arah" />
+          </div>
+          <div style="font-size:11px; color:var(--text-muted);">
+            Membantu memprioritaskan order yang searah dengan rute pulang Anda di Indramayu.
+          </div>
+        </div>
+
+        <!-- Identitas Armada -->
+        <div class="card">
+          <div class="section-title">🪪 Data Kendaraan & Plat Nomor</div>
+          <div class="grid-2">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Plat Nomor</label>
+              <input type="text" id="setPlateNumber" class="form-control" placeholder="E 1234 RJ" />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Merk / Tipe Kendaraan</label>
+              <input type="text" id="setVehicleModel" class="form-control" placeholder="Honda Beat" />
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">💾 Simpan Semua Setelan Driver</button>
+      </form>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="/driver/home.html" class="nav-item">
+        <span class="nav-icon">📡</span>
+        <span>Radar</span>
+      </a>
+      <a href="/driver/trip.html" class="nav-item">
+        <span class="nav-icon">🧭</span>
+        <span>Trip Aktif</span>
+      </a>
+      <a href="/driver/earnings.html" class="nav-item">
+        <span class="nav-icon">💰</span>
+        <span>Dompet</span>
+      </a>
+      <a href="/driver/settings.html" class="nav-item active">
+        <span class="nav-icon">⚙️</span>
+        <span>Setelan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    const ALL_DRIVER_SERVICES = [
+      { code: 'REANG_BIKE', label: '🏍️ ReangBike' },
+      { code: 'REANG_CAR', label: '🚗 ReangCar' },
+      { code: 'REANG_CAR_XL', label: '🚐 ReangCar XL' },
+      { code: 'REANG_CAR_HEMAT', label: '🚕 ReangCar Hemat' },
+      { code: 'REANG_RAMAH', label: '♿ ReangRamah' },
+      { code: 'REANG_RENT', label: '🔑 ReangRent' },
+      { code: 'REANG_FOOD', label: '🍜 ReangFood' },
+      { code: 'REANG_MART', label: '🛒 ReangMart' },
+      { code: 'REANG_JASTIP', label: '🛍️ ReangJastip' },
+      { code: 'REANG_EXPRESS', label: '📦 ReangExpress' },
+      { code: 'REANG_EXPRESS_CAR', label: '🚚 Express Car' }
+    ];
+
+    function renderServiceChecks(selected = []) {
+      const box = document.getElementById('serviceCheckboxes');
+      box.innerHTML = ALL_DRIVER_SERVICES.map((s) => `
+        <label style="display:flex; align-items:center; gap:8px; background:var(--bg-elevated); padding:8px 10px; border-radius:10px; cursor:pointer;">
+          <input type="checkbox" name="svcFilter" value="${s.code}" ${selected.includes(s.code) ? 'checked' : ''} />
+          <span>${s.label}</span>
+        </label>
+      `).join('');
+    }
+
+    document.getElementById('formDriverSettings').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const checkedSvcs = Array.from(document.querySelectorAll('input[name="svcFilter"]:checked')).map((el) => el.value);
+      const destText = document.getElementById('setDestAddress').value.trim();
+
+      try {
+        const res = await window.ReangApi.post('/api/driver/status-location', {
+          maxCashModal: Number(document.getElementById('setMaxModal').value || 0),
+          turboAccept: document.getElementById('setTurboAccept').checked,
+          serviceFilters: checkedSvcs,
+          plateNumber: document.getElementById('setPlateNumber').value,
+          vehicleModel: document.getElementById('setVehicleModel').value,
+          myDestination: destText ? { address: destText, lat: -6.3264, lng: 108.3200 } : null
+        });
+        window.ReangUtil.toast(res.message);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['driver', 'super_admin']);
+      try {
+        const res = await window.ReangApi.get('/api/driver/status-location');
+        const p = res.data.profile || {};
+        document.getElementById('setMaxModal').value = p.maxCashModal ?? 100000;
+        document.getElementById('setTurboAccept').checked = Boolean(p.turboAccept);
+        document.getElementById('setPlateNumber').value = p.plateNumber || '';
+        document.getElementById('setVehicleModel').value = p.vehicleModel || '';
+        document.getElementById('setDestAddress').value = p.myDestination?.address || '';
+        renderServiceChecks(p.serviceFilters || ['REANG_BIKE', 'REANG_FOOD', 'REANG_MART', 'REANG_EXPRESS']);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

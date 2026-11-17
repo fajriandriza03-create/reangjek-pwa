@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Katalog Menu & Stok • Resto ReangJek</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">📋 Katalog Menu & Stok</div>
+        <span class="topbar-subtitle">Atur Harga, Kategori, Diskon & Stok Habis</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="loadRestoMenus()">Refresh</button>
+    </header>
+
+    <main class="page-content">
+      <!-- Form Tambah / Edit Menu -->
+      <div class="card card-glow">
+        <div class="section-title" id="menuFormTitle">➕ Tambah Menu Baru</div>
+        <form id="formSaveMenu">
+          <input type="hidden" id="editMenuId" value="" />
+          <div class="form-group">
+            <label class="form-label">Nama Menu / Produk</label>
+            <input type="text" id="menuNameInput" class="form-control" placeholder="Contoh: Nasi Lengko Spesial Indramayu" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <input type="text" id="menuCategoryInput" class="form-control" value="Menu Utama" placeholder="Makanan / Minuman / Paket" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Harga Normal (Rp)</label>
+              <input type="number" id="menuPriceInput" class="form-control" min="500" step="500" placeholder="15000" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harga Promo / Coret (Opsional, kosongkan jika tidak diskon)</label>
+            <input type="number" id="menuDiscountInput" class="form-control" min="0" step="500" placeholder="Contoh: 12000" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">💾 Simpan Menu</button>
+            <button type="button" id="btnCancelEditMenu" class="btn btn-outline" style="display:none;" onclick="resetMenuForm()">Batal</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Daftar Katalog Menu -->
+      <div class="section-title">
+        <span>🍽️ Daftar Menu Anda</span>
+        <span id="menuTotalBadge" class="badge badge-emerald">0 Menu</span>
+      </div>
+      <div id="restoMenuCatalog">
+        <div class="empty-state">Memuat daftar menu...</div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="/resto/dashboard.html" class="nav-item">
+        <span class="nav-icon">🍳</span>
+        <span>Pesanan</span>
+      </a>
+      <a href="/resto/menu.html" class="nav-item active">
+        <span class="nav-icon">📋</span>
+        <span>Menu</span>
+      </a>
+      <a href="/resto/store.html" class="nav-item">
+        <span class="nav-icon">🏪</span>
+        <span>Toko & Saldo</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let cachedMenus = [];
+
+    function resetMenuForm() {
+      document.getElementById('editMenuId').value = '';
+      document.getElementById('menuFormTitle').textContent = '➕ Tambah Menu Baru';
+      document.getElementById('formSaveMenu').reset();
+      document.getElementById('menuCategoryInput').value = 'Menu Utama';
+      document.getElementById('btnCancelEditMenu').style.display = 'none';
+    }
+
+    function editMenuItem(menuId) {
+      const m = cachedMenus.find((x) => x.menuId === menuId);
+      if (!m) return;
+      document.getElementById('editMenuId').value = m.menuId;
+      document.getElementById('menuFormTitle').textContent = '✏️ Edit Menu';
+      document.getElementById('menuNameInput').value = m.name;
+      document.getElementById('menuCategoryInput').value = m.category || 'Menu Utama';
+      document.getElementById('menuPriceInput').value = m.price;
+      document.getElementById('menuDiscountInput').value = m.discountPrice || '';
+      document.getElementById('btnCancelEditMenu').style.display = 'inline-flex';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function toggleMenuStock(menuId) {
+      try {
+        const res = await window.ReangApi.post('/api/resto/menu-crud', {
+          action: 'TOGGLE_STOCK',
+          menuId
+        });
+        window.ReangUtil.toast(res.message);
+        await loadRestoMenus();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function deleteMenuItem(menuId) {
+      if (!confirm('Hapus menu ini secara permanen?')) return;
+      try {
+        const res = await window.ReangApi.del(`/api/resto/menu-crud?menuId=${encodeURIComponent(menuId)}`);
+        window.ReangUtil.toast(res.message);
+        await loadRestoMenus();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function loadRestoMenus() {
+      try {
+        const res = await window.ReangApi.get('/api/resto/menu-crud');
+        cachedMenus = res.data.menus || [];
+        document.getElementById('menuTotalBadge').textContent = `${cachedMenus.length} Menu`;
+
+        const container = document.getElementById('restoMenuCatalog');
+        if (!cachedMenus.length) {
+          container.innerHTML = '<div class="card empty-state">Belum ada menu yang ditambahkan. Tambahkan menu pertama Anda di atas!</div>';
+          return;
+        }
+
+        container.innerHTML = cachedMenus.map((m) => `
+          <div class="card" style="opacity:${m.isAvailable ? '1' : '0.65'};">
+            <div class="flex-between" style="margin-bottom:4px;">
+              <span class="badge badge-info">${window.ReangUtil.escapeHtml(m.category || 'Menu')}</span>
+              <span class="badge ${m.isAvailable ? 'badge-emerald' : 'badge-danger'}">${m.isAvailable ? 'Tersedia' : 'Stok Habis'}</span>
+            </div>
+            <div style="font-weight:800; font-size:14px; margin-top:4px;">${window.ReangUtil.escapeHtml(m.name)}</div>
+            <div style="font-size:13px; font-weight:800; color:var(--emerald-400); margin:4px 0 8px;">
+              ${window.ReangUtil.rupiah(m.discountPrice || m.price)}
+              ${m.discountPrice ? `<span style="text-decoration:line-through; color:var(--text-muted); font-size:11px; margin-left:4px;">${window.ReangUtil.rupiah(m.price)}</span>` : ''}
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="toggleMenuStock('${m.menuId}')">
+                ${m.isAvailable ? 'Set Habis' : 'Set Tersedia'}
+              </button>
+              <button type="button" class="btn btn-sm btn-outline" onclick="editMenuItem('${m.menuId}')">Edit</button>
+              <button type="button" class="btn btn-sm btn-danger" onclick="deleteMenuItem('${m.menuId}')">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    document.getElementById('formSaveMenu').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await window.ReangApi.post('/api/resto/menu-crud', {
+          menuId: document.getElementById('editMenuId').value,
+          name: document.getElementById('menuNameInput').value,
+          category: document.getElementById('menuCategoryInput').value,
+          price: Number(document.getElementById('menuPriceInput').value),
+          discountPrice: Number(document.getElementById('menuDiscountInput').value || 0)
+        });
+        window.ReangUtil.toast(res.message);
+        resetMenuForm();
+        await loadRestoMenus();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['resto', 'super_admin']);
+      await loadRestoMenus();
+    });
+  </script>
+</body>
+</html>

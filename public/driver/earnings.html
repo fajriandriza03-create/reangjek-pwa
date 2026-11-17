@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dompet & Insentif Berlian • Driver ReangJek</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">💰 Keuangan Dua Dompet</div>
+        <span class="topbar-subtitle">Dompet Kredit, Dompet Tunai & Cash Out</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-outline" onclick="loadDriverWallet()">Refresh</button>
+    </header>
+
+    <main class="page-content">
+      <!-- Saldo Dua Dompet -->
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="card" style="margin-bottom:0;">
+          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">DOMPET KREDIT</div>
+          <div id="wCreditBal" style="font-size:18px; font-weight:800; color:#38bdf8; margin-top:3px;">Rp 0</div>
+          <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Deposit komisi order tunai</div>
+        </div>
+        <div class="card card-glow" style="margin-bottom:0;">
+          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">DOMPET TUNAI</div>
+          <div id="wCashBal" style="font-size:18px; font-weight:800; color:var(--emerald-400); margin-top:3px;">Rp 0</div>
+          <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">Pendapatan TF/QRIS siap cair</div>
+        </div>
+      </div>
+
+      <!-- Progres Poin Berlian / Insentif Harian -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:6px;">
+          <span style="font-weight:800; font-size:13px;">💎 Target Berlian Insentif Harian</span>
+          <span id="wDiamondBadge" class="badge badge-emerald">0 / 150 Poin</span>
+        </div>
+        <div style="width:100%; height:10px; background:var(--bg-elevated); border-radius:999px; overflow:hidden; margin-bottom:6px;">
+          <div id="wDiamondBar" style="width:0%; height:100%; background:linear-gradient(90deg, #059669, #34d399); transition:width 0.3s ease;"></div>
+        </div>
+        <div style="font-size:11px; color:var(--text-muted);">
+          Total Perjalanan Selesai: <strong id="wTotalTrips">0</strong> Trip • Setiap trip selesai menambah +15 Berlian.
+        </div>
+      </div>
+
+      <!-- Form Pengajuan Cash Out ke Rekening Bank -->
+      <div class="card">
+        <div class="section-title">🏦 Ajukan Pencairan (Cash Out)</div>
+        <form id="formDriverCashout">
+          <div class="form-group">
+            <label class="form-label">Nominal Penarikan (Min. Rp 20.000)</label>
+            <input type="number" id="coAmount" class="form-control" min="20000" step="5000" placeholder="Contoh: 50000" required />
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Bank Tujuan</label>
+              <input type="text" id="coBankName" class="form-control" placeholder="BRI / BCA / BJB / DANA" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Nomor Rekening</label>
+              <input type="text" id="coAccountNumber" class="form-control" inputmode="numeric" placeholder="0123456789" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nama Pemilik Rekening</label>
+            <input type="text" id="coAccountHolder" class="form-control" placeholder="Sesuai buku tabungan" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">💸 Ajukan Cash Out Sekarang</button>
+        </form>
+      </div>
+
+      <!-- Riwayat Pengajuan Cash Out -->
+      <div class="section-title">📤 Status Pengajuan Cash Out</div>
+      <div id="wdHistoryList" style="margin-bottom:14px;">
+        <div class="empty-state">Memuat riwayat pencairan...</div>
+      </div>
+
+      <!-- Riwayat Pendapatan Trip Selesai -->
+      <div class="section-title">✅ Riwayat Pendapatan Trip Selesai</div>
+      <div id="completedTripsList">
+        <div class="empty-state">Memuat riwayat trip...</div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="/driver/home.html" class="nav-item">
+        <span class="nav-icon">📡</span>
+        <span>Radar</span>
+      </a>
+      <a href="/driver/trip.html" class="nav-item">
+        <span class="nav-icon">🧭</span>
+        <span>Trip Aktif</span>
+      </a>
+      <a href="/driver/earnings.html" class="nav-item active">
+        <span class="nav-icon">💰</span>
+        <span>Dompet</span>
+      </a>
+      <a href="/driver/settings.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Setelan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    async function loadDriverWallet() {
+      try {
+        const res = await window.ReangApi.get('/api/driver/wallet-cashout');
+        const { wallet, completedTrips, withdrawals } = res.data;
+
+        document.getElementById('wCreditBal').textContent = window.ReangUtil.rupiah(wallet.creditBalance);
+        document.getElementById('wCashBal').textContent = window.ReangUtil.rupiah(wallet.cashBalance);
+        document.getElementById('wTotalTrips').textContent = wallet.totalTrips;
+
+        const pct = Math.min(100, Math.round((wallet.diamondPoints / (wallet.diamondTarget || 150)) * 100));
+        document.getElementById('wDiamondBadge').textContent = `${wallet.diamondPoints} / ${wallet.diamondTarget} Poin`;
+        document.getElementById('wDiamondBar').style.width = `${pct}%`;
+
+        const wdEl = document.getElementById('wdHistoryList');
+        wdEl.innerHTML = withdrawals.length
+          ? withdrawals.map((w) => {
+              const badge = w.status === 'APPROVED' ? 'badge-emerald' : w.status === 'REJECTED' ? 'badge-danger' : 'badge-warning';
+              return `
+                <div class="card" style="padding:11px;">
+                  <div class="flex-between">
+                    <strong>${window.ReangUtil.rupiah(w.amount)}</strong>
+                    <span class="badge ${badge}">${window.ReangUtil.escapeHtml(w.status)}</span>
+                  </div>
+                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
+                    ${window.ReangUtil.escapeHtml(w.bankInfo?.bankName || '-')} • ${window.ReangUtil.escapeHtml(w.bankInfo?.accountNumber || '-')} • ${window.ReangUtil.formatTimeWIB(w.createdAt)}
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : '<div class="card empty-state" style="padding:14px;">Belum ada riwayat pengajuan Cash Out.</div>';
+
+        const tripsEl = document.getElementById('completedTripsList');
+        tripsEl.innerHTML = completedTrips.length
+          ? completedTrips.map((t) => `
+              <div class="card" style="padding:11px;">
+                <div class="flex-between">
+                  <span class="badge badge-info">${window.ReangUtil.escapeHtml(t.serviceType)} (${window.ReangUtil.escapeHtml(t.paymentMethod)})</span>
+                  <strong style="color:var(--emerald-400);">+${window.ReangUtil.rupiah(Number(t.driverNetEarning || 0) + Number(t.extraFee || 0))}</strong>
+                </div>
+                <div style="font-size:12px; margin-top:4px;">${window.ReangUtil.escapeHtml(t.dropoff?.address || '-')}</div>
+                <div style="font-size:10px; color:var(--text-muted); margin-top:2px;">${window.ReangUtil.formatTimeWIB(t.completedAt)}</div>
+              </div>
+            `).join('')
+          : '<div class="card empty-state">Belum ada perjalanan yang diselesaikan.</div>';
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    document.getElementById('formDriverCashout').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await window.ReangApi.post('/api/driver/wallet-cashout', {
+          amount: Number(document.getElementById('coAmount').value),
+          bankName: document.getElementById('coBankName').value,
+          accountNumber: document.getElementById('coAccountNumber').value,
+          accountHolder: document.getElementById('coAccountHolder').value
+        });
+        window.ReangUtil.toast(res.message);
+        e.target.reset();
+        await loadDriverWallet();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['driver', 'super_admin']);
+      await loadDriverWallet();
+    });
+  </script>
+</body>
+</html>

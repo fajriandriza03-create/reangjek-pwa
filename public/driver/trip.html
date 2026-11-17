@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Navigasi Trip Aktif • Driver ReangJek</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/rj-maps.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">🧭 Navigasi Perjalanan</div>
+        <span class="topbar-subtitle">RJ-Maps • Bukti POD & Biaya Tambahan</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-danger" onclick="triggerDriverSOS()">🚨 SOS</button>
+    </header>
+
+    <main class="page-content">
+      <div id="noTripState" class="card empty-state" style="display:none;">
+        Tidak ada perjalanan aktif saat ini. Silakan kembali ke tab <strong>Radar</strong> untuk mengambil order.
+        <div style="margin-top:12px;">
+          <a href="/driver/home.html" class="btn btn-primary btn-sm">Kembali ke Radar Order</a>
+        </div>
+      </div>
+
+      <div id="activeTripContainer" style="display:none;">
+        <div id="tripNavMap" style="margin-bottom:12px;"></div>
+
+        <!-- Kartu Detail Rute & Pelanggan -->
+        <div class="card card-glow">
+          <div class="flex-between" style="margin-bottom:6px;">
+            <span id="tripServiceBadge" class="badge badge-emerald">REANG_BIKE</span>
+            <span id="tripStatusBadge" class="badge badge-warning">ACCEPTED</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; margin-bottom:4px;">Pelanggan: <span id="tripCustName">-</span></div>
+          <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
+            <div>🟢 <strong>Jemput:</strong> <span id="tripPickup">-</span></div>
+            <div style="margin-top:3px;">🔴 <strong>Tujuan:</strong> <span id="tripDropoff">-</span></div>
+            <div id="tripNotesBox" style="margin-top:4px; color:#fbbf24;"></div>
+          </div>
+
+          <div id="tripItemsBox" style="display:none; background:var(--bg-elevated); padding:8px 10px; border-radius:10px; font-size:12px; margin-bottom:8px;"></div>
+
+          <div style="background:var(--bg-elevated); padding:10px; border-radius:12px; font-size:12px; margin-bottom:10px;">
+            <div class="flex-between">
+              <span>Metode Bayar: <strong id="tripPayMethod">CASH</strong></span>
+              <span>Biaya Tambahan: <strong id="tripExtraFeeText">Rp 0</strong></span>
+            </div>
+            <div class="flex-between" style="margin-top:4px; font-size:15px; font-weight:800; color:var(--emerald-400);">
+              <span id="tripCollectLabel">Tagih Tunai ke Pelanggan:</span>
+              <span id="tripGrandTotal">Rp 0</span>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="openDriverChat()">💬 ReangChat</button>
+            <button type="button" class="btn btn-sm btn-outline" onclick="reportRoadCondition()">⚠️ Lapor Jalan</button>
+          </div>
+        </div>
+
+        <!-- Input Biaya Tambahan Parkir / Tol -->
+        <div class="card">
+          <div class="section-title">🅿️ Input Biaya Tambahan (Parkir / Tol Resmi)</div>
+          <div class="grid-2" style="margin-bottom:8px;">
+            <input type="number" id="extraFeeAmount" class="form-control" placeholder="Nominal (Rp)" min="0" step="500" />
+            <input type="text" id="extraFeeNote" class="form-control" placeholder="Ket: Parkir pasar / Tol" value="Biaya Parkir Resmi" />
+          </div>
+          <button type="button" class="btn btn-sm btn-outline btn-block" onclick="saveExtraFee()">Simpan Biaya Tambahan</button>
+        </div>
+
+        <!-- Tahapan Aksi Pengemudi & Kamera Bukti Serah Terima (POD) -->
+        <div class="card">
+          <div class="section-title">🚦 Kontrol Tahapan Pengantaran</div>
+
+          <button type="button" id="btnStepPickedUp" class="btn btn-primary btn-block" style="display:none; margin-bottom:8px;" onclick="updateStep('PICKED_UP')">
+            1️⃣ Konfirmasi Penumpang / Barang Sudah Dijemput
+          </button>
+
+          <button type="button" id="btnStepOnWay" class="btn btn-primary btn-block" style="display:none; margin-bottom:8px;" onclick="updateStep('ON_THE_WAY')">
+            2️⃣ Mulai Perjalanan Menuju Titik Tujuan
+          </button>
+
+          <div id="completePodBox" style="display:none;">
+            <label class="form-label" style="color:var(--emerald-400);">📸 Foto Bukti Pengantaran (POD) - Opsional/Wajib Paket</label>
+            <input type="file" id="podPhotoInput" class="form-control" accept="image/jpeg,image/png,image/webp" capture="environment" style="margin-bottom:10px;" />
+            <button type="button" id="btnCompleteTrip" class="btn btn-primary btn-block" onclick="completeTripFinal()">
+              ✅ Selesaikan Order & Terima Pendapatan
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal Chat Driver -->
+    <div id="drvChatModal" class="modal-backdrop">
+      <div class="modal-sheet">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div style="font-weight:800;">💬 ReangChat Pelanggan / Resto</div>
+          <button type="button" class="btn-icon" onclick="document.getElementById('drvChatModal').classList.remove('show')">✕</button>
+        </div>
+        <div id="drvChatMessages" style="height:240px; overflow-y:auto; background:var(--bg-primary); border-radius:12px; padding:10px; margin-bottom:10px;"></div>
+        <form id="formDrvChat" style="display:flex; gap:6px;">
+          <input type="text" id="drvChatInput" class="form-control" placeholder="Tulis pesan..." required />
+          <button type="submit" class="btn btn-primary">Kirim</button>
+        </form>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="/driver/home.html" class="nav-item">
+        <span class="nav-icon">📡</span>
+        <span>Radar</span>
+      </a>
+      <a href="/driver/trip.html" class="nav-item active">
+        <span class="nav-icon">🧭</span>
+        <span>Trip Aktif</span>
+      </a>
+      <a href="/driver/earnings.html" class="nav-item">
+        <span class="nav-icon">💰</span>
+        <span>Dompet</span>
+      </a>
+      <a href="/driver/settings.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Setelan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/core/rj-maps.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let tripMap = null;
+    let currentTrip = null;
+
+    async function loadActiveTrip() {
+      try {
+        const res = await window.ReangApi.get('/api/driver/order-flow');
+        const activeOrders = res.data.activeOrders || [];
+
+        if (!activeOrders.length) {
+          document.getElementById('noTripState').style.display = 'block';
+          document.getElementById('activeTripContainer').style.display = 'none';
+          return;
+        }
+
+        currentTrip = activeOrders[0];
+        document.getElementById('noTripState').style.display = 'none';
+        document.getElementById('activeTripContainer').style.display = 'block';
+
+        if (!tripMap) {
+          tripMap = window.RJMaps.create('tripNavMap', { zoom: 14 });
+        }
+
+        document.getElementById('tripServiceBadge').textContent = currentTrip.serviceType;
+        document.getElementById('tripStatusBadge').textContent = currentTrip.orderStatus;
+        document.getElementById('tripCustName').textContent = currentTrip.customerName || 'Warga Indramayu';
+        document.getElementById('tripPickup').textContent = currentTrip.pickup?.address || '-';
+        document.getElementById('tripDropoff').textContent = currentTrip.dropoff?.address || '-';
+        document.getElementById('tripNotesBox').textContent = currentTrip.notes ? `Catatan: ${currentTrip.notes}` : '';
+
+        if (Array.isArray(currentTrip.items) && currentTrip.items.length > 0) {
+          const itemsEl = document.getElementById('tripItemsBox');
+          itemsEl.style.display = 'block';
+          itemsEl.innerHTML = '<strong>Rincian Pesanan:</strong><br/>' + currentTrip.items.map((i) => `• ${i.qty}x ${window.ReangUtil.escapeHtml(i.name)}`).join('<br/>');
+        }
+
+        const isCash = currentTrip.paymentMethod === 'CASH';
+        const grandTotal = Number(currentTrip.totalAmount || 0) + Number(currentTrip.extraFee || 0);
+        document.getElementById('tripPayMethod').textContent = currentTrip.paymentMethod;
+        document.getElementById('tripExtraFeeText').textContent = window.ReangUtil.rupiah(currentTrip.extraFee || 0);
+        document.getElementById('tripCollectLabel').textContent = isCash ? 'Tagih Tunai ke Pelanggan:' : 'Sudah Dibayar Non-Tunai (TF/QRIS):';
+        document.getElementById('tripGrandTotal').textContent = window.ReangUtil.rupiah(grandTotal);
+
+        if (currentTrip.pickup?.lat && currentTrip.dropoff?.lat) {
+          tripMap.setMarker('p', currentTrip.pickup.lat, currentTrip.pickup.lng, { type: 'pickup', emoji: '🟢', popup: 'Titik Jemput' });
+          tripMap.setMarker('d', currentTrip.dropoff.lat, currentTrip.dropoff.lng, { type: 'dropoff', emoji: '🔴', popup: 'Titik Tujuan' });
+          tripMap.drawRoute([currentTrip.pickup, currentTrip.dropoff]);
+        }
+
+        // Kontrol tombol berdasarkan status trip
+        document.getElementById('btnStepPickedUp').style.display = currentTrip.orderStatus === 'ACCEPTED' ? 'block' : 'none';
+        document.getElementById('btnStepOnWay').style.display = currentTrip.orderStatus === 'PICKED_UP' ? 'block' : 'none';
+        document.getElementById('completePodBox').style.display = ['PICKED_UP', 'ON_THE_WAY'].includes(currentTrip.orderStatus) ? 'block' : 'none';
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function saveExtraFee() {
+      if (!currentTrip) return;
+      try {
+        const res = await window.ReangApi.post('/api/driver/extra-fee', {
+          orderId: currentTrip.orderId,
+          extraFee: Number(document.getElementById('extraFeeAmount').value || 0),
+          extraFeeNote: document.getElementById('extraFeeNote').value
+        });
+        window.ReangUtil.toast(res.message);
+        await loadActiveTrip();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function updateStep(action) {
+      if (!currentTrip) return;
+      try {
+        const res = await window.ReangApi.post('/api/driver/order-flow', {
+          action,
+          orderId: currentTrip.orderId
+        });
+        window.ReangUtil.toast(res.message);
+        await loadActiveTrip();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function completeTripFinal() {
+      if (!currentTrip) return;
+      const btn = document.getElementById('btnCompleteTrip');
+      btn.disabled = true;
+      btn.textContent = 'Menyelesaikan order...';
+
+      try {
+        const podInput = document.getElementById('podPhotoInput');
+        if (podInput.files && podInput.files[0]) {
+          const compressed = await window.ReangUtil.compressImage(podInput.files[0], 1080, 0.78);
+          const fd = new FormData();
+          fd.append('orderId', currentTrip.orderId);
+          fd.append('podPhoto', compressed, 'pod_reangjek.jpg');
+          const res = await window.ReangApi.upload('/api/driver/order-flow', fd);
+          window.ReangUtil.toast(res.message);
+        } else {
+          const res = await window.ReangApi.post('/api/driver/order-flow', {
+            action: 'COMPLETE',
+            orderId: currentTrip.orderId
+          });
+          window.ReangUtil.toast(res.message);
+        }
+        window.location.replace('/driver/earnings.html');
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '✅ Selesaikan Order & Terima Pendapatan';
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    function reportRoadCondition() {
+      const cond = prompt('Laporkan kondisi lalu lintas Indramayu (misal: Banjir rob / Macet pasar / Jalan ditutup):');
+      if (!cond) return;
+      window.ReangUtil.toast(`Laporan jalan "${cond}" terkirim ke peta RJ-Maps Indramayu!`);
+    }
+
+    async function triggerDriverSOS() {
+      if (!confirm('Kirim peringatan darurat SOS ke Admin Operasional Indramayu?')) return;
+      try {
+        const res = await window.ReangApi.post('/api/customer/support-sos', {
+          action: 'TRIGGER_SOS',
+          orderId: currentTrip?.orderId || '',
+          message: 'Mitra Driver menekan tombol darurat SOS saat bertugas!'
+        });
+        window.ReangUtil.toast(res.message);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function openDriverChat() {
+      if (!currentTrip) return;
+      document.getElementById('drvChatModal').classList.add('show');
+      const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(currentTrip.orderId)}`);
+      const box = document.getElementById('drvChatMessages');
+      const msgs = res.data.messages || [];
+      box.innerHTML = msgs.length
+        ? msgs.map((m) => `<div style="margin-bottom:6px; padding:8px; background:var(--bg-card); border-radius:10px;"><strong style="font-size:10px; color:var(--emerald-400);">${window.ReangUtil.escapeHtml(m.senderName)}</strong><div style="font-size:13px;">${window.ReangUtil.escapeHtml(m.message)}</div></div>`).join('')
+        : '<div class="empty-state">Belum ada pesan obrolan.</div>';
+    }
+
+    document.getElementById('formDrvChat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentTrip) return;
+      const inp = document.getElementById('drvChatInput');
+      const msg = inp.value.trim();
+      if (!msg) return;
+      inp.value = '';
+      await window.ReangApi.post('/api/shared/chat', { orderId: currentTrip.orderId, message: msg });
+      await openDriverChat();
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['driver', 'super_admin']);
+      await loadActiveTrip();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ZERO-FRONTEND-DATABASE:
+    // Seluruh akses baca & tulis langsung dari browser/klien diblokir total.
+    // Hanya Vercel Serverless Functions (Firebase Admin SDK) yang memiliki akses.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ReangExpress • Kirim Paket Instan Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/rj-maps.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="/customer/home.html" class="btn-icon">←</a>
+        <div>
+          <div class="topbar-title">📦 ReangExpress Indramayu</div>
+          <span class="topbar-subtitle">Kurir Kilat Dokumen, Paket & Barang Besar</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <div id="expressMap" style="margin-bottom:12px;"></div>
+
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label">Pilih Armada Kurir</label>
+          <select id="expressArmada" class="form-control" onchange="recalcExpress()">
+            <option value="REANG_EXPRESS">🏍️ ReangExpress Motor (Paket & Dokumen Maks. 20kg)</option>
+            <option value="REANG_EXPRESS_CAR">🚚 ReangExpress Car (Barang Besar / Kargo Maks. 150kg)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Kecepatan Pengiriman</label>
+          <select id="expressSpeed" class="form-control" onchange="recalcExpress()">
+            <option value="INSTANT">⚡ Instant Delivery (Langsung Jemput & Antar)</option>
+            <option value="HEMAT">🕒 Same Day Hemat (Diskon Ongkir 15%)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="color:var(--emerald-400);">🟢 Alamat Pengirim (Jemput Paket)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="expPickupInput" class="form-control" value="Alun-Alun Puspawangi Indramayu" />
+            <button type="button" class="btn btn-sm btn-outline" onclick="searchExpGeo('pickup')">Cari</button>
+          </div>
+          <div id="expPickupRes" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" style="color:#f87171;">🔴 Alamat Penerima (Tujuan Paket)</label>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="expDropoffInput" class="form-control" value="Pasar Baru Jatibarang" />
+            <button type="button" class="btn btn-sm btn-outline" onclick="searchExpGeo('dropoff')">Cari</button>
+          </div>
+          <div id="expDropoffRes" style="margin-top:4px;"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Detail Isi Paket & Nama Penerima</label>
+          <input type="text" id="packageDetailInput" class="form-control" placeholder="Contoh: Dokumen kontrak / Dus makanan - Penerima: Ibu Siti (0812xxx)" required />
+        </div>
+
+        <div class="alert alert-info" style="font-size:11px;">
+          📸 Dilengkapi wajib foto Bukti Serah Terima (Proof of Delivery / POD) oleh kurir saat paket tiba di tujuan.
+        </div>
+      </div>
+
+      <div class="card card-glow">
+        <div class="flex-between" style="margin-bottom:6px;">
+          <span style="font-size:12px; color:var(--text-secondary);">Jarak Pengiriman</span>
+          <strong id="expDistText">0.0 km</strong>
+        </div>
+        <div class="flex-between" style="margin-bottom:8px;">
+          <span style="font-size:12px; color:var(--text-secondary);">Total Ongkos Kirim</span>
+          <strong id="expFareText" style="font-size:17px; color:var(--emerald-400);">Rp 0</strong>
+        </div>
+        <button type="button" class="btn btn-primary btn-block" onclick="goExpressCheckout()">
+          Lanjut Pembayaran (Cash / TF / QRIS) →
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/core/rj-maps.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let expMap = null;
+    let pCoord = { lat: -6.3264, lng: 108.3200, address: 'Alun-Alun Puspawangi Indramayu' };
+    let dCoord = { lat: -6.4735, lng: 108.3052, address: 'Pasar Baru Jatibarang' };
+    let expQuote = null;
+
+    function refreshExpMap() {
+      expMap.setMarker('p', pCoord.lat, pCoord.lng, { type: 'pickup', emoji: '📦', popup: 'Pengirim' });
+      expMap.setMarker('d', dCoord.lat, dCoord.lng, { type: 'dropoff', emoji: '🏁', popup: 'Penerima' });
+      expMap.drawRoute([pCoord, dCoord]);
+    }
+
+    async function searchExpGeo(side) {
+      const q = document.getElementById(side === 'pickup' ? 'expPickupInput' : 'expDropoffInput').value;
+      const box = document.getElementById(side === 'pickup' ? 'expPickupRes' : 'expDropoffRes');
+      try {
+        const res = await window.ReangApi.get(`/api/maps/geocode?q=${encodeURIComponent(q)}`);
+        const list = res.data.results || [];
+        box.innerHTML = list.slice(0, 4).map((item) => `
+          <button type="button" class="btn btn-sm btn-outline btn-block" style="justify-content:flex-start; text-align:left; font-size:11px; margin-bottom:4px;"
+            onclick='pickExpGeo("${side}", ${JSON.stringify(item).replace(/'/g, "&apos;")})'>
+            📍 ${window.ReangUtil.escapeHtml(item.name)}
+          </button>
+        `).join('');
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function pickExpGeo(side, item) {
+      if (side === 'pickup') {
+        pCoord = { lat: item.lat, lng: item.lng, address: item.address };
+        document.getElementById('expPickupInput').value = item.name;
+        document.getElementById('expPickupRes').innerHTML = '';
+      } else {
+        dCoord = { lat: item.lat, lng: item.lng, address: item.address };
+        document.getElementById('expDropoffInput').value = item.name;
+        document.getElementById('expDropoffRes').innerHTML = '';
+      }
+      refreshExpMap();
+      await recalcExpress();
+    }
+
+    async function recalcExpress() {
+      try {
+        const res = await window.ReangApi.post('/api/customer/order-create', {
+          action: 'QUOTE',
+          serviceType: document.getElementById('expressArmada').value,
+          deliveryMode: document.getElementById('expressSpeed').value,
+          pickup: pCoord,
+          dropoff: dCoord
+        });
+        expQuote = res.data;
+        document.getElementById('expDistText').textContent = window.ReangUtil.km(expQuote.distanceKm);
+        document.getElementById('expFareText').textContent = window.ReangUtil.rupiah(expQuote.totalAmount);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    function goExpressCheckout() {
+      const pkgDetail = document.getElementById('packageDetailInput').value.trim();
+      if (!pkgDetail) {
+        window.ReangUtil.toast('Isi detail paket dan nama penerima terlebih dahulu.', 'error');
+        return;
+      }
+      sessionStorage.setItem('rj_checkout_draft', JSON.stringify({
+        serviceType: document.getElementById('expressArmada').value,
+        deliveryMode: document.getElementById('expressSpeed').value,
+        pickup: pCoord,
+        dropoff: dCoord,
+        items: [],
+        packageDetail: pkgDetail,
+        quote: expQuote
+      }));
+      window.location.href = '/customer/checkout.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['customer', 'super_admin']);
+      expMap = window.RJMaps.create('expressMap', { zoom: 12 });
+      refreshExpMap();
+      await recalcExpress();
+    });
+  </script>
+</body>
+</html>

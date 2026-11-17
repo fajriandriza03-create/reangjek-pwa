@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Checkout & Pembayaran • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    .pay-option {
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .pay-option.selected {
+      border-color: var(--emerald-500);
+      background: rgba(16, 185, 129, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <button type="button" class="btn-icon" onclick="history.back()">←</button>
+        <div>
+          <div class="topbar-title">💳 Konfirmasi & Pembayaran</div>
+          <span class="topbar-subtitle">Cash, Transfer Bank (TF), atau QRIS Resmi</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Ringkasan Pesanan -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom:8px;">
+          <span id="chkServiceBadge" class="badge badge-emerald">REANG_BIKE</span>
+          <span id="chkDistanceText" style="font-size:12px; color:var(--text-muted);">0.0 km</span>
+        </div>
+        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
+          <div>🟢 <strong>Jemput:</strong> <span id="chkPickupText">-</span></div>
+          <div style="margin-top:4px;">🔴 <strong>Tujuan:</strong> <span id="chkDropoffText">-</span></div>
+        </div>
+
+        <div id="chkItemsSection" style="display:none; border-top:1px dashed var(--border-color); padding-top:8px; margin-bottom:8px; font-size:12px;"></div>
+
+        <div style="border-top:1px solid var(--border-color); padding-top:8px; font-size:12px;">
+          <div class="flex-between" style="margin-bottom:4px;">
+            <span style="color:var(--text-muted);">Subtotal Belanja / Item</span>
+            <span id="chkSubtotal">Rp 0</span>
+          </div>
+          <div class="flex-between" style="margin-bottom:4px;">
+            <span style="color:var(--text-muted);">Ongkos Perjalanan / Kurir</span>
+            <span id="chkDeliveryFare">Rp 0</span>
+          </div>
+          <div class="flex-between" style="margin-bottom:6px;">
+            <span style="color:var(--text-muted);">Biaya Layanan Aplikasi</span>
+            <span id="chkPlatformFee">Rp 0</span>
+          </div>
+          <div class="flex-between" style="font-size:16px; font-weight:800; color:var(--emerald-400); border-top:1px solid var(--border-color); padding-top:8px;">
+            <span>TOTAL BAYAR</span>
+            <span id="chkTotalAmount">Rp 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catatan Tambahan -->
+      <div class="card">
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Catatan untuk Driver / Resto (Opsional)</label>
+          <input type="text" id="chkNotesInput" class="form-control" placeholder="Misal: Tidak pedas / Rumah pagar hitam sebelah warung" />
+        </div>
+      </div>
+
+      <!-- Pilihan 3 Metode Pembayaran Eksklusif ReangJek -->
+      <div class="card">
+        <div class="section-title">💰 Pilih Metode Pembayaran</div>
+
+        <div class="pay-option selected" id="optCASH" onclick="selectPayment('CASH')">
+          <div>
+            <div style="font-weight:800; font-size:13px;">💵 Cash (Tunai Langsung)</div>
+            <div style="font-size:11px; color:var(--text-muted);">Bayar tunai langsung ke Mitra Driver saat tiba</div>
+          </div>
+          <span>●</span>
+        </div>
+
+        <div class="pay-option" id="optTF" onclick="selectPayment('TF')">
+          <div>
+            <div style="font-weight:800; font-size:13px;">🏦 Transfer Bank (TF)</div>
+            <div style="font-size:11px; color:var(--text-muted);">Transfer ke rekening resmi ReangJek & unggah bukti</div>
+          </div>
+          <span>○</span>
+        </div>
+
+        <div class="pay-option" id="optQRIS" onclick="selectPayment('QRIS')">
+          <div>
+            <div style="font-weight:800; font-size:13px;">📱 Scan QRIS ReangJek</div>
+            <div style="font-size:11px; color:var(--text-muted);">Scan QRIS semua e-wallet/m-banking & unggah bukti</div>
+          </div>
+          <span>○</span>
+        </div>
+
+        <!-- Detail Rekening Bank TF -->
+        <div id="panelTF" style="display:none; margin-top:10px; background:var(--bg-primary); padding:12px; border-radius:12px; border:1px solid var(--border-color);">
+          <div style="font-size:12px; font-weight:800; margin-bottom:6px; color:var(--emerald-400);">Rekening Tujuan Transfer Resmi:</div>
+          <div id="tfBankList" style="font-size:12px;">Memuat rekening...</div>
+        </div>
+
+        <!-- Detail QRIS Resmi dari Super Admin -->
+        <div id="panelQRIS" style="display:none; margin-top:10px; background:#ffffff; color:#0f172a; padding:14px; border-radius:12px; text-align:center;">
+          <div id="qrisMerchantLabel" style="font-weight:800; font-size:13px; margin-bottom:8px;">REANGJEK INDRAMAYU</div>
+          <img id="qrisCheckoutImg" src="" alt="QRIS ReangJek" style="max-width:200px; max-height:200px; margin:0 auto; display:none;" />
+          <div id="qrisNotConfigured" style="font-size:12px; color:#dc2626; display:none;">Gambar QRIS belum diunggah oleh Super Admin.</div>
+          <div style="font-size:11px; color:#475569; margin-top:6px;">Simpan/screenshot QRIS di atas lalu bayar sesuai nominal total.</div>
+        </div>
+
+        <!-- Upload Bukti Bayar untuk TF & QRIS -->
+        <div id="proofUploadSection" style="display:none; margin-top:12px;">
+          <label class="form-label" style="color:#fbbf24;">📸 Unggah Foto Bukti Transfer / QRIS (Wajib)</label>
+          <input type="file" id="proofFileInput" class="form-control" accept="image/jpeg,image/png,image/webp" />
+          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Bukti akan diverifikasi cepat oleh Admin Operasional Indramayu.</div>
+        </div>
+      </div>
+
+      <button type="button" id="btnSubmitOrder" class="btn btn-primary btn-block" onclick="submitFinalOrder()">
+        🚀 Buat Pesanan ReangJek Sekarang
+      </button>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let draft = null;
+    let selectedMethod = 'CASH';
+
+    function selectPayment(method) {
+      selectedMethod = method;
+      ['CASH', 'TF', 'QRIS'].forEach((m) => {
+        const el = document.getElementById(`opt${m}`);
+        el.classList.toggle('selected', m === method);
+        el.querySelector('span').textContent = m === method ? '●' : '○';
+      });
+
+      document.getElementById('panelTF').style.display = method === 'TF' ? 'block' : 'none';
+      document.getElementById('panelQRIS').style.display = method === 'QRIS' ? 'block' : 'none';
+      document.getElementById('proofUploadSection').style.display = ['TF', 'QRIS'].includes(method) ? 'block' : 'none';
+    }
+
+    async function submitFinalOrder() {
+      if (!draft) return;
+      const btn = document.getElementById('btnSubmitOrder');
+      const proofInput = document.getElementById('proofFileInput');
+
+      if (['TF', 'QRIS'].includes(selectedMethod) && (!proofInput.files || !proofInput.files[0])) {
+        window.ReangUtil.toast('Silakan pilih foto bukti transfer TF atau QRIS terlebih dahulu.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Memproses pesanan...';
+
+      try {
+        const createRes = await window.ReangApi.post('/api/customer/order-create', {
+          action: 'CREATE',
+          serviceType: draft.serviceType,
+          deliveryMode: draft.deliveryMode || 'INSTANT',
+          scheduledTime: draft.scheduledTime || '',
+          rentHours: draft.rentHours || 1,
+          restoId: draft.restoId || '',
+          pickup: draft.pickup,
+          dropoff: draft.dropoff,
+          stops: draft.stops || [],
+          items: draft.items || [],
+          packageDetail: draft.packageDetail || '',
+          notes: document.getElementById('chkNotesInput').value || draft.notes || '',
+          paymentMethod: selectedMethod
+        });
+
+        const orderId = createRes.data.orderId;
+
+        if (['TF', 'QRIS'].includes(selectedMethod) && proofInput.files[0]) {
+          btn.textContent = 'Mengunggah bukti bayar...';
+          const compressed = await window.ReangUtil.compressImage(proofInput.files[0], 1080, 0.8);
+          const fd = new FormData();
+          fd.append('orderId', orderId);
+          fd.append('proofImage', compressed, 'bukti_bayar.jpg');
+          await window.ReangApi.upload('/api/customer/payment-proof', fd);
+        }
+
+        sessionStorage.removeItem('rj_checkout_draft');
+        window.ReangUtil.toast('Pesanan ReangJek berhasil dibuat!');
+        window.location.replace(`/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = '🚀 Buat Pesanan ReangJek Sekarang';
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['customer', 'super_admin']);
+
+      const rawDraft = sessionStorage.getItem('rj_checkout_draft');
+      if (!rawDraft) {
+        window.location.replace('/customer/home.html');
+        return;
+      }
+
+      draft = JSON.parse(rawDraft);
+      const q = draft.quote || {};
+
+      document.getElementById('chkServiceBadge').textContent = draft.serviceType;
+      document.getElementById('chkDistanceText').textContent = window.ReangUtil.km(q.distanceKm || 0);
+      document.getElementById('chkPickupText').textContent = draft.pickup?.address || '-';
+      document.getElementById('chkDropoffText').textContent = draft.dropoff?.address || '-';
+      document.getElementById('chkSubtotal').textContent = window.ReangUtil.rupiah(q.itemsSubtotal || 0);
+      document.getElementById('chkDeliveryFare').textContent = window.ReangUtil.rupiah(q.deliveryFare || 0);
+      document.getElementById('chkPlatformFee').textContent = window.ReangUtil.rupiah(q.platformFee || 0);
+      document.getElementById('chkTotalAmount').textContent = window.ReangUtil.rupiah(q.totalAmount || 0);
+
+      if (Array.isArray(draft.items) && draft.items.length > 0) {
+        const itemsEl = document.getElementById('chkItemsSection');
+        itemsEl.style.display = 'block';
+        itemsEl.innerHTML = draft.items.map((it) => `
+          <div class="flex-between" style="margin-bottom:3px;">
+            <span>${it.qty}x ${window.ReangUtil.escapeHtml(it.name)}</span>
+            <strong>${window.ReangUtil.rupiah(it.qty * it.price)}</strong>
+          </div>
+        `).join('');
+      }
+
+      // Ambil info rekening Bank TF & QRIS dari backend
+      try {
+        const cfgRes = await window.ReangApi.get('/api/customer/order-create');
+        const payCfg = cfgRes.data.paymentConfig || {};
+
+        const banks = payCfg.bankAccounts || [];
+        const bankListEl = document.getElementById('tfBankList');
+        if (!banks.length) {
+          bankListEl.innerHTML = '<span style="color:#f87171;">Belum ada rekening bank aktif. Silakan gunakan Cash atau QRIS.</span>';
+        } else {
+          bankListEl.innerHTML = banks.map((b) => `
+            <div style="padding:6px 0; border-bottom:1px dashed var(--border-color);">
+              <strong>${window.ReangUtil.escapeHtml(b.bankName)}</strong>: <span style="font-size:14px; font-weight:800;">${window.ReangUtil.escapeHtml(b.accountNumber)}</span><br/>
+              <span style="color:var(--text-muted);">a.n. ${window.ReangUtil.escapeHtml(b.accountHolder)}</span>
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('qrisMerchantLabel').textContent = payCfg.qrisMerchantName || 'REANGJEK INDRAMAYU';
+        if (payCfg.qrisImageUrl) {
+          const img = document.getElementById('qrisCheckoutImg');
+          img.src = payCfg.qrisImageUrl;
+          img.style.display = 'block';
+        } else {
+          document.getElementById('qrisNotConfigured').style.display = 'block';
+        }
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dapur & Pesanan Resto • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title" id="restoNameHeader">🍜 Mitra Resto ReangJek</div>
+        <span class="topbar-subtitle">Manajemen Pesanan Dapur & Status Toko</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-icon" onclick="window.ReangUtil.toggleTheme()">🌓</button>
+        <button type="button" class="btn-icon" onclick="window.ReangAuth.signOut()">🚪</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Kontrol Cepat Status Buka/Tutup & Mode Sibuk -->
+      <div class="card card-glow">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">STATUS OPERASIONAL TOKO</div>
+            <div id="storeStatusLabel" style="font-size:15px; font-weight:800; color:var(--emerald-400); margin-top:2px;">🟢 TOKO BUKA</div>
+          </div>
+          <button type="button" id="btnToggleOpen" class="btn btn-sm btn-primary" onclick="toggleStoreOpen()">Ubah Buka/Tutup</button>
+        </div>
+
+        <div class="flex-between" style="border-top:1px dashed var(--border-color); padding-top:10px;">
+          <div>
+            <div style="font-size:12px; font-weight:700;">🔥 Mode Sibuk (Busy Mode)</div>
+            <div style="font-size:11px; color:var(--text-muted);">Tampilkan peringatan antrean dapur ramai ke pelanggan</div>
+          </div>
+          <button type="button" id="btnToggleBusy" class="btn btn-sm btn-outline" onclick="toggleStoreBusy()">Nonaktif</button>
+        </div>
+      </div>
+
+      <!-- Pesanan Baru Menunggu Konfirmasi Dapur -->
+      <div class="section-title">
+        <span>🔔 Pesanan Baru Masuk</span>
+        <span id="newOrderCount" class="badge badge-warning">0 Baru</span>
+      </div>
+      <div id="incomingKitchenList" style="margin-bottom:14px;">
+        <div class="empty-state">Memuat antrean pesanan masuk...</div>
+      </div>
+
+      <!-- Pesanan Sedang Diproses / Menunggu Driver -->
+      <div class="section-title">
+        <span>🍳 Sedang Dimasak / Menunggu Driver</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="loadRestoOrders()">Refresh</button>
+      </div>
+      <div id="preparingOrdersList">
+        <div class="empty-state">Memuat pesanan aktif...</div>
+      </div>
+    </main>
+
+    <!-- Modal ReangChat Resto -->
+    <div id="restoChatModal" class="modal-backdrop">
+      <div class="modal-sheet">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div style="font-weight:800;">💬 ReangChat Pelanggan / Driver</div>
+          <button type="button" class="btn-icon" onclick="document.getElementById('restoChatModal').classList.remove('show')">✕</button>
+        </div>
+        <div id="restoChatMessages" style="height:240px; overflow-y:auto; background:var(--bg-primary); border-radius:12px; padding:10px; margin-bottom:10px;"></div>
+        <form id="formRestoChat" style="display:flex; gap:6px;">
+          <input type="text" id="restoChatInput" class="form-control" placeholder="Tulis pesan..." required />
+          <button type="submit" class="btn btn-primary">Kirim</button>
+        </form>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="/resto/dashboard.html" class="nav-item active">
+        <span class="nav-icon">🍳</span>
+        <span>Pesanan</span>
+      </a>
+      <a href="/resto/menu.html" class="nav-item">
+        <span class="nav-icon">📋</span>
+        <span>Menu</span>
+      </a>
+      <a href="/resto/store.html" class="nav-item">
+        <span class="nav-icon">🏪</span>
+        <span>Toko & Saldo</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let currentResto = null;
+    let activeChatOrderId = null;
+
+    function renderStoreToggles() {
+      if (!currentResto) return;
+      document.getElementById('restoNameHeader').textContent = `🍜 ${currentResto.name}`;
+      const lbl = document.getElementById('storeStatusLabel');
+      if (currentResto.isOpen) {
+        lbl.textContent = '🟢 TOKO BUKA (Menerima Order)';
+        lbl.style.color = 'var(--emerald-400)';
+      } else {
+        lbl.textContent = '🔴 TOKO TUTUP';
+        lbl.style.color = '#f87171';
+      }
+
+      const busyBtn = document.getElementById('btnToggleBusy');
+      busyBtn.textContent = currentResto.busyMode ? '🔥 Mode Sibuk AKTIF' : 'Nonaktif';
+      busyBtn.className = currentResto.busyMode ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline';
+    }
+
+    async function toggleStoreOpen() {
+      if (!currentResto) return;
+      try {
+        const res = await window.ReangApi.post('/api/resto/store-finance', {
+          action: 'UPDATE_STORE',
+          isOpen: !currentResto.isOpen
+        });
+        currentResto = res.data.resto;
+        renderStoreToggles();
+        window.ReangUtil.toast(currentResto.isOpen ? 'Toko sekarang BUKA!' : 'Toko ditutup sementara.');
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function toggleStoreBusy() {
+      if (!currentResto) return;
+      try {
+        const res = await window.ReangApi.post('/api/resto/store-finance', {
+          action: 'UPDATE_STORE',
+          busyMode: !currentResto.busyMode
+        });
+        currentResto = res.data.resto;
+        renderStoreToggles();
+        window.ReangUtil.toast(currentResto.busyMode ? 'Mode Sibuk diaktifkan!' : 'Mode Sibuk dimatikan.');
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function loadRestoOrders() {
+      try {
+        const res = await window.ReangApi.get('/api/resto/orders');
+        currentResto = res.data.resto;
+        renderStoreToggles();
+
+        const orders = res.data.orders || [];
+        const waitingList = orders.filter((o) => o.orderStatus === 'WAITING_RESTO');
+        const activeList = orders.filter((o) => ['SEARCHING_DRIVER', 'ACCEPTED', 'PICKED_UP', 'ON_THE_WAY'].includes(o.orderStatus));
+
+        document.getElementById('newOrderCount').textContent = `${waitingList.length} Baru`;
+
+        const incBox = document.getElementById('incomingKitchenList');
+        incBox.innerHTML = waitingList.length
+          ? waitingList.map((o) => `
+              <div class="card card-glow">
+                <div class="flex-between" style="margin-bottom:6px;">
+                  <span class="badge badge-warning">ORDER BARU • ${window.ReangUtil.escapeHtml(o.paymentMethod)}</span>
+                  <span style="font-size:11px; color:var(--text-muted);">${window.ReangUtil.formatTimeWIB(o.createdAt)}</span>
+                </div>
+                <div style="font-size:13px; font-weight:800; margin-bottom:6px;">Pemesan: ${window.ReangUtil.escapeHtml(o.customerName)}</div>
+                <div style="background:var(--bg-elevated); padding:8px 10px; border-radius:10px; font-size:12px; margin-bottom:8px;">
+                  ${(o.items || []).map((it) => `<div>• <strong>${it.qty}x</strong> ${window.ReangUtil.escapeHtml(it.name)}</div>`).join('')}
+                  ${o.notes ? `<div style="color:#fbbf24; margin-top:4px;">Catatan: ${window.ReangUtil.escapeHtml(o.notes)}</div>` : ''}
+                </div>
+                <div class="flex-between" style="margin-bottom:10px;">
+                  <span style="font-size:11px; color:var(--text-muted);">Total Nilai Makanan:</span>
+                  <strong style="font-size:15px; color:var(--emerald-400);">${window.ReangUtil.rupiah(o.itemsSubtotal)}</strong>
+                </div>
+                <div class="grid-2">
+                  <button type="button" class="btn btn-sm btn-primary" onclick="processKitchenOrder('${o.orderId}', 'ACCEPT_ORDER')">✅ Terima & Masak</button>
+                  <button type="button" class="btn btn-sm btn-danger" onclick="processKitchenOrder('${o.orderId}', 'REJECT_ORDER')">✕ Tolak Stok Habis</button>
+                </div>
+              </div>
+            `).join('')
+          : '<div class="card empty-state" style="padding:14px;">Belum ada pesanan baru yang masuk ke dapur.</div>';
+
+        const prepBox = document.getElementById('preparingOrdersList');
+        prepBox.innerHTML = activeList.length
+          ? activeList.map((o) => `
+              <div class="card">
+                <div class="flex-between" style="margin-bottom:6px;">
+                  <span class="badge badge-emerald">${window.ReangUtil.escapeHtml(o.orderStatus)}</span>
+                  <span class="badge ${o.kitchenReady ? 'badge-info' : 'badge-warning'}">${o.kitchenReady ? 'SIAP DIAMBIL' : 'SEDANG DIMASAK'}</span>
+                </div>
+                <div style="font-size:12px; margin-bottom:6px;">
+                  ${(o.items || []).map((it) => `• ${it.qty}x ${window.ReangUtil.escapeHtml(it.name)}`).join('<br/>')}
+                </div>
+                <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+                  Driver: <strong>${window.ReangUtil.escapeHtml(o.driverSnapshot?.name || 'Mencari driver terdekat...')}</strong> (${window.ReangUtil.escapeHtml(o.driverSnapshot?.plateNumber || '-')})
+                </div>
+                <div style="display:flex; gap:8px;">
+                  ${!o.kitchenReady ? `<button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="processKitchenOrder('${o.orderId}', 'MARK_READY')">🔔 Tandai Siap Diambil</button>` : ''}
+                  <button type="button" class="btn btn-sm btn-outline" onclick="openRestoChat('${o.orderId}')">💬 Chat</button>
+                </div>
+              </div>
+            `).join('')
+          : '<div class="card empty-state">Tidak ada pesanan yang sedang dimasak saat ini.</div>';
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function processKitchenOrder(orderId, action) {
+      try {
+        const res = await window.ReangApi.post('/api/resto/orders', { orderId, action });
+        window.ReangUtil.toast(res.message);
+        await loadRestoOrders();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function openRestoChat(orderId) {
+      activeChatOrderId = orderId;
+      document.getElementById('restoChatModal').classList.add('show');
+      const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(orderId)}`);
+      const msgs = res.data.messages || [];
+      const box = document.getElementById('restoChatMessages');
+      box.innerHTML = msgs.length
+        ? msgs.map((m) => `<div style="margin-bottom:6px; padding:8px; background:var(--bg-card); border-radius:10px;"><strong style="font-size:10px; color:var(--emerald-400);">${window.ReangUtil.escapeHtml(m.senderName)}</strong><div style="font-size:13px;">${window.ReangUtil.escapeHtml(m.message)}</div></div>`).join('')
+        : '<div class="empty-state">Belum ada pesan obrolan.</div>';
+    }
+
+    document.getElementById('formRestoChat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeChatOrderId) return;
+      const inp = document.getElementById('restoChatInput');
+      const msg = inp.value.trim();
+      if (!msg) return;
+      inp.value = '';
+      await window.ReangApi.post('/api/shared/chat', { orderId: activeChatOrderId, message: msg });
+      await openRestoChat(activeChatOrderId);
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['resto', 'super_admin']);
+      await loadRestoOrders();
+      setInterval(loadRestoOrders, 15000);
+    });
+  </script>
+</body>
+</html>

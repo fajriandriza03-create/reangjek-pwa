@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pelacakan Live & Aktivitas • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/rj-maps.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">📍 Pelacakan & Aktivitas</div>
+        <span class="topbar-subtitle">Pantau Posisi Driver & Riwayat Order</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-danger" onclick="triggerCustomerSOS()">🚨 SOS</button>
+    </header>
+
+    <main class="page-content">
+      <!-- Detail Order Aktif -->
+      <div id="activeOrderDetailSection" style="display:none;">
+        <div id="liveTrackingMap" style="margin-bottom:12px;"></div>
+
+        <div class="card card-glow">
+          <div class="flex-between" style="margin-bottom:6px;">
+            <span id="aoServiceBadge" class="badge badge-emerald">REANG_BIKE</span>
+            <span id="aoStatusBadge" class="badge badge-warning">SEARCHING_DRIVER</span>
+          </div>
+          <div style="font-size:11px; color:var(--text-muted);" id="aoIdAndTime">Order #-</div>
+
+          <div style="margin:8px 0; font-size:13px;">
+            <div>🟢 <strong>Jemput:</strong> <span id="aoPickup">-</span></div>
+            <div style="margin-top:3px;">🔴 <strong>Tujuan:</strong> <span id="aoDropoff">-</span></div>
+          </div>
+
+          <!-- Info Driver -->
+          <div id="aoDriverBox" style="display:none; background:var(--bg-elevated); padding:10px; border-radius:12px; margin-bottom:10px;">
+            <div class="flex-between">
+              <div>
+                <div style="font-size:11px; color:var(--text-muted);">Mitra Pengemudi ReangJek</div>
+                <div id="aoDriverName" style="font-weight:800; font-size:14px;">-</div>
+                <div id="aoDriverVehicle" style="font-size:12px; color:var(--emerald-400);">-</div>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline" onclick="shareMyRide()">🔗 Share Ride</button>
+            </div>
+          </div>
+
+          <!-- Status Pembayaran & Unggah Ulang Bukti TF/QRIS -->
+          <div style="background:var(--bg-elevated); padding:10px; border-radius:12px; margin-bottom:10px; font-size:12px;">
+            <div class="flex-between">
+              <span>Metode: <strong id="aoPayMethod">CASH</strong></span>
+              <span id="aoPayStatusBadge" class="badge badge-info">-</span>
+            </div>
+            <div class="flex-between" style="margin-top:6px;">
+              <span>Total Biaya (+Biaya Tambahan):</span>
+              <strong id="aoTotalAmount" style="font-size:15px; color:var(--emerald-400);">Rp 0</strong>
+            </div>
+
+            <div id="reuploadProofBox" style="display:none; margin-top:10px; border-top:1px dashed var(--border-color); padding-top:8px;">
+              <div id="rejectReasonText" style="color:#fca5a5; font-size:11px; margin-bottom:6px;"></div>
+              <input type="file" id="reuploadProofInput" class="form-control" accept="image/jpeg,image/png,image/webp" style="margin-bottom:6px;" />
+              <button type="button" class="btn btn-sm btn-primary btn-block" onclick="reuploadPaymentProof()">📤 Unggah Bukti Bayar</button>
+            </div>
+          </div>
+
+          <!-- Foto POD jika sudah selesai -->
+          <div id="aoPodBox" style="display:none; margin-bottom:10px; text-align:center;">
+            <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">📸 Foto Bukti Serah Terima (POD):</div>
+            <img id="aoPodImg" src="" alt="Bukti POD" style="max-height:180px; border-radius:10px;" />
+          </div>
+
+          <!-- Tombol Aksi Order -->
+          <div style="display:flex; gap:8px;">
+            <button type="button" id="btnOpenChat" class="btn btn-sm btn-primary" style="flex:1;" onclick="openChatModal()">💬 ReangChat</button>
+            <button type="button" id="btnCancelOrder" class="btn btn-sm btn-danger" style="display:none;" onclick="cancelCurrentOrder()">Batalkan</button>
+          </div>
+
+          <!-- Form Rating jika COMPLETED -->
+          <div id="ratingSection" style="display:none; margin-top:12px; border-top:1px solid var(--border-color); padding-top:10px;">
+            <div style="font-weight:800; font-size:13px; margin-bottom:6px;">⭐ Beri Penilaian & Klaim +10 Poin ReangRewards</div>
+            <div style="display:flex; gap:6px; margin-bottom:6px;">
+              <select id="ratingStarsSelect" class="form-control" style="width:auto;">
+                <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+                <option value="4">⭐⭐⭐⭐ (4)</option>
+                <option value="3">⭐⭐⭐ (3)</option>
+                <option value="2">⭐⭐ (2)</option>
+                <option value="1">⭐ (1)</option>
+              </select>
+              <input type="text" id="ratingReviewInput" class="form-control" placeholder="Tulis ulasan untuk mitra..." />
+            </div>
+            <button type="button" class="btn btn-sm btn-primary btn-block" onclick="submitOrderRating()">Kirim Penilaian</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Riwayat Semua Pesanan Customer -->
+      <div class="section-title">
+        <span>📜 Riwayat Transaksi Anda</span>
+        <button type="button" class="btn btn-sm btn-outline" onclick="loadAllOrders()">Refresh</button>
+      </div>
+      <div id="orderHistoryList">
+        <div class="empty-state">Memuat riwayat pesanan...</div>
+      </div>
+    </main>
+
+    <!-- Modal ReangChat -->
+    <div id="chatModal" class="modal-backdrop">
+      <div class="modal-sheet">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div style="font-weight:800; font-size:15px;">💬 ReangChat Terenkripsi</div>
+          <button type="button" class="btn-icon" onclick="closeChatModal()">✕</button>
+        </div>
+        <div id="chatMessagesBox" style="height:260px; overflow-y:auto; background:var(--bg-primary); border-radius:12px; padding:10px; margin-bottom:10px;">
+          <div class="empty-state">Memuat pesan...</div>
+        </div>
+        <form id="formSendChat" style="display:flex; gap:6px;">
+          <input type="text" id="chatInputText" class="form-control" placeholder="Tulis pesan ke driver/resto..." required />
+          <button type="submit" class="btn btn-primary">Kirim</button>
+        </form>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <a href="/customer/home.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Beranda</span>
+      </a>
+      <a href="/customer/food-shop.html?mode=FOOD" class="nav-item">
+        <span class="nav-icon">🍜</span>
+        <span>Kuliner</span>
+      </a>
+      <a href="/customer/active-order.html" class="nav-item active">
+        <span class="nav-icon">📍</span>
+        <span>Aktivitas</span>
+      </a>
+      <a href="/customer/account.html" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span>Akun</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/core/rj-maps.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let trackingMap = null;
+    let selectedOrderId = null;
+    let pollTimer = null;
+
+    async function loadOrderDetail(orderId) {
+      selectedOrderId = orderId;
+      document.getElementById('activeOrderDetailSection').style.display = 'block';
+
+      if (!trackingMap) {
+        trackingMap = window.RJMaps.create('liveTrackingMap', { zoom: 14 });
+      }
+
+      try {
+        const res = await window.ReangApi.get(`/api/customer/order-list?orderId=${encodeURIComponent(orderId)}`);
+        const { order, driverLocation } = res.data;
+
+        document.getElementById('aoServiceBadge').textContent = order.serviceType;
+        document.getElementById('aoStatusBadge').textContent = order.orderStatus;
+        document.getElementById('aoIdAndTime').textContent = `Order #${order.orderId} • ${window.ReangUtil.formatTimeWIB(order.createdAt)}`;
+        document.getElementById('aoPickup').textContent = order.pickup?.address || '-';
+        document.getElementById('aoDropoff').textContent = order.dropoff?.address || '-';
+        document.getElementById('aoPayMethod').textContent = order.paymentMethod;
+        document.getElementById('aoPayStatusBadge').textContent = order.paymentStatus;
+
+        const grandTotal = Number(order.totalAmount || 0) + Number(order.extraFee || 0);
+        document.getElementById('aoTotalAmount').textContent = window.ReangUtil.rupiah(grandTotal);
+
+        // Pin Peta RJ-Maps
+        if (order.pickup?.lat && order.pickup?.lng) {
+          trackingMap.setMarker('pickup', order.pickup.lat, order.pickup.lng, { type: 'pickup', emoji: '🟢', popup: 'Titik Jemput' });
+        }
+        if (order.dropoff?.lat && order.dropoff?.lng) {
+          trackingMap.setMarker('dropoff', order.dropoff.lat, order.dropoff.lng, { type: 'dropoff', emoji: '🔴', popup: 'Titik Tujuan' });
+        }
+        if (driverLocation?.lat && driverLocation?.lng) {
+          trackingMap.setMarker('driver', driverLocation.lat, driverLocation.lng, { type: 'driver', emoji: '🏍️', popup: 'Posisi Mitra Driver' });
+        }
+        trackingMap.fitAllMarkers();
+
+        // Info Driver
+        const drvBox = document.getElementById('aoDriverBox');
+        if (order.driverSnapshot) {
+          drvBox.style.display = 'block';
+          document.getElementById('aoDriverName').textContent = order.driverSnapshot.name || 'Mitra Driver';
+          document.getElementById('aoDriverVehicle').textContent = `${order.driverSnapshot.vehicleType || 'MOTOR'} • ${order.driverSnapshot.plateNumber || '-'}`;
+        } else {
+          drvBox.style.display = 'none';
+        }
+
+        // Upload / Re-upload Bukti TF atau QRIS
+        const reuploadBox = document.getElementById('reuploadProofBox');
+        if (['TF', 'QRIS'].includes(order.paymentMethod) && ['UNPAID', 'REJECTED'].includes(order.paymentStatus)) {
+          reuploadBox.style.display = 'block';
+          document.getElementById('rejectReasonText').textContent =
+            order.paymentStatus === 'REJECTED'
+              ? `Bukti sebelumnya ditolak: ${order.paymentRejectReason || 'Silakan unggah ulang bukti yang jelas'}`
+              : 'Silakan unggah foto bukti transfer TF / QRIS Anda:';
+        } else {
+          reuploadBox.style.display = 'none';
+        }
+
+        // Foto POD
+        if (order.podPhotoUrl) {
+          document.getElementById('aoPodBox').style.display = 'block';
+          document.getElementById('aoPodImg').src = order.podPhotoUrl;
+        } else {
+          document.getElementById('aoPodBox').style.display = 'none';
+        }
+
+        // Tombol Batal & Rating
+        const canCancel = ['AWAITING_PAYMENT', 'WAITING_RESTO', 'SEARCHING_DRIVER'].includes(order.orderStatus);
+        document.getElementById('btnCancelOrder').style.display = canCancel ? 'inline-flex' : 'none';
+        document.getElementById('ratingSection').style.display =
+          order.orderStatus === 'COMPLETED' && !order.customerRated ? 'block' : 'none';
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function loadAllOrders() {
+      try {
+        const res = await window.ReangApi.get('/api/customer/order-list');
+        const orders = res.data.orders || [];
+        const container = document.getElementById('orderHistoryList');
+
+        if (!orders.length) {
+          container.innerHTML = '<div class="card empty-state">Belum ada riwayat pesanan ReangJek.</div>';
+          return;
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        const targetId = params.get('orderId') || selectedOrderId || orders[0].orderId;
+        if (targetId) {
+          await loadOrderDetail(targetId);
+        }
+
+        container.innerHTML = orders.map((o) => `
+          <div class="card" style="cursor:pointer; border-color:${o.orderId === selectedOrderId ? 'var(--emerald-500)' : 'var(--border-color)'};"
+            onclick="loadOrderDetail('${o.orderId}')">
+            <div class="flex-between" style="margin-bottom:4px;">
+              <span class="badge badge-emerald">${window.ReangUtil.escapeHtml(o.serviceType)}</span>
+              <span class="badge badge-info">${window.ReangUtil.escapeHtml(o.orderStatus)}</span>
+            </div>
+            <div style="font-size:13px; font-weight:700; margin-top:4px;">${window.ReangUtil.escapeHtml(o.dropoff?.address || '-')}</div>
+            <div class="flex-between" style="font-size:11px; color:var(--text-muted); margin-top:6px;">
+              <span>${window.ReangUtil.formatTimeWIB(o.createdAt)}</span>
+              <strong style="color:var(--text-primary);">${window.ReangUtil.rupiah(Number(o.totalAmount || 0) + Number(o.extraFee || 0))} (${o.paymentMethod})</strong>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function reuploadPaymentProof() {
+      const fileEl = document.getElementById('reuploadProofInput');
+      if (!selectedOrderId || !fileEl.files || !fileEl.files[0]) {
+        window.ReangUtil.toast('Pilih foto bukti bayar terlebih dahulu.', 'error');
+        return;
+      }
+      try {
+        const compressed = await window.ReangUtil.compressImage(fileEl.files[0], 1080, 0.8);
+        const fd = new FormData();
+        fd.append('orderId', selectedOrderId);
+        fd.append('proofImage', compressed, 'bukti_bayar_ulang.jpg');
+        const res = await window.ReangApi.upload('/api/customer/payment-proof', fd);
+        window.ReangUtil.toast(res.message);
+        await loadOrderDetail(selectedOrderId);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function cancelCurrentOrder() {
+      if (!selectedOrderId || !confirm('Yakin ingin membatalkan pesanan ini?')) return;
+      try {
+        const res = await window.ReangApi.post('/api/customer/order-list', {
+          action: 'CANCEL',
+          orderId: selectedOrderId
+        });
+        window.ReangUtil.toast(res.message);
+        await loadAllOrders();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function submitOrderRating() {
+      if (!selectedOrderId) return;
+      try {
+        const res = await window.ReangApi.post('/api/customer/order-list', {
+          action: 'RATE',
+          orderId: selectedOrderId,
+          stars: Number(document.getElementById('ratingStarsSelect').value),
+          review: document.getElementById('ratingReviewInput').value
+        });
+        window.ReangUtil.toast(res.message);
+        await loadOrderDetail(selectedOrderId);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    function shareMyRide() {
+      const url = `${window.location.origin}/customer/active-order.html?orderId=${encodeURIComponent(selectedOrderId)}`;
+      if (navigator.share) {
+        navigator.share({
+          title: 'Pantau Perjalanan ReangJek Saya',
+          text: `Saya sedang dalam perjalanan ReangJek di Indramayu (Order #${selectedOrderId}).`,
+          url
+        }).catch(() => {});
+      } else {
+        navigator.clipboard?.writeText(url);
+        window.ReangUtil.toast('Tautan Share My Ride disalin ke clipboard!');
+      }
+    }
+
+    async function triggerCustomerSOS() {
+      if (!confirm('DARURAT SOS: Kirim sinyal darurat beserta lokasi Anda ke tim Admin Operasional Indramayu sekarang?')) return;
+      try {
+        const res = await window.ReangApi.post('/api/customer/support-sos', {
+          action: 'TRIGGER_SOS',
+          orderId: selectedOrderId || '',
+          message: 'Pelanggan menekan tombol darurat SOS dari halaman pelacakan!'
+        });
+        window.ReangUtil.toast(res.message);
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    // ReangChat
+    async function openChatModal() {
+      if (!selectedOrderId) return;
+      document.getElementById('chatModal').classList.add('show');
+      await refreshChatMessages();
+    }
+
+    function closeChatModal() {
+      document.getElementById('chatModal').classList.remove('show');
+    }
+
+    async function refreshChatMessages() {
+      if (!selectedOrderId) return;
+      try {
+        const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(selectedOrderId)}`);
+        const msgs = res.data.messages || [];
+        const box = document.getElementById('chatMessagesBox');
+        if (!msgs.length) {
+          box.innerHTML = '<div class="empty-state">Belum ada pesan. Mulai obrolan dengan mitra!</div>';
+          return;
+        }
+        box.innerHTML = msgs.map((m) => `
+          <div style="margin-bottom:8px; padding:8px 10px; border-radius:10px; background:var(--bg-card);">
+            <div style="font-size:10px; font-weight:800; color:var(--emerald-400);">${window.ReangUtil.escapeHtml(m.senderName)} (${window.ReangUtil.escapeHtml(m.senderRole)})</div>
+            <div style="font-size:13px; margin-top:2px;">${window.ReangUtil.escapeHtml(m.message)}</div>
+          </div>
+        `).join('');
+        box.scrollTop = box.scrollHeight;
+      } catch (_) {}
+    }
+
+    document.getElementById('formSendChat').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chatInputText');
+      const text = input.value.trim();
+      if (!text || !selectedOrderId) return;
+      input.value = '';
+      try {
+        await window.ReangApi.post('/api/shared/chat', { orderId: selectedOrderId, message: text });
+        await refreshChatMessages();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await window.ReangGuard.protect(['customer', 'super_admin']);
+      await loadAllOrders();
+      pollTimer = setInterval(() => {
+        if (selectedOrderId) loadOrderDetail(selectedOrderId);
+      }, 15000);
+    });
+  </script>
+</body>
+</html>

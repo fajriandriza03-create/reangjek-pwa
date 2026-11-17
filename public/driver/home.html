@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Beranda Mitra Driver • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+  <link rel="stylesheet" href="/assets/css/rj-maps.css" />
+  <style>
+    .power-toggle-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: none;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .power-toggle-btn.online {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+    }
+    .power-toggle-btn.offline {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">🏍️ Mitra Driver ReangJek</div>
+        <span class="topbar-subtitle" id="drvHeaderSub">Memuat status armada...</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-icon" onclick="window.ReangUtil.toggleTheme()">🌓</button>
+        <button type="button" class="btn-icon" onclick="window.ReangAuth.signOut()">🚪</button>
+      </div>
+    </header>
+
+    <main class="page-content">
+      <!-- Tombol Power Online / Offline -->
+      <div style="margin-bottom:12px;">
+        <button type="button" id="btnPowerOnline" class="power-toggle-btn offline" onclick="toggleDriverOnline()">
+          <span id="powerStatusText">🔴 STATUS: OFFLINE (Ketuk untuk Narik)</span>
+          <span style="font-size:20px;">⚡</span>
+        </button>
+      </div>
+
+      <!-- Ringkasan Dua Dompet & Performa -->
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="card" style="margin-bottom:0;">
+          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">DOMPET KREDIT (DEPOSIT)</div>
+          <div id="drvCreditBal" style="font-size:17px; font-weight:800; color:#38bdf8; margin-top:2px;">Rp 0</div>
+          <div style="font-size:10px; color:var(--text-muted);">Potongan komisi order Cash</div>
+        </div>
+        <div class="card card-glow" style="margin-bottom:0;">
+          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">DOMPET TUNAI (PENDAPATAN)</div>
+          <div id="drvCashBal" style="font-size:17px; font-weight:800; color:var(--emerald-400); margin-top:2px;">Rp 0</div>
+          <a href="/driver/earnings.html" style="font-size:10px; color:var(--emerald-400); font-weight:700;">Tarik Cash Out →</a>
+        </div>
+      </div>
+
+      <!-- Peta Heatmap & Radar Posisi Driver -->
+      <div class="card" style="padding:12px;">
+        <div class="section-title">
+          <span>🔥 Heatmap Zona Ramai Indramayu</span>
+          <button type="button" class="btn btn-sm btn-outline" onclick="syncGpsAndOrders()">Update GPS</button>
+        </div>
+        <div id="driverRadarMap"></div>
+        <div id="hotspotBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
+      </div>
+
+      <!-- Peringatan Jika Ada Order Aktif -->
+      <div id="ongoingTripAlert" style="display:none; margin-bottom:12px;"></div>
+
+      <!-- Antrean Order Masuk (Job Card) -->
+      <div class="section-title">
+        <span>📡 Radar Order Masuk Indramayu</span>
+        <span id="poolCountBadge" class="badge badge-emerald">0 Order</span>
+      </div>
+      <div id="incomingOrdersList">
+        <div class="empty-state">Memindai pesanan di sekitar Indramayu...</div>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="/driver/home.html" class="nav-item active">
+        <span class="nav-icon">📡</span>
+        <span>Radar</span>
+      </a>
+      <a href="/driver/trip.html" class="nav-item">
+        <span class="nav-icon">🧭</span>
+        <span>Trip Aktif</span>
+      </a>
+      <a href="/driver/earnings.html" class="nav-item">
+        <span class="nav-icon">💰</span>
+        <span>Dompet</span>
+      </a>
+      <a href="/driver/settings.html" class="nav-item">
+        <span class="nav-icon">⚙️</span>
+        <span>Setelan</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/core/rj-maps.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let drvMap = null;
+    let driverProfile = null;
+    let autoAcceptTimer = null;
+
+    function updatePowerUi(isOnline) {
+      const btn = document.getElementById('btnPowerOnline');
+      const txt = document.getElementById('powerStatusText');
+      if (isOnline) {
+        btn.className = 'power-toggle-btn online';
+        txt.textContent = '🟢 STATUS: ONLINE (Siap Terima Order)';
+      } else {
+        btn.className = 'power-toggle-btn offline';
+        txt.textContent = '🔴 STATUS: OFFLINE (Ketuk untuk Narik)';
+      }
+    }
+
+    async function toggleDriverOnline() {
+      if (!driverProfile) return;
+      const nextState = !driverProfile.isOnline;
+      try {
+        const res = await window.ReangApi.post('/api/driver/status-location', { isOnline: nextState });
+        driverProfile = res.data.profile;
+        updatePowerUi(driverProfile.isOnline);
+        window.ReangUtil.toast(driverProfile.isOnline ? 'Anda sekarang ONLINE di wilayah Indramayu!' : 'Anda sekarang OFFLINE.');
+        await loadOrderPool();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function loadDriverStatus() {
+      try {
+        const res = await window.ReangApi.get('/api/driver/status-location');
+        driverProfile = res.data.profile;
+        const hotspots = res.data.hotspots || [];
+
+        updatePowerUi(driverProfile.isOnline);
+        document.getElementById('drvCreditBal').textContent = window.ReangUtil.rupiah(driverProfile.creditBalance);
+        document.getElementById('drvCashBal').textContent = window.ReangUtil.rupiah(driverProfile.cashBalance);
+
+        if (drvMap && driverProfile.lat && driverProfile.lng) {
+          drvMap.setMarker('me', driverProfile.lat, driverProfile.lng, {
+            type: 'driver',
+            emoji: driverProfile.vehicleType === 'CAR' ? '🚗' : '🏍️',
+            popup: 'Posisi Anda Saat Ini'
+          });
+        }
+
+        const hsBox = document.getElementById('hotspotBadges');
+        hsBox.innerHTML = hotspots.map((h) => `
+          <span class="badge badge-warning" style="font-size:10px;">🔥 ${window.ReangUtil.escapeHtml(h.area)} (${h.demand})</span>
+        `).join('');
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function loadOrderPool() {
+      try {
+        const res = await window.ReangApi.get('/api/driver/order-flow');
+        const { activeOrders, availableOrders } = res.data;
+
+        const ongoingBox = document.getElementById('ongoingTripAlert');
+        if (activeOrders && activeOrders.length > 0) {
+          const trip = activeOrders[0];
+          ongoingBox.style.display = 'block';
+          ongoingBox.innerHTML = `
+            <a href="/driver/trip.html" class="card card-glow" style="display:block; background:rgba(16,185,129,0.14);">
+              <div class="flex-between">
+                <span class="badge badge-emerald">⚡ TRIP SEDANG BERJALAN (${trip.orderStatus})</span>
+                <strong style="color:var(--emerald-400);">Buka Navigasi →</strong>
+              </div>
+              <div style="font-size:13px; font-weight:800; margin-top:4px;">Tujuan: ${window.ReangUtil.escapeHtml(trip.dropoff?.address || '-')}</div>
+            </a>
+          `;
+        } else {
+          ongoingBox.style.display = 'none';
+        }
+
+        const poolList = availableOrders || [];
+        document.getElementById('poolCountBadge').textContent = `${poolList.length} Order`;
+        const container = document.getElementById('incomingOrdersList');
+
+        if (!driverProfile?.isOnline) {
+          container.innerHTML = '<div class="card empty-state">Aktifkan tombol <strong>STATUS: ONLINE</strong> di atas untuk melihat dan mengambil pesanan masuk.</div>';
+          return;
+        }
+
+        if (!poolList.length) {
+          container.innerHTML = '<div class="card empty-state">Belum ada pesanan baru yang masuk. Menunggu order warga Indramayu...</div>';
+          return;
+        }
+
+        container.innerHTML = poolList.map((o) => `
+          <div class="card card-glow">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="badge badge-emerald">${window.ReangUtil.escapeHtml(o.serviceType)}</span>
+              <span class="badge badge-info">${window.ReangUtil.escapeHtml(o.paymentMethod)} • ${window.ReangUtil.km(o.distanceKm)}</span>
+            </div>
+            <div style="font-size:12px; margin-bottom:8px;">
+              <div>🟢 <strong>Jemput:</strong> ${window.ReangUtil.escapeHtml(o.pickup?.address || '-')}</div>
+              <div style="margin-top:3px;">🔴 <strong>Tujuan:</strong> ${window.ReangUtil.escapeHtml(o.dropoff?.address || '-')}</div>
+            </div>
+            <div class="flex-between" style="background:var(--bg-elevated); padding:8px 10px; border-radius:10px; margin-bottom:10px;">
+              <span style="font-size:11px; color:var(--text-muted);">Pendapatan Bersih Anda:</span>
+              <strong style="font-size:16px; color:var(--emerald-400);">${window.ReangUtil.rupiah(o.driverNetEarning)}</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" onclick="acceptOrder('${o.orderId}', this)">✅ Ambil Order Sekarang</button>
+          </div>
+        `).join('');
+
+        // Mode Order Turbo: otomatis ambil order pertama jika diaktifkan
+        if (driverProfile.turboAccept && poolList.length > 0 && (!activeOrders || activeOrders.length === 0)) {
+          if (!autoAcceptTimer) {
+            window.ReangUtil.toast('Mode Order Turbo aktif! Mengambil order dalam 5 detik...');
+            autoAcceptTimer = setTimeout(() => {
+              autoAcceptTimer = null;
+              acceptOrder(poolList[0].orderId);
+            }, 5000);
+          }
+        }
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    }
+
+    async function acceptOrder(orderId, btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      try {
+        const res = await window.ReangApi.post('/api/driver/order-flow', {
+          action: 'ACCEPT',
+          orderId
+        });
+        window.ReangUtil.toast(res.message);
+        window.location.href = '/driver/trip.html';
+      } catch (err) {
+        if (btnEl) btnEl.disabled = false;
+        window.ReangUtil.toast(err.message, 'error');
+        await loadOrderPool();
+      }
+    }
+
+    async function syncGpsAndOrders() {
+      drvMap.locateUser(async (pos) => {
+        if (pos.inBounds) {
+          await window.ReangApi.post('/api/driver/status-location', { lat: pos.lat, lng: pos.lng });
+          await loadDriverStatus();
+        }
+      });
+      await loadOrderPool();
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ctx = await window.ReangGuard.protect(['driver', 'super_admin']);
+      document.getElementById('drvHeaderSub').textContent = `${ctx.user.name} • ⭐ ${Number(ctx.partnerProfile?.rating || 5).toFixed(1)}`;
+      drvMap = window.RJMaps.create('driverRadarMap', { zoom: 13 });
+      await loadDriverStatus();
+      await loadOrderPool();
+      setInterval(loadOrderPool, 12000);
+    });
+  </script>
+</body>
+</html>

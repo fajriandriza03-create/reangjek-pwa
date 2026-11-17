@@ -1,0 +1,13 @@
+{
+  "name": "reangjek-pwa",
+  "version": "1.0.0",
+  "description": "ReangJek - Super App Web & PWA Lokal Kabupaten Indramayu",
+  "private": true,
+  "engines": {
+    "node": ">=18.x"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "firebase-admin": "^12.6.0"
+  }
+}

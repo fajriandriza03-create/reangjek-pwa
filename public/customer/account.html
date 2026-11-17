@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Akun & Pendaftaran Mitra • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">👤 Profil & Kemitraan</div>
+        <span class="topbar-subtitle">Pengaturan Akun Warga Indramayu</span>
+      </div>
+      <button type="button" class="btn btn-sm btn-danger" onclick="window.ReangAuth.signOut()">Keluar</button>
+    </header>
+
+    <main class="page-content">
+      <!-- Profil Akun -->
+      <div class="card card-glow">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div>
+            <div id="accNameDisplay" style="font-size:17px; font-weight:800;">-</div>
+            <div id="accEmailDisplay" style="font-size:12px; color:var(--text-muted);">-</div>
+          </div>
+          <span class="badge badge-emerald" id="accPointsBadge">0 Poin</span>
+        </div>
+
+        <form id="formUpdateProfile">
+          <div class="form-group">
+            <label class="form-label">Nama Lengkap</label>
+            <input type="text" id="profNameInput" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nomor WhatsApp / HP Aktif</label>
+            <input type="tel" id="profPhoneInput" class="form-control" placeholder="0812xxxxxxxx" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Simpan Profil</button>
+        </form>
+      </div>
+
+      <!-- Pendaftaran Menjadi Mitra Driver / Resto Indramayu -->
+      <div class="card">
+        <div class="section-title">
+          <span>🤝 Gabung Mitra ReangJek Indramayu</span>
+        </div>
+        <p style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">
+          Punya motor/mobil atau warung kuliner/toko di Indramayu? Daftarkan diri Anda agar diverifikasi oleh Admin Operasional kami.
+        </p>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <button type="button" id="btnTypeDriver" class="btn btn-sm btn-primary" onclick="switchPartnerForm('driver')">🏍️ Daftar Driver</button>
+          <button type="button" id="btnTypeResto" class="btn btn-sm btn-outline" onclick="switchPartnerForm('resto')">🍜 Daftar Resto/Toko</button>
+        </div>
+
+        <form id="formApplyPartner">
+          <div class="form-group">
+            <label class="form-label">Nomor WhatsApp Aktif (Wajib)</label>
+            <input type="tel" id="partnerPhone" class="form-control" placeholder="0812xxxxxxxx" required />
+          </div>
+
+          <div id="driverFieldsBox">
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Armada</label>
+                <select id="partnerVehicleType" class="form-control">
+                  <option value="MOTOR">Motor (ReangBike/Food)</option>
+                  <option value="CAR">Mobil (ReangCar)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Plat Nomor (E Indramayu)</label>
+                <input type="text" id="partnerPlate" class="form-control" placeholder="E 1234 XY" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label">Merk / Tipe Kendaraan</label>
+                <input type="text" id="partnerModel" class="form-control" placeholder="Honda Beat / Avanza" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nomor SIM C / A</label>
+                <input type="text" id="partnerSim" class="form-control" placeholder="Nomor SIM aktif" />
+              </div>
+            </div>
+          </div>
+
+          <div id="restoFieldsBox" style="display:none;">
+            <div class="form-group">
+              <label class="form-label">Nama Warung / Resto / Toko</label>
+              <input type="text" id="partnerStoreName" class="form-control" placeholder="Contoh: Nasi Lengko & Empal Gentong Mang ..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Kategori Usaha</label>
+              <input type="text" id="partnerStoreCategory" class="form-control" value="Kuliner Indramayu" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Alamat Lengkap di Kabupaten Indramayu</label>
+              <input type="text" id="partnerStoreAddress" class="form-control" placeholder="Jl. Raya Jatibarang / Karangampel..." />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-outline btn-block">Kirim Pendaftaran Mitra</button>
+        </form>
+      </div>
+    </main>
+
+    <nav class="bottom-nav">
+      <a href="/customer/home.html" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span>Beranda</span>
+      </a>
+      <a href="/customer/food-shop.html?mode=FOOD" class="nav-item">
+        <span class="nav-icon">🍜</span>
+        <span>Kuliner</span>
+      </a>
+      <a href="/customer/active-order.html" class="nav-item">
+        <span class="nav-icon">📍</span>
+        <span>Aktivitas</span>
+      </a>
+      <a href="/customer/account.html" class="nav-item active">
+        <span class="nav-icon">👤</span>
+        <span>Akun</span>
+      </a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+
+  <script>
+    let selectedPartnerType = 'driver';
+
+    function switchPartnerForm(type) {
+      selectedPartnerType = type;
+      document.getElementById('btnTypeDriver').className = type === 'driver' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+      document.getElementById('btnTypeResto').className = type === 'resto' ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
+      document.getElementById('driverFieldsBox').style.display = type === 'driver' ? 'block' : 'none';
+      document.getElementById('restoFieldsBox').style.display = type === 'resto' ? 'block' : 'none';
+    }
+
+    document.getElementById('formUpdateProfile').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await window.ReangApi.post('/api/auth/session', {
+          name: document.getElementById('profNameInput').value,
+          phone: document.getElementById('profPhoneInput').value
+        });
+        window.ReangUtil.toast(res.message);
+        document.getElementById('accNameDisplay').textContent = res.data.user.name;
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('formApplyPartner').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const payload = {
+          action: 'APPLY_PARTNER',
+          partnerType: selectedPartnerType,
+          phone: document.getElementById('partnerPhone').value
+        };
+
+        if (selectedPartnerType === 'driver') {
+          payload.vehicleType = document.getElementById('partnerVehicleType').value;
+          payload.plateNumber = document.getElementById('partnerPlate').value;
+          payload.vehicleModel = document.getElementById('partnerModel').value;
+          payload.simNumber = document.getElementById('partnerSim').value;
+        } else {
+          payload.storeName = document.getElementById('partnerStoreName').value;
+          payload.storeCategory = document.getElementById('partnerStoreCategory').value;
+          payload.storeAddress = document.getElementById('partnerStoreAddress').value;
+        }
+
+        const res = await window.ReangApi.post('/api/customer/support-sos', payload);
+        window.ReangUtil.toast(res.message);
+        e.target.reset();
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ctx = await window.ReangGuard.protect(['customer', 'super_admin']);
+      const u = ctx.user;
+      document.getElementById('accNameDisplay').textContent = u.name || 'Warga Indramayu';
+      document.getElementById('accEmailDisplay').textContent = u.email || '-';
+      document.getElementById('accPointsBadge').textContent = `${u.rewardPoints || 0} Poin`;
+      document.getElementById('profNameInput').value = u.name || '';
+      document.getElementById('profPhoneInput').value = u.phone || '';
+      document.getElementById('partnerPhone').value = u.phone || '';
+    });
+  </script>
+</body>
+</html>

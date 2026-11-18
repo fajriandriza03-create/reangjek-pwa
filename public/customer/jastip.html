@@ -3,119 +3,899 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReangJastip — Titip Beli Multi-Toko</title>
+  <meta name="theme-color" content="#047857" />
+  <title>ReangJek — ReangJastip Multi-Toko</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell { width: 100%; max-width: 480px; background: #fff; min-height: 100vh; position: relative; padding-bottom: 24px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #e5e7eb; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 96px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
     .leaflet-control-attribution { display: none !important; }
-    .map-box { position: relative; width: 100%; height: 26vh; min-height: 175px; }
-    #bookingMap { width: 100%; height: 100%; }
-    .btn-back { position: absolute; top: 12px; left: 12px; z-index: 850; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 3px 10px rgba(0,0,0,0.2); cursor: pointer; }
-    .sheet { position: relative; margin-top: -18px; z-index: 860; background: #fff; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 16px; }
-    .inp { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #d1d5db; font-size: 13px; margin-bottom: 8px; outline: none; }
-    .stop-box { border: 1.5px solid #fde68a; background: #fffbeb; border-radius: 14px; padding: 11px; margin-bottom: 10px; }
-    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .pay-btn { padding: 10px; border-radius: 11px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-    .pay-btn.active { background: #ecfdf5; border-color: #047857; color: #047857; }
-    .btn-order { width: 100%; padding: 14px; border-radius: 14px; border: none; background: #d97706; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 8px; }
+
+    .top-header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fff; padding: 16px 16px 22px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .circle-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer;
+    }
+    .vehicle-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .top-header h1 { font-size: 22px; font-weight: 800; }
+    .top-header p { font-size: 12px; opacity: 0.92; margin-top: 3px; }
+
+    .step-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(0,0,0,0.18); padding: 5px; border-radius: 14px; margin-top: 14px;
+    }
+    .step-pill {
+      text-align: center; padding: 6px 4px; border-radius: 10px;
+      font-size: 11px; font-weight: 800; color: rgba(255,255,255,0.8);
+    }
+    .step-pill.active { background: #fff; color: #065f46; }
+
+    .card-box {
+      background: #fff; margin: 12px 16px 0; border-radius: 18px; padding: 15px 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;
+    }
+    .step-heading {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 14px; font-weight: 800; color: #111827; margin-bottom: 10px;
+    }
+    .step-left { display: flex; align-items: center; gap: 8px; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; background: #047857; color: #fff;
+      font-size: 11.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .badge-max {
+      font-size: 10.5px; font-weight: 800; background: #ecfdf5; color: #047857;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid #a7f3d0;
+    }
+
+    /* Multi-Stop Cards */
+    .stop-list { display: flex; flex-direction: column; gap: 8px; }
+    .stop-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border: 1.5px solid #e5e7eb; border-radius: 14px; background: #f9fafb;
+    }
+    .stop-num-ico {
+      width: 28px; height: 28px; border-radius: 50%; background: #fef3c7; color: #b45309;
+      font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .stop-meta { flex: 1; min-width: 0; cursor: pointer; }
+    .stop-lbl { font-size: 10px; font-weight: 800; color: #6b7280; text-transform: uppercase; }
+    .stop-val { font-size: 12.5px; font-weight: 700; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .stop-val.empty { color: #9ca3af; font-weight: 600; }
+    .btn-del-stop {
+      width: 28px; height: 28px; border-radius: 8px; border: none;
+      background: #fee2e2; color: #dc2626; font-size: 12px; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-add-stop {
+      width: 100%; margin-top: 8px; padding: 9px; border-radius: 12px;
+      border: 1.5px dashed #d97706; background: #fffbeb; color: #b45309;
+      font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    .home-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 10px;
+      border: 1.5px solid #e5e7eb; border-radius: 14px; background: #f9fafb; cursor: pointer;
+    }
+    .pin-home {
+      width: 28px; height: 28px; border-radius: 50%; background: #fee2e2; color: #dc2626;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0;
+    }
+
+    .map-frame {
+      position: relative; height: 190px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid #e5e7eb; margin-top: 10px; background: #e5e7eb;
+    }
+    #mainMap { width: 100%; height: 100%; z-index: 1; }
+    .rj-watermark {
+      position: absolute; bottom: 8px; right: 8px; z-index: 800; pointer-events: none;
+      background: rgba(255,255,255,0.92); color: #065f46;
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    /* Form Barang Belanja */
+    .row-2 { display: grid; grid-template-columns: 1fr 88px; gap: 8px; margin-bottom: 8px; }
+    .text-input, .select-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 12.5px; outline: none; background: #f9fafb; margin-bottom: 8px; color: #111827;
+    }
+    .text-input:focus, .select-input:focus { border-color: #059669; background: #fff; }
+    .btn-add-item {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1.5px dashed #059669;
+      background: #ecfdf5; color: #065f46; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .item-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .item-card {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .store-tag-pill {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 6px; margin-bottom: 3px;
+    }
+
+    .talangan-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: #fffbeb; border: 1px solid #fde68a; font-size: 11.5px; color: #92400e; line-height: 1.45;
+    }
+
+    /* Rincian Biaya */
+    .fee-summary {
+      background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 14px; padding: 12px 14px;
+    }
+    .fee-line { display: flex; justify-content: space-between; font-size: 12.5px; color: #065f46; margin-bottom: 5px; }
+    .fee-total { display: flex; justify-content: space-between; align-items: center; font-size: 15.5px; font-weight: 900; color: #065f46; padding-top: 6px; border-top: 1px dashed #6ee7b7; }
+
+    .coupon-row { display: flex; gap: 8px; margin-top: 10px; }
+    .coupon-input {
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 12.5px; outline: none; background: #f9fafb;
+    }
+    .btn-coupon {
+      background: #047857; color: #fff; border: none; border-radius: 12px;
+      padding: 0 16px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .pay-card {
+      border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .pay-card.active { border-color: #059669; background: #ecfdf5; }
+    .qris-panel {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 14px;
+      background: #f8fafc; border: 1.5px dashed #cbd5e1; text-align: center;
+    }
+    .qris-panel.show { display: block; }
+    .qris-img-box {
+      width: 165px; height: 165px; margin: 8px auto; border-radius: 12px;
+      background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 700; color: #64748b; overflow: hidden;
+    }
+    .qris-img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .upload-label {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 9px; border-radius: 12px; border: 1.5px solid #059669;
+      background: #fff; color: #065f46; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff; padding: 12px 16px 16px;
+      border-top: 1px solid #e5e7eb; z-index: 40;
+    }
+    .btn-submit {
+      width: 100%; padding: 15px; border-radius: 16px; border: none;
+      background: #047857; color: #fff; font-size: 15px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(4, 120, 87, 0.25);
+    }
+    .btn-submit:disabled { opacity: 0.6; }
+
+    /* Fullscreen Picker */
+    .picker-overlay {
+      position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
+      background: #fff; z-index: 9999; display: none; flex-direction: column;
+    }
+    .picker-overlay.open { display: flex; }
+    .picker-top {
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9; background: #fff;
+    }
+    .picker-map-wrap { position: relative; flex: 1; min-height: 260px; }
+    #pickerMap { width: 100%; height: 100%; }
+    .center-pin {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%);
+      z-index: 850; pointer-events: none; text-align: center;
+    }
+    .center-pin-badge {
+      background: #111827; color: #fff; font-size: 10.5px; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px; margin-bottom: 3px; white-space: nowrap;
+    }
+    .center-pin i { font-size: 34px; color: #dc2626; }
+    .picker-sheet {
+      padding: 14px 16px 20px; background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08); z-index: 900;
+    }
+    .search-loc-box { display: flex; gap: 6px; margin-bottom: 8px; }
+    .picker-input {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 13px; background: #f9fafb; outline: none;
+    }
+    .btn-find-loc {
+      background: #047857; color: #fff; border: none; border-radius: 12px;
+      padding: 0 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-save-loc {
+      width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px; border: none;
+      background: #047857; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Dialog */
+    .dialog-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .dialog-backdrop.open { display: flex; }
+    .dialog-box {
+      background: #fff; border-radius: 22px; padding: 22px 20px; max-width: 340px; width: 100%; text-align: center;
+    }
+    .dialog-ico {
+      width: 52px; height: 52px; border-radius: 50%; background: #fef3c7; color: #d97706;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 12px;
+    }
+    .dialog-ico.danger { background: #fee2e2; color: #dc2626; }
+    .dialog-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .dialog-msg { font-size: 12.5px; color: #4b5563; line-height: 1.5; margin-bottom: 16px; }
+    .dialog-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
   <div class="app-shell">
-    <div class="map-box">
-      <button type="button" class="btn-back" onclick="window.location.href='/customer/home.html'"><i class="fas fa-arrow-left"></i></button>
-      <div id="bookingMap"></div>
+    <div class="top-header">
+      <div class="header-row">
+        <button type="button" class="circle-btn" onclick="window.location.href='/index.html'">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="vehicle-badge"><i class="fas fa-bag-shopping"></i></div>
+      </div>
+      <h1>ReangJastip</h1>
+      <p>Titip beli hingga 3 toko sekaligus — lengkap dengan bukti struk tiap toko!</p>
+
+      <div class="step-bar">
+        <div class="step-pill active" id="pillStep1">1. Titik Toko</div>
+        <div class="step-pill" id="pillStep2">2. Daftar Beli</div>
+        <div class="step-pill" id="pillStep3">3. Konfirmasi</div>
+      </div>
     </div>
-    <div class="sheet">
-      <h2 style="font-size:17px; font-weight:900; margin-bottom:4px;"><i class="fas fa-bag-shopping" style="color:#d97706;"></i> ReangJastip (Maks. 3 Toko)</h2>
-      <p style="font-size:11.5px; color:#6b7280; margin-bottom:10px;">Driver wajib mengunggah foto struk asli setiap toko</p>
 
-      <div id="stopsContainer"></div>
-      <button type="button" id="btnAddStop" onclick="addStop()" style="width:100%; padding:9px; border-radius:10px; border:1.5px dashed #d97706; background:#fff; color:#92400e; font-size:12px; font-weight:800; margin-bottom:10px; cursor:pointer;">+ Tambah Toko Pemberhentian</button>
-
-      <input type="hidden" id="pickupInput" value="Toko Jastip Indramayu" />
-      <input type="text" id="dropoffInput" class="inp" placeholder="Alamat pengantaran barang jastip..." maxlength="200" />
-      <input type="tel" id="custPhoneInput" class="inp" placeholder="Nomor HP / WhatsApp Anda" maxlength="20" />
-      <input type="text" id="notesInput" class="inp" placeholder="Catatan pengganti jika barang habis..." maxlength="250" />
-
-      <div style="background:#f8fafc; padding:11px 13px; border-radius:12px; display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;">
-        <span>Jarak: <strong id="estDistanceText">2.0 km</strong></span>
-        <span>Ongkos Jasa: <strong style="color:#d97706; font-size:15px;" id="estFareText">Rp 14.000</strong></span>
+    <!-- LANGKAH 1: PILIH TITIK TOKO (MAKSIMAL 3 STOP) & ALAMAT ANTAR -->
+    <div class="card-box">
+      <div class="step-heading">
+        <div class="step-left"><span class="step-num">1</span> Titik Toko & Pengantaran</div>
+        <span class="badge-max">Maks. 3 Toko</span>
       </div>
 
-      <div class="pay-row">
-        <button type="button" id="payCashBtn" class="pay-btn active" onclick="bk.setPayment('cash')">💵 Tunai + Struk</button>
-        <button type="button" id="payQrisBtn" class="pay-btn" onclick="bk.setPayment('qris')">📱 QRIS Ongkir</button>
-      </div>
-      <div id="qrisUploadBox" style="display:none; background:#fffbeb; border:1px dashed #f59e0b; padding:10px; border-radius:11px; margin-bottom:8px; font-size:12px;">
-        <label style="display:block; text-align:center; padding:8px; background:#fff; border:1px solid #d1d5db; border-radius:8px; font-weight:800; cursor:pointer;">
-          <span id="qrisFileLabel"><i class="fas fa-camera"></i> Pilih Foto Bukti QRIS</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="bk.handleQrisFile(this)" />
-        </label>
+      <div class="stop-list" id="stopsContainer"></div>
+
+      <button type="button" id="btnAddStop" class="btn-add-stop" onclick="addNewStoreStop()">
+        <i class="fas fa-plus-circle"></i> + Tambah Pemberhentian Toko (+Rp 3.000/toko)
+      </button>
+
+      <div class="home-row" onclick="openPicker('dropoff', 0)">
+        <div class="pin-home"><i class="fas fa-location-dot"></i></div>
+        <div style="flex:1; min-width:0;">
+          <div class="stop-lbl">ANTAR KE ALAMAT ANDA</div>
+          <div class="stop-val" id="dropoffDisplay">Mendeteksi alamat rumah...</div>
+        </div>
+        <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
       </div>
 
-      <button type="button" id="btnSubmitOrder" class="btn-order" onclick="submitJastipOrder()">Pesan ReangJastip Sekarang</button>
+      <div class="map-frame">
+        <div id="mainMap"></div>
+        <div class="rj-watermark">ReangjekMaps</div>
+      </div>
+    </div>
+
+    <!-- LANGKAH 2: DAFTAR BELANJAAN PER TOKO -->
+    <div class="card-box">
+      <div class="step-heading">
+        <div class="step-left"><span class="step-num">2</span> Daftar Barang Belanjaan</div>
+      </div>
+
+      <select id="itemStopSelect" class="select-input" aria-label="Pilih Toko Pemberhentian">
+        <option value="0">Untuk Toko 1 (Pilih lokasi toko dulu)</option>
+      </select>
+
+      <div class="row-2">
+        <input type="text" id="itemNameInput" class="text-input" style="margin-bottom:0;" placeholder="Nama barang (cth: Beras 5kg, Obat)" />
+        <input type="text" id="itemQtyInput" class="text-input" style="margin-bottom:0;" placeholder="Jml (1 pcs)" />
+      </div>
+      <input type="text" id="itemAltInput" class="text-input" placeholder="Catatan / opsi cadangan jika habis (opsional)" />
+      <input type="number" id="itemPriceInput" class="text-input" placeholder="Perkiraan harga barang Rp (misal: 35000)" />
+
+      <button type="button" class="btn-add-item" onclick="addItemToList()">
+        <i class="fas fa-plus-circle"></i> Tambahkan ke Daftar Belanja
+      </button>
+
+      <div class="item-list" id="shoppingListBox"></div>
+
+      <div class="talangan-box">
+        <i class="fas fa-shield-halved"></i> <b>Transparansi Struk Tiap Toko:</b> Setelah selesai belanja di tiap toko, driver <b>wajib menginput nominal belanja riil & mengunggah foto struk/nota</b> sebelum lanjut ke titik berikutnya. Total akhir menyesuaikan struk asli (maksimal talangan Rp 200.000).
+      </div>
+    </div>
+
+    <!-- LANGKAH 3: RINCIAN ESTIMASI BIAYA & PEMBAYARAN -->
+    <div class="card-box">
+      <div class="step-heading">
+        <div class="step-left"><span class="step-num">3</span> Estimasi Biaya & Pembayaran</div>
+      </div>
+
+      <div class="fee-summary">
+        <div class="fee-line">
+          <span>Perkiraan Harga Belanjaan</span>
+          <strong id="goodsEstDisplay">Rp 0</strong>
+        </div>
+        <div class="fee-line">
+          <span>Ongkos Rute Jarak (<span id="distanceDisplay">- km</span>)</span>
+          <strong id="distanceFeeDisplay">Rp 0</strong>
+        </div>
+        <div class="fee-line">
+          <span>Biaya Singgah Tambahan (<span id="extraStopCountText">0 toko tambahan</span>)</span>
+          <strong id="stopFeeDisplay">Rp 0</strong>
+        </div>
+        <div class="fee-total">
+          <span>Estimasi Sementara <small style="display:block;font-size:10.5px;font-weight:600;color:#047857;">(Menunggu konfirmasi harga & foto struk driver)</small></span>
+          <span id="grandTotalDisplay">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="coupon-row">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="Mempunyai kode kupon?" />
+        <button type="button" class="btn-coupon" onclick="applyCoupon()">Gunakan</button>
+      </div>
+
+      <div style="font-size:11px; font-weight:800; color:#6b7280; margin-top:12px;">METODE PEMBAYARAN (DIBAYAR SETELAH KONFIRMASI STRUK)</div>
+      <div class="pay-grid">
+        <div class="pay-card active" id="payCash" onclick="selectPayment('cash')">
+          <i class="fas fa-wallet" style="color:#059669;"></i>
+          <div>
+            <div style="font-size:13px; font-weight:800;">Tunai</div>
+            <div style="font-size:10.5px; color:#6b7280;">Sesuai struk asli</div>
+          </div>
+        </div>
+        <div class="pay-card" id="payQris" onclick="selectPayment('qris')">
+          <i class="fas fa-qrcode" style="color:#059669;"></i>
+          <div>
+            <div style="font-size:13px; font-weight:800;">QRIS</div>
+            <div style="font-size:10.5px; color:#6b7280;">Bayar setelah struk</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qris-panel" id="qrisPanel">
+        <div style="font-size:12px; font-weight:800; color:#065f46;"><i class="fas fa-clock"></i> Pembayaran QRIS Dilakukan Nanti</div>
+        <div style="font-size:11.5px; color:#047857; margin-top:4px; line-height:1.45; text-align:left;">Anda belum perlu transfer sekarang karena harga barang masih estimasi. Kode QRIS &amp; unggah bukti transfer akan muncul otomatis di halaman pesanan setelah driver selesai menginput foto struk semua toko.</div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <button type="button" id="btnSubmitJastip" class="btn-submit" onclick="submitJastipOrder()">Pesan ReangJastip Sekarang</button>
     </div>
   </div>
+
+  <!-- FULLSCREEN PICKER -->
+  <div class="picker-overlay" id="pickerOverlay">
+    <div class="picker-top">
+      <button type="button" class="circle-btn" style="background:#f3f4f6; color:#111827;" onclick="closePicker()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <span style="font-size:14.5px; font-weight:800;" id="pickerTopTitle">Titik Lokasi Toko</span>
+      <button type="button" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:6px 10px; border-radius:999px; font-size:11.5px; font-weight:800;" onclick="centerPickerToGps()">GPS</button>
+    </div>
+
+    <div class="picker-map-wrap">
+      <div id="pickerMap"></div>
+      <div class="center-pin">
+        <div class="center-pin-badge" id="centerPinLabel">Titik Toko 1</div>
+        <i class="fas fa-location-dot"></i>
+      </div>
+      <div class="rj-watermark">ReangjekMaps</div>
+    </div>
+
+    <div class="picker-sheet">
+      <div class="search-loc-box">
+        <input type="text" id="pickerStreetInput" class="picker-input" placeholder="Cari toko, pasar, apotek di Indramayu..." />
+        <button type="button" class="btn-find-loc" onclick="searchPlaceOnMap()">Cari</button>
+      </div>
+      <input type="text" id="pickerDetailInput" class="picker-input" style="margin-top:4px;" placeholder="Nama toko / patokan lengkap (Wajib diisi)..." />
+      <button type="button" class="btn-save-loc" id="btnConfirmLocation" onclick="confirmPickedLocation()">Simpan Titik Lokasi</button>
+    </div>
+  </div>
+
+  <!-- DIALOG -->
+  <div class="dialog-backdrop" id="customDialog">
+    <div class="dialog-box">
+      <div class="dialog-ico" id="dialogIcon"><i class="fas fa-exclamation"></i></div>
+      <div class="dialog-title" id="dialogTitle">Perhatian</div>
+      <div class="dialog-msg" id="dialogMsg">-</div>
+      <button type="button" class="dialog-btn" onclick="closeDialog()">Oke, Mengerti</button>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/safe-guard.js"></script>
-  <script src="/assets/js/core/service-booking.js"></script>
-  <script>
-    const stops = [{ storeName: '', address: '', itemText: '' }];
-    let bk;
 
-    function renderStops() {
-      const esc = window.ReangSafe.escapeHtml;
-      document.getElementById('stopsContainer').innerHTML = stops.map((st, idx) => `
-        <div class="stop-box">
-          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:#92400e; margin-bottom:6px;">
-            <span>Toko ${idx + 1}</span>
-            ${idx > 0 ? `<button type="button" onclick="removeStop(${idx})" style="border:none; background:none; color:#dc2626; font-weight:800; cursor:pointer;">Hapus</button>` : ''}
+  <script>
+    const EXTRA_STOP_FEE = 3000; // Rp 3.000 per toko singgah tambahan (Toko 2 & Toko 3)
+    const MAX_STOPS = 3;
+
+    function createGoogleDetailLayer() {
+      return L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' });
+    }
+
+    const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
+    const state = {
+      stops: [null], // Mulai dengan 1 slot toko, bisa ditambah hingga 3
+      items: [],
+      dropoff: {
+        lat: savedAddr.lat ? Number(savedAddr.lat) : -6.3275,
+        lng: savedAddr.lng ? Number(savedAddr.lng) : 108.3249,
+        street: savedAddr.district ? `Indramayu, ${savedAddr.district}` : 'Jl. Jend. Sudirman, Indramayu',
+        detail: savedAddr.address || ''
+      },
+      pickerMode: 'stop',
+      pickerStopIdx: 0,
+      distanceKm: 0,
+      baseFare: 10000,
+      perKmFare: 2500,
+      distanceFee: 0,
+      stopFee: 0,
+      discount: 0,
+      payment: 'cash',
+      qrisProofBase64: '',
+      currentUser: null
+    };
+
+    function showDialog(title, msg, isDanger = false) {
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMsg').textContent = msg;
+      document.getElementById('dialogIcon').className = isDanger ? 'dialog-ico danger' : 'dialog-ico';
+      document.getElementById('customDialog').classList.add('open');
+    }
+    function closeDialog() {
+      document.getElementById('customDialog').classList.remove('open');
+    }
+
+    function updateStepIndicators() {
+      const hasStop = state.stops.some(Boolean);
+      document.getElementById('pillStep1').classList.toggle('active', hasStop);
+      document.getElementById('pillStep2').classList.toggle('active', state.items.length > 0);
+      document.getElementById('pillStep3').classList.toggle('active', hasStop && state.items.length > 0);
+    }
+
+    function renderStopsUI() {
+      const box = document.getElementById('stopsContainer');
+      box.innerHTML = state.stops.map((st, idx) => `
+        <div class="stop-row">
+          <div class="stop-num-ico">${idx + 1}</div>
+          <div class="stop-meta" onclick="openPicker('stop', ${idx})">
+            <div class="stop-lbl">PEMBERHENTIAN TOKO ${idx + 1} ${idx === 0 ? '(UTAMA)' : '(+Rp 3.000)'}</div>
+            <div class="stop-val ${st ? '' : 'empty'}">
+              ${st ? `${st.detail} — ${st.street}` : `Ketuk untuk pilih titik Toko ${idx + 1}...`}
+            </div>
           </div>
-          <input type="text" class="inp" value="${esc(st.storeName)}" oninput="stops[${idx}].storeName=this.value" placeholder="Nama Toko / Pasar (cth: Yogya Indramayu)" maxlength="100" />
-          <input type="text" class="inp" value="${esc(st.address)}" oninput="stops[${idx}].address=this.value" placeholder="Alamat toko..." maxlength="180" />
-          <input type="text" class="inp" style="margin-bottom:0;" value="${esc(st.itemText)}" oninput="stops[${idx}].itemText=this.value" placeholder="Daftar barang titipan..." maxlength="200" />
+          ${state.stops.length > 1
+            ? `<button type="button" class="btn-del-stop" onclick="removeStoreStop(${idx})" title="Hapus Toko"><i class="fas fa-trash"></i></button>`
+            : `<i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>`
+          }
         </div>
       `).join('');
-      document.getElementById('btnAddStop').style.display = stops.length >= 3 ? 'none' : 'block';
+
+      const addBtn = document.getElementById('btnAddStop');
+      addBtn.style.display = state.stops.length >= MAX_STOPS ? 'none' : 'block';
+
+      // Sinkronkan dropdown pilihan toko saat tambah barang
+      const sel = document.getElementById('itemStopSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = state.stops.map((st, idx) => `
+        <option value="${idx}">Beli di Toko ${idx + 1}${st ? ` (${st.detail})` : ' (Belum dipilih titiknya)'}</option>
+      `).join('');
+      if (Number(prevVal) < state.stops.length) sel.value = prevVal;
+
+      document.getElementById('dropoffDisplay').textContent = state.dropoff.detail
+        ? `${state.dropoff.street} (${state.dropoff.detail})`
+        : state.dropoff.street;
     }
 
-    function addStop() {
-      if (stops.length < 3) {
-        stops.push({ storeName: '', address: '', itemText: '' });
-        renderStops();
-      }
-    }
-    function removeStop(idx) {
-      stops.splice(idx, 1);
-      renderStops();
+    function addNewStoreStop() {
+      if (state.stops.length >= MAX_STOPS) return;
+      state.stops.push(null);
+      renderStopsUI();
+      updateStepIndicators();
+      calculateMultiStopRoute();
     }
 
-    function submitJastipOrder() {
-      if (!stops[0].storeName.trim() || !stops[0].itemText.trim()) {
-        alert('Isi minimal Nama Toko 1 dan daftar barang titipan.');
+    function removeStoreStop(idx) {
+      if (state.stops.length <= 1) return;
+      state.stops.splice(idx, 1);
+      // Pindahkan barang yang terikat ke stop terhapus ke Toko 1 (index 0)
+      state.items = state.items.map(it => ({
+        ...it,
+        stopIdx: it.stopIdx === idx ? 0 : (it.stopIdx > idx ? it.stopIdx - 1 : it.stopIdx)
+      }));
+      renderStopsUI();
+      renderShoppingList();
+      updateStepIndicators();
+      calculateMultiStopRoute();
+    }
+
+    function addItemToList() {
+      const stopIdx = Number(document.getElementById('itemStopSelect').value) || 0;
+      const name = document.getElementById('itemNameInput').value.trim();
+      const qty = document.getElementById('itemQtyInput').value.trim() || '1 pcs';
+      const alt = document.getElementById('itemAltInput').value.trim();
+      const estPrice = Math.max(0, Number(document.getElementById('itemPriceInput').value) || 0);
+
+      if (!name) {
+        showDialog('Nama Barang Kosong', 'Ketik nama barang yang ingin dititip belikan terlebih dahulu.');
         return;
       }
-      document.getElementById('pickupInput').value = stops.map(s => s.storeName.trim()).filter(Boolean).join(' -> ');
-      const formattedStops = stops.map(s => ({
-        storeName: s.storeName.trim(),
-        address: s.address.trim() || s.storeName.trim(),
-        items: [{ name: s.itemText.trim(), qty: 1, estPrice: 0 }]
-      }));
-      bk.submitOrder({ stops: formattedStops });
+
+      const currentEst = state.items.reduce((a, b) => a + b.estPrice, 0);
+      if (currentEst + estPrice > 200000) {
+        showDialog('Melebihi Batas Talangan', 'Total perkiraan dana talangan maksimal Rp 200.000 per pesanan.', true);
+        return;
+      }
+
+      state.items.push({ id: Date.now(), stopIdx, name, qty, alt, estPrice });
+      document.getElementById('itemNameInput').value = '';
+      document.getElementById('itemQtyInput').value = '';
+      document.getElementById('itemAltInput').value = '';
+      document.getElementById('itemPriceInput').value = '';
+
+      renderShoppingList();
+      updateTotals();
+      updateStepIndicators();
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      firebase.auth().onAuthStateChanged(u => { if (!u) window.location.replace('/index.html'); });
-      renderStops();
-      bk = window.ReangBooking.initMapBooking({ serviceType: 'reangjastip', serviceName: 'ReangJastip (Titip Beli)', baseFare: 8000, perKm: 3000 });
+    function removeItemFromList(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      renderShoppingList();
+      updateTotals();
+      updateStepIndicators();
+    }
+
+    function renderShoppingList() {
+      const box = document.getElementById('shoppingListBox');
+      if (!state.items.length) {
+        box.innerHTML = '<div style="font-size:12px; color:#9ca3af; text-align:center; padding:8px 0;">Belum ada barang di daftar belanja Anda.</div>';
+        return;
+      }
+      box.innerHTML = state.items.map(i => {
+        const stObj = state.stops[i.stopIdx];
+        const storeLabel = stObj ? `Toko ${i.stopIdx + 1}: ${stObj.detail}` : `Toko ${i.stopIdx + 1}`;
+        return `
+          <div class="item-card">
+            <div style="min-width:0;">
+              <span class="store-tag-pill">${storeLabel}</span>
+              <div style="font-size:13px; font-weight:800;">${i.name} <span style="color:#047857;">(${i.qty})</span></div>
+              ${i.alt ? `<div style="font-size:11px; color:#6b7280;">Catatan: ${i.alt}</div>` : ''}
+              ${i.estPrice > 0 ? `<div style="font-size:11px; font-weight:700; color:#b45309;">Perkiraan: Rp ${i.estPrice.toLocaleString('id-ID')}</div>` : ''}
+            </div>
+            <button type="button" class="btn-del-stop" onclick="removeItemFromList(${i.id})"><i class="fas fa-trash"></i></button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Peta ReangjekMaps Multi-Stop
+    const mainMap = L.map('mainMap', { zoomControl: false, attributionControl: false }).setView([state.dropoff.lat, state.dropoff.lng], 15);
+    createGoogleDetailLayer().addTo(mainMap);
+
+    const homeIcon = L.divIcon({
+      html: '<div style="background:#dc2626;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-house"></i></div>',
+      className: '', iconSize: [28, 28], iconAnchor: [14, 14]
+    });
+
+    const mainHomeMarker = L.marker([state.dropoff.lat, state.dropoff.lng], { icon: homeIcon }).addTo(mainMap);
+    let stopMarkers = [];
+    let routePolyline = null;
+
+    function updateTotals() {
+      const estGoods = state.items.reduce((a, b) => a + b.estPrice, 0);
+      const grand = estGoods + state.distanceFee + state.stopFee;
+      document.getElementById('goodsEstDisplay').textContent = 'Rp ' + estGoods.toLocaleString('id-ID');
+      document.getElementById('distanceFeeDisplay').textContent = 'Rp ' + state.distanceFee.toLocaleString('id-ID');
+      document.getElementById('stopFeeDisplay').textContent = 'Rp ' + state.stopFee.toLocaleString('id-ID');
+      document.getElementById('grandTotalDisplay').textContent = 'Rp ' + grand.toLocaleString('id-ID');
+    }
+
+    async function calculateMultiStopRoute() {
+      const validStops = state.stops.filter(Boolean);
+      stopMarkers.forEach(m => mainMap.removeLayer(m));
+      stopMarkers = [];
+
+      validStops.forEach((st, idx) => {
+        const icon = L.divIcon({
+          html: `<div style="background:#d97706;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">${idx + 1}</div>`,
+          className: '', iconSize: [28, 28], iconAnchor: [14, 14]
+        });
+        stopMarkers.push(L.marker([st.lat, st.lng], { icon }).addTo(mainMap));
+      });
+
+      if (!validStops.length) {
+        state.distanceKm = 0;
+        state.distanceFee = 0;
+        state.stopFee = 0;
+        document.getElementById('distanceDisplay').textContent = '- km';
+        document.getElementById('extraStopCountText').textContent = '0 toko tambahan';
+        updateTotals();
+        return;
+      }
+
+      document.getElementById('distanceDisplay').textContent = 'menghitung...';
+
+      // Susun koordinat berurutan: Toko 1 -> Toko 2 -> Toko 3 -> Rumah Pelanggan
+      const waypoints = [...validStops, state.dropoff];
+      const coordStr = waypoints.map(w => `${w.lng},${w.lat}`).join(';');
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (data.routes && data.routes[0]) {
+          const route = data.routes[0];
+          const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+          if (routePolyline) mainMap.removeLayer(routePolyline);
+          routePolyline = L.polyline(coords, { color: '#059669', weight: 5, opacity: 0.9 }).addTo(mainMap);
+          mainMap.fitBounds(routePolyline.getBounds(), { padding: [28, 28] });
+          state.distanceKm = Math.max(0.5, Number((route.distance / 1000).toFixed(1)));
+        } else {
+          throw new Error();
+        }
+      } catch (_) {
+        let totalStraight = 0;
+        for (let i = 0; i < waypoints.length - 1; i++) {
+          const dLat = (waypoints[i + 1].lat - waypoints[i].lat) * 111;
+          const dLng = (waypoints[i + 1].lng - waypoints[i].lng) * 110;
+          totalStraight += Math.sqrt(dLat * dLat + dLng * dLng);
+        }
+        state.distanceKm = Math.max(1, Number((totalStraight * 1.3).toFixed(1)));
+      }
+
+      const extraKm = Math.max(0, state.distanceKm - 2);
+      const rawDistFare = Math.round((state.baseFare + extraKm * state.perKmFare) / 500) * 500;
+      state.distanceFee = Math.max(8000, rawDistFare - state.discount);
+
+      const extraStops = Math.max(0, validStops.length - 1);
+      state.stopFee = extraStops * EXTRA_STOP_FEE;
+
+      document.getElementById('distanceDisplay').textContent = `${state.distanceKm} km`;
+      document.getElementById('extraStopCountText').textContent = `${extraStops} toko tambahan`;
+      updateTotals();
+    }
+
+    // Fullscreen Picker
+    let pickerMap = null;
+    let reverseTimer = null;
+
+    async function reverseGeocode(lat, lng) {
+      const inp = document.getElementById('pickerStreetInput');
+      inp.value = 'Mencari nama jalan...';
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+        const json = await res.json();
+        const a = json.address || {};
+        inp.value = `${a.road || a.suburb || 'Jalan Indramayu'}, ${a.village || a.town || 'Indramayu'}`;
+      } catch (_) {
+        inp.value = `Pin Lokasi (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+      }
+    }
+
+    function openPicker(mode, stopIdx) {
+      state.pickerMode = mode;
+      state.pickerStopIdx = stopIdx;
+      const isStop = mode === 'stop';
+      document.getElementById('pickerTopTitle').textContent = isStop ? `Titik Pemberhentian Toko ${stopIdx + 1}` : 'Titik Antar Rumah';
+      document.getElementById('centerPinLabel').textContent = isStop ? `Toko ${stopIdx + 1}` : 'Rumah Antar';
+      document.getElementById('btnConfirmLocation').textContent = isStop ? `Simpan Titik Toko ${stopIdx + 1}` : 'Simpan Alamat Rumah';
+
+      const existing = isStop ? state.stops[stopIdx] : state.dropoff;
+      const initLat = existing?.lat || (state.dropoff.lat + 0.003 * (stopIdx + 1));
+      const initLng = existing?.lng || (state.dropoff.lng + 0.003 * (stopIdx + 1));
+
+      document.getElementById('pickerStreetInput').value = existing?.street || '';
+      document.getElementById('pickerDetailInput').value = existing?.detail || '';
+      document.getElementById('pickerOverlay').classList.add('open');
+
+      if (!pickerMap) {
+        pickerMap = L.map('pickerMap', { zoomControl: false, attributionControl: false }).setView([initLat, initLng], 17);
+        createGoogleDetailLayer().addTo(pickerMap);
+        pickerMap.on('moveend', () => {
+          const c = pickerMap.getCenter();
+          clearTimeout(reverseTimer);
+          reverseTimer = setTimeout(() => reverseGeocode(c.lat, c.lng), 350);
+        });
+      } else {
+        setTimeout(() => {
+          pickerMap.invalidateSize();
+          pickerMap.setView([initLat, initLng], 17);
+        }, 80);
+      }
+      if (!existing) reverseGeocode(initLat, initLng);
+    }
+
+    function closePicker() {
+      document.getElementById('pickerOverlay').classList.remove('open');
+    }
+
+    function centerPickerToGps() {
+      navigator.geolocation?.getCurrentPosition(pos => {
+        pickerMap?.setView([pos.coords.latitude, pos.coords.longitude], 17);
+      });
+    }
+
+    async function searchPlaceOnMap() {
+      const q = document.getElementById('pickerStreetInput').value.trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ' Indramayu')}&limit=1`);
+        const list = await res.json();
+        if (list && list[0] && pickerMap) {
+          pickerMap.setView([Number(list[0].lat), Number(list[0].lon)], 17);
+        }
+      } catch (_) {}
+    }
+
+    function confirmPickedLocation() {
+      const detail = document.getElementById('pickerDetailInput').value.trim();
+      const street = document.getElementById('pickerStreetInput').value.trim() || 'Indramayu';
+      if (detail.length < 3) {
+        showDialog('Detail Lokasi Wajib Diisi', 'Isi nama toko/pasar atau patokan rumah Anda agar driver mudah menemukan titiknya.');
+        return;
+      }
+      const c = pickerMap.getCenter();
+      const loc = { lat: Number(c.lat.toFixed(6)), lng: Number(c.lng.toFixed(6)), street, detail };
+
+      if (state.pickerMode === 'stop') {
+        state.stops[state.pickerStopIdx] = loc;
+      } else {
+        state.dropoff = loc;
+        mainHomeMarker.setLatLng([loc.lat, loc.lng]);
+      }
+      renderStopsUI();
+      renderShoppingList();
+      updateStepIndicators();
+      closePicker();
+      calculateMultiStopRoute();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (code === 'REANGHEMAT' || code === 'DERMAYU') {
+        state.discount = 2000;
+        showDialog('Kupon Berhasil Dipakai', 'Potongan ongkos jastip Rp 2.000 berhasil diterapkan!');
+        calculateMultiStopRoute();
+      } else if (code) {
+        showDialog('Kupon Tidak Berlaku', 'Kode kupon tidak ditemukan.', true);
+      }
+    }
+
+    function selectPayment(method) {
+      state.payment = method;
+      document.getElementById('payCash').classList.toggle('active', method === 'cash');
+      document.getElementById('payQris').classList.toggle('active', method === 'qris');
+      document.getElementById('qrisPanel').classList.toggle('show', method === 'qris');
+    }
+
+    function handleQrisFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      document.getElementById('qrisFileLabel').textContent = '✅ ' + file.name;
+      const reader = new FileReader();
+      reader.onload = () => { state.qrisProofBase64 = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitJastipOrder() {
+      const validStops = state.stops.filter(Boolean);
+      if (!validStops.length) {
+        showDialog('Titik Toko Belum Dipilih', 'Pilih minimal 1 lokasi toko tempat belanja pada Langkah 1.', true);
+        return;
+      }
+      if (validStops.length !== state.stops.length) {
+        showDialog('Slot Toko Belum Lengkap', 'Lengkapi titik lokasi semua pemberhentian toko atau hapus slot toko yang kosong.', true);
+        return;
+      }
+      if (!state.items.length) {
+        showDialog('Daftar Belanja Kosong', 'Tambahkan minimal 1 barang belanjaan pada Langkah 2.', true);
+        return;
+      }
+      if (!state.dropoff.detail) {
+        showDialog('Detail Alamat Rumah Kosong', 'Ketuk kolom alamat pengantaran untuk melengkapi patokan rumah Anda.', true);
+        return;
+      }
+      if (state.payment === 'qris' && !state.qrisProofBase64) {
+        showDialog('Bukti QRIS Wajib Diunggah', 'Silakan unggah foto bukti transfer QRIS terlebih dahulu.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitJastip');
+      btn.disabled = true;
+      btn.textContent = 'Mencari Asisten Belanja Terdekat...';
+
+      // Susun struktur per pemberhentian agar driver wajib input harga riil + foto struk di setiap toko
+      const structuredStops = validStops.map((st, idx) => ({
+        stopNumber: idx + 1,
+        storeName: st.detail,
+        address: `${st.detail} — ${st.street}`,
+        lat: st.lat,
+        lng: st.lng,
+        items: state.items.filter(it => it.stopIdx === idx),
+        actualSpentAmount: null,
+        receiptPhotoUrl: null,
+        receiptVerified: false,
+        status: idx === 0 ? 'in_progress' : 'pending'
+      }));
+
+      const estGoods = state.items.reduce((a, b) => a + b.estPrice, 0);
+      const totalDeliveryFee = state.distanceFee + state.stopFee;
+
+      const payload = {
+        serviceType: 'reangjastip',
+        serviceName: `ReangJastip (${validStops.length} Toko)`,
+        customerName: state.currentUser?.name || 'Pelanggan',
+        customerPhone: state.currentUser?.phone || '',
+        stops: structuredStops,
+        totalStops: validStops.length,
+        extraStopFee: state.stopFee,
+        shoppingItems: state.items,
+        estimatedGoodsAmount: estGoods,
+        priceStatus: 'awaiting_driver_receipt_per_stop',
+        isEstimatedOnly: true,
+        pickup: { address: structuredStops[0].address, lat: structuredStops[0].lat, lng: structuredStops[0].lng },
+        dropoff: { address: `${state.dropoff.street} (${state.dropoff.detail})`, lat: state.dropoff.lat, lng: state.dropoff.lng },
+        distanceKm: state.distanceKm,
+        distanceFee: state.distanceFee,
+        totalAmount: totalDeliveryFee,
+        paymentMethod: state.payment,
+        qrisProof: state.qrisProofBase64 || null,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await window.ReangApi.post('/api/customer/order-create', payload);
+        const orderId = res?.data?.id || res?.data?.orderId || ('RJJ-' + Date.now());
+        localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...payload, status: 'searching_driver' }));
+        window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Pesan ReangJastip Sekarang';
+        showDialog('Gagal Membuat Pesanan', err?.message || 'Periksa koneksi internet Anda.', true);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderStopsUI();
+      renderShoppingList();
+      try {
+        const cfg = await window.ReangApi.get('/api/shared/config', { public: true });
+        const qrisUrl = cfg?.data?.qrisImageUrl || cfg?.data?.qrisUrl;
+        document.getElementById('qrisImgContainer').innerHTML = qrisUrl
+          ? `<img src="${qrisUrl}" alt="QRIS ReangJek" />`
+          : '<span>QRIS Resmi ReangJek</span>';
+      } catch (_) {}
+
+      firebase.auth().onAuthStateChanged((user) => {
+        if (!user) {
+          window.location.replace('/index.html');
+          return;
+        }
+        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+        state.currentUser = {
+          uid: user.uid,
+          name: savedAddr.name || cached.name || user.displayName || 'Pelanggan',
+          phone: savedAddr.phone || cached.phone || ''
+        };
+      });
     });
   </script>
 </body>

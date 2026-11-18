@@ -3,84 +3,702 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReangBike — Ojek Motor Indramayu</title>
+  <meta name="theme-color" content="#047857" />
+  <title>ReangJek — ReangRide Transport</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell { width: 100%; max-width: 480px; background: #fff; min-height: 100vh; position: relative; padding-bottom: 24px; }
-    .leaflet-control-attribution { display: none !important; }
-    .map-box { position: relative; width: 100%; height: 34vh; min-height: 220px; }
-    #bookingMap { width: 100%; height: 100%; }
-    .btn-back { position: absolute; top: 12px; left: 12px; z-index: 850; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 3px 10px rgba(0,0,0,0.2); cursor: pointer; }
-    .rj-wm { position: absolute; bottom: 22px; right: 10px; z-index: 800; background: rgba(255,255,255,0.9); color: #065f46; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 8px; }
-    .sheet { position: relative; margin-top: -18px; z-index: 860; background: #fff; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 16px; }
-    .pin-modes { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 6px; margin-bottom: 10px; }
-    .pm-btn { padding: 8px; border-radius: 10px; border: 1.5px solid #e5e7eb; background: #f9fafb; font-size: 11.5px; font-weight: 800; cursor: pointer; }
-    .pm-btn.active { background: #ecfdf5; border-color: #047857; color: #047857; }
-    .inp { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #d1d5db; font-size: 13px; margin-bottom: 8px; outline: none; }
-    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .pay-btn { padding: 10px; border-radius: 11px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-    .pay-btn.active { background: #ecfdf5; border-color: #047857; color: #047857; }
-    .btn-order { width: 100%; padding: 14px; border-radius: 14px; border: none; background: #047857; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 8px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #e5e7eb; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 92px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
+
+    /* Header Hijau Khas ReangJek */
+    .top-header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fff;
+      padding: 16px 16px 22px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .circle-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer;
+    }
+    .vehicle-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+    .title-row h1 { font-size: 22px; font-weight: 800; line-height: 1.2; }
+    .title-row p { font-size: 12px; opacity: 0.9; margin-top: 3px; }
+    .btn-ubah-jemput {
+      background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+      color: #fff; padding: 7px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Kartu Rute Jemput & Tujuan */
+    .route-card {
+      background: #fff; margin: -12px 16px 12px; border-radius: 18px;
+      padding: 6px 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); position: relative; z-index: 10;
+    }
+    .route-item {
+      display: flex; align-items: center; gap: 12px; padding: 12px 2px; cursor: pointer;
+    }
+    .route-item:first-child { border-bottom: 1px solid #f1f5f9; }
+    .pin-dot {
+      width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px;
+    }
+    .pin-pickup { background: #dbeafe; color: #2563eb; }
+    .pin-dest { background: #fee2e2; color: #dc2626; }
+    .route-info { flex: 1; min-width: 0; }
+    .route-tag { font-size: 10px; font-weight: 800; color: #6b7280; letter-spacing: 0.4px; text-transform: uppercase; }
+    .route-val { font-size: 13px; font-weight: 700; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .route-val.placeholder { color: #9ca3af; font-weight: 600; }
+
+    /* Peta ReangjekMaps */
+    .map-section { padding: 0 16px; }
+    .map-frame {
+      position: relative; height: 225px; border-radius: 18px; overflow: hidden;
+      border: 1.5px solid #e5e7eb; background: #e5e7eb; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    #mainMap { width: 100%; height: 100%; z-index: 1; }
+    .rj-watermark {
+      position: absolute; bottom: 8px; right: 8px; z-index: 10;
+      background: rgba(255,255,255,0.92); color: #065f46;
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .map-caption {
+      font-size: 11px; color: #6b7280; margin-top: 7px; display: flex; align-items: center; gap: 6px;
+    }
+
+    /* Kartu Kendaraan & Tarif */
+    .card-box {
+      background: #fff; margin: 12px 16px 0; border-radius: 18px; padding: 14px 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;
+    }
+    .ride-summary {
+      display: flex; align-items: center; justify-content: space-between;
+      border: 1.5px solid #10b981; background: #ecfdf5; border-radius: 14px; padding: 12px 14px;
+    }
+    .ride-name { font-size: 15px; font-weight: 800; color: #065f46; }
+    .ride-dist { font-size: 12px; color: #047857; margin-top: 2px; font-weight: 600; }
+    .ride-price { font-size: 19px; font-weight: 900; color: #065f46; }
+
+    /* Kupon */
+    .coupon-row { display: flex; gap: 8px; margin-top: 12px; }
+    .coupon-input {
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 12.5px; outline: none; background: #f9fafb;
+    }
+    .btn-coupon {
+      background: #047857; color: #fff; border: none; border-radius: 12px;
+      padding: 0 16px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Metode Pembayaran */
+    .section-label { font-size: 11px; font-weight: 800; color: #6b7280; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pay-card {
+      border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 11px 12px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; background: #fff;
+    }
+    .pay-card.active { border-color: #059669; background: #ecfdf5; }
+    .pay-card i { font-size: 18px; color: #059669; }
+    .pay-title { font-size: 13px; font-weight: 800; color: #111827; }
+    .pay-sub { font-size: 10.5px; color: #6b7280; }
+
+    /* Box QRIS */
+    .qris-panel {
+      display: none; margin-top: 12px; padding: 14px; border-radius: 14px;
+      background: #f8fafc; border: 1.5px dashed #cbd5e1; text-align: center;
+    }
+    .qris-panel.show { display: block; }
+    .qris-img-box {
+      width: 175px; height: 175px; margin: 10px auto; border-radius: 12px;
+      background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #64748b; overflow: hidden;
+    }
+    .qris-img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .upload-label {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px; border-radius: 12px; border: 1.5px solid #059669;
+      background: #fff; color: #065f46; font-size: 12.5px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+
+    /* Sticky Bottom Button */
+    .bottom-bar {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff; padding: 12px 16px 16px;
+      border-top: 1px solid #e5e7eb; z-index: 40;
+    }
+    .btn-submit {
+      width: 100%; padding: 15px; border-radius: 16px; border: none;
+      background: #047857; color: #fff; font-size: 15px; font-weight: 800;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(4, 120, 87, 0.25);
+    }
+    .btn-submit:disabled { opacity: 0.6; }
+
+    /* OVERLAY FULLSCREEN PICKER (Persis ride-search & ride-destination di video) */
+    .picker-overlay {
+      position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
+      background: #fff; z-index: 9999; display: none; flex-direction: column;
+    }
+    .picker-overlay.open { display: flex; }
+    .picker-top {
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #f1f5f9; background: #fff;
+    }
+    .picker-top-title { font-size: 14.5px; font-weight: 800; }
+    .btn-gps-top {
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .picker-map-wrap { position: relative; flex: 1; min-height: 260px; }
+    #pickerMap { width: 100%; height: 100%; }
+    /* Pin Merah Tetap di Tengah Peta */
+    .center-pin {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%);
+      z-index: 850; pointer-events: none; text-align: center;
+    }
+    .center-pin-badge {
+      background: #111827; color: #fff; font-size: 10.5px; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px; margin-bottom: 3px; white-space: nowrap;
+    }
+    .center-pin i { font-size: 34px; color: #dc2626; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.35)); }
+
+    .picker-sheet {
+      padding: 14px 16px 20px; background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08); z-index: 900;
+    }
+    .picker-hint { font-size: 11px; color: #6b7280; text-align: center; margin-bottom: 10px; }
+    .search-loc-box { display: flex; gap: 6px; margin-bottom: 10px; }
+    .picker-input {
+      width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 13px; background: #f9fafb; outline: none;
+    }
+    .picker-input:focus { border-color: #059669; background: #fff; }
+    .btn-find-loc {
+      background: #047857; color: #fff; border: none; border-radius: 12px;
+      padding: 0 14px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .field-lbl { font-size: 11.5px; font-weight: 800; color: #111827; margin-bottom: 5px; display: block; }
+    .btn-save-loc {
+      width: 100%; margin-top: 12px; padding: 14px; border-radius: 14px; border: none;
+      background: #047857; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Dialog Peringatan Cantik (Persis di video) */
+    .dialog-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 900;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .dialog-backdrop.open { display: flex; }
+    .dialog-box {
+      background: #fff; border-radius: 22px; padding: 22px 20px; max-width: 340px; width: 100%; text-align: center;
+    }
+    .dialog-ico {
+      width: 52px; height: 52px; border-radius: 50%; background: #fef3c7; color: #d97706;
+      display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 12px;
+    }
+    .dialog-ico.danger { background: #fee2e2; color: #dc2626; }
+    .dialog-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .dialog-msg { font-size: 12.5px; color: #4b5563; line-height: 1.5; margin-bottom: 16px; }
+    .dialog-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
   <div class="app-shell">
-    <div class="map-box">
-      <button type="button" class="btn-back" onclick="window.location.href='/customer/home.html'"><i class="fas fa-arrow-left"></i></button>
-      <div id="bookingMap"></div>
-      <div class="rj-wm">ReangjekMaps</div>
+    <!-- Header -->
+    <div class="top-header">
+      <div class="header-row">
+        <button type="button" class="circle-btn" onclick="window.location.href='/index.html'">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="vehicle-badge"><i class="fas fa-motorcycle"></i></div>
+      </div>
+      <div class="title-row">
+        <div>
+          <h1>Transport</h1>
+          <p>ReangJek siap antar kamu sampai tujuan!</p>
+        </div>
+        <button type="button" class="btn-ubah-jemput" onclick="openLocationPicker('pickup')">
+          <i class="fas fa-location-crosshairs"></i> Ubah Jemput
+        </button>
+      </div>
     </div>
-    <div class="sheet">
-      <h2 style="font-size:17px; font-weight:900; margin-bottom:4px;"><i class="fas fa-motorcycle" style="color:#047857;"></i> ReangBike (Ojek Motor)</h2>
-      <p style="font-size:11.5px; color:#6b7280; margin-bottom:10px;">Ketuk peta untuk memindahkan pin jemput atau tujuan</p>
 
-      <div class="pin-modes">
-        <button type="button" id="btnModePickup" class="pm-btn" onclick="bk.setPinMode('pickup')">Pin Jemput</button>
-        <button type="button" id="btnModeDropoff" class="pm-btn active" onclick="bk.setPinMode('dropoff')">Pin Tujuan</button>
-        <button type="button" class="pm-btn" onclick="bk.useMyGps()" title="GPS Saya"><i class="fas fa-crosshairs"></i></button>
+    <!-- Kartu Penjemputan & Tujuan -->
+    <div class="route-card">
+      <div class="route-item" onclick="openLocationPicker('pickup')">
+        <div class="pin-dot pin-pickup"><i class="fas fa-circle"></i></div>
+        <div class="route-info">
+          <div class="route-tag">PENJEMPUTAN (GPS)</div>
+          <div class="route-val" id="pickupDisplay">Mendeteksi lokasi penjemputan...</div>
+        </div>
+        <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
       </div>
 
-      <input type="text" id="pickupInput" class="inp" value="Alun-Alun Indramayu" placeholder="Lokasi jemput..." maxlength="200" />
-      <input type="text" id="dropoffInput" class="inp" value="Simpang Lima Indramayu" placeholder="Lokasi tujuan..." maxlength="200" />
-      <input type="tel" id="custPhoneInput" class="inp" placeholder="Nomor HP / WhatsApp Anda (cth: 0812...)" maxlength="20" />
-      <input type="text" id="notesInput" class="inp" placeholder="Catatan patokan penjemputan (opsional)" maxlength="250" />
+      <div class="route-item" onclick="openLocationPicker('dropoff')">
+        <div class="pin-dot pin-dest"><i class="fas fa-location-dot"></i></div>
+        <div class="route-info">
+          <div class="route-tag">TUJUAN PENURUNAN</div>
+          <div class="route-val placeholder" id="dropoffDisplay">Cari & pilih lokasi tujuan...</div>
+        </div>
+        <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
+      </div>
+    </div>
 
-      <div style="background:#f8fafc; padding:11px 13px; border-radius:12px; display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;">
-        <span>Jarak: <strong id="estDistanceText">2.0 km</strong></span>
-        <span>Ongkos: <strong style="color:#065f46; font-size:15px;" id="estFareText">Rp 11.000</strong></span>
+    <!-- Peta ReangjekMaps -->
+    <div class="map-section">
+      <div class="map-frame">
+        <div id="mainMap"></div>
+        <div class="rj-watermark">ReangjekMaps</div>
+      </div>
+      <div class="map-caption">
+        <i class="fas fa-route" style="color:#059669;"></i>
+        <span>Peta menampilkan rute perjalanan dari penjemputan ke tujuan.</span>
+      </div>
+    </div>
+
+    <!-- Ringkasan Kendaraan & Kupon -->
+    <div class="card-box">
+      <div class="ride-summary">
+        <div>
+          <div class="ride-name">ReangRide Motor</div>
+          <div class="ride-dist" id="distanceDisplay">Jarak: - km</div>
+        </div>
+        <div class="ride-price" id="priceDisplay">Rp 0</div>
       </div>
 
-      <div class="pay-row">
-        <button type="button" id="payCashBtn" class="pay-btn active" onclick="bk.setPayment('cash')">💵 Tunai (Cash)</button>
-        <button type="button" id="payQrisBtn" class="pay-btn" onclick="bk.setPayment('qris')">📱 QRIS Transfer</button>
+      <div class="coupon-row">
+        <input type="text" id="couponInput" class="coupon-input" placeholder="Mempunyai kode kupon?" />
+        <button type="button" class="btn-coupon" onclick="applyCoupon()">Gunakan</button>
       </div>
-      <div id="qrisUploadBox" style="display:none; background:#fffbeb; border:1px dashed #f59e0b; padding:10px; border-radius:11px; margin-bottom:8px; font-size:12px;">
-        <div style="font-weight:800; color:#92400e; margin-bottom:6px;">Scan QRIS ReangJek & Unggah Bukti Bayar:</div>
-        <label style="display:block; text-align:center; padding:8px; background:#fff; border:1px solid #d1d5db; border-radius:8px; font-weight:800; cursor:pointer;">
-          <span id="qrisFileLabel"><i class="fas fa-camera"></i> Pilih Foto Bukti QRIS</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="bk.handleQrisFile(this)" />
+    </div>
+
+    <!-- Metode Pembayaran -->
+    <div class="card-box">
+      <div class="section-label">METODE PEMBAYARAN</div>
+      <div class="pay-grid">
+        <div class="pay-card active" id="payCash" onclick="selectPayment('cash')">
+          <i class="fas fa-wallet"></i>
+          <div>
+            <div class="pay-title">Tunai</div>
+            <div class="pay-sub">Bayar ke Driver</div>
+          </div>
+        </div>
+        <div class="pay-card" id="payQris" onclick="selectPayment('qris')">
+          <i class="fas fa-qrcode"></i>
+          <div>
+            <div class="pay-title">QRIS</div>
+            <div class="pay-sub">Scan & Validasi</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel QRIS Resmi ReangJek -->
+      <div class="qris-panel" id="qrisPanel">
+        <div style="font-size:13px; font-weight:800; color:#111827;">Scan QRIS Resmi ReangJek</div>
+        <div style="font-size:11px; color:#6b7280; margin-top:2px;">Silakan scan QRIS di bawah ini melalui DANA, OVO, GoPay, BCA, Mandiri, atau Mobile Banking Anda.</div>
+        <div class="qris-img-box" id="qrisImgContainer">Memuat QRIS...</div>
+        <div style="font-size:11.5px; font-weight:800; color:#111827;">Unggah Bukti Transfer QRIS <span style="color:#dc2626;">*Wajib</span></div>
+        <label class="upload-label">
+          <i class="fas fa-camera"></i>
+          <span id="qrisFileLabel">Pilih Foto Bukti Pembayaran</span>
+          <input type="file" id="qrisProofInput" accept="image/*" style="display:none;" onchange="handleQrisFile(this)" />
         </label>
       </div>
+    </div>
 
-      <button type="button" id="btnSubmitOrder" class="btn-order" onclick="bk.submitOrder()">Pesan ReangBike Sekarang</button>
+    <!-- Tombol Pesan -->
+    <div class="bottom-bar">
+      <button type="button" id="btnSubmitRide" class="btn-submit" onclick="submitRideOrder()">Pesan ReangRide Sekarang</button>
     </div>
   </div>
+
+  <!-- FULLSCREEN PICKER (Titik Jemput / Tujuan dengan Pin Tengah + Nama Jalan & Toko Lengkap) -->
+  <div class="picker-overlay" id="pickerOverlay">
+    <div class="picker-top">
+      <button type="button" class="circle-btn" style="background:#f3f4f6; color:#111827;" onclick="closeLocationPicker()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <span class="picker-top-title">Titik Lokasi & Alamat Lengkap</span>
+      <button type="button" class="btn-gps-top" onclick="centerPickerToGps()">
+        <i class="fas fa-location-crosshairs"></i> Gunakan GPS
+      </button>
+    </div>
+
+    <div class="picker-map-wrap">
+      <div id="pickerMap"></div>
+      <div class="center-pin">
+        <div class="center-pin-badge" id="centerPinLabel">Titik Jemput</div>
+        <i class="fas fa-location-dot"></i>
+      </div>
+      <div class="rj-watermark">ReangjekMaps</div>
+    </div>
+
+    <div class="picker-sheet">
+      <div class="picker-hint">Ketuk/geser pin merah di peta untuk menentukan titik penjemputan/pengantaran.</div>
+
+      <div class="search-loc-box">
+        <input type="text" id="pickerStreetInput" class="picker-input" placeholder="Cari jalan / tempat tujuan di Indramayu..." />
+        <button type="button" class="btn-find-loc" onclick="searchPlaceOnMap()">Cari</button>
+      </div>
+
+      <label class="field-lbl" for="pickerDetailInput">Alamat Lengkap (Detail Rumah / Patokan)</label>
+      <input type="text" id="pickerDetailInput" class="picker-input" placeholder="Ketik alamat lengkap (No. Rumah, RT/RW, Patokan dekat masjid/toko)" />
+
+      <button type="button" class="btn-save-loc" id="btnConfirmLocation" onclick="confirmPickedLocation()">Simpan Lokasi Penjemputan</button>
+    </div>
+  </div>
+
+  <!-- DIALOG VALIDASI -->
+  <div class="dialog-backdrop" id="customDialog">
+    <div class="dialog-box">
+      <div class="dialog-ico" id="dialogIcon"><i class="fas fa-exclamation"></i></div>
+      <div class="dialog-title" id="dialogTitle">Perhatian</div>
+      <div class="dialog-msg" id="dialogMsg">-</div>
+      <button type="button" class="dialog-btn" id="dialogBtn" onclick="closeDialog()">Oke, Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Firebase & Leaflet -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/safe-guard.js"></script>
-  <script src="/assets/js/core/service-booking.js"></script>
+
   <script>
-    let bk;
-    document.addEventListener('DOMContentLoaded', () => {
-      firebase.auth().onAuthStateChanged(u => { if (!u) window.location.replace('/index.html'); });
-      bk = window.ReangBooking.initMapBooking({ serviceType: 'reangbike', serviceName: 'ReangBike (Ojek Motor)', baseFare: 6000, perKm: 2500 });
+    // Layer Peta Detail Bergaya Google Maps (Nama Jalan, Gang, dan Nama Toko Lengkap)
+    function createGoogleDetailLayer() {
+      return L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: ''
+      });
+    }
+
+    const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
+    const state = {
+      pickup: {
+        lat: savedAddr.lat ? Number(savedAddr.lat) : -6.3275,
+        lng: savedAddr.lng ? Number(savedAddr.lng) : 108.3249,
+        street: savedAddr.district ? `Indramayu, ${savedAddr.district}` : 'Jl. Jend. Sudirman, Indramayu',
+        detail: savedAddr.address || ''
+      },
+      dropoff: null,
+      pickerMode: 'pickup',
+      distanceKm: 0,
+      baseFare: 8000,
+      perKmFare: 2500,
+      discount: 0,
+      totalFare: 0,
+      payment: 'cash',
+      qrisProofBase64: '',
+      currentUser: null
+    };
+
+    function showDialog(title, msg, isDanger = false, btnText = 'Oke, Mengerti') {
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMsg').textContent = msg;
+      document.getElementById('dialogBtn').textContent = btnText;
+      const ico = document.getElementById('dialogIcon');
+      ico.className = isDanger ? 'dialog-ico danger' : 'dialog-ico';
+      document.getElementById('customDialog').classList.add('open');
+    }
+    function closeDialog() {
+      document.getElementById('customDialog').classList.remove('open');
+    }
+
+    // Inisialisasi Peta Utama
+    const mainMap = L.map('mainMap', { zoomControl: false, attributionControl: false }).setView([state.pickup.lat, state.pickup.lng], 15);
+    createGoogleDetailLayer().addTo(mainMap);
+
+    const pickupPinIcon = L.divIcon({
+      html: '<div style="background:#2563eb;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-circle"></i></div>',
+      className: '', iconSize: [26, 26], iconAnchor: [13, 13]
     });
+    const dropoffPinIcon = L.divIcon({
+      html: '<div style="background:#dc2626;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-location-dot"></i></div>',
+      className: '', iconSize: [28, 28], iconAnchor: [14, 14]
+    });
+
+    const mainPickupMarker = L.marker([state.pickup.lat, state.pickup.lng], { icon: pickupPinIcon }).addTo(mainMap);
+    let mainDropoffMarker = null;
+    let routePolyline = null;
+
+    function updateMainSummaryText() {
+      const pText = state.pickup.detail ? `${state.pickup.street} (${state.pickup.detail})` : state.pickup.street;
+      document.getElementById('pickupDisplay').textContent = pText;
+
+      if (state.dropoff) {
+        const dEl = document.getElementById('dropoffDisplay');
+        dEl.classList.remove('placeholder');
+        dEl.textContent = state.dropoff.detail ? `${state.dropoff.street} (${state.dropoff.detail})` : state.dropoff.street;
+      }
+    }
+    updateMainSummaryText();
+
+    // Hitung Rute Jalan Raya Sungguhan via OSRM (Bukan Garis Lurus!)
+    async function calculateRoadRoute() {
+      if (!state.dropoff) return;
+      document.getElementById('distanceDisplay').textContent = 'Menghitung rute jalan...';
+
+      if (mainDropoffMarker) mainMap.removeLayer(mainDropoffMarker);
+      mainDropoffMarker = L.marker([state.dropoff.lat, state.dropoff.lng], { icon: dropoffPinIcon }).addTo(mainMap);
+
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${state.pickup.lng},${state.pickup.lat};${state.dropoff.lng},${state.dropoff.lat}?overview=full&geometries=geojson`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        if (data.routes && data.routes.length > 0) {
+          const route = data.routes[0];
+          const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
+          if (routePolyline) mainMap.removeLayer(routePolyline);
+          routePolyline = L.polyline(coords, { color: '#059669', weight: 5, opacity: 0.9 }).addTo(mainMap);
+          mainMap.fitBounds(routePolyline.getBounds(), { padding: [32, 32] });
+
+          state.distanceKm = Math.max(0.5, Number((route.distance / 1000).toFixed(1)));
+        } else {
+          throw new Error('Rute tidak ditemukan');
+        }
+      } catch (_) {
+        // Fallback jika OSRM sedang sibuk
+        const coords = [[state.pickup.lat, state.pickup.lng], [state.dropoff.lat, state.dropoff.lng]];
+        if (routePolyline) mainMap.removeLayer(routePolyline);
+        routePolyline = L.polyline(coords, { color: '#059669', weight: 4, dashArray: '6,6' }).addTo(mainMap);
+        mainMap.fitBounds(routePolyline.getBounds(), { padding: [32, 32] });
+        const dLat = (state.dropoff.lat - state.pickup.lat) * 111;
+        const dLng = (state.dropoff.lng - state.pickup.lng) * 110;
+        state.distanceKm = Math.max(1, Number((Math.sqrt(dLat * dLat + dLng * dLng) * 1.3).toFixed(1)));
+      }
+
+      const extraKm = Math.max(0, state.distanceKm - 2);
+      const rawFare = Math.round((state.baseFare + extraKm * state.perKmFare) / 500) * 500;
+      state.totalFare = Math.max(5000, rawFare - state.discount);
+
+      document.getElementById('distanceDisplay').textContent = `Jarak: ${state.distanceKm} km`;
+      document.getElementById('priceDisplay').textContent = 'Rp ' + state.totalFare.toLocaleString('id-ID');
+    }
+
+    // FULLSCREEN PICKER LOGIC
+    let pickerMap = null;
+    let reverseTimer = null;
+
+    async function reverseGeocode(lat, lng) {
+      const streetInput = document.getElementById('pickerStreetInput');
+      streetInput.value = 'Mencari nama jalan...';
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`);
+        const json = await res.json();
+        const a = json.address || {};
+        const road = a.road || a.pedestrian || a.suburb || a.village || 'Jalan Indramayu';
+        const area = a.village || a.suburb || a.town || a.city_district || 'Indramayu';
+        streetInput.value = `${road}, ${area}`;
+      } catch (_) {
+        streetInput.value = `Lokasi Pin (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+      }
+    }
+
+    function openLocationPicker(mode) {
+      state.pickerMode = mode;
+      const isPickup = mode === 'pickup';
+      document.getElementById('centerPinLabel').textContent = isPickup ? 'Titik Jemput' : 'Titik Tujuan';
+      document.getElementById('btnConfirmLocation').textContent = isPickup ? 'Simpan Lokasi Penjemputan' : 'Simpan Lokasi Tujuan';
+
+      const initLat = isPickup ? state.pickup.lat : (state.dropoff?.lat || state.pickup.lat + 0.005);
+      const initLng = isPickup ? state.pickup.lng : (state.dropoff?.lng || state.pickup.lng + 0.005);
+      document.getElementById('pickerStreetInput').value = isPickup ? state.pickup.street : (state.dropoff?.street || '');
+      document.getElementById('pickerDetailInput').value = isPickup ? state.pickup.detail : (state.dropoff?.detail || '');
+
+      document.getElementById('pickerOverlay').classList.add('open');
+
+      if (!pickerMap) {
+        pickerMap = L.map('pickerMap', { zoomControl: false, attributionControl: false }).setView([initLat, initLng], 17);
+        createGoogleDetailLayer().addTo(pickerMap);
+        pickerMap.on('moveend', () => {
+          const c = pickerMap.getCenter();
+          clearTimeout(reverseTimer);
+          reverseTimer = setTimeout(() => reverseGeocode(c.lat, c.lng), 350);
+        });
+      } else {
+        setTimeout(() => {
+          pickerMap.invalidateSize();
+          pickerMap.setView([initLat, initLng], 17);
+        }, 80);
+      }
+      if (!isPickup && !state.dropoff) {
+        reverseGeocode(initLat, initLng);
+      }
+    }
+
+    function closeLocationPicker() {
+      document.getElementById('pickerOverlay').classList.remove('open');
+    }
+
+    function centerPickerToGps() {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        if (pickerMap) pickerMap.setView([pos.coords.latitude, pos.coords.longitude], 17);
+      });
+    }
+
+    async function searchPlaceOnMap() {
+      const q = document.getElementById('pickerStreetInput').value.trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ' Indramayu')}&limit=1`);
+        const list = await res.json();
+        if (list && list.length > 0 && pickerMap) {
+          pickerMap.setView([Number(list[0].lat), Number(list[0].lon)], 17);
+        } else {
+          showDialog('Lokasi Tidak Ditemukan', 'Coba ketik nama jalan atau geser langsung pin merah pada peta.');
+        }
+      } catch (_) {}
+    }
+
+    function confirmPickedLocation() {
+      const detail = document.getElementById('pickerDetailInput').value.trim();
+      const street = document.getElementById('pickerStreetInput').value.trim() || 'Indramayu';
+      if (!detail || detail.length < 3) {
+        showDialog(
+          'Alamat Lengkap Wajib Diisi',
+          'Silakan isi detail alamat lengkap / patokan penjemputan (misal: No. Rumah, RT/RW, dekat masjid/toko) agar driver mudah menemukan lokasi Anda!',
+          false,
+          'Oke, Lanjutkan'
+        );
+        return;
+      }
+
+      const center = pickerMap.getCenter();
+      const locData = {
+        lat: Number(center.lat.toFixed(6)),
+        lng: Number(center.lng.toFixed(6)),
+        street,
+        detail
+      };
+
+      if (state.pickerMode === 'pickup') {
+        state.pickup = locData;
+        mainPickupMarker.setLatLng([locData.lat, locData.lng]);
+        mainMap.setView([locData.lat, locData.lng], 15);
+      } else {
+        state.dropoff = locData;
+      }
+
+      updateMainSummaryText();
+      closeLocationPicker();
+      if (state.dropoff) calculateRoadRoute();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      if (!code) return;
+      if (code === 'REANGHEMAT' || code === 'DERMAYU') {
+        state.discount = 2000;
+        showDialog('Kupon Berhasil Dipakai', 'Potongan ongkir Rp 2.000 berhasil diterapkan!');
+        if (state.dropoff) calculateRoadRoute();
+      } else {
+        showDialog('Kupon Tidak Berlaku', 'Kode kupon tidak ditemukan atau sudah kedaluwarsa.', true);
+      }
+    }
+
+    function selectPayment(method) {
+      state.payment = method;
+      document.getElementById('payCash').classList.toggle('active', method === 'cash');
+      document.getElementById('payQris').classList.toggle('active', method === 'qris');
+      document.getElementById('qrisPanel').classList.toggle('show', method === 'qris');
+    }
+
+    function handleQrisFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      document.getElementById('qrisFileLabel').textContent = '✅ ' + file.name;
+      const reader = new FileReader();
+      reader.onload = () => { state.qrisProofBase64 = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    // Muat QRIS & Tarif dari Super Admin + Auth Guard
+    document.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const cfg = await window.ReangApi.get('/api/shared/config', { public: true });
+        if (cfg?.data?.pricing) {
+          if (cfg.data.pricing.bikeBase) state.baseFare = Number(cfg.data.pricing.bikeBase);
+          if (cfg.data.pricing.bikePerKm) state.perKmFare = Number(cfg.data.pricing.bikePerKm);
+        }
+        const qrisUrl = cfg?.data?.qrisImageUrl || cfg?.data?.qrisUrl;
+        document.getElementById('qrisImgContainer').innerHTML = qrisUrl
+          ? `<img src="${qrisUrl}" alt="QRIS ReangJek" />`
+          : '<span>QRIS Resmi ReangJek (Hubungi Admin jika gambar belum tampil)</span>';
+      } catch (_) {}
+
+      firebase.auth().onAuthStateChanged((user) => {
+        if (!user) {
+          window.location.replace('/index.html');
+          return;
+        }
+        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+        state.currentUser = {
+          uid: user.uid,
+          name: savedAddr.name || cached.name || user.displayName || 'Pelanggan',
+          phone: savedAddr.phone || cached.phone || ''
+        };
+      });
+    });
+
+    async function submitRideOrder() {
+      if (!state.dropoff) {
+        showDialog('Tujuan Belum Dipilih', 'Silakan klik kolom "Tujuan Penurunan" untuk mencari lokasi tujuan terlebih dahulu.', true);
+        return;
+      }
+      if (!state.pickup.detail) {
+        showDialog('Detail Jemput Belum Lengkap', 'Ketuk "Ubah Jemput" untuk mengisi patokan penjemputan Anda.');
+        return;
+      }
+      if (state.payment === 'qris' && !state.qrisProofBase64) {
+        showDialog('Bukti QRIS Wajib Diunggah', 'Silakan unggah foto bukti transfer QRIS terlebih dahulu.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitRide');
+      btn.disabled = true;
+      btn.textContent = 'Mencari Driver Terdekat...';
+
+      const payload = {
+        serviceType: 'reangride',
+        serviceName: 'ReangRide Motor',
+        customerName: state.currentUser?.name || 'Pelanggan',
+        customerPhone: state.currentUser?.phone || '',
+        pickup: { address: `${state.pickup.street} (${state.pickup.detail})`, lat: state.pickup.lat, lng: state.pickup.lng },
+        dropoff: { address: `${state.dropoff.street} (${state.dropoff.detail})`, lat: state.dropoff.lat, lng: state.dropoff.lng },
+        distanceKm: state.distanceKm,
+        totalAmount: state.totalFare,
+        paymentMethod: state.payment,
+        qrisProof: state.qrisProofBase64 || null,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await window.ReangApi.post('/api/orders', payload);
+        const orderId = res?.data?.id || res?.data?.orderId || ('RJ-' + Date.now());
+        localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...payload, status: 'searching_driver' }));
+        window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Pesan ReangRide Sekarang';
+        showDialog('Gagal Membuat Pesanan', err?.message || 'Periksa koneksi internet lalu coba kembali.', true);
+      }
+    }
   </script>
 </body>
 </html>

@@ -3,119 +3,845 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReangFood — Kuliner Indramayu</title>
+  <meta name="theme-color" content="#047857" />
+  <title>ReangJek — ReangFood Kuliner Indramayu</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell { width: 100%; max-width: 480px; background: #fff; min-height: 100vh; position: relative; padding-bottom: 24px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #e5e7eb; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 96px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
     .leaflet-control-attribution { display: none !important; }
-    .map-box { position: relative; width: 100%; height: 28vh; min-height: 190px; }
-    #bookingMap { width: 100%; height: 100%; }
-    .btn-back { position: absolute; top: 12px; left: 12px; z-index: 850; width: 40px; height: 40px; border-radius: 50%; background: #fff; border: none; box-shadow: 0 3px 10px rgba(0,0,0,0.2); cursor: pointer; }
-    .sheet { position: relative; margin-top: -18px; z-index: 860; background: #fff; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 16px; }
-    .inp { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid #d1d5db; font-size: 13px; margin-bottom: 8px; outline: none; }
-    .menu-chip { display: flex; justify-content: space-between; align-items: center; padding: 10px; border: 1.5px solid #e5e7eb; border-radius: 12px; margin-bottom: 8px; }
-    .qty-btn { width: 28px; height: 28px; border-radius: 8px; border: none; background: #047857; color: #fff; font-weight: 900; cursor: pointer; }
-    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .pay-btn { padding: 10px; border-radius: 11px; border: 1.5px solid #e5e7eb; background: #fff; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-    .pay-btn.active { background: #ecfdf5; border-color: #047857; color: #047857; }
-    .btn-order { width: 100%; padding: 14px; border-radius: 14px; border: none; background: #dc2626; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 8px; }
+
+    /* Header Hijau */
+    .top-header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fff; padding: 16px 16px 20px;
+      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .circle-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; flex-shrink: 0;
+    }
+    .addr-pill {
+      flex: 1; margin: 0 10px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px; padding: 7px 12px; color: #fff; font-size: 11.5px; font-weight: 700;
+      display: flex; align-items: center; gap: 6px; cursor: pointer; min-width: 0;
+    }
+    .addr-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vehicle-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(255,255,255,0.22); display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+    .top-header h1 { font-size: 21px; font-weight: 800; }
+    .top-header p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
+
+    /* Search & Filter */
+    .search-wrap { padding: 12px 16px 6px; }
+    .search-box {
+      background: #fff; border-radius: 14px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+      border: 1.5px solid #e5e7eb;
+    }
+    .search-box input { border: none; outline: none; flex: 1; font-size: 13px; background: transparent; }
+
+    .cat-scroll {
+      display: flex; gap: 8px; overflow-x: auto; padding: 8px 16px 6px; scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid #e5e7eb;
+      background: #fff; color: #374151; font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .cat-chip.active { background: #047857; border-color: #047857; color: #fff; }
+
+    /* KARTU RESTO (ALA GRABFOOD) */
+    .section-title { font-size: 12px; font-weight: 800; color: #4b5563; letter-spacing: 0.4px; padding: 10px 16px 8px; text-transform: uppercase; }
+    .resto-list { padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    .resto-card {
+      background: #fff; border-radius: 18px; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05); border: 1px solid #f1f5f9; cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .resto-card:active { transform: scale(0.99); }
+    .resto-cover {
+      position: relative; width: 100%; height: 138px; background: #d1fae5; overflow: hidden;
+    }
+    .resto-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .resto-cover-fallback {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #065f46, #10b981); color: #fff; gap: 6px;
+    }
+    .resto-status-badge {
+      position: absolute; top: 10px; left: 10px; background: rgba(6, 95, 70, 0.92);
+      color: #fff; font-size: 10.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .resto-dist-badge {
+      position: absolute; bottom: 10px; right: 10px; background: rgba(17, 24, 39, 0.85);
+      color: #fff; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+    }
+    .resto-body { padding: 12px 14px 14px; }
+    .resto-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .resto-name { font-size: 16px; font-weight: 800; color: #111827; }
+    .resto-rating {
+      background: #fef3c7; color: #b45309; font-size: 11.5px; font-weight: 800;
+      padding: 3px 8px; border-radius: 8px; display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    }
+    .resto-cats { font-size: 11.5px; font-weight: 700; color: #059669; margin-top: 3px; }
+    .resto-addr {
+      font-size: 11.5px; color: #6b7280; margin-top: 5px; display: flex; align-items: flex-start; gap: 5px; line-height: 1.35;
+    }
+
+    /* VIEW DETAIL RESTO (ETALASE PRODUK & KATEGORI) */
+    .store-hero {
+      position: relative; background: #fff; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+      overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .store-hero-img { width: 100%; height: 175px; object-fit: cover; display: block; background: #065f46; }
+    .store-back-btn {
+      position: absolute; top: 14px; left: 14px; width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(17,24,39,0.65); color: #fff; border: none;
+      display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; z-index: 10;
+    }
+    .store-info-card { padding: 14px 16px 16px; }
+    .store-meta-row {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 11.5px; color: #4b5563;
+    }
+    .meta-pill {
+      background: #f3f4f6; padding: 4px 9px; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    /* Daftar Menu di Dalam Resto */
+    .menu-list { padding: 6px 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .menu-card {
+      background: #fff; border-radius: 16px; padding: 12px;
+      display: flex; gap: 12px; align-items: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;
+    }
+    .menu-thumb {
+      width: 78px; height: 78px; border-radius: 14px; background: #ecfdf5; color: #047857;
+      display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; overflow: hidden;
+    }
+    .menu-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-info { flex: 1; min-width: 0; }
+    .menu-cat-tag { font-size: 10px; font-weight: 800; color: #059669; text-transform: uppercase; }
+    .menu-name { font-size: 14px; font-weight: 800; color: #111827; margin-top: 2px; }
+    .menu-desc { font-size: 11.5px; color: #6b7280; margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .menu-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+    .menu-price { font-size: 14px; font-weight: 900; color: #065f46; }
+
+    .qty-ctrl { display: inline-flex; align-items: center; gap: 8px; }
+    .btn-add {
+      background: #047857; color: #fff; border: none; border-radius: 10px;
+      padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-qty {
+      width: 28px; height: 28px; border-radius: 8px; border: 1.5px solid #059669;
+      background: #ecfdf5; color: #065f46; font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+
+    /* Floating Cart Bar */
+    .cart-bar {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 32px); max-width: 448px; background: #047857; color: #fff;
+      border-radius: 16px; padding: 13px 16px; display: none; align-items: center; justify-content: space-between;
+      box-shadow: 0 10px 25px rgba(4, 120, 87, 0.35); z-index: 50; cursor: pointer;
+    }
+    .cart-bar.show { display: flex; }
+
+    /* Modal Checkout */
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 900;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .checkout-sheet {
+      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto;
+      background: #fff; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px;
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cart-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+    .note-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 12.5px; margin-top: 10px; outline: none; background: #f9fafb;
+    }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .pay-card {
+      border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px; cursor: pointer;
+    }
+    .pay-card.active { border-color: #059669; background: #ecfdf5; }
+    .qris-panel {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 14px;
+      background: #f8fafc; border: 1.5px dashed #cbd5e1; text-align: center;
+    }
+    .qris-panel.show { display: block; }
+    .qris-img-box {
+      width: 160px; height: 160px; margin: 8px auto; border-radius: 12px;
+      background: #e2e8f0; display: flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 700; color: #64748b; overflow: hidden;
+    }
+    .qris-img-box img { width: 100%; height: 100%; object-fit: contain; }
+    .upload-label {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 9px; border-radius: 12px; border: 1.5px solid #059669;
+      background: #fff; color: #065f46; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+    .summary-lines { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e5e7eb; font-size: 13px; }
+    .sum-line { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .btn-submit {
+      width: 100%; margin-top: 14px; padding: 14px; border-radius: 16px; border: none;
+      background: #047857; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Fullscreen Picker */
+    .picker-overlay {
+      position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
+      background: #fff; z-index: 9999; display: none; flex-direction: column;
+    }
+    .picker-overlay.open { display: flex; }
+    .picker-top { padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; }
+    .picker-map-wrap { position: relative; flex: 1; min-height: 260px; }
+    #pickerMap { width: 100%; height: 100%; }
+    .rj-watermark {
+      position: absolute; bottom: 8px; right: 8px; z-index: 800; pointer-events: none;
+      background: rgba(255,255,255,0.92); color: #065f46;
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+    }
+    .center-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%); z-index: 850; pointer-events: none; text-align: center; }
+    .center-pin-badge { background: #111827; color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; margin-bottom: 3px; }
+    .center-pin i { font-size: 34px; color: #dc2626; }
+    .picker-sheet { padding: 14px 16px 20px; background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px; z-index: 900; }
+    .picker-input { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb; font-size: 13px; background: #f9fafb; outline: none; margin-bottom: 8px; }
   </style>
 </head>
 <body>
+
   <div class="app-shell">
-    <div class="map-box">
-      <button type="button" class="btn-back" onclick="window.location.href='/customer/home.html'"><i class="fas fa-arrow-left"></i></button>
-      <div id="bookingMap"></div>
+    <!-- ================= VIEW 1: DAFTAR RESTO (ALA GRABFOOD) ================= -->
+    <div id="viewRestoDirectory">
+      <div class="top-header">
+        <div class="header-row">
+          <button type="button" class="circle-btn" onclick="window.location.href='/index.html'">
+            <i class="fas fa-arrow-left"></i>
+          </button>
+          <div class="addr-pill" onclick="openDropoffPicker()">
+            <i class="fas fa-location-dot" style="color:#fde047;"></i>
+            <span id="headerDropoffText">Pilih alamat antar...</span>
+          </div>
+          <div class="vehicle-badge"><i class="fas fa-utensils"></i></div>
+        </div>
+        <h1>ReangFood</h1>
+        <p>Pilih resto & UMKM kuliner favorit di sekitar Indramayu!</p>
+      </div>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <i class="fas fa-magnifying-glass" style="color:#9ca3af;"></i>
+          <input type="text" id="searchRestoInput" placeholder="Cari nama resto, cimol, nasi lengko, kopi..." oninput="renderRestoList()" />
+        </div>
+      </div>
+
+      <div class="cat-scroll" id="directoryCatScroll">
+        <button type="button" class="cat-chip active" onclick="selectDirCategory(this, 'all')">Semua Resto</button>
+        <button type="button" class="cat-chip" onclick="selectDirCategory(this, 'Cemilan & Aci')">Cemilan & Aci</button>
+        <button type="button" class="cat-chip" onclick="selectDirCategory(this, 'Makanan Berat')">Makanan Berat</button>
+        <button type="button" class="cat-chip" onclick="selectDirCategory(this, 'Minuman & Kopi')">Minuman & Kopi</button>
+      </div>
+
+      <div class="section-title">MITRA RESTO & UMKM TERDEKAT</div>
+      <div class="resto-list" id="restoListContainer"></div>
     </div>
-    <div class="sheet">
-      <h2 style="font-size:17px; font-weight:900; margin-bottom:8px;"><i class="fas fa-utensils" style="color:#dc2626;"></i> ReangFood — Kuliner Indramayu</h2>
 
-      <div id="foodCatalogBox"></div>
-
-      <input type="text" id="pickupInput" class="inp" value="Kedai Cimol Lezat Mang Uji Indramayu" placeholder="Nama / Alamat Resto..." maxlength="200" />
-      <input type="text" id="dropoffInput" class="inp" value="Alamat Antar Pelanggan" placeholder="Alamat pengantaran makanan..." maxlength="200" />
-      <input type="tel" id="custPhoneInput" class="inp" placeholder="Nomor HP / WhatsApp Anda" maxlength="20" />
-      <input type="text" id="notesInput" class="inp" placeholder="Catatan level pedas / bumbu..." maxlength="250" />
-
-      <div style="background:#f8fafc; padding:11px 13px; border-radius:12px; display:flex; justify-content:space-between; font-size:13px; margin-bottom:8px;">
-        <span>Jarak: <strong id="estDistanceText">2.0 km</strong></span>
-        <span>Total + Ongkir: <strong style="color:#dc2626; font-size:15px;" id="estFareText">Rp 12.000</strong></span>
+    <!-- ================= VIEW 2: DETAIL ETALASE RESTO & PRODUK ================= -->
+    <div id="viewRestoDetail" style="display:none;">
+      <div class="store-hero">
+        <button type="button" class="store-back-btn" onclick="backToRestoDirectory()">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <img id="detailRestoBanner" class="store-hero-img" src="" alt="Foto Resto" />
+        <div class="store-info-card">
+          <div class="resto-title-row">
+            <h2 id="detailRestoName" style="font-size:19px; font-weight:900; color:#111827;">Nama Resto</h2>
+            <span class="resto-rating"><i class="fas fa-star"></i> <span id="detailRestoRating">4.9</span></span>
+          </div>
+          <div id="detailRestoCats" style="font-size:12px; font-weight:700; color:#059669; margin-top:3px;">Kategori</div>
+          <div class="resto-addr">
+            <i class="fas fa-location-dot" style="color:#dc2626; margin-top:2px;"></i>
+            <span id="detailRestoAddress">Alamat lengkap resto</span>
+          </div>
+          <div class="store-meta-row">
+            <span class="meta-pill"><i class="fas fa-route" style="color:#047857;"></i> <span id="detailRestoDist">1.2 km</span></span>
+            <span class="meta-pill"><i class="fas fa-clock" style="color:#d97706;"></i> <span id="detailRestoHours">Buka • 09.00 - 22.00</span></span>
+          </div>
+        </div>
       </div>
 
-      <div class="pay-row">
-        <button type="button" id="payCashBtn" class="pay-btn active" onclick="bk.setPayment('cash')">💵 Tunai (COD)</button>
-        <button type="button" id="payQrisBtn" class="pay-btn" onclick="bk.setPayment('qris')">📱 QRIS Transfer</button>
+      <!-- Pencarian Menu di Dalam Resto -->
+      <div class="search-wrap" style="padding-top:12px;">
+        <div class="search-box">
+          <i class="fas fa-magnifying-glass" style="color:#9ca3af;"></i>
+          <input type="text" id="searchStoreMenuInput" placeholder="Cari menu di resto ini..." oninput="renderStoreProducts()" />
+        </div>
       </div>
-      <div id="qrisUploadBox" style="display:none; background:#fffbeb; border:1px dashed #f59e0b; padding:10px; border-radius:11px; margin-bottom:8px; font-size:12px;">
-        <label style="display:block; text-align:center; padding:8px; background:#fff; border:1px solid #d1d5db; border-radius:8px; font-weight:800; cursor:pointer;">
-          <span id="qrisFileLabel"><i class="fas fa-camera"></i> Pilih Foto Bukti QRIS</span>
-          <input type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="bk.handleQrisFile(this)" />
+
+      <!-- Tab Kategori Produk di Dalam Resto -->
+      <div class="cat-scroll" id="storeCatTabs"></div>
+
+      <div class="section-title" id="storeMenuHeading">DAFTAR MENU</div>
+      <div class="menu-list" id="storeMenuContainer"></div>
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="cart-bar" id="floatingCartBar" onclick="openCheckoutModal()">
+      <div>
+        <div style="font-size:12px; opacity:0.9;" id="cartCountText">0 Item di Keranjang</div>
+        <div style="font-size:16px; font-weight:900;" id="cartSubtotalText">Rp 0</div>
+      </div>
+      <div style="font-size:13.5px; font-weight:800;">Checkout <i class="fas fa-arrow-right"></i></div>
+    </div>
+  </div>
+
+  <!-- MODAL CHECKOUT -->
+  <div class="sheet-backdrop" id="checkoutBackdrop">
+    <div class="checkout-sheet">
+      <div class="sheet-head">
+        <div>
+          <h3 style="font-size:17px; font-weight:800;">Ringkasan Pesanan</h3>
+          <div style="font-size:11.5px; font-weight:700; color:#059669;" id="checkoutRestoName">-</div>
+        </div>
+        <button type="button" class="circle-btn" style="background:#f3f4f6; color:#111827;" onclick="closeCheckoutModal()">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+
+      <div style="background:#f9fafb; padding:10px 12px; border-radius:12px; font-size:12px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+        <div><b>Antar ke:</b> <span id="checkoutAddrText">-</span></div>
+        <button type="button" style="border:none; background:none; color:#047857; font-weight:800; cursor:pointer;" onclick="openDropoffPicker()">Ubah</button>
+      </div>
+
+      <div id="checkoutItemsList"></div>
+
+      <input type="text" id="orderNoteInput" class="note-input" placeholder="Catatan untuk resto/driver (misal: level pedas, bumbu dipisah)..." />
+
+      <div style="font-size:11px; font-weight:800; color:#6b7280; margin-top:12px;">METODE PEMBAYARAN</div>
+      <div class="pay-grid">
+        <div class="pay-card active" id="payCash" onclick="selectPayment('cash')">
+          <i class="fas fa-wallet" style="color:#059669;"></i>
+          <div>
+            <div style="font-size:13px; font-weight:800;">Tunai</div>
+            <div style="font-size:10.5px; color:#6b7280;">Bayar ke Driver</div>
+          </div>
+        </div>
+        <div class="pay-card" id="payQris" onclick="selectPayment('qris')">
+          <i class="fas fa-qrcode" style="color:#059669;"></i>
+          <div>
+            <div style="font-size:13px; font-weight:800;">QRIS</div>
+            <div style="font-size:10.5px; color:#6b7280;">Scan & Validasi</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qris-panel" id="qrisPanel">
+        <div style="font-size:12.5px; font-weight:800;">Scan QRIS Resmi ReangJek</div>
+        <div class="qris-img-box" id="qrisImgContainer">Memuat QRIS...</div>
+        <label class="upload-label">
+          <i class="fas fa-camera"></i>
+          <span id="qrisFileLabel">Unggah Bukti Transfer QRIS *Wajib</span>
+          <input type="file" accept="image/*" style="display:none;" onchange="handleQrisFile(this)" />
         </label>
       </div>
 
-      <button type="button" id="btnSubmitOrder" class="btn-order" onclick="submitFoodOrder()">Pesan Makanan Sekarang</button>
+      <div class="summary-lines">
+        <div class="sum-line"><span>Subtotal Makanan</span><strong id="sumFoodPrice">Rp 0</strong></div>
+        <div class="sum-line"><span>Ongkos Kirim (<span id="sumDistKm">1.5 km</span>)</span><strong id="sumDeliveryFee">Rp 8.000</strong></div>
+        <div class="sum-line" style="font-size:15px; color:#065f46; margin-top:6px;"><span>Total Bayar</span><strong id="sumGrandTotal">Rp 0</strong></div>
+      </div>
+
+      <button type="button" id="btnSubmitFood" class="btn-submit" onclick="submitFoodOrder()">Pesan ReangFood Sekarang</button>
     </div>
   </div>
+
+  <!-- FULLSCREEN PICKER ALAMAT ANTAR -->
+  <div class="picker-overlay" id="pickerOverlay">
+    <div class="picker-top">
+      <button type="button" class="circle-btn" style="background:#f3f4f6; color:#111827;" onclick="closeDropoffPicker()">
+        <i class="fas fa-arrow-left"></i>
+      </button>
+      <span style="font-size:14.5px; font-weight:800;">Lokasi Pengantaran Makanan</span>
+      <button type="button" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:6px 10px; border-radius:999px; font-size:11.5px; font-weight:800;" onclick="centerPickerToGps()">GPS</button>
+    </div>
+    <div class="picker-map-wrap">
+      <div id="pickerMap"></div>
+      <div class="center-pin">
+        <div class="center-pin-badge">Titik Antar</div>
+        <i class="fas fa-location-dot"></i>
+      </div>
+      <div class="rj-watermark">ReangjekMaps</div>
+    </div>
+    <div class="picker-sheet">
+      <input type="text" id="pickerStreetInput" class="picker-input" placeholder="Nama jalan / daerah..." />
+      <input type="text" id="pickerDetailInput" class="picker-input" placeholder="Detail rumah / patokan (Wajib diisi)..." />
+      <button type="button" class="btn-submit" style="margin-top:4px;" onclick="confirmDropoffPicker()">Simpan Alamat Antar</button>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/safe-guard.js"></script>
-  <script src="/assets/js/core/service-booking.js"></script>
+
   <script>
-    const MENU = [
-      { id: 'm1', name: 'Cimol Goreng Porsi Puas', price: 10000, qty: 1 },
-      { id: 'm2', name: 'Cimol Krezz Pedas Daun Jeruk', price: 10000, qty: 0 },
-      { id: 'm3', name: 'Cimol Kuah Spesial Mang Uji', price: 10000, qty: 0 },
-      { id: 'm4', name: 'Nasi Lengko & Sate Kambing Dermayu', price: 22000, qty: 0 }
+    // Data Mitra Resto Lengkap (Foto Banner, Alamat, Kategori, & Daftar Produk per Kategori)
+    const RESTOS_DATA = [
+      {
+        id: 'resto_mang_uji',
+        name: 'Cimol Lezat Mang Uji',
+        rating: '4.9',
+        isOpen: true,
+        openHours: '15.00 - 23.30 WIB',
+        address: 'Jl. Jend. Sudirman No. 45, Karanganyar, Kec. Indramayu',
+        lat: -6.3275,
+        lng: 108.3249,
+        categories: ['Cemilan & Aci', 'Cimol Kuah', 'Minuman'],
+        bannerUrl: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+        products: [
+          { id: 'p1', category: 'Cemilan & Aci', name: 'Cimol Goreng (Porsi Puas)', desc: 'Cimol kenyal hangat bumbu melimpah (Balado, Jagung, Pedas Daun Jeruk, Abon Bawang).', price: 10000, imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=300&q=80' },
+          { id: 'p2', category: 'Cemilan & Aci', name: 'Cimol Goreng (Porsi Pas)', desc: 'Porsi pas untuk camilan sore dengan pilihan bumbu gurih dan pedas.', price: 5000, imageUrl: 'https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=300&q=80' },
+          { id: 'p3', category: 'Cemilan & Aci', name: 'Cimol Krezz Renyah (Porsi Puas)', desc: 'Cimol goreng garing kriuk dengan taburan bumbu daun jeruk & abon bawang.', price: 10000, imageUrl: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=80' },
+          { id: 'p4', category: 'Cimol Kuah', name: 'Cimol Kuah Pedas Segar', desc: 'Cimol lembut berkuah kaldu pedas gurih dengan irisan daun jeruk segar.', price: 10000, imageUrl: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=300&q=80' },
+          { id: 'p5', category: 'Minuman', name: 'Es Teh Manis Jumbo', desc: 'Teh melati wangi dingin menyegarkan.', price: 4000, imageUrl: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80' }
+        ]
+      },
+      {
+        id: 'resto_nasi_lengko',
+        name: 'Warung Nasi Lengko Dermayu',
+        rating: '4.8',
+        isOpen: true,
+        openHours: '07.00 - 21.00 WIB',
+        address: 'Jl. DI Panjaitan No. 18, Lemahmekar, Kec. Indramayu',
+        lat: -6.3292,
+        lng: 108.3225,
+        categories: ['Makanan Berat', 'Lauk & Sate', 'Minuman'],
+        bannerUrl: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        products: [
+          { id: 'nl1', category: 'Makanan Berat', name: 'Nasi Lengko Khas Indramayu', desc: 'Nasi hangat dengan tempe, tahu, tauge, kucai, bumbu kacang kental & bawang goreng.', price: 14000, imageUrl: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=300&q=80' },
+          { id: 'nl2', category: 'Lauk & Sate', name: 'Sate Kambing Muda (5 Tusuk)', desc: 'Sate empuk dengan sambal kecap irisan bawang merah dan tomat.', price: 25000, imageUrl: 'https://images.unsplash.com/photo-1529563021893-cc83c992d75d?auto=format&fit=crop&w=300&q=80' },
+          { id: 'nl3', category: 'Minuman', name: 'Es Jeruk Peras Murni', desc: 'Jeruk peras segar tanpa pemanis buatan.', price: 6000, imageUrl: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=300&q=80' }
+        ]
+      },
+      {
+        id: 'resto_kopi_pantura',
+        name: 'Kedai Kopi & Roti Bakar Pantura',
+        rating: '4.9',
+        isOpen: true,
+        openHours: '10.00 - 23.00 WIB',
+        address: 'Jl. Gatot Subroto No. 12, Karangmalang, Kec. Indramayu',
+        lat: -6.3260,
+        lng: 108.3270,
+        categories: ['Minuman & Kopi', 'Cemilan & Roti'],
+        bannerUrl: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
+        products: [
+          { id: 'kp1', category: 'Minuman & Kopi', name: 'Es Kopi Susu Gula Aren', desc: 'Espresso robusta berpadu susu segar dan gula aren asli.', price: 12000, imageUrl: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=300&q=80' },
+          { id: 'kp2', category: 'Cemilan & Roti', name: 'Roti Bakar Cokelat Keju Lumer', desc: 'Roti tebal panggang mentega dengan selai cokelat dan parutan keju melimpah.', price: 15000, imageUrl: 'https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=300&q=80' }
+        ]
+      }
     ];
-    let bk;
 
-    function renderMenu() {
-      const box = document.getElementById('foodCatalogBox');
-      box.innerHTML = MENU.map((m, i) => `
-        <div class="menu-chip">
-          <div>
-            <strong style="font-size:13px;">${m.name}</strong>
-            <div style="font-size:12px; color:#047857; font-weight:700;">Rp ${m.price.toLocaleString('id-ID')}</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
-            <strong style="min-width:18px; text-align:center;">${m.qty}</strong>
-            <button type="button" class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
-          </div>
-        </div>
-      `).join('');
+    const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
+    const state = {
+      restos: [...RESTOS_DATA],
+      dirCategory: 'all',
+      selectedResto: null,
+      storeCategory: 'all',
+      cart: {},
+      cartRestoId: null,
+      dropoff: {
+        lat: savedAddr.lat ? Number(savedAddr.lat) : -6.3275,
+        lng: savedAddr.lng ? Number(savedAddr.lng) : 108.3249,
+        street: savedAddr.district ? `Indramayu, ${savedAddr.district}` : 'Jl. Jend. Sudirman, Indramayu',
+        detail: savedAddr.address || ''
+      },
+      distanceKm: 1.5,
+      deliveryFee: 8000,
+      payment: 'cash',
+      qrisProofBase64: '',
+      currentUser: null
+    };
+
+    function calcStraightApproxKm(lat1, lng1, lat2, lng2) {
+      const dLat = (lat2 - lat1) * 111;
+      const dLng = (lng2 - lng1) * 110;
+      return Math.max(0.5, Number((Math.sqrt(dLat * dLat + dLng * dLng) * 1.25).toFixed(1)));
     }
 
-    function changeQty(idx, delta) {
-      MENU[idx].qty = Math.max(0, MENU[idx].qty + delta);
-      renderMenu();
-      bk?.calcFare();
+    function updateDropoffLabel() {
+      const txt = state.dropoff.detail ? `${state.dropoff.street} (${state.dropoff.detail})` : state.dropoff.street;
+      document.getElementById('headerDropoffText').textContent = txt;
+      document.getElementById('checkoutAddrText').textContent = txt;
+    }
+    updateDropoffLabel();
+
+    function selectDirCategory(btn, cat) {
+      document.querySelectorAll('#directoryCatScroll .cat-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      state.dirCategory = cat;
+      renderRestoList();
     }
 
-    function submitFoodOrder() {
-      const chosen = MENU.filter(m => m.qty > 0);
-      if (!chosen.length) {
-        alert('Pilih minimal 1 menu makanan terlebih dahulu.');
+    function renderRestoList() {
+      const q = document.getElementById('searchRestoInput').value.trim().toLowerCase();
+      const filtered = state.restos.filter(r => {
+        const matchCat = state.dirCategory === 'all' || r.categories.some(c => c.toLowerCase().includes(state.dirCategory.toLowerCase()));
+        const matchQ = !q ||
+          r.name.toLowerCase().includes(q) ||
+          r.address.toLowerCase().includes(q) ||
+          r.products.some(p => p.name.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+
+      const box = document.getElementById('restoListContainer');
+      if (!filtered.length) {
+        box.innerHTML = '<div style="text-align:center; padding:28px; color:#6b7280; font-size:13px;">Resto atau menu tidak ditemukan.</div>';
         return;
       }
-      bk.submitOrder({ items: chosen });
+
+      box.innerHTML = filtered.map(r => {
+        const dist = calcStraightApproxKm(r.lat, r.lng, state.dropoff.lat, state.dropoff.lng);
+        return `
+          <div class="resto-card" onclick="openRestoDetail('${r.id}')">
+            <div class="resto-cover">
+              ${r.bannerUrl
+                ? `<img src="${r.bannerUrl}" alt="${r.name}" onerror="this.style.display='none'" />`
+                : `<div class="resto-cover-fallback"><i class="fas fa-store" style="font-size:30px;"></i><strong>${r.name}</strong></div>`
+              }
+              <span class="resto-status-badge">${r.isOpen ? 'BUKA SEKARANG' : 'TUTUP'}</span>
+              <span class="resto-dist-badge"><i class="fas fa-motorcycle"></i> ${dist} km</span>
+            </div>
+            <div class="resto-body">
+              <div class="resto-title-row">
+                <div class="resto-name">${r.name}</div>
+                <div class="resto-rating"><i class="fas fa-star"></i> ${r.rating}</div>
+              </div>
+              <div class="resto-cats">${r.categories.join(' • ')}</div>
+              <div class="resto-addr">
+                <i class="fas fa-location-dot" style="color:#dc2626; margin-top:2px;"></i>
+                <span>${r.address}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      firebase.auth().onAuthStateChanged(u => { if (!u) window.location.replace('/index.html'); });
-      renderMenu();
-      bk = window.ReangBooking.initMapBooking({
+    function openRestoDetail(restoId) {
+      const resto = state.restos.find(r => r.id === restoId);
+      if (!resto) return;
+      state.selectedResto = resto;
+      state.storeCategory = 'all';
+
+      const dist = calcStraightApproxKm(resto.lat, resto.lng, state.dropoff.lat, state.dropoff.lng);
+      document.getElementById('detailRestoBanner').src = resto.bannerUrl || '';
+      document.getElementById('detailRestoName').textContent = resto.name;
+      document.getElementById('detailRestoRating').textContent = resto.rating;
+      document.getElementById('detailRestoCats').textContent = resto.categories.join(' • ');
+      document.getElementById('detailRestoAddress').textContent = resto.address;
+      document.getElementById('detailRestoDist').textContent = `${dist} km dari titik antar`;
+      document.getElementById('detailRestoHours').textContent = `${resto.isOpen ? 'Buka' : 'Tutup'} • ${resto.openHours}`;
+      document.getElementById('searchStoreMenuInput').value = '';
+
+      // Buat Tab Kategori Khusus Produk Resto Ini
+      const uniqueCats = ['all', ...new Set(resto.products.map(p => p.category))];
+      document.getElementById('storeCatTabs').innerHTML = uniqueCats.map(cat => `
+        <button type="button" class="cat-chip ${cat === 'all' ? 'active' : ''}" onclick="selectStoreCategory(this, '${cat}')">
+          ${cat === 'all' ? 'Semua Menu' : cat}
+        </button>
+      `).join('');
+
+      document.getElementById('viewRestoDirectory').style.display = 'none';
+      document.getElementById('viewRestoDetail').style.display = 'block';
+      window.scrollTo(0, 0);
+      renderStoreProducts();
+    }
+
+    function backToRestoDirectory() {
+      document.getElementById('viewRestoDetail').style.display = 'none';
+      document.getElementById('viewRestoDirectory').style.display = 'block';
+    }
+
+    function selectStoreCategory(btn, cat) {
+      document.querySelectorAll('#storeCatTabs .cat-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      state.storeCategory = cat;
+      renderStoreProducts();
+    }
+
+    function renderStoreProducts() {
+      const resto = state.selectedResto;
+      if (!resto) return;
+      const q = document.getElementById('searchStoreMenuInput').value.trim().toLowerCase();
+      const filtered = resto.products.filter(p => {
+        const matchCat = state.storeCategory === 'all' || p.category === state.storeCategory;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      document.getElementById('storeMenuHeading').textContent =
+        state.storeCategory === 'all' ? `SEMUA PRODUK (${filtered.length})` : `${state.storeCategory.toUpperCase()} (${filtered.length})`;
+
+      const box = document.getElementById('storeMenuContainer');
+      if (!filtered.length) {
+        box.innerHTML = '<div style="text-align:center; padding:24px; color:#6b7280; font-size:13px;">Produk tidak ditemukan.</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(p => {
+        const qty = state.cart[p.id] || 0;
+        return `
+          <div class="menu-card">
+            <div class="menu-thumb">
+              ${p.imageUrl ? `<img src="${p.imageUrl}" alt="${p.name}" />` : `<i class="fas fa-utensils"></i>`}
+            </div>
+            <div class="menu-info">
+              <div class="menu-cat-tag">${p.category}</div>
+              <div class="menu-name">${p.name}</div>
+              <div class="menu-desc">${p.desc || ''}</div>
+              <div class="menu-bottom">
+                <div class="menu-price">Rp ${Number(p.price).toLocaleString('id-ID')}</div>
+                ${qty === 0
+                  ? `<button type="button" class="btn-add" onclick="changeQty('${resto.id}', '${p.id}', 1)">+ Tambah</button>`
+                  : `<div class="qty-ctrl">
+                      <button type="button" class="btn-qty" onclick="changeQty('${resto.id}', '${p.id}', -1)">-</button>
+                      <strong style="font-size:13px;">${qty}</strong>
+                      <button type="button" class="btn-qty" onclick="changeQty('${resto.id}', '${p.id}', 1)">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function changeQty(restoId, prodId, delta) {
+      if (state.cartRestoId && state.cartRestoId !== restoId && Object.keys(state.cart).length > 0) {
+        if (!confirm('Keranjang masih berisi menu dari resto lain. Ganti dengan resto ini?')) return;
+        state.cart = {};
+      }
+      state.cartRestoId = restoId;
+      const next = (state.cart[prodId] || 0) + delta;
+      if (next <= 0) delete state.cart[prodId];
+      else state.cart[prodId] = next;
+
+      if (Object.keys(state.cart).length === 0) state.cartRestoId = null;
+      renderStoreProducts();
+      updateCartBar();
+    }
+
+    function getCartSummary() {
+      const resto = state.restos.find(r => r.id === state.cartRestoId);
+      if (!resto) return { resto: null, count: 0, subtotal: 0, items: [] };
+      let count = 0;
+      let subtotal = 0;
+      const items = [];
+      for (const [pid, qty] of Object.entries(state.cart)) {
+        const prod = resto.products.find(p => p.id === pid);
+        if (!prod) continue;
+        count += qty;
+        subtotal += prod.price * qty;
+        items.push({ ...prod, qty });
+      }
+      return { resto, count, subtotal, items };
+    }
+
+    function updateCartBar() {
+      const { count, subtotal } = getCartSummary();
+      const bar = document.getElementById('floatingCartBar');
+      if (count === 0) {
+        bar.classList.remove('show');
+        return;
+      }
+      bar.classList.add('show');
+      document.getElementById('cartCountText').textContent = `${count} Item di Keranjang`;
+      document.getElementById('cartSubtotalText').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+    }
+
+    async function calculateFoodDeliveryFee(resto) {
+      const rLat = resto?.lat || -6.3275;
+      const rLng = resto?.lng || 108.3249;
+      try {
+        const url = `https://router.project-osrm.org/route/v1/driving/${rLng},${rLat};${state.dropoff.lng},${state.dropoff.lat}?overview=false`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+        if (data.routes && data.routes[0]) {
+          state.distanceKm = Math.max(0.8, Number((data.routes[0].distance / 1000).toFixed(1)));
+        }
+      } catch (_) {
+        state.distanceKm = calcStraightApproxKm(rLat, rLng, state.dropoff.lat, state.dropoff.lng);
+      }
+
+      const extra = Math.max(0, state.distanceKm - 2);
+      state.deliveryFee = Math.round((8000 + extra * 2500) / 500) * 500;
+    }
+
+    async function openCheckoutModal() {
+      const { resto, count, subtotal, items } = getCartSummary();
+      if (!count || !resto) return;
+      await calculateFoodDeliveryFee(resto);
+
+      document.getElementById('checkoutRestoName').textContent = `${resto.name} (${resto.address})`;
+      document.getElementById('checkoutItemsList').innerHTML = items.map(it => `
+        <div class="cart-row">
+          <div>
+            <div style="font-size:13px; font-weight:800;">${it.name}</div>
+            <div style="font-size:11px; color:#6b7280;">${it.qty}x @ Rp ${it.price.toLocaleString('id-ID')}</div>
+          </div>
+          <strong style="font-size:13px;">Rp ${(it.price * it.qty).toLocaleString('id-ID')}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('sumFoodPrice').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+      document.getElementById('sumDistKm').textContent = state.distanceKm + ' km';
+      document.getElementById('sumDeliveryFee').textContent = 'Rp ' + state.deliveryFee.toLocaleString('id-ID');
+      document.getElementById('sumGrandTotal').textContent = 'Rp ' + (subtotal + state.deliveryFee).toLocaleString('id-ID');
+
+      document.getElementById('checkoutBackdrop').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutBackdrop').classList.remove('open');
+    }
+
+    function selectPayment(method) {
+      state.payment = method;
+      document.getElementById('payCash').classList.toggle('active', method === 'cash');
+      document.getElementById('payQris').classList.toggle('active', method === 'qris');
+      document.getElementById('qrisPanel').classList.toggle('show', method === 'qris');
+    }
+
+    function handleQrisFile(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      document.getElementById('qrisFileLabel').textContent = '✅ ' + file.name;
+      const reader = new FileReader();
+      reader.onload = () => { state.qrisProofBase64 = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    let pickerMap = null;
+    function openDropoffPicker() {
+      document.getElementById('pickerStreetInput').value = state.dropoff.street;
+      document.getElementById('pickerDetailInput').value = state.dropoff.detail;
+      document.getElementById('pickerOverlay').classList.add('open');
+      if (!pickerMap) {
+        pickerMap = L.map('pickerMap', { zoomControl: false, attributionControl: false }).setView([state.dropoff.lat, state.dropoff.lng], 17);
+        L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(pickerMap);
+      } else {
+        setTimeout(() => {
+          pickerMap.invalidateSize();
+          pickerMap.setView([state.dropoff.lat, state.dropoff.lng], 17);
+        }, 80);
+      }
+    }
+    function closeDropoffPicker() {
+      document.getElementById('pickerOverlay').classList.remove('open');
+    }
+    function centerPickerToGps() {
+      navigator.geolocation?.getCurrentPosition(pos => {
+        pickerMap?.setView([pos.coords.latitude, pos.coords.longitude], 17);
+      });
+    }
+    function confirmDropoffPicker() {
+      const detail = document.getElementById('pickerDetailInput').value.trim();
+      if (detail.length < 3) {
+        alert('Silakan isi detail rumah / patokan pengantaran!');
+        return;
+      }
+      const c = pickerMap.getCenter();
+      state.dropoff = {
+        lat: Number(c.lat.toFixed(6)),
+        lng: Number(c.lng.toFixed(6)),
+        street: document.getElementById('pickerStreetInput').value.trim() || 'Indramayu',
+        detail
+      };
+      updateDropoffLabel();
+      renderRestoList();
+      closeDropoffPicker();
+    }
+
+    async function submitFoodOrder() {
+      const { resto, count, subtotal, items } = getCartSummary();
+      if (!count || !resto) return;
+      if (!state.dropoff.detail) {
+        alert('Silakan pilih dan lengkapi detail alamat pengantaran terlebih dahulu.');
+        openDropoffPicker();
+        return;
+      }
+      if (state.payment === 'qris' && !state.qrisProofBase64) {
+        alert('Silakan unggah foto bukti transfer QRIS terlebih dahulu.');
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitFood');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim Pesanan ke Resto & Driver...';
+
+      const payload = {
         serviceType: 'reangfood',
-        serviceName: 'ReangFood (Pesan Makan)',
-        baseFare: 7000,
-        perKm: 2500,
-        getExtraSubtotal: () => MENU.reduce((s, m) => s + m.price * m.qty, 0)
+        serviceName: 'ReangFood Kuliner',
+        restoId: resto.id,
+        restoName: resto.name,
+        customerName: state.currentUser?.name || 'Pelanggan',
+        customerPhone: state.currentUser?.phone || '',
+        items: items.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price })),
+        notes: document.getElementById('orderNoteInput').value.trim(),
+        pickup: { address: `${resto.name} (${resto.address})`, lat: resto.lat, lng: resto.lng },
+        dropoff: { address: `${state.dropoff.street} (${state.dropoff.detail})`, lat: state.dropoff.lat, lng: state.dropoff.lng },
+        distanceKm: state.distanceKm,
+        foodSubtotal: subtotal,
+        deliveryFee: state.deliveryFee,
+        totalAmount: subtotal + state.deliveryFee,
+        paymentMethod: state.payment,
+        qrisProof: state.qrisProofBase64 || null,
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        const res = await window.ReangApi.post('/api/customer/order-create', payload);
+        const orderId = res?.data?.id || res?.data?.orderId || ('RJF-' + Date.now());
+        localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...payload, status: 'searching_driver' }));
+        window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Pesan ReangFood Sekarang';
+        alert(err?.message || 'Gagal mengirim pesanan. Periksa koneksi Anda.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      renderRestoList();
+      try {
+        const cfg = await window.ReangApi.get('/api/shared/config', { public: true });
+        const qrisUrl = cfg?.data?.qrisImageUrl || cfg?.data?.qrisUrl;
+        document.getElementById('qrisImgContainer').innerHTML = qrisUrl
+          ? `<img src="${qrisUrl}" alt="QRIS ReangJek" />`
+          : '<span>QRIS Resmi ReangJek</span>';
+      } catch (_) {}
+
+      firebase.auth().onAuthStateChanged((user) => {
+        if (!user) {
+          window.location.replace('/index.html');
+          return;
+        }
+        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+        state.currentUser = {
+          uid: user.uid,
+          name: savedAddr.name || cached.name || user.displayName || 'Pelanggan',
+          phone: savedAddr.phone || cached.phone || ''
+        };
       });
     });
   </script>

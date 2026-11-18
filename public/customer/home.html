@@ -3,255 +3,169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#047857" />
-  <title>ReangJek — SuperApp Warga Indramayu</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <title>Beranda Customer • ReangJek Indramayu</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/theme.css" />
+  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
+  <link rel="stylesheet" href="/assets/css/components.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell {
-      width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh;
-      position: relative; padding-bottom: 76px; box-shadow: 0 0 30px rgba(0,0,0,0.22);
+    .service-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
-    .tab-page { display: none; min-height: calc(100vh - 76px); }
-    .tab-page.active { display: block; }
-
-    /* HEADER BERANDA ALA GRAB */
-    .grab-hero {
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-      color: #fff; padding: 18px 16px 34px; border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+    .service-tile:active {
+      transform: scale(0.96);
+      border-color: var(--emerald-500);
     }
-    .hero-top { display: flex; justify-content: space-between; align-items: center; }
-    .brand-tag { font-size: 19px; font-weight: 900; letter-spacing: 0.3px; }
-    .loc-pill {
-      background: rgba(255,255,255,0.18); padding: 5px 11px; border-radius: 999px;
-      font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px;
+    .service-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
     }
-    .search-shortcut {
-      margin-top: 14px; background: #fff; color: #374151; border-radius: 14px;
-      padding: 12px 14px; display: flex; align-items: center; gap: 10px;
-      font-size: 13px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-      text-decoration: none;
+    .service-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
     }
-
-    /* ACTIVE ORDER BANNER */
-    .active-banner {
-      margin: -18px 16px 12px; background: #fef3c7; border: 1.5px solid #f59e0b;
-      border-radius: 16px; padding: 12px 14px; display: none; align-items: center; justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(245,158,11,0.2); text-decoration: none; color: #78350f;
+    .promo-banner {
+      background: linear-gradient(135deg, #065f46, #059669);
+      border-radius: 18px;
+      padding: 16px;
+      color: #ffffff;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
     }
-    .active-banner.show { display: flex; }
-
-    /* GRID 5 LAYANAN UTAMA */
-    .service-card-wrap {
-      background: #fff; margin: 12px 16px; border-radius: 20px; padding: 16px 12px;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-    }
-    .service-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px;
-    }
-    .svc-item {
-      display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #111827;
-    }
-    .svc-icon {
-      width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center;
-      font-size: 24px; margin-bottom: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.06);
-    }
-    .svc-label { font-size: 12px; font-weight: 800; text-align: center; }
-    .svc-sub { font-size: 10px; color: #6b7280; text-align: center; }
-
-    /* PROMO / INFO KARTU */
-    .promo-card {
-      margin: 0 16px 12px; background: linear-gradient(135deg, #064e3b, #047857);
-      color: #fff; border-radius: 18px; padding: 15px 16px;
-    }
-    .promo-card h3 { font-size: 15px; font-weight: 900; margin-bottom: 4px; }
-    .promo-card p { font-size: 12px; opacity: 0.9; line-height: 1.4; }
-
-    /* TAB AKTIVITAS ALA GRAB */
-    .page-header {
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-      color: #fff; padding: 20px 16px 22px; border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
-    }
-    .page-header h2 { font-size: 20px; font-weight: 800; }
-    .sub-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 16px;
-      background: #e5e7eb; padding: 4px; border-radius: 12px;
-    }
-    .sub-tab-btn {
-      padding: 9px; border: none; border-radius: 9px; font-size: 12.5px; font-weight: 800;
-      background: transparent; color: #4b5563; cursor: pointer;
-    }
-    .sub-tab-btn.active { background: #fff; color: #047857; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
-
-    .order-item-card {
-      background: #fff; margin: 0 16px 10px; border-radius: 16px; padding: 14px;
-      border: 1px solid #e5e7eb; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-      text-decoration: none; color: inherit; display: block;
-    }
-    .badge-st {
-      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-      background: #ecfdf5; color: #047857;
-    }
-    .badge-st.warn { background: #fef3c7; color: #92400e; }
-    .badge-st.err { background: #fee2e2; color: #b91c1c; }
-
-    /* BOTTOM NAV */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 480px; height: 66px; background: #fff;
-      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr); z-index: 950;
-    }
-    .nav-btn {
-      border: none; background: transparent; color: #6b7280;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .nav-btn i { font-size: 18px; }
-    .nav-btn.active { color: #047857; font-weight: 900; }
   </style>
 </head>
 <body>
   <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="topbar-title">👋 Halo, <span id="custNameTop">Warga Indramayu</span></div>
+        <span class="topbar-subtitle">📍 Kabupaten Indramayu • 31 Kecamatan</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-icon" onclick="window.ReangUtil.toggleTheme()" title="Tema">🌓</button>
+        <a href="/customer/account.html" class="btn-icon" title="Profil">👤</a>
+      </div>
+    </header>
 
-    <!-- ==================== TAB 1: BERANDA ==================== -->
-    <div class="tab-page active" id="tabHome">
-      <div class="grab-hero">
-        <div class="hero-top">
+    <main class="page-content">
+      <!-- Kartu ReangRewards & Metode Bayar -->
+      <div class="card card-glow" style="padding:14px;">
+        <div class="flex-between">
           <div>
-            <div class="brand-tag">ReangJek</div>
-            <div style="font-size:12px; opacity:0.9;" id="greetUser">Halo, Warga Indramayu!</div>
+            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">POIN LOYALITAS REANGREWARDS</div>
+            <div style="font-size:20px; font-weight:800; color:var(--emerald-400); margin-top:2px;">
+              <span id="rewardPointsVal">0</span> Poin
+            </div>
+            <div style="font-size:11px; color:var(--text-secondary);">Bayar pakai Cash, Transfer TF, atau QRIS</div>
           </div>
-          <div class="loc-pill"><i class="fas fa-location-dot"></i> Kab. Indramayu</div>
+          <div style="text-align:right;">
+            <span class="badge badge-emerald">Member Indramayu</span>
+            <div style="margin-top:8px;">
+              <a href="/customer/active-order.html" class="btn btn-sm btn-primary">📦 Pesanan Saya</a>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <a href="/customer/transport.html" class="search-shortcut">
-          <i class="fas fa-magnifying-glass" style="color:#047857;"></i>
-          <span>Mau pergi atau kirim barang ke mana hari ini?</span>
+      <!-- Banner Promo Lokal -->
+      <div class="promo-banner">
+        <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff; margin-bottom:6px;">Layanan Asli Dermayu</span>
+        <div style="font-size:16px; font-weight:800; line-height:1.3;">Keliling Indramayu & Jajan Kuliner Lokal Lebih Praktis!</div>
+        <div style="font-size:12px; opacity:0.9; margin-top:4px;">Dari Alun-Alun Indramayu, Karangsong, Jatibarang hingga Haurgeulis siap antar.</div>
+      </div>
+
+      <!-- Grid 8 Layanan Utama ReangJek -->
+      <div class="section-title">
+        <span>🚀 Layanan ReangJek</span>
+        <span style="font-size:11px; color:var(--emerald-400);">Pilih Kebutuhanmu</span>
+      </div>
+      <div class="grid-4" style="margin-bottom:16px;">
+        <a href="/customer/transport.html?service=REANG_BIKE" class="service-tile">
+          <div class="service-icon-wrap">🏍️</div>
+          <span class="service-label">ReangBike</span>
+        </a>
+        <a href="/customer/transport.html?service=REANG_CAR" class="service-tile">
+          <div class="service-icon-wrap">🚗</div>
+          <span class="service-label">ReangCar</span>
+        </a>
+        <a href="/customer/food-shop.html?mode=FOOD" class="service-tile">
+          <div class="service-icon-wrap">🍜</div>
+          <span class="service-label">ReangFood</span>
+        </a>
+        <a href="/customer/food-shop.html?mode=MART" class="service-tile">
+          <div class="service-icon-wrap">🛒</div>
+          <span class="service-label">ReangMart</span>
+        </a>
+        <a href="/customer/food-shop.html?mode=JASTIP" class="service-tile">
+          <div class="service-icon-wrap">🛍️</div>
+          <span class="service-label">ReangJastip</span>
+        </a>
+        <a href="/customer/express.html" class="service-tile">
+          <div class="service-icon-wrap">📦</div>
+          <span class="service-label">ReangExpress</span>
+        </a>
+        <a href="/customer/transport.html?service=REANG_RENT" class="service-tile">
+          <div class="service-icon-wrap">🔑</div>
+          <span class="service-label">ReangRent</span>
+        </a>
+        <a href="/customer/transport.html?service=REANG_RAMAH" class="service-tile">
+          <div class="service-icon-wrap">♿</div>
+          <span class="service-label">ReangRamah</span>
         </a>
       </div>
 
-      <!-- Banner Pesanan Sedang Berlangsung -->
-      <a href="#" id="activeOrderBanner" class="active-banner">
-        <div>
-          <div style="font-size:11px; font-weight:900; text-transform:uppercase;">Pesanan Sedang Berjalan</div>
-          <div style="font-size:13.5px; font-weight:800;" id="bannerOrderTitle">Mencari Mitra Driver...</div>
-        </div>
-        <span style="background:#d97706; color:#fff; padding:6px 12px; border-radius:999px; font-size:11.5px; font-weight:800;">Lacak & Chat</span>
-      </a>
-
-      <div class="service-card-wrap">
-        <div style="font-size:13px; font-weight:800; color:#374151; margin-bottom:12px;">Layanan ReangJek Indramayu</div>
-        <div class="service-grid">
-          <a href="/customer/transport.html" class="svc-item">
-            <div class="svc-icon" style="background:#dcfce7; color:#047857;"><i class="fas fa-motorcycle"></i></div>
-            <div class="svc-label">ReangBike</div>
-            <div class="svc-sub">Ojek Motor</div>
-          </a>
-          <a href="/customer/car-transport.html" class="svc-item">
-            <div class="svc-icon" style="background:#dbeafe; color:#1d4ed8;"><i class="fas fa-car"></i></div>
-            <div class="svc-label">ReangCar</div>
-            <div class="svc-sub">Taksi Mobil</div>
-          </a>
-          <a href="/customer/food-shop.html" class="svc-item">
-            <div class="svc-icon" style="background:#fee2e2; color:#dc2626;"><i class="fas fa-utensils"></i></div>
-            <div class="svc-label">ReangFood</div>
-            <div class="svc-sub">Pesan Makan</div>
-          </a>
-          <a href="/customer/jastip.html" class="svc-item">
-            <div class="svc-icon" style="background:#fef3c7; color:#d97706;"><i class="fas fa-bag-shopping"></i></div>
-            <div class="svc-label">ReangJastip</div>
-            <div class="svc-sub">Titip Beli Toko</div>
-          </a>
-          <a href="/customer/express.html" class="svc-item">
-            <div class="svc-icon" style="background:#f3e8ff; color:#7e22ce;"><i class="fas fa-box-open"></i></div>
-            <div class="svc-label">ReangExpress</div>
-            <div class="svc-sub">Kirim Paket</div>
-          </a>
-          <a href="#" onclick="switchCustTab('tabActivity', document.getElementById('navActBtn')); return false;" class="svc-item">
-            <div class="svc-icon" style="background:#f1f5f9; color:#334155;"><i class="fas fa-receipt"></i></div>
-            <div class="svc-label">Aktivitas</div>
-            <div class="svc-sub">Cek Pesanan</div>
-          </a>
-        </div>
+      <!-- Pesanan Aktif Berjalan (Jika Ada) -->
+      <div id="activeOrderShortcut" style="display:none; margin-bottom:14px;">
+        <div class="section-title">⚡ Transaksi Sedang Berjalan</div>
+        <div id="activeOrderCard"></div>
       </div>
 
-      <div class="promo-card">
-        <h3>Asli Wong Dermayu, Cepat & Transparan</h3>
-        <p>Pesan ojek motor, mobil keluarga, jastip belanja pasar/minimarket dengan foto struk asli, hingga kirim paket se-Kabupaten Indramayu.</p>
+      <!-- Rekomendasi Kuliner & Toko Indramayu -->
+      <div class="section-title">
+        <span>🔥 Kuliner & Toko Buka di Indramayu</span>
+        <a href="/customer/food-shop.html?mode=FOOD" style="font-size:12px; color:var(--emerald-400);">Lihat Semua</a>
       </div>
-    </div>
-
-    <!-- ==================== TAB 2: AKTIVITAS (BERLANGSUNG & RIWAYAT) ==================== -->
-    <div class="tab-page" id="tabActivity">
-      <div class="page-header">
-        <h2>Aktivitas Pesanan</h2>
-        <p style="font-size:12px; opacity:0.9;">Pantau pesanan aktif & riwayat perjalanan Anda</p>
+      <div id="featuredRestos">
+        <div class="empty-state">Memuat mitra kuliner Indramayu...</div>
       </div>
+    </main>
 
-      <div class="sub-tabs">
-        <button type="button" class="sub-tab-btn active" id="btnSubOngoing" onclick="setActivityFilter('ongoing')">Sedang Berlangsung</button>
-        <button type="button" class="sub-tab-btn" id="btnSubHistory" onclick="setActivityFilter('history')">Riwayat Selesai</button>
-      </div>
-
-      <div id="activityListBox">
-        <div style="text-align:center; padding:30px 16px; color:#6b7280; font-size:13px;">Memuat data aktivitas...</div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 3: PESAN / LIVE CHAT ==================== -->
-    <div class="tab-page" id="tabMessages">
-      <div class="page-header">
-        <h2>Pesan & Obrolan</h2>
-        <p style="font-size:12px; opacity:0.9;">Chat langsung dengan Mitra Driver pada pesanan aktif</p>
-      </div>
-      <div id="chatRoomsBox" style="margin-top:12px;">
-        <div style="text-align:center; padding:30px 16px; color:#6b7280; font-size:13px;">Belum ada ruang obrolan aktif.</div>
-      </div>
-    </div>
-
-    <!-- ==================== TAB 4: AKUN PELANGGAN ==================== -->
-    <div class="tab-page" id="tabAccount">
-      <div class="page-header">
-        <h2 id="custNameTitle">Pelanggan ReangJek</h2>
-        <p id="custEmailSub" style="font-size:12px; opacity:0.9;">-</p>
-      </div>
-
-      <div style="background:#fff; margin:12px 16px; border-radius:18px; padding:16px;">
-        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
-          <span style="color:#6b7280;">Status Akun</span><strong style="color:#047857;">Pelanggan Terverifikasi</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f1f5f9; font-size:13px;">
-          <span style="color:#6b7280;">Total Pesanan</span><strong id="custTotalTrips">0 Pesanan</strong>
-        </div>
-        <div style="display:flex; justify-content:space-between; padding:10px 0; font-size:13px;">
-          <span style="color:#6b7280;">Wilayah Layanan</span><strong>Kab. Indramayu</strong>
-        </div>
-
-        <button type="button" onclick="logoutCustomer()" style="width:100%; margin-top:16px; padding:13px; border-radius:14px; border:none; background:#fee2e2; color:#b91c1c; font-size:13.5px; font-weight:800; cursor:pointer;">
-          <i class="fas fa-right-from-bracket"></i> Keluar dari Akun
-        </button>
-      </div>
-    </div>
-
-    <!-- BOTTOM NAVIGATION ALA GRAB -->
     <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" onclick="switchCustTab('tabHome', this)">
-        <i class="fas fa-compass"></i>
+      <a href="/customer/home.html" class="nav-item active">
+        <span class="nav-icon">🏠</span>
         <span>Beranda</span>
-      </button>
-      <button type="button" class="nav-btn" id="navActBtn" onclick="switchCustTab('tabActivity', this)">
-        <i class="fas fa-receipt"></i>
+      </a>
+      <a href="/customer/food-shop.html?mode=FOOD" class="nav-item">
+        <span class="nav-icon">🍜</span>
+        <span>Kuliner</span>
+      </a>
+      <a href="/customer/active-order.html" class="nav-item">
+        <span class="nav-icon">📍</span>
         <span>Aktivitas</span>
-      </button>
-      <button type="button" class="nav-btn" onclick="switchCustTab('tabMessages', this)">
-        <i class="fas fa-comments"></i>
-        <span>Pesan</span>
-      </button>
-      <button type="button" class="nav-btn" onclick="switchCustTab('tabAccount', this)">
-        <i class="fas fa-user"></i>
+      </a>
+      <a href="/customer/account.html" class="nav-item">
+        <span class="nav-icon">👤</span>
         <span>Akun</span>
-      </button>
+      </a>
     </nav>
   </div>
 
@@ -259,132 +173,62 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/safe-guard.js"></script>
+  <script src="/assets/js/core/guard.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
 
   <script>
-    const cState = { orders: [], actFilter: 'ongoing' };
-    const ACTIVE_STATUSES = ['searching_driver', 'driver_assigned', 'driver_arrived', 'shopping_in_progress', 'on_the_way'];
+    document.addEventListener('DOMContentLoaded', async () => {
+      const ctx = await window.ReangGuard.protect(['customer', 'super_admin']);
+      document.getElementById('custNameTop').textContent = (ctx.user.name || 'Warga Indramayu').split(' ')[0];
+      document.getElementById('rewardPointsVal').textContent = ctx.user.rewardPoints || 0;
 
-    function statusLabel(st) {
-      const map = {
-        searching_driver: { text: 'Mencari Driver', cls: 'warn' },
-        driver_assigned: { text: 'Driver Menuju Jemput', cls: '' },
-        driver_arrived: { text: 'Driver Sudah Tiba', cls: '' },
-        shopping_in_progress: { text: 'Driver Sedang Belanja', cls: 'warn' },
-        on_the_way: { text: 'Dalam Pengantaran', cls: '' },
-        completed: { text: 'Selesai', cls: '' },
-        cancelled: { text: 'Dibatalkan', cls: 'err' }
-      };
-      return map[st] || { text: st, cls: '' };
-    }
-
-    function switchCustTab(tabId, btn) {
-      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      if (btn) btn.classList.add('active');
-    }
-
-    function setActivityFilter(mode) {
-      cState.actFilter = mode;
-      document.getElementById('btnSubOngoing').classList.toggle('active', mode === 'ongoing');
-      document.getElementById('btnSubHistory').classList.toggle('active', mode === 'history');
-      renderActivities();
-    }
-
-    function renderActivities() {
-      const esc = window.ReangSafe.escapeHtml;
-      const box = document.getElementById('activityListBox');
-      const list = cState.orders.filter(o =>
-        cState.actFilter === 'ongoing'
-          ? ACTIVE_STATUSES.includes(o.status)
-          : !ACTIVE_STATUSES.includes(o.status)
-      );
-
-      if (!list.length) {
-        box.innerHTML = `<div style="text-align:center; padding:32px 16px; color:#6b7280; font-size:13px;">${cState.actFilter === 'ongoing' ? 'Tidak ada pesanan yang sedang berlangsung.' : 'Belum ada riwayat pesanan.'}</div>`;
-        return;
-      }
-
-      box.innerHTML = list.map(o => {
-        const badge = statusLabel(o.status);
-        const total = Number(o.finalGrandTotal || o.totalAmount || 0).toLocaleString('id-ID');
-        return `
-          <a href="/customer/active-order.html?id=${encodeURIComponent(o.id)}" class="order-item-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <strong style="font-size:13.5px;">${esc(o.serviceName || o.serviceType)}</strong>
-              <span class="badge-st ${badge.cls}">${esc(badge.text)}</span>
-            </div>
-            <div style="font-size:12px; color:#4b5563; margin-bottom:4px;"><b>Dari:</b> ${esc(o.pickup?.address || '-')}</div>
-            <div style="font-size:12px; color:#4b5563; margin-bottom:8px;"><b>Ke:</b> ${esc(o.dropoff?.address || '-')}</div>
-            <div style="display:flex; justify-content:space-between; align-items:center; font-size:13px;">
-              <span style="color:#6b7280;">${esc((o.paymentMethod || 'tunai').toUpperCase())}</span>
-              <strong style="color:#065f46;">Rp ${total}</strong>
-            </div>
-          </a>
-        `;
-      }).join('');
-    }
-
-    function renderChatRooms() {
-      const esc = window.ReangSafe.escapeHtml;
-      const box = document.getElementById('chatRoomsBox');
-      const activeList = cState.orders.filter(o => ACTIVE_STATUSES.includes(o.status));
-      if (!activeList.length) {
-        box.innerHTML = '<div style="text-align:center; padding:32px 16px; color:#6b7280; font-size:13px;">Ruang chat akan muncul otomatis saat Anda memiliki pesanan aktif.</div>';
-        return;
-      }
-      box.innerHTML = activeList.map(o => `
-        <a href="/customer/active-order.html?id=${encodeURIComponent(o.id)}&openChat=1" class="order-item-card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <strong style="font-size:13.5px;">${esc(o.driverName || 'Menunggu Mitra Driver')}</strong>
-              <div style="font-size:12px; color:#6b7280; margin-top:2px;">${esc(o.serviceName || o.serviceType)} • ${esc(o.driverPlate || '')}</div>
-            </div>
-            <span style="background:#047857; color:#fff; padding:6px 12px; border-radius:999px; font-size:11.5px; font-weight:800;">Buka Chat</span>
-          </div>
-        </a>
-      `).join('');
-    }
-
-    async function loadCustomerOrders() {
       try {
-        const res = await window.ReangApi.get('/api/customer/order-list');
-        cState.orders = res?.data?.orders || [];
-        document.getElementById('custTotalTrips').textContent = `${cState.orders.length} Pesanan`;
+        const [catalogRes, ordersRes] = await Promise.all([
+          window.ReangApi.get('/api/customer/order-create'),
+          window.ReangApi.get('/api/customer/order-list')
+        ]);
 
-        const ongoing = cState.orders.find(o => ACTIVE_STATUSES.includes(o.status));
-        const banner = document.getElementById('activeOrderBanner');
-        if (ongoing) {
-          banner.classList.add('show');
-          banner.href = `/customer/active-order.html?id=${encodeURIComponent(ongoing.id)}`;
-          document.getElementById('bannerOrderTitle').textContent = `${ongoing.serviceName || ongoing.serviceType} • ${statusLabel(ongoing.status).text}`;
+        // Tampilkan pesanan aktif jika ada
+        const orders = ordersRes.data.orders || [];
+        const activeOrder = orders.find((o) => !['COMPLETED', 'CANCELLED', 'REJECTED'].includes(o.orderStatus));
+        if (activeOrder) {
+          document.getElementById('activeOrderShortcut').style.display = 'block';
+          document.getElementById('activeOrderCard').innerHTML = `
+            <a href="/customer/active-order.html?orderId=${activeOrder.orderId}" class="card card-glow" style="display:block;">
+              <div class="flex-between" style="margin-bottom:4px;">
+                <span class="badge badge-emerald">${window.ReangUtil.escapeHtml(activeOrder.serviceType)}</span>
+                <span class="badge badge-warning">${window.ReangUtil.escapeHtml(activeOrder.orderStatus)}</span>
+              </div>
+              <div style="font-weight:800; font-size:13px; margin-top:4px;">${window.ReangUtil.escapeHtml(activeOrder.dropoff?.address || 'Perjalanan Indramayu')}</div>
+              <div class="flex-between" style="margin-top:6px; font-size:12px; color:var(--text-secondary);">
+                <span>Total: <strong>${window.ReangUtil.rupiah(activeOrder.totalAmount)}</strong> (${activeOrder.paymentMethod})</span>
+                <span style="color:var(--emerald-400); font-weight:700;">Lacak Live →</span>
+              </div>
+            </a>
+          `;
+        }
+
+        // Tampilkan mitra resto buka
+        const restos = catalogRes.data.restos || [];
+        const restoContainer = document.getElementById('featuredRestos');
+        if (!restos.length) {
+          restoContainer.innerHTML = '<div class="card empty-state">Belum ada mitra resto yang sedang buka saat ini.</div>';
         } else {
-          banner.classList.remove('show');
+          restoContainer.innerHTML = restos.slice(0, 6).map((r) => `
+            <a href="/customer/food-shop.html?mode=FOOD&restoId=${r.restoId}" class="card" style="display:block;">
+              <div class="flex-between">
+                <div>
+                  <div style="font-weight:800; font-size:14px;">${window.ReangUtil.escapeHtml(r.name)}</div>
+                  <div style="font-size:11px; color:var(--text-muted);">${window.ReangUtil.escapeHtml(r.category || 'Kuliner Indramayu')} • ${window.ReangUtil.escapeHtml(r.address || 'Indramayu')}</div>
+                </div>
+                <span class="badge badge-emerald">⭐ ${Number(r.rating || 5).toFixed(1)}</span>
+              </div>
+            </a>
+          `).join('');
         }
-
-        renderActivities();
-        renderChatRooms();
-      } catch (_) {}
-    }
-
-    function logoutCustomer() {
-      localStorage.removeItem('rj_user_profile');
-      firebase.auth().signOut().finally(() => window.location.replace('/index.html'));
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      firebase.auth().onAuthStateChanged((user) => {
-        if (!user) {
-          window.location.replace('/index.html');
-          return;
-        }
-        document.getElementById('greetUser').textContent = `Halo, ${user.displayName || 'Warga Indramayu'}!`;
-        document.getElementById('custNameTitle').textContent = user.displayName || 'Pelanggan ReangJek';
-        document.getElementById('custEmailSub').textContent = user.email || '-';
-        loadCustomerOrders();
-        setInterval(loadCustomerOrders, 15000);
-      });
+      } catch (err) {
+        window.ReangUtil.toast(err.message, 'error');
+      }
     });
   </script>
 </body>

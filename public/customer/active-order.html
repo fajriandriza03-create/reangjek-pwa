@@ -260,7 +260,7 @@
     const params = new URLSearchParams(window.location.search);
     const orderId = params.get('orderId') || '';
     const resiParam = params.get('resi') || '';
-    let activeOrder = JSON.parse(localStorage.getItem('rj_last_active_order') || '{}');
+    let activeOrder = { id: orderId || '' };
 
     // Inisialisasi Peta ReangjekMaps
     const pLat = activeOrder?.pickup?.lat || -6.3275;
@@ -347,14 +347,16 @@
     }
 
     async function refreshOrderStatus() {
-      if (!orderId) return;
+      
       try {
         const res = await window.ReangApi.get('/api/customer/order-list');
         const list = res?.data?.orders || res?.data || [];
-        const match = Array.isArray(list) ? list.find(o => o.id === orderId || o.resiNumber === orderId) : null;
+        const ongoingSet = ['searching_driver','driver_assigned','arrived_pickup','cooking','preparing','shopping','picked_up','in_transit'];
+        const match = Array.isArray(list)
+          ? (orderId ? list.find(o => o.id === orderId || o.resiNumber === orderId) : list.find(o => ongoingSet.includes(o.status || 'searching_driver')))
+          : null;
         if (match) {
           activeOrder = { ...activeOrder, ...match };
-          localStorage.setItem('rj_last_active_order', JSON.stringify(activeOrder));
           renderOrderUI(activeOrder);
         }
       } catch (_) {}
@@ -382,7 +384,6 @@
         });
         activeOrder.status = "cancelled";
         activeOrder.cancelReason = reason;
-        localStorage.setItem("rj_last_active_order", JSON.stringify(activeOrder));
         window.location.href = "/index.html";
       } catch (err) {
         alert(err?.message || "Pembatalan ditolak oleh sistem.");

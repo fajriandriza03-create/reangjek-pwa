@@ -301,14 +301,6 @@
         const list = res?.data?.orders || res?.orders || res?.data || [];
         allOrders = Array.isArray(list) ? list : [];
 
-        // Gabungkan jika ada order baru di localStorage yang belum sempat terindeks
-        try {
-          const cached = JSON.parse(localStorage.getItem('rj_last_active_order') || 'null');
-          if (cached && cached.id && !allOrders.some(o => o.id === cached.id)) {
-            allOrders.unshift(cached);
-          }
-        } catch (_) {}
-
         const ongoingCount = allOrders.filter(o => ONGOING_STATUSES.includes(o.status || 'searching_driver')).length;
         const badge = document.getElementById('ongoingCountBadge');
         if (badge) {

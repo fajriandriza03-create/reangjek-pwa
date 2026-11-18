@@ -688,7 +688,6 @@
       try {
         const res = await window.ReangApi.post('/api/orders', payload);
         const orderId = res?.data?.id || res?.data?.orderId || ('RJ-' + Date.now());
-        localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...payload, status: 'searching_driver' }));
         window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
       } catch (err) {
         btn.disabled = false;
@@ -696,6 +695,32 @@
         showDialog('Gagal Membuat Pesanan', err?.message || 'Periksa koneksi internet lalu coba kembali.', true);
       }
     }
+  
+    (async function syncPickupFromFirestore() {
+      try {
+        if (!window.ReangApi) return;
+        const pRes = await window.ReangApi.get('/api/shared/profile');
+        const prof = pRes?.data?.profile || pRes?.profile || pRes?.data || {};
+        if (prof && (prof.lat || prof.address || prof.district)) {
+          if (typeof state !== 'undefined' && state.pickup) {
+            if (prof.lat && prof.lng) {
+              state.pickup.lat = Number(prof.lat);
+              state.pickup.lng = Number(prof.lng);
+            }
+            if (prof.district) state.pickup.street = 'Indramayu, ' + prof.district;
+            if (prof.address) state.pickup.detail = prof.address;
+            const pDisp = document.getElementById('pickupDisplay');
+            if (pDisp && state.pickup.street) {
+              pDisp.textContent = state.pickup.detail ? state.pickup.street + ' (' + state.pickup.detail + ')' : state.pickup.street;
+            }
+            if (typeof mainMap !== 'undefined' && mainMap && state.pickup.lat && state.pickup.lng) {
+              mainMap.setView([state.pickup.lat, state.pickup.lng], 15);
+            }
+          }
+        }
+      } catch (_) {}
+    })();
+
   </script>
 </body>
 </html>

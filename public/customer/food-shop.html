@@ -1,308 +1,609 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReangFood, ReangMart & ReangJastip • Indramayu</title>
+  <meta name="theme-color" content="#059669" />
+  <title>ReangFood, ReangMart & Jastip — ReangJek</title>
   <link rel="manifest" href="/manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ecfdf5;
+      --orange: #ea580c;
+      --orange-light: #fff7ed;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 110px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--surface);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .back-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid var(--border); background: #f8fafc;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .page-title { font-size: 15.5px; font-weight: 800; }
+
+    /* Tabs Layanan Food / Mart / Jastip */
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 12px 16px 0;
+    }
+    .type-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .type-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Search & Address Strip */
+    .section { padding: 12px 16px 0; }
+    .addr-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .addr-text {
+      font-size: 11.5px; color: var(--text-sub);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1;
+    }
+    .addr-edit {
+      font-size: 11px; font-weight: 800; color: var(--primary);
+      text-decoration: none; flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    /* Menu / Item Cards */
+    .section-title {
+      font-size: 14px; font-weight: 800; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .menu-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .menu-emoji {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: #fef3c7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+    }
+    .menu-info { flex: 1; min-width: 0; }
+    .menu-merchant { font-size: 10.5px; font-weight: 700; color: var(--primary); }
+    .menu-name { font-size: 13.5px; font-weight: 800; color: var(--text-main); margin-top: 1px; }
+    .menu-desc { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+    .menu-price { font-size: 13px; font-weight: 800; color: var(--text-main); margin-top: 5px; }
+
+    /* Stepper Qty */
+    .qty-box {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-qty {
+      width: 30px; height: 30px; border-radius: 10px;
+      border: 1.5px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 16px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .btn-qty.add-only {
+      width: auto; padding: 0 12px; font-size: 12px;
+      background: var(--primary); color: #fff;
+    }
+    .qty-val { font-size: 13px; font-weight: 800; min-width: 16px; text-align: center; }
+
+    /* Card Umum & Jastip */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 5px; }
+    .form-control {
+      width: 100%; padding: 10px 12px;
+      border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 13px; background: #f8fafc; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); background: #fff; }
+    textarea.form-control { min-height: 85px; resize: vertical; }
+
+    /* Payment Grid */
+    .pay-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 8px;
+    }
+    .pay-opt {
+      border: 1.5px solid var(--border); background: #f8fafc;
+      border-radius: 12px; padding: 9px 6px; text-align: center; cursor: pointer;
+    }
+    .pay-opt.active { border-color: var(--primary); background: var(--primary-light); }
+    .pay-ico { font-size: 17px; display: block; margin-bottom: 2px; }
+    .pay-name { font-size: 11px; font-weight: 800; }
+
+    .summary-row {
+      display: flex; justify-content: space-between;
+      font-size: 12.5px; color: var(--text-sub); margin-top: 8px;
+    }
+    .summary-row.total {
+      font-size: 14.5px; font-weight: 900; color: var(--text-main);
+      border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 10px;
+    }
+
+    .alert-box {
+      display: none; padding: 10px 12px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .alert-box.error { display: block; background: #fee2e2; color: #991b1b; }
+
+    /* Sticky Bottom Checkout */
+    .bottom-checkout {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 16px;
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .btn-order-app {
+      width: 100%; padding: 14px 16px;
+      border-radius: 15px; border: none;
+      background: var(--primary); color: #fff;
+      font-size: 14px; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+    }
+    .btn-order-app:disabled { opacity: 0.55; cursor: not-allowed; }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <a href="/customer/home.html" class="btn-icon">←</a>
-        <div>
-          <div class="topbar-title" id="shopPageTitle">🍜 ReangFood Indramayu</div>
-          <span class="topbar-subtitle">Kuliner, Sembako & Jasa Titip Lokal</span>
-        </div>
+
+  <div class="app-container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button type="button" class="back-btn" onclick="window.location.href='/index.html'">←</button>
+      <span class="page-title" id="headerTitle">ReangFood • Kuliner Indramayu</span>
+      <div style="width:36px;"></div>
+    </div>
+
+    <!-- Tabs Layanan -->
+    <div class="type-tabs">
+      <button type="button" class="type-tab active" data-type="food">🍜 ReangFood</button>
+      <button type="button" class="type-tab" data-type="mart">🛒 ReangMart</button>
+      <button type="button" class="type-tab" data-type="jastip">🛍️ ReangJastip</button>
+    </div>
+
+    <!-- Alamat Pengantaran -->
+    <div class="section">
+      <div class="addr-pill">
+        <span class="addr-text" id="deliveryAddrPreview">📍 Memuat alamat pengantaran...</span>
+        <a href="/customer/account.html" class="addr-edit">Ubah Alamat</a>
       </div>
-    </header>
+      <div id="shopAlert" class="alert-box"></div>
+    </div>
 
-    <main class="page-content">
-      <!-- Tab Mode Belanja -->
-      <div class="grid-2" style="grid-template-columns: repeat(3, 1fr); margin-bottom:12px;">
-        <button type="button" id="tabFOOD" class="btn btn-sm btn-primary" onclick="switchMode('FOOD')">🍜 ReangFood</button>
-        <button type="button" id="tabMART" class="btn btn-sm btn-outline" onclick="switchMode('MART')">🛒 ReangMart</button>
-        <button type="button" id="tabJASTIP" class="btn btn-sm btn-outline" onclick="switchMode('JASTIP')">🛍️ ReangJastip</button>
+    <!-- AREA KATALOG FOOD & MART -->
+    <div id="catalogSection" class="section">
+      <input type="text" id="searchMenuInput" class="search-input" placeholder="Cari menu makanan, minuman, atau sembako..." style="margin-bottom:12px;" />
+      <div class="section-title">
+        <span id="catalogHeading">Daftar Menu Populer</span>
+        <span style="font-size:11px; color:var(--primary);" id="cartCountBadge">0 item dipilih</span>
       </div>
+      <div class="item-list" id="menuListContainer"></div>
+    </div>
 
-      <!-- Mode 1 & 2: Katalog Resto & Mart Indramayu -->
-      <div id="catalogSection">
-        <div class="form-group">
-          <label class="form-label">Pilih Mitra Resto / Toko di Indramayu</label>
-          <select id="restoSelect" class="form-control" onchange="renderMenusForResto()"></select>
-        </div>
-
-        <div id="restoInfoCard" class="card" style="display:none; padding:12px;"></div>
-
-        <div class="section-title">
-          <span>📋 Daftar Menu & Produk</span>
-          <span id="cartCountBadge" class="badge badge-emerald">0 Item</span>
-        </div>
-        <div id="menusList">
-          <div class="empty-state">Memuat katalog menu...</div>
-        </div>
-      </div>
-
-      <!-- Mode 3: ReangJastip Fleksibel -->
-      <div id="jastipSection" style="display:none;">
-        <div class="card card-glow">
-          <div class="section-title">🛍️ Titip Beli Barang Apa Saja di Indramayu</div>
-          <div class="form-group">
-            <label class="form-label">Nama Toko / Lokasi Pembelian</label>
-            <input type="text" id="jastipStoreName" class="form-control" placeholder="Misal: Pasar Baru Jatibarang / Apotek Kimia Farma" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Daftar Barang yang Dititipkan</label>
-            <textarea id="jastipItemsDesc" class="form-control" rows="3" placeholder="Tulis rincian barang, ukuran, dan jumlahnya..."></textarea>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Perkiraan Total Harga Barang (Rp)</label>
-            <input type="number" id="jastipEstPrice" class="form-control" value="25000" min="5000" step="1000" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Opsi Pengantaran & Lokasi Tujuan -->
+    <!-- AREA FORM KHUSUS REANGJASTIP -->
+    <div id="jastipSection" class="section" style="display:none;">
       <div class="card">
         <div class="form-group">
-          <label class="form-label">Opsi Pengantaran</label>
-          <select id="deliveryModeSelect" class="form-control">
-            <option value="INSTANT">⚡ Pengantaran Instan (Langsung Antar)</option>
-            <option value="HEMAT">💰 Pengantaran Hemat (Diskon Ongkir 15%)</option>
-            <option value="SELF_PICKUP">🚶 Ambil Sendiri di Resto (Ongkir Rp 0)</option>
-          </select>
+          <label class="form-label" for="jastipStore">Nama Toko / Pasar Tujuan Belanja *</label>
+          <input type="text" id="jastipStore" class="form-control" placeholder="Contoh: Pasar Jatibarang / Toko Roti / Apotek" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="jastipItems">Daftar Barang yang Dititipkan *</label>
+          <textarea id="jastipItems" class="form-control" placeholder="Tulis daftar belanjaan & jumlahnya secara rinci..."></textarea>
         </div>
         <div class="form-group" style="margin-bottom:0;">
-          <label class="form-label">Alamat Pengantaran Anda (Indramayu)</label>
-          <input type="text" id="customerDropoffAddress" class="form-control" value="Jl. Jenderal Sudirman, Kabupaten Indramayu" />
+          <label class="form-label" for="jastipEstPrice">Perkiraan Total Harga Barang (Rp)</label>
+          <input type="number" id="jastipEstPrice" class="form-control" placeholder="Contoh: 50000" min="0" step="1000" />
         </div>
       </div>
+    </div>
 
-      <button type="button" class="btn btn-primary btn-block" onclick="checkoutFoodShop()">
-        Lanjut ke Pembayaran (Cash / TF / QRIS) →
+    <!-- Ringkasan Checkout & Pembayaran -->
+    <div class="section">
+      <div class="card">
+        <div class="form-group">
+          <label class="form-label" for="orderNotes">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="orderNotes" class="form-control" placeholder="Contoh: Pedas sedang, sambal dipisah, atau patokan rumah" />
+        </div>
+
+        <div style="font-size:12px; font-weight:800;">Metode Pembayaran</div>
+        <div class="pay-grid" id="paymentGrid">
+          <div class="pay-opt active" data-pay="cash">
+            <span class="pay-ico">💵</span>
+            <span class="pay-name">Cash (Tunai)</span>
+          </div>
+          <div class="pay-opt" data-pay="transfer">
+            <span class="pay-ico">🏦</span>
+            <span class="pay-name">Transfer</span>
+          </div>
+          <div class="pay-opt" data-pay="qris">
+            <span class="pay-ico">📱</span>
+            <span class="pay-name">QRIS Resmi</span>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal Pesanan / Estimasi Barang</span>
+          <span id="subtotalText">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Ongkos Kirim & Layanan Kurir</span>
+          <span id="deliveryFeeText">Rp 10.000</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Pembayaran</span>
+          <span id="grandTotalText" style="color:var(--primary-dark);">Rp 10.000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Bottom Checkout -->
+    <div class="bottom-checkout">
+      <button type="button" id="btnPlaceOrder" class="btn-order-app">
+        <span id="btnOrderText">Pesan Sekarang di Aplikasi</span>
+        <span id="btnOrderAmount">Rp 10.000 →</span>
       </button>
-    </main>
+    </div>
   </div>
 
+  <!-- Firebase SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/guard.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
 
   <script>
-    let currentMode = 'FOOD';
-    let allRestos = [];
-    let allMenus = [];
-    let cart = {}; // { menuId: { menu, qty } }
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      let activeType = ['food', 'mart', 'jastip'].includes(params.get('type')) ? params.get('type') : 'food';
+      let paymentMethod = 'cash';
+      let deliveryFee = 10000;
+      let currentUser = null;
+      const cart = {}; // { itemId: qty }
 
-    function switchMode(mode) {
-      currentMode = mode;
-      ['FOOD', 'MART', 'JASTIP'].forEach((m) => {
-        const btn = document.getElementById(`tab${m}`);
-        btn.className = m === mode ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-outline';
-      });
+      const defaultCatalog = [
+        { id: 'f1', type: 'food', emoji: '🍢', merchant: 'Cimol Lezat Mang Uji', name: 'Cimol Goreng Porsi Puas', desc: 'Bumbu melimpah: Balado / Jagung / Pedas Daun Jeruk', price: 10000 },
+        { id: 'f2', type: 'food', emoji: '🍲', merchant: 'Cimol Lezat Mang Uji', name: 'Cimol Kuah Pedas Gurih', desc: 'Hangat dengan racikan bumbu khas Indramayu', price: 10000 },
+        { id: 'f3', type: 'food', emoji: '🍛', merchant: 'Kuliner Khas Dermayu', name: 'Nasi Lengko Komplit', desc: 'Tempe, tahu, tauge segar, dan bumbu kacang', price: 15000 },
+        { id: 'f4', type: 'food', emoji: '🍗', merchant: 'Warung Ayam Geprek Pantura', name: 'Paket Ayam Geprek + Es Teh', desc: 'Sambal bawang segar level 1-5', price: 18000 },
+        { id: 'm1', type: 'mart', emoji: '🍚', merchant: 'ReangMart Sembako', name: 'Beras Premium Indramayu 5 Kg', desc: 'Pulen bersih langsung dari penggilingan lokal', price: 68000 },
+        { id: 'm2', type: 'mart', emoji: '🍳', merchant: 'ReangMart Sembako', name: 'Minyak Goreng Kemasan 1 Liter', desc: 'Minyak goreng sawit jernih berkualitas', price: 17500 },
+        { id: 'm3', type: 'mart', emoji: '🥚', merchant: 'ReangMart Sembako', name: 'Telur Ayam Negeri 1 Kg', desc: 'Telur segar pilihan harian', price: 28000 },
+        { id: 'm4', type: 'mart', emoji: '☕', merchant: 'ReangMart Minuman', name: 'Paket Kopi Instan & Gula 1 Kg', desc: 'Stok minuman hangat di rumah', price: 24000 }
+      ];
 
-      const titles = {
-        FOOD: '🍜 ReangFood Indramayu',
-        MART: '🛒 ReangMart Belanja Harian',
-        JASTIP: '🛍️ ReangJastip Fleksibel'
-      };
-      document.getElementById('shopPageTitle').textContent = titles[mode];
-      document.getElementById('catalogSection').style.display = mode === 'JASTIP' ? 'none' : 'block';
-      document.getElementById('jastipSection').style.display = mode === 'JASTIP' ? 'block' : 'none';
-    }
+      let catalogItems = [...defaultCatalog];
 
-    function updateCartQty(menuId, delta) {
-      const menu = allMenus.find((m) => m.menuId === menuId);
-      if (!menu) return;
-      const currentQty = cart[menuId]?.qty || 0;
-      const nextQty = Math.max(0, currentQty + delta);
+      // Coba muat katalog menu dari backend jika tersedia
+      try {
+        const resMenu = await window.ReangApi.get('/api/shared/config');
+        if (resMenu?.ok && resMenu.data?.pricing?.deliveryFee) {
+          deliveryFee = Number(resMenu.data.pricing.deliveryFee);
+        }
+      } catch (_) {}
 
-      if (nextQty === 0) {
-        delete cart[menuId];
+      const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
+      const addrPreview = document.getElementById('deliveryAddrPreview');
+      if (savedAddr.address) {
+        addrPreview.textContent = `📍 Antar ke: ${savedAddr.address}${savedAddr.district ? ' (' + savedAddr.district + ')' : ''}`;
       } else {
-        cart[menuId] = { menu, qty: nextQty };
+        addrPreview.textContent = '⚠️ Alamat belum diatur — ketuk "Ubah Alamat"';
       }
 
-      const totalItems = Object.values(cart).reduce((acc, item) => acc + item.qty, 0);
-      document.getElementById('cartCountBadge').textContent = `${totalItems} Item`;
-      renderMenusForResto();
-    }
+      const menuListContainer = document.getElementById('menuListContainer');
+      const searchInput = document.getElementById('searchMenuInput');
+      const jastipEstPrice = document.getElementById('jastipEstPrice');
+      const alertBox = document.getElementById('shopAlert');
 
-    function renderMenusForResto() {
-      const restoId = document.getElementById('restoSelect').value;
-      const resto = allRestos.find((r) => r.restoId === restoId);
-      const infoCard = document.getElementById('restoInfoCard');
-
-      if (resto) {
-        infoCard.style.display = 'block';
-        infoCard.innerHTML = `
-          <div class="flex-between">
-            <div>
-              <div style="font-weight:800; font-size:14px;">${window.ReangUtil.escapeHtml(resto.name)}</div>
-              <div style="font-size:11px; color:var(--text-muted);">${window.ReangUtil.escapeHtml(resto.address)} • Jam: ${window.ReangUtil.escapeHtml(resto.openHours || '08:00 - 21:00')}</div>
-            </div>
-            <span class="badge ${resto.busyMode ? 'badge-warning' : 'badge-emerald'}">${resto.busyMode ? 'Dapur Ramai' : 'Buka'}</span>
-          </div>
-        `;
-      } else {
-        infoCard.style.display = 'none';
+      function formatRp(n) {
+        return 'Rp ' + Math.round(n).toLocaleString('id-ID');
       }
 
-      const filteredMenus = allMenus.filter((m) => m.restoId === restoId);
-      const container = document.getElementById('menusList');
-
-      if (!filteredMenus.length) {
-        container.innerHTML = '<div class="card empty-state">Belum ada daftar menu tersedia pada mitra ini.</div>';
-        return;
+      function showAlert(msg) {
+        alertBox.textContent = msg;
+        alertBox.className = 'alert-box error';
       }
 
-      container.innerHTML = filteredMenus.map((m) => {
-        const effectivePrice = Number(m.discountPrice || m.price || 0);
-        const qty = cart[m.menuId]?.qty || 0;
-        return `
-          <div class="card" style="padding:12px;">
-            <div class="flex-between">
-              <div style="flex:1;">
-                <span class="badge badge-info" style="font-size:10px; margin-bottom:4px;">${window.ReangUtil.escapeHtml(m.category || 'Menu')}</span>
-                <div style="font-weight:800; font-size:14px;">${window.ReangUtil.escapeHtml(m.name)}</div>
-                <div style="font-size:13px; font-weight:800; color:var(--emerald-400); margin-top:2px;">
-                  ${window.ReangUtil.rupiah(effectivePrice)}
-                  ${m.discountPrice ? `<span style="text-decoration:line-through; color:var(--text-muted); font-size:11px; margin-left:4px;">${window.ReangUtil.rupiah(m.price)}</span>` : ''}
-                </div>
-              </div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <button type="button" class="btn-icon" onclick="updateCartQty('${m.menuId}', -1)">−</button>
-                <strong style="min-width:18px; text-align:center;">${qty}</strong>
-                <button type="button" class="btn-icon" style="border-color:var(--emerald-500); color:var(--emerald-400);" onclick="updateCartQty('${m.menuId}', 1)">+</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+      function recalculateTotals() {
+        let subtotal = 0;
+        let totalQty = 0;
 
-    async function checkoutFoodShop() {
-      const dropoffAddress = document.getElementById('customerDropoffAddress').value.trim();
-      if (!dropoffAddress) {
-        window.ReangUtil.toast('Masukkan alamat pengantaran tujuan.', 'error');
-        return;
+        if (activeType === 'jastip') {
+          subtotal = Math.max(0, Number(jastipEstPrice.value || 0));
+        } else {
+          catalogItems.forEach((item) => {
+            const q = cart[item.id] || 0;
+            if (q > 0 && item.type === activeType) {
+              subtotal += item.price * q;
+              totalQty += q;
+            }
+          });
+        }
+
+        const grandTotal = subtotal + deliveryFee;
+        document.getElementById('cartCountBadge').textContent = `${totalQty} item dipilih`;
+        document.getElementById('subtotalText').textContent = formatRp(subtotal);
+        document.getElementById('deliveryFeeText').textContent = formatRp(deliveryFee);
+        document.getElementById('grandTotalText').textContent = formatRp(grandTotal);
+        document.getElementById('btnOrderAmount').textContent = `${formatRp(grandTotal)} →`;
       }
 
-      const deliveryMode = document.getElementById('deliveryModeSelect').value;
-      const dropoffCoord = { lat: -6.3340, lng: 108.3220, address: dropoffAddress };
+      function renderCatalog() {
+        const keyword = searchInput.value.trim().toLowerCase();
+        const filtered = catalogItems.filter((item) => {
+          if (item.type !== activeType) return false;
+          if (!keyword) return true;
+          return item.name.toLowerCase().includes(keyword) || item.merchant.toLowerCase().includes(keyword);
+        });
 
-      if (currentMode === 'JASTIP') {
-        const storeName = document.getElementById('jastipStoreName').value.trim();
-        const desc = document.getElementById('jastipItemsDesc').value.trim();
-        const estPrice = Number(document.getElementById('jastipEstPrice').value || 0);
-
-        if (!storeName || !desc) {
-          window.ReangUtil.toast('Lengkapi nama toko dan daftar titipan barang.', 'error');
+        if (!filtered.length) {
+          menuListContainer.innerHTML = `<div class="card" style="text-align:center; font-size:12.5px; color:var(--text-sub);">Menu tidak ditemukan. Coba kata kunci lain atau gunakan tab <strong>ReangJastip</strong> untuk titip beli bebas!</div>`;
           return;
         }
 
-        const pickupCoord = { lat: -6.3264, lng: 108.3200, address: storeName };
-        const quoteRes = await window.ReangApi.post('/api/customer/order-create', {
-          action: 'QUOTE',
-          serviceType: 'REANG_JASTIP',
-          pickup: pickupCoord,
-          dropoff: dropoffCoord,
-          estimatedGoodsPrice: estPrice,
-          deliveryMode
+        menuListContainer.innerHTML = filtered.map((item) => {
+          const qty = cart[item.id] || 0;
+          const actionHtml = qty === 0
+            ? `<button type="button" class="btn-qty add-only" data-action="inc" data-id="${item.id}">+ Tambah</button>`
+            : `<div class="qty-box">
+                <button type="button" class="btn-qty" data-action="dec" data-id="${item.id}">−</button>
+                <span class="qty-val">${qty}</span>
+                <button type="button" class="btn-qty" data-action="inc" data-id="${item.id}">+</button>
+               </div>`;
+
+          return `
+            <div class="menu-card">
+              <div class="menu-emoji">${item.emoji}</div>
+              <div class="menu-info">
+                <div class="menu-merchant">${item.merchant}</div>
+                <div class="menu-name">${item.name}</div>
+                <div class="menu-desc">${item.desc}</div>
+                <div class="menu-price">${formatRp(item.price)}</div>
+              </div>
+              ${actionHtml}
+            </div>
+          `;
+        }).join('');
+
+        menuListContainer.querySelectorAll('[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const act = btn.getAttribute('data-action');
+            const cur = cart[id] || 0;
+            cart[id] = act === 'inc' ? cur + 1 : Math.max(0, cur - 1);
+            renderCatalog();
+            recalculateTotals();
+          });
+        });
+      }
+
+      function switchTab(type) {
+        activeType = type;
+        document.querySelectorAll('.type-tab').forEach((t) => {
+          t.classList.toggle('active', t.getAttribute('data-type') === type);
         });
 
-        sessionStorage.setItem('rj_checkout_draft', JSON.stringify({
-          serviceType: 'REANG_JASTIP',
-          deliveryMode,
-          pickup: pickupCoord,
-          dropoff: dropoffCoord,
-          items: [{ name: `Jastip: ${desc}`, qty: 1, price: estPrice }],
-          notes: desc,
-          quote: quoteRes.data
-        }));
-        window.location.href = '/customer/checkout.html';
-        return;
+        const headerTitle = document.getElementById('headerTitle');
+        const catalogSection = document.getElementById('catalogSection');
+        const jastipSection = document.getElementById('jastipSection');
+        const catalogHeading = document.getElementById('catalogHeading');
+
+        if (type === 'jastip') {
+          headerTitle.textContent = 'ReangJastip • Titip Beli Apa Saja';
+          catalogSection.style.display = 'none';
+          jastipSection.style.display = 'block';
+        } else {
+          catalogSection.style.display = 'block';
+          jastipSection.style.display = 'none';
+          if (type === 'mart') {
+            headerTitle.textContent = 'ReangMart • Belanja Harian';
+            catalogHeading.textContent = 'Kebutuhan Harian & Sembako';
+          } else {
+            headerTitle.textContent = 'ReangFood • Kuliner Indramayu';
+            catalogHeading.textContent = 'Menu Kuliner Populer';
+          }
+          renderCatalog();
+        }
+        recalculateTotals();
       }
 
-      // Mode FOOD atau MART
-      const selectedItems = Object.values(cart).map((c) => ({
-        menuId: c.menu.menuId,
-        name: c.menu.name,
-        qty: c.qty,
-        price: Number(c.menu.discountPrice || c.menu.price || 0)
-      }));
-
-      if (!selectedItems.length) {
-        window.ReangUtil.toast('Pilih minimal 1 item menu terlebih dahulu.', 'error');
-        return;
-      }
-
-      const restoId = document.getElementById('restoSelect').value;
-      const resto = allRestos.find((r) => r.restoId === restoId);
-      const pickupCoord = {
-        lat: Number(resto?.lat || -6.3264),
-        lng: Number(resto?.lng || 108.3200),
-        address: resto ? `${resto.name} (${resto.address})` : 'Mitra Kuliner Indramayu'
-      };
-
-      const serviceType = currentMode === 'MART' ? 'REANG_MART' : 'REANG_FOOD';
-      const quoteRes = await window.ReangApi.post('/api/customer/order-create', {
-        action: 'QUOTE',
-        serviceType,
-        pickup: pickupCoord,
-        dropoff: dropoffCoord,
-        items: selectedItems,
-        deliveryMode
+      document.querySelectorAll('.type-tab').forEach((tab) => {
+        tab.addEventListener('click', () => switchTab(tab.getAttribute('data-type')));
       });
 
-      sessionStorage.setItem('rj_checkout_draft', JSON.stringify({
-        serviceType,
-        deliveryMode,
-        restoId,
-        pickup: pickupCoord,
-        dropoff: dropoffCoord,
-        items: selectedItems,
-        quote: quoteRes.data
-      }));
-      window.location.href = '/customer/checkout.html';
-    }
+      searchInput.addEventListener('input', renderCatalog);
+      jastipEstPrice.addEventListener('input', recalculateTotals);
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      await window.ReangGuard.protect(['customer', 'super_admin']);
+      document.querySelectorAll('.pay-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('.pay-opt').forEach((o) => o.classList.remove('active'));
+          opt.classList.add('active');
+          paymentMethod = opt.getAttribute('data-pay');
+        });
+      });
 
-      const params = new URLSearchParams(window.location.search);
-      const modeParam = params.get('mode');
-      const restoParam = params.get('restoId');
-      if (modeParam && ['FOOD', 'MART', 'JASTIP'].includes(modeParam)) {
-        switchMode(modeParam);
-      }
+      switchTab(activeType);
 
-      try {
-        const res = await window.ReangApi.get('/api/customer/order-create');
-        allRestos = res.data.restos || [];
-        allMenus = res.data.menus || [];
+      // Auth Guard: Wajib Login Google
+      firebase.auth().onAuthStateChanged((firebaseUser) => {
+        if (!firebaseUser) {
+          window.location.replace('/index.html');
+          return;
+        }
+        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+        currentUser = {
+          uid: firebaseUser.uid,
+          name: savedAddr.name || cached.name || firebaseUser.displayName || 'Pelanggan',
+          phone: savedAddr.phone || cached.phone || ''
+        };
+      });
 
-        const sel = document.getElementById('restoSelect');
-        if (!allRestos.length) {
-          sel.innerHTML = '<option value="">Belum ada mitra buka</option>';
+      // Submit Order di Aplikasi
+      const btnPlaceOrder = document.getElementById('btnPlaceOrder');
+      btnPlaceOrder.addEventListener('click', async () => {
+        if (!savedAddr.address) {
+          showAlert('Mohon atur alamat pengantaran Anda terlebih dahulu di menu Akun.');
+          return;
+        }
+
+        let itemsPayload = [];
+        let subtotal = 0;
+
+        if (activeType === 'jastip') {
+          const store = document.getElementById('jastipStore').value.trim();
+          const desc = document.getElementById('jastipItems').value.trim();
+          subtotal = Math.max(0, Number(jastipEstPrice.value || 0));
+          if (!store || !desc) {
+            showAlert('Mohon isi nama toko tujuan dan daftar barang titipan Anda.');
+            return;
+          }
+          itemsPayload = [{ name: `Jastip di ${store}: ${desc}`, qty: 1, price: subtotal }];
         } else {
-          sel.innerHTML = allRestos.map((r) => `<option value="${r.restoId}">${window.ReangUtil.escapeHtml(r.name)} (${window.ReangUtil.escapeHtml(r.category || 'Indramayu')})</option>`).join('');
-          if (restoParam && allRestos.some((r) => r.restoId === restoParam)) {
-            sel.value = restoParam;
+          catalogItems.forEach((item) => {
+            const q = cart[item.id] || 0;
+            if (q > 0 && item.type === activeType) {
+              itemsPayload.push({ id: item.id, merchant: item.merchant, name: item.name, qty: q, price: item.price });
+              subtotal += item.price * q;
+            }
+          });
+          if (!itemsPayload.length) {
+            showAlert('Pilih minimal 1 menu atau barang terlebih dahulu.');
+            return;
           }
         }
-        renderMenusForResto();
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
+
+        btnPlaceOrder.disabled = true;
+        document.getElementById('btnOrderText').textContent = 'Mengirim Pesanan...';
+
+        const serviceMap = {
+          food: { code: 'reangfood', label: 'ReangFood' },
+          mart: { code: 'reangmart', label: 'ReangMart' },
+          jastip: { code: 'reangjastip', label: 'ReangJastip' }
+        };
+
+        const orderPayload = {
+          serviceType: serviceMap[activeType].code,
+          serviceName: serviceMap[activeType].label,
+          customerName: currentUser?.name || 'Pelanggan',
+          customerPhone: currentUser?.phone || '',
+          dropoff: {
+            address: savedAddr.address,
+            district: savedAddr.district || '',
+            lat: savedAddr.lat || -6.3275,
+            lng: savedAddr.lng || 108.3249
+          },
+          items: itemsPayload,
+          subtotal,
+          deliveryFee,
+          totalAmount: subtotal + deliveryFee,
+          paymentMethod,
+          notes: document.getElementById('orderNotes').value.trim(),
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          const res = await window.ReangApi.post('/api/orders', orderPayload);
+          const orderId = res?.data?.id || res?.data?.orderId || ('RJ-' + Date.now());
+          localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...orderPayload, status: 'searching_driver' }));
+          window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
+        } catch (err) {
+          btnPlaceOrder.disabled = false;
+          document.getElementById('btnOrderText').textContent = 'Pesan Sekarang di Aplikasi';
+          showAlert(err.message || 'Gagal mengirim pesanan. Silakan coba lagi.');
+        }
+      });
     });
   </script>
 </body>

@@ -58,9 +58,9 @@
       align-items: center;
       justify-content: center;
       z-index: 9999;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      animation: splashAutoHide 0.4s ease 0.8s forwards;
     }
-    #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    @keyframes splashAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } } #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo {
       width: 84px; height: 84px; border-radius: 26px;
       background: rgba(255,255,255,0.16);

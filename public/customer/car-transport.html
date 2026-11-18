@@ -67,7 +67,7 @@
     }
     #mainMap { width: 100%; height: 100%; z-index: 1; }
     .rj-watermark {
-      position: absolute; bottom: 8px; right: 8px; z-index: 400; pointer-events: none;
+      position: absolute; bottom: 8px; right: 8px; z-index: 10; pointer-events: none;
       background: rgba(255,255,255,0.92); color: #065f46;
       font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
@@ -146,7 +146,7 @@
     /* OVERLAY FULLSCREEN PICKER */
     .picker-overlay {
       position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
-      background: #fff; z-index: 200; display: none; flex-direction: column;
+      background: #fff; z-index: 9999; display: none; flex-direction: column;
     }
     .picker-overlay.open { display: flex; }
     .picker-top {
@@ -162,7 +162,7 @@
     #pickerMap { width: 100%; height: 100%; }
     .center-pin {
       position: absolute; top: 50%; left: 50%; transform: translate(-50%, -100%);
-      z-index: 500; pointer-events: none; text-align: center;
+      z-index: 20; pointer-events: none; text-align: center;
     }
     .center-pin-badge {
       background: #111827; color: #fff; font-size: 10.5px; font-weight: 800;
@@ -172,7 +172,7 @@
 
     .picker-sheet {
       padding: 14px 16px 20px; background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px;
-      box-shadow: 0 -6px 20px rgba(0,0,0,0.08); z-index: 600;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08); z-index: 30;
     }
     .picker-hint { font-size: 11px; color: #6b7280; text-align: center; margin-bottom: 10px; }
     .search-loc-box { display: flex; gap: 6px; margin-bottom: 10px; }

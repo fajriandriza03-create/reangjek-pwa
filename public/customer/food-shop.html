@@ -324,7 +324,17 @@
 
       <div id="checkoutItemsList"></div>
 
-      <input type="text" id="orderNoteInput" class="note-input" placeholder="Catatan untuk resto/driver (misal: level pedas, bumbu dipisah)..." />
+      
+            <div id="martSubstitutionBox" style="display:none; margin-bottom:10px;">
+              <label style="display:block; font-size:11px; font-weight:800; color:#065f46; margin-bottom:4px;">JIKA ADA BARANG HABIS DI TOKO (STANDAR GRABMART)</label>
+              <select id="martSubstitutionSelect" style="width:100%; padding:10px 12px; border-radius:12px; border:1.5px solid #d1d5db; background:#f9fafb; font-size:12.5px; font-weight:700; color:#111827;">
+                <option value="Hubungi saya via chat terlebih dahulu">Hubungi saya via chat terlebih dahulu</option>
+                <option value="Ganti dengan produk/merek serupa">Ganti dengan produk/merek serupa</option>
+                <option value="Batalkan item yang habis saja">Batalkan item yang habis saja</option>
+              </select>
+            </div>
+
+            <input type="text" data-note="1" id="orderNoteInput" class="note-input" placeholder="Catatan untuk resto/driver (misal: level pedas, bumbu dipisah)..." />
 
       <div style="font-size:11px; font-weight:800; color:#6b7280; margin-top:12px;">METODE PEMBAYARAN</div>
       <div class="pay-grid">
@@ -472,6 +482,51 @@
       currentUser: null
     };
 
+    
+    const isMartMode = new URLSearchParams(window.location.search).get('type') === 'mart';
+
+    const MART_STORES_CATALOG = [
+      {
+        id: 'mart_indramayu_1',
+        name: 'Toko Sembako & Minimarket Dermayu',
+        address: 'Jl. Jend. Sudirman, Indramayu',
+        lat: -6.3278,
+        lng: 108.3254,
+        rating: '4.9',
+        isOpen: true,
+        openHours: '07.00 - 22.00',
+        categories: ['Sembako', 'Minuman & Kopi', 'Kebutuhan Rumah'],
+        bannerUrl: '',
+        products: [
+          { id: 'm1', name: 'Beras Pulen Indramayu 5 kg', category: 'Sembako', price: 68000, desc: 'Beras lokal pilihan pulen & bersih' },
+          { id: 'm2', name: 'Minyak Goreng Pouch 2 Liter', category: 'Sembako', price: 34000, desc: 'Minyak goreng kelapa sawit kemasan 2L' },
+          { id: 'm3', name: 'Gula Pasir Putih 1 kg', category: 'Sembako', price: 17500, desc: 'Gula kristal putih kemasan 1 kg' },
+          { id: 'm4', name: 'Telur Ayam Negeri 1 kg', category: 'Sembako', price: 28000, desc: 'Telur ayam segar isi ±16 butir' },
+          { id: 'm5', name: 'Nescafe Classic / Roast Sachet (10 pcs)', category: 'Minuman & Kopi', price: 14000, desc: 'Kopi instan siap seduh' },
+          { id: 'm6', name: 'Air Mineral Galon / Dus Gelas', category: 'Minuman & Kopi', price: 21000, desc: 'Air mineral kemasan higienis' },
+          { id: 'm7', name: 'Sabun Cuci Piring & Deterjen Cair', category: 'Kebutuhan Rumah', price: 19500, desc: 'Paket kebersihan dapur & pakaian' }
+        ]
+      },
+      {
+        id: 'mart_jatibarang_2',
+        name: 'Warung Segar & Kebutuhan Harian Karangsong',
+        address: 'Jl. Pantai Song, Indramayu',
+        lat: -6.3185,
+        lng: 108.3480,
+        rating: '4.8',
+        isOpen: true,
+        openHours: '06.30 - 21.00',
+        categories: ['Sayur & Buah', 'Sembako', 'Minuman & Kopi'],
+        bannerUrl: '',
+        products: [
+          { id: 'm8', name: 'Paket Sayur Sop & Lauk Harian', category: 'Sayur & Buah', price: 18000, desc: 'Wortel, kentang, kol, seledri, daun bawang segar' },
+          { id: 'm9', name: 'Cabai Rawit Merah & Bawang Merah (500g)', category: 'Sayur & Buah', price: 24000, desc: 'Bumbu dapur segar siap masak' },
+          { id: 'm10', name: 'Buah Mangga Gedong Gincu 1 kg', category: 'Sayur & Buah', price: 32000, desc: 'Mangga khas Indramayu manis harum' },
+          { id: 'm11', name: 'Mie Instan Goreng / Kuah (5 Bungkus)', category: 'Sembako', price: 16000, desc: 'Paket hemat 5 bungkus' }
+        ]
+      }
+    ];
+
     function calcStraightApproxKm(lat1, lng1, lat2, lng2) {
       const dLat = (lat2 - lat1) * 111;
       const dLng = (lng2 - lng1) * 110;
@@ -489,6 +544,42 @@
       document.querySelectorAll('#directoryCatScroll .cat-chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       state.dirCategory = cat;
+      
+      if (isMartMode) {
+        document.title = 'ReangJek — ReangMart Belanja Harian Indramayu';
+        const h1El = document.querySelector('.top-header h1');
+        const pEl = document.querySelector('.top-header p');
+        const sInp = document.getElementById('searchRestoInput');
+        if (h1El) h1El.textContent = 'ReangMart Belanja';
+        if (pEl) pEl.textContent = 'Sembako, sayur segar & kebutuhan harian diantar cepat!';
+        if (sInp) sInp.placeholder = 'Cari toko sembako, beras, kopi, atau kebutuhan rumah...';
+
+        const catScroll = document.getElementById('directoryCatScroll');
+        if (catScroll) {
+          catScroll.innerHTML = [
+            ['all', 'Semua Toko'],
+            ['Sembako', 'Sembako'],
+            ['Minuman & Kopi', 'Minuman & Kopi'],
+            ['Kebutuhan Rumah', 'Kebutuhan Rumah'],
+            ['Sayur & Buah', 'Sayur & Buah']
+          ].map(([val, lbl], i) => `<button type="button" class="cat-chip ${i === 0 ? 'active' : ''}" onclick="selectDirCategory(this, '${val}')">${lbl}</button>`).join('');
+        }
+
+        if (typeof state !== 'undefined' && Array.isArray(state.restos)) {
+          const hasMart = state.restos.some(r => (r.categories || []).some(c => ['Sembako', 'Kebutuhan Rumah', 'Sayur & Buah'].includes(c)));
+          if (!hasMart) {
+            state.restos = MART_STORES_CATALOG;
+          } else {
+            state.restos = state.restos.filter(r => (r.categories || []).some(c => ['Sembako', 'Kebutuhan Rumah', 'Sayur & Buah', 'Minuman & Kopi'].includes(c)));
+          }
+        }
+
+        const subBox = document.getElementById('martSubstitutionBox');
+        if (subBox) subBox.style.display = 'block';
+        const subBtn = document.getElementById('btnSubmitFood');
+        if (subBtn) subBtn.textContent = 'Pesan Belanja Sekarang';
+      }
+
       renderRestoList();
     }
 
@@ -690,6 +781,10 @@
     async function openCheckoutModal() {
       const { resto, count, subtotal, items } = getCartSummary();
       if (!count || !resto) return;
+      if (isMartMode && count > 25) {
+        alert('Maksimal 25 item per pesanan ReangMart agar muat aman di armada motor.');
+        return;
+      }
       await calculateFoodDeliveryFee(resto);
 
       document.getElementById('checkoutRestoName').textContent = `${resto.name} (${resto.address})`;
@@ -790,14 +885,15 @@
       btn.textContent = 'Mengirim Pesanan ke Resto & Driver...';
 
       const payload = {
-        serviceType: 'reangfood',
-        serviceName: 'ReangFood Kuliner',
+        serviceType: isMartMode ? 'reangmart' : 'reangfood',
+        serviceName: isMartMode ? 'ReangMart (Belanja Harian)' : 'ReangFood Kuliner',
         restoId: resto.id,
         restoName: resto.name,
         customerName: state.currentUser?.name || 'Pelanggan',
         customerPhone: state.currentUser?.phone || '',
         items: items.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price })),
         notes: document.getElementById('orderNoteInput').value.trim(),
+        substitutionRule: isMartMode ? (document.getElementById('martSubstitutionSelect')?.value || 'Hubungi saya via chat terlebih dahulu') : '',
         pickup: { address: `${resto.name} (${resto.address})`, lat: resto.lat, lng: resto.lng },
         dropoff: { address: `${state.dropoff.street} (${state.dropoff.detail})`, lat: state.dropoff.lat, lng: state.dropoff.lng },
         distanceKm: state.distanceKm,

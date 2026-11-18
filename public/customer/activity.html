@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aktivitas Pesanan — ReangJek Indramayu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 84px; }
+
+    /* Header Ala Grab */
+    .top-header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fff;
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.22);
+    }
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .header-title { font-size: 19px; font-weight: 900; letter-spacing: -0.2px; }
+    .header-sub { font-size: 11.5px; opacity: 0.88; margin-top: 2px; }
+    .btn-refresh {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+
+    /* Segmented Tabs Ala Grab */
+    .grab-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(0, 0, 0, 0.18); padding: 4px; border-radius: 14px;
+    }
+    .grab-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.85);
+      padding: 9px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; transition: 0.18s; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .grab-tab.active { background: #fff; color: #065f46; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .tab-badge {
+      background: #dc2626; color: #fff; font-size: 10px; font-weight: 900;
+      padding: 1px 6px; border-radius: 99px; display: none;
+    }
+    .grab-tab.active .tab-badge { background: #047857; }
+
+    /* Filter Chips Riwayat */
+    .filter-strip {
+      display: flex; gap: 7px; overflow-x: auto; padding: 12px 14px 4px;
+      scrollbar-width: none;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+    .chip-filter {
+      white-space: nowrap; padding: 6px 12px; border-radius: 99px;
+      border: 1.5px solid #e5e7eb; background: #fff; color: #4b5563;
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .chip-filter.active { background: #ecfdf5; border-color: #047857; color: #065f46; }
+
+    /* Order Cards Ala Grab */
+    .content-area { padding: 12px 14px; }
+    .order-card {
+      background: #fff; border-radius: 18px; padding: 14px;
+      margin-bottom: 12px; border: 1px solid #eef2f6;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .svc-wrap { display: flex; align-items: center; gap: 10px; }
+    .svc-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+    }
+    .svc-name { font-size: 14px; font-weight: 900; color: #111827; }
+    .svc-date { font-size: 11px; color: #6b7280; margin-top: 2px; }
+
+    .st-pill {
+      font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 99px; white-space: nowrap;
+    }
+    .st-live { background: #fef3c7; color: #92400e; }
+    .st-active { background: #dbeafe; color: #1e40af; }
+    .st-done { background: #d1fae5; color: #065f46; }
+    .st-cancel { background: #fee2e2; color: #991b1b; }
+
+    .route-box {
+      background: #f8fafc; border-radius: 12px; padding: 10px 11px; margin-bottom: 10px;
+      border: 1px solid #f1f5f9;
+    }
+    .route-line { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #374151; }
+    .route-line + .route-line { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #e2e8f0; }
+    .route-text { line-height: 1.35; word-break: break-word; }
+
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 8px; border-top: 1px solid #f1f5f9; gap: 8px;
+    }
+    .fare-val { font-size: 14.5px; font-weight: 900; color: #111827; }
+    .pay-tag { font-size: 10.5px; font-weight: 700; color: #6b7280; text-transform: uppercase; }
+
+    .action-btns { display: flex; gap: 7px; }
+    .btn-sm-primary {
+      padding: 8px 13px; border-radius: 10px; border: none;
+      background: #047857; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .btn-sm-outline {
+      padding: 8px 11px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      background: #fff; color: #1f2937; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Empty State */
+    .empty-box {
+      text-align: center; background: #fff; border-radius: 18px;
+      padding: 36px 20px; border: 1px solid #eef2f6; margin-top: 8px;
+    }
+    .empty-ico {
+      width: 58px; height: 58px; border-radius: 50%; background: #ecfdf5; color: #047857;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px;
+    }
+
+    /* Modal Struk Digital Ala Grab */
+    .receipt-modal {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+      z-index: 2500; align-items: flex-end; justify-content: center;
+    }
+    .receipt-modal.open { display: flex; }
+    .receipt-sheet {
+      width: 100%; max-width: 480px; background: #fff;
+      border-top-left-radius: 24px; border-top-right-radius: 24px;
+      padding: 18px 16px 26px; max-height: 86vh; overflow-y: auto;
+    }
+    .rcp-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 7px 0; border-bottom: 1px dashed #e5e7eb; }
+    .rcp-row:last-child { border-bottom: none; }
+
+    /* Bottom Navigation Seragam */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff;
+      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px; z-index: 950;
+    }
+    .nav-item {
+      text-decoration: none; color: #6b7280; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: #047857; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-row">
+        <div>
+          <div class="header-title">Aktivitas</div>
+          <div class="header-sub">Pantau perjalanan aktif & riwayat transaksi ReangJek</div>
+        </div>
+        <button type="button" class="btn-refresh" onclick="loadCustomerOrders()" title="Muat Ulang">
+          <i class="fas fa-rotate-right" id="refreshSpin"></i>
+        </button>
+      </div>
+
+      <div class="grab-tabs">
+        <button type="button" id="tabOngoing" class="grab-tab active" onclick="switchActivityTab('ongoing')">
+          <span>Berlangsung</span>
+          <span class="tab-badge" id="ongoingCountBadge">0</span>
+        </button>
+        <button type="button" id="tabHistory" class="grab-tab" onclick="switchActivityTab('history')">
+          <span>Riwayat</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="filter-strip" id="historyFilterStrip" style="display:none;">
+      <button type="button" class="chip-filter active" onclick="setServiceFilter('all', this)">Semua</button>
+      <button type="button" class="chip-filter" onclick="setServiceFilter('reangbike', this)">Motor</button>
+      <button type="button" class="chip-filter" onclick="setServiceFilter('reangcar', this)">Mobil</button>
+      <button type="button" class="chip-filter" onclick="setServiceFilter('reangfood', this)">Makanan</button>
+      <button type="button" class="chip-filter" onclick="setServiceFilter('reangjastip', this)">Jastip</button>
+      <button type="button" class="chip-filter" onclick="setServiceFilter('reangexpress', this)">Express</button>
+    </div>
+
+    <main class="content-area" id="ordersContainer">
+      <div class="empty-box">
+        <div class="empty-ico"><i class="fas fa-spinner fa-spin"></i></div>
+        <div style="font-size:14px; font-weight:800; color:#111827;">Memuat Aktivitas Pesanan...</div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Seragam dengan Index & Account -->
+    <nav class="bottom-nav">
+      <a href="/index.html" class="nav-item"><i class="fas fa-house"></i><span>Beranda</span></a>
+      <a href="/customer/activity.html" class="nav-item active"><i class="fas fa-receipt"></i><span>Aktivitas</span></a>
+      <a href="/customer/active-order.html?tab=chat" class="nav-item"><i class="fas fa-comment-dots"></i><span>Kotak Masuk</span></a>
+      <a href="/customer/account.html" class="nav-item"><i class="fas fa-user"></i><span>Akun</span></a>
+    </nav>
+  </div>
+
+  <!-- Modal Struk Digital Ala Grab -->
+  <div class="receipt-modal" id="receiptModal" onclick="if(event.target===this) closeReceiptModal()">
+    <div class="receipt-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <div>
+          <div style="font-size:16px; font-weight:900; color:#111827;">Rincian & Struk Perjalanan</div>
+          <div style="font-size:11px; color:#6b7280;" id="rcpOrderCode">-</div>
+        </div>
+        <button type="button" onclick="closeReceiptModal()" style="width:32px; height:32px; border-radius:50%; border:none; background:#f3f4f6; font-weight:900; cursor:pointer;">✕</button>
+      </div>
+      <div id="receiptBody"></div>
+      <button type="button" id="btnReorderModal" style="width:100%; margin-top:14px; padding:13px; border-radius:13px; border:none; background:#047857; color:#fff; font-size:13.5px; font-weight:900; cursor:pointer;">
+        Pesan Layanan Ini Lagi
+      </button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/safe-guard.js"></script>
+  <script>
+    const ONGOING_STATUSES = [
+      'searching_driver',
+      'driver_assigned',
+      'arrived_pickup',
+      'cooking',
+      'preparing',
+      'shopping',
+      'picked_up',
+      'in_transit'
+    ];
+
+    const SERVICE_META = {
+      reangbike: { label: 'ReangBike (Motor)', icon: 'fa-motorcycle', bg: '#dcfce7', color: '#047857', url: '/customer/transport.html?mode=bike' },
+      reangride: { label: 'ReangBike (Motor)', icon: 'fa-motorcycle', bg: '#dcfce7', color: '#047857', url: '/customer/transport.html?mode=bike' },
+      reangcar: { label: 'ReangCar (Mobil)', icon: 'fa-car', bg: '#dbeafe', color: '#1d4ed8', url: '/customer/car-transport.html' },
+      reangfood: { label: 'ReangFood (Kuliner)', icon: 'fa-utensils', bg: '#fee2e2', color: '#dc2626', url: '/customer/food-shop.html?type=food' },
+      reangjastip: { label: 'ReangJastip (Titip Beli)', icon: 'fa-bag-shopping', bg: '#fef3c7', color: '#d97706', url: '/customer/jastip.html' },
+      reangexpress: { label: 'ReangExpress (Paket)', icon: 'fa-box-open', bg: '#f3e8ff', color: '#7e22ce', url: '/customer/express.html' }
+    };
+
+    const STATUS_LABELS = {
+      searching_driver: { text: 'Mencari Driver', cls: 'st-live' },
+      driver_assigned: { text: 'Driver Menuju Jemput', cls: 'st-active' },
+      arrived_pickup: { text: 'Driver di Titik Jemput', cls: 'st-active' },
+      cooking: { text: 'Resto Menyiapkan', cls: 'st-active' },
+      preparing: { text: 'Pesanan Disiapkan', cls: 'st-active' },
+      shopping: { text: 'Driver Belanja Jastip', cls: 'st-active' },
+      picked_up: { text: 'Dalam Perjalanan', cls: 'st-active' },
+      in_transit: { text: 'Dalam Pengantaran', cls: 'st-active' },
+      completed: { text: 'Selesai', cls: 'st-done' },
+      cancelled: { text: 'Dibatalkan', cls: 'st-cancel' }
+    };
+
+    let allOrders = [];
+    let currentTab = 'ongoing';
+    let serviceFilter = 'all';
+
+    function esc(v) {
+      if (window.ReangSafe && typeof window.ReangSafe.escapeHtml === 'function') {
+        return window.ReangSafe.escapeHtml(v);
+      }
+      return String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatOrderTime(raw) {
+      if (!raw) return 'Baru saja';
+      let dt = null;
+      if (raw._seconds) dt = new Date(raw._seconds * 1000);
+      else if (typeof raw === 'string' || typeof raw === 'number') dt = new Date(raw);
+      if (!dt || Number.isNaN(dt.getTime())) return 'Baru saja';
+      return dt.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' • ' + dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function switchActivityTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabOngoing').classList.toggle('active', tab === 'ongoing');
+      document.getElementById('tabHistory').classList.toggle('active', tab === 'history');
+      document.getElementById('historyFilterStrip').style.display = tab === 'history' ? 'flex' : 'none';
+      renderOrders();
+    }
+
+    function setServiceFilter(svc, btnEl) {
+      serviceFilter = svc;
+      document.querySelectorAll('.chip-filter').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderOrders();
+    }
+
+    async function loadCustomerOrders() {
+      const spin = document.getElementById('refreshSpin');
+      if (spin) spin.classList.add('fa-spin');
+      try {
+        const res = await window.ReangApi.get('/api/customer/order-list');
+        const list = res?.data?.orders || res?.orders || res?.data || [];
+        allOrders = Array.isArray(list) ? list : [];
+
+        // Gabungkan jika ada order baru di localStorage yang belum sempat terindeks
+        try {
+          const cached = JSON.parse(localStorage.getItem('rj_last_active_order') || 'null');
+          if (cached && cached.id && !allOrders.some(o => o.id === cached.id)) {
+            allOrders.unshift(cached);
+          }
+        } catch (_) {}
+
+        const ongoingCount = allOrders.filter(o => ONGOING_STATUSES.includes(o.status || 'searching_driver')).length;
+        const badge = document.getElementById('ongoingCountBadge');
+        if (badge) {
+          badge.textContent = String(ongoingCount);
+          badge.style.display = ongoingCount > 0 ? 'inline-block' : 'none';
+        }
+
+        // Jika tidak ada pesanan berlangsung tetapi ada riwayat, otomatis tampilkan tab sesuai kondisi
+        if (ongoingCount === 0 && allOrders.length > 0 && currentTab === 'ongoing') {
+          switchActivityTab('history');
+          return;
+        }
+        renderOrders();
+      } catch (err) {
+        document.getElementById('ordersContainer').innerHTML = `
+          <div class="empty-box">
+            <div class="empty-ico" style="background:#fee2e2; color:#dc2626;"><i class="fas fa-triangle-exclamation"></i></div>
+            <div style="font-size:14px; font-weight:800; margin-bottom:4px;">Gagal Memuat Aktivitas</div>
+            <div style="font-size:12px; color:#6b7280; margin-bottom:14px;">${esc(err?.message || 'Periksa koneksi internet Anda')}</div>
+            <button type="button" class="btn-sm-primary" onclick="loadCustomerOrders()">Coba Lagi</button>
+          </div>
+        `;
+      } finally {
+        if (spin) spin.classList.remove('fa-spin');
+      }
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('ordersContainer');
+      const filtered = allOrders.filter(ord => {
+        const st = ord.status || 'searching_driver';
+        const isOngoing = ONGOING_STATUSES.includes(st);
+        if (currentTab === 'ongoing' && !isOngoing) return false;
+        if (currentTab === 'history' && isOngoing) return false;
+        if (currentTab === 'history' && serviceFilter !== 'all') {
+          const normSvc = ord.serviceType === 'reangride' ? 'reangbike' : ord.serviceType;
+          if (normSvc !== serviceFilter) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        const isOng = currentTab === 'ongoing';
+        container.innerHTML = `
+          <div class="empty-box">
+            <div class="empty-ico"><i class="fas ${isOng ? 'fa-route' : 'fa-receipt'}"></i></div>
+            <div style="font-size:15px; font-weight:900; color:#111827; margin-bottom:5px;">
+              ${isOng ? 'Tidak Ada Perjalanan Aktif' : 'Belum Ada Riwayat Transaksi'}
+            </div>
+            <div style="font-size:12px; color:#6b7280; line-height:1.45; margin-bottom:16px;">
+              ${isOng
+                ? 'Semua pesanan ojek, kuliner, jastip, atau kurir paket yang sedang berjalan akan muncul langsung di sini.'
+                : 'Riwayat pesanan yang sudah selesai maupun dibatalkan akan tersimpan rapi beserta struk digitalnya.'}
+            </div>
+            <button type="button" class="btn-sm-primary" onclick="window.location.href='/index.html'">Pesan Layanan Sekarang</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((ord, idx) => {
+        const meta = SERVICE_META[ord.serviceType] || SERVICE_META.reangbike;
+        const st = ord.status || 'searching_driver';
+        const stInfo = STATUS_LABELS[st] || { text: st, cls: 'st-active' };
+        const isOngoing = ONGOING_STATUSES.includes(st);
+        const pAddr = ord.pickup?.address || ord.pickupAddress || 'Titik Jemput Indramayu';
+        const dAddr = ord.dropoff?.address || ord.dropoffAddress || 'Tujuan Indramayu';
+        const total = Number(ord.finalGrandTotal || ord.totalAmount || 0);
+        const payLabel = (ord.paymentMethod || 'cash').toUpperCase();
+        const safeId = encodeURIComponent(ord.id || '');
+
+        return `
+          <article class="order-card">
+            <div class="card-top">
+              <div class="svc-wrap">
+                <div class="svc-icon" style="background:${meta.bg}; color:${meta.color};">
+                  <i class="fas ${meta.icon}"></i>
+                </div>
+                <div>
+                  <div class="svc-name">${esc(ord.serviceName || meta.label)}</div>
+                  <div class="svc-date">${esc(formatOrderTime(ord.createdAt))}</div>
+                </div>
+              </div>
+              <span class="st-pill ${stInfo.cls}">${esc(stInfo.text)}</span>
+            </div>
+
+            <div class="route-box">
+              <div class="route-line">
+                <i class="fas fa-circle-dot" style="color:#047857; margin-top:2px;"></i>
+                <div class="route-text">${esc(pAddr)}</div>
+              </div>
+              <div class="route-line">
+                <i class="fas fa-location-dot" style="color:#dc2626; margin-top:2px;"></i>
+                <div class="route-text">${esc(dAddr)}</div>
+              </div>
+              ${ord.cancelReason ? `
+                <div style="margin-top:7px; padding-top:7px; border-top:1px dashed #fecaca; font-size:11px; color:#991b1b; font-weight:700;">
+                  Alasan Batal: ${esc(ord.cancelReason)}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="card-foot">
+              <div>
+                <div class="fare-val">Rp ${total.toLocaleString('id-ID')}</div>
+                <div class="pay-tag">${esc(payLabel)} • ${esc(ord.distanceKm || '1.0')} km</div>
+              </div>
+              <div class="action-btns">
+                ${isOngoing ? `
+                  <button type="button" class="btn-sm-outline" onclick="window.location.href='/customer/active-order.html?orderId=${safeId}&tab=chat'">
+                    <i class="fas fa-comment-dots"></i> Chat
+                  </button>
+                  <button type="button" class="btn-sm-primary" onclick="window.location.href='/customer/active-order.html?orderId=${safeId}'">
+                    Lacak Live
+                  </button>
+                ` : `
+                  <button type="button" class="btn-sm-outline" onclick="openReceiptModal('${esc(ord.id)}')">
+                    Struk
+                  </button>
+                  <button type="button" class="btn-sm-primary" onclick="window.location.href='${meta.url}'">
+                    Pesan Lagi
+                  </button>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openReceiptModal(orderId) {
+      const ord = allOrders.find(o => o.id === orderId);
+      if (!ord) return;
+      const meta = SERVICE_META[ord.serviceType] || SERVICE_META.reangbike;
+      const stInfo = STATUS_LABELS[ord.status] || { text: ord.status || '-' };
+      const deliveryFee = Number(ord.deliveryFee || ord.totalAmount || 0);
+      const itemsSub = Number(ord.itemsSubtotal || 0);
+      const disc = Number(ord.discountAmount || 0);
+      const total = Number(ord.finalGrandTotal || ord.totalAmount || 0);
+
+      document.getElementById('rcpOrderCode').textContent = `ID: ${ord.id} • ${formatOrderTime(ord.createdAt)}`;
+      document.getElementById('receiptBody').innerHTML = `
+        <div class="rcp-row"><span style="color:#6b7280;">Layanan</span><strong>${esc(ord.serviceName || meta.label)}</strong></div>
+        <div class="rcp-row"><span style="color:#6b7280;">Status</span><strong>${esc(stInfo.text)}</strong></div>
+        <div class="rcp-row"><span style="color:#6b7280;">Mitra Driver</span><strong>${esc(ord.driverName || 'Belum ditugaskan')}</strong></div>
+        <div class="rcp-row"><span style="color:#6b7280;">Jarak Tempuh</span><strong>${esc(ord.distanceKm || '1.0')} km</strong></div>
+        <div class="rcp-row"><span style="color:#6b7280;">Ongkos Kirim / Jasa</span><strong>Rp ${deliveryFee.toLocaleString('id-ID')}</strong></div>
+        ${itemsSub > 0 ? `<div class="rcp-row"><span style="color:#6b7280;">Subtotal Belanja/Menu</span><strong>Rp ${itemsSub.toLocaleString('id-ID')}</strong></div>` : ''}
+        ${disc > 0 ? `<div class="rcp-row"><span style="color:#047857;">Diskon Kupon (${esc(ord.couponCode || '')})</span><strong style="color:#047857;">-Rp ${disc.toLocaleString('id-ID')}</strong></div>` : ''}
+        <div class="rcp-row"><span style="color:#6b7280;">Metode Pembayaran</span><strong>${esc((ord.paymentMethod || 'cash').toUpperCase())}</strong></div>
+        <div class="rcp-row" style="font-size:14px; padding-top:10px;"><span><strong>Total Dibayar</strong></span><strong style="color:#065f46;">Rp ${total.toLocaleString('id-ID')}</strong></div>
+      `;
+      document.getElementById('btnReorderModal').onclick = () => { window.location.href = meta.url; };
+      document.getElementById('receiptModal').classList.add('open');
+    }
+
+    function closeReceiptModal() {
+      document.getElementById('receiptModal').classList.remove('open');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged(user => {
+        if (!user) {
+          window.location.replace('/index.html');
+          return;
+        }
+        loadCustomerOrders();
+      });
+    });
+  </script>
+</body>
+</html>

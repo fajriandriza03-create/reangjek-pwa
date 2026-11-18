@@ -635,7 +635,8 @@
   <script src="/assets/js/utils/pwa.js"></script>
 
   <script>
-    document.addEventListener('DOMContentLoaded', async () => {
+    setTimeout(() => { const s = document.getElementById("splashScreen"); if (s) s.classList.add("hide"); }, 850);
+    document.addEventListener(x27DOMContentLoadedx27, async () => {
       // 1. Splash screen singkat
       setTimeout(() => {
         const splash = document.getElementById('splashScreen');

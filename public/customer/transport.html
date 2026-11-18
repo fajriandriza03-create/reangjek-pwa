@@ -1,331 +1,592 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Transportasi ReangJek • RJ-Maps Indramayu</title>
+  <meta name="theme-color" content="#059669" />
+  <title>Pesan ReangBike & ReangCar — ReangJek</title>
   <link rel="manifest" href="/manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
-  <link rel="stylesheet" href="/assets/css/rj-maps.css" />
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ecfdf5;
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 110px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--surface);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .back-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid var(--border); background: #f8fafc;
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .page-title { font-size: 15.5px; font-weight: 800; }
+
+    /* Mode Switcher Bike / Car */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px 16px 0;
+    }
+    .mode-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-card.active-bike {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .mode-card.active-car {
+      border-color: var(--blue);
+      background: var(--blue-light);
+    }
+    .mode-ico { font-size: 24px; }
+    .mode-name { font-size: 13px; font-weight: 800; }
+    .mode-cap { font-size: 10.5px; color: var(--text-sub); }
+
+    /* Peta RJ-Maps */
+    .map-wrapper {
+      padding: 12px 16px 0;
+    }
+    .map-card {
+      position: relative;
+      height: 235px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    #transportMap { width: 100%; height: 100%; z-index: 1; }
+    .rj-watermark {
+      position: absolute; bottom: 8px; left: 8px; z-index: 400;
+      background: rgba(15, 23, 42, 0.8); color: #fff;
+      font-size: 10px; font-weight: 800; padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .map-target-pill {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 400;
+      display: flex; gap: 6px;
+    }
+    .pin-mode-btn {
+      flex: 1; padding: 8px 10px; border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: rgba(255,255,255,0.95);
+      font-size: 11.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .pin-mode-btn.active-pickup {
+      border-color: var(--primary); background: var(--primary); color: #fff;
+    }
+    .pin-mode-btn.active-dropoff {
+      border-color: #dc2626; background: #dc2626; color: #fff;
+    }
+
+    /* Form Lokasi & Rincian */
+    .section { padding: 12px 16px 0; }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .route-row {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .route-row:last-child { margin-bottom: 0; }
+    .dot-marker {
+      width: 14px; height: 14px; border-radius: 50%;
+      margin-top: 11px; flex-shrink: 0;
+    }
+    .dot-green { background: var(--primary); box-shadow: 0 0 0 4px #dcfce7; }
+    .dot-red { background: #dc2626; box-shadow: 0 0 0 4px #fee2e2; }
+    .route-input-wrap { flex: 1; }
+    .route-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 800; color: var(--text-sub); margin-bottom: 4px;
+    }
+    .mini-gps-btn {
+      background: none; border: none; color: var(--primary);
+      font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .form-control {
+      width: 100%; padding: 10px 12px;
+      border-radius: 12px; border: 1.5px solid var(--border);
+      font-size: 13px; color: var(--text-main); background: #f8fafc;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); background: #fff; }
+
+    /* Payment Selector */
+    .pay-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 8px;
+    }
+    .pay-opt {
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .pay-opt.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .pay-ico { font-size: 18px; display: block; margin-bottom: 3px; }
+    .pay-name { font-size: 11.5px; font-weight: 800; }
+
+    /* Summary Box */
+    .fare-box {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-radius: 14px;
+      background: #f8fafc; border: 1px solid var(--border);
+      margin-top: 12px;
+    }
+    .fare-meta { font-size: 11.5px; color: var(--text-sub); }
+    .fare-price { font-size: 18px; font-weight: 900; color: var(--primary-dark); }
+
+    .alert-box {
+      display: none; padding: 10px 12px; border-radius: 12px;
+      font-size: 12px; font-weight: 700; margin-bottom: 10px;
+    }
+    .alert-box.error { display: block; background: #fee2e2; color: #991b1b; }
+    .alert-box.info { display: block; background: #e0f2fe; color: #075985; }
+
+    /* Sticky Bottom Checkout */
+    .bottom-checkout {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 16px;
+      z-index: 40;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+    .btn-order-app {
+      width: 100%; padding: 14px 16px;
+      border-radius: 15px; border: none;
+      background: var(--primary); color: #fff;
+      font-size: 14.5px; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+    }
+    .btn-order-app:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div style="display:flex; align-items:center; gap:10px;">
-        <a href="/customer/home.html" class="btn-icon">←</a>
+
+  <div class="app-container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <button type="button" class="back-btn" onclick="window.location.href='/index.html'">←</button>
+      <span class="page-title" id="headerServiceTitle">ReangBike • Antar Jemput</span>
+      <div style="width:36px;"></div>
+    </div>
+
+    <!-- Switcher ReangBike / ReangCar -->
+    <div class="mode-switch">
+      <div class="mode-card active-bike" id="cardBike">
+        <span class="mode-ico">🛵</span>
         <div>
-          <div class="topbar-title">🏍️ Transportasi ReangJek</div>
-          <span class="topbar-subtitle">Geser pin peta RJ-Maps atau pilih titik POI</span>
+          <div class="mode-name">ReangBike</div>
+          <div class="mode-cap">1 Penumpang • Cepat</div>
         </div>
       </div>
-    </header>
+      <div class="mode-card" id="cardCar">
+        <span class="mode-ico">🚗</span>
+        <div>
+          <div class="mode-name">ReangCar</div>
+          <div class="mode-cap">Maks. 4 Penumpang</div>
+        </div>
+      </div>
+    </div>
 
-    <main class="page-content">
-      <!-- Peta Interaktif RJ-Maps -->
-      <div id="transportMap" style="margin-bottom:12px;"></div>
+    <!-- Peta RJ-Maps -->
+    <div class="map-wrapper">
+      <div class="map-card">
+        <div class="map-target-pill">
+          <button type="button" class="pin-mode-btn active-pickup" id="btnPinPickup">📍 Set Pin Jemput</button>
+          <button type="button" class="pin-mode-btn" id="btnPinDropoff">🏁 Set Pin Tujuan</button>
+        </div>
+        <div id="transportMap"></div>
+        <div class="rj-watermark">RJ-Maps • Kabupaten Indramayu</div>
+      </div>
+    </div>
 
-      <!-- Pilihan Layanan & Varian -->
+    <!-- Input Titik Jemput & Tujuan -->
+    <div class="section">
       <div class="card">
-        <div class="form-group">
-          <label class="form-label">Jenis Layanan & Armada</label>
-          <select id="serviceTypeSelect" class="form-control" onchange="onServiceChange()">
-            <option value="REANG_BIKE">🏍️ ReangBike (Ojek Motor - 1 Penumpang)</option>
-            <option value="REANG_CAR">🚗 ReangCar (Mobil Reguler - Maks. 4 Orang)</option>
-            <option value="REANG_CAR_XL">🚐 ReangCar XL (Mobil Besar - Maks. 6 Orang)</option>
-            <option value="REANG_CAR_HEMAT">🚕 ReangCar Hemat (Tarif Ekonomis)</option>
-            <option value="REANG_RAMAH">♿ ReangRamah (Prioritas Lansia & Disabilitas)</option>
-            <option value="REANG_RENT">🔑 ReangRent (Sewa Mobil + Sopir per Jam)</option>
-          </select>
-        </div>
+        <div id="orderAlert" class="alert-box"></div>
 
-        <div id="rentHoursBox" class="form-group" style="display:none;">
-          <label class="form-label">Durasi Sewa Mobil (Jam)</label>
-          <select id="rentHoursInput" class="form-control" onchange="recalculateFare()">
-            <option value="2">2 Jam Keliling Indramayu</option>
-            <option value="4">4 Jam Setengah Hari</option>
-            <option value="8">8 Jam Full Day Indramayu</option>
-            <option value="12">12 Jam</option>
-          </select>
-        </div>
-
-        <!-- Titik Jemput -->
-        <div class="form-group">
-          <label class="form-label" style="color:var(--emerald-400);">🟢 Titik Penjemputan (Pin Hijau)</label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="pickupInput" class="form-control" placeholder="Cari lokasi atau POI Indramayu..." />
-            <button type="button" class="btn btn-sm btn-outline" onclick="searchLocation('pickup')">Cari</button>
+        <div class="route-row">
+          <div class="dot-marker dot-green"></div>
+          <div class="route-input-wrap">
+            <div class="route-label">
+              <span>TITIK JEMPUT</span>
+              <button type="button" class="mini-gps-btn" id="btnGpsPickup">🎯 GPS Saya</button>
+            </div>
+            <input type="text" id="inputPickupAddress" class="form-control" placeholder="Alamat & patokan penjemputan..." required />
           </div>
-          <div id="pickupResults" style="margin-top:6px;"></div>
-          <input type="text" id="pickupLandmark" class="form-control" style="margin-top:6px; font-size:12px;" placeholder="Patokan jemput (misal: Depan gerbang hijau / gang masjid)" />
         </div>
 
-        <!-- Titik Tujuan -->
-        <div id="dropoffSection" class="form-group">
-          <label class="form-label" style="color:#f87171;">🔴 Titik Tujuan (Pin Merah)</label>
-          <div style="display:flex; gap:6px;">
-            <input type="text" id="dropoffInput" class="form-control" placeholder="Mau diantar ke mana di Indramayu?" />
-            <button type="button" class="btn btn-sm btn-outline" onclick="searchLocation('dropoff')">Cari</button>
+        <div class="route-row">
+          <div class="dot-marker dot-red"></div>
+          <div class="route-input-wrap">
+            <div class="route-label">
+              <span>TUJUAN PENGANTARAN</span>
+              <span style="font-size:10px; color:#94a3b8;">Ketuk peta untuk pin</span>
+            </div>
+            <input type="text" id="inputDropoffAddress" class="form-control" placeholder="Contoh: Pasar Jatibarang / Alun-alun Indramayu" required />
           </div>
-          <div id="dropoffResults" style="margin-top:6px;"></div>
         </div>
 
-        <!-- Titik Singgah (Multi-Stop) -->
-        <div id="multiStopWrapper" style="margin-bottom:10px;">
-          <div id="stopsList"></div>
-          <button type="button" id="btnAddStop" class="btn btn-sm btn-outline btn-block" onclick="addMultiStop()">+ Tambah Titik Mampir (Multi-Stop)</button>
-        </div>
-
-        <!-- Jadwal Jemput (Advance Booking) -->
-        <div class="grid-2">
-          <div class="form-group" style="margin-bottom:0;">
-            <label class="form-label">Waktu Jemput</label>
-            <select id="bookingScheduleType" class="form-control" onchange="document.getElementById('scheduledTimeWrap').style.display = this.value === 'SCHEDULED' ? 'block' : 'none'">
-              <option value="INSTANT">Sekarang (Instan)</option>
-              <option value="SCHEDULED">Terjadwal (Advance)</option>
-            </select>
-          </div>
-          <div id="scheduledTimeWrap" class="form-group" style="display:none; margin-bottom:0;">
-            <label class="form-label">Tanggal & Jam</label>
-            <input type="datetime-local" id="scheduledTimeInput" class="form-control" />
+        <div class="route-row" style="margin-top:10px;">
+          <div style="width:14px; text-align:center; margin-top:10px;">📝</div>
+          <div class="route-input-wrap">
+            <div class="route-label"><span>CATATAN UNTUK DRIVER (OPSIONAL)</span></div>
+            <input type="text" id="inputNotes" class="form-control" placeholder="Contoh: Pagar hitam depan warung, bawa helm 2" />
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Ringkasan Tarif & Lanjut ke Checkout -->
-      <div class="card card-glow">
-        <div class="flex-between" style="margin-bottom:6px;">
-          <span style="font-size:12px; color:var(--text-secondary);">Estimasi Jarak Rute</span>
-          <strong id="estDistanceText">0.0 km</strong>
+    <!-- Metode Pembayaran & Ringkasan Tarif -->
+    <div class="section">
+      <div class="card">
+        <div style="font-size:12px; font-weight:800; color:var(--text-main);">Metode Pembayaran</div>
+        <div class="pay-grid" id="paymentGrid">
+          <div class="pay-opt active" data-pay="cash">
+            <span class="pay-ico">💵</span>
+            <span class="pay-name">Cash (Tunai)</span>
+          </div>
+          <div class="pay-opt" data-pay="transfer">
+            <span class="pay-ico">🏦</span>
+            <span class="pay-name">Transfer</span>
+          </div>
+          <div class="pay-opt" data-pay="qris">
+            <span class="pay-ico">📱</span>
+            <span class="pay-name">QRIS Resmi</span>
+          </div>
         </div>
-        <div class="flex-between" style="margin-bottom:6px;">
-          <span style="font-size:12px; color:var(--text-secondary);">Ongkos Perjalanan + Biaya Layanan</span>
-          <strong id="estFareText" style="font-size:17px; color:var(--emerald-400);">Rp 0</strong>
+
+        <div class="fare-box">
+          <div>
+            <div style="font-size:12px; font-weight:800;">Estimasi Jarak & Tarif</div>
+            <div class="fare-meta" id="distanceSummary">Jarak: 2.0 km • Tarif minimal</div>
+          </div>
+          <div class="fare-price" id="fareDisplay">Rp 8.000</div>
         </div>
-        <button type="button" id="btnProceedCheckout" class="btn btn-primary btn-block" style="margin-top:8px;" onclick="proceedToCheckout()">
-          Lanjut Pilih Pembayaran (Cash / TF / QRIS) →
-        </button>
       </div>
-    </main>
+    </div>
+
+    <!-- Tombol Pesan di Aplikasi -->
+    <div class="bottom-checkout">
+      <button type="button" id="btnSubmitOrder" class="btn-order-app">
+        <span id="btnOrderLabel">Pesan ReangBike Sekarang</span>
+        <span id="btnOrderPrice">Rp 8.000 →</span>
+      </button>
+    </div>
   </div>
 
+  <!-- Firebase & Leaflet JS -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/guard.js"></script>
-  <script src="/assets/js/core/rj-maps.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
 
   <script>
-    let mapEngine = null;
-    let pickupCoord = { lat: -6.3264, lng: 108.3200, address: 'Alun-Alun Puspawangi Indramayu' };
-    let dropoffCoord = { lat: -6.3389, lng: 108.3247, address: 'Bundaran Simpang Lima Indramayu' };
-    let stops = [];
-    let currentQuote = null;
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      let serviceMode = params.get('mode') === 'car' ? 'car' : 'bike';
+      let paymentMethod = 'cash';
+      let activePinTarget = 'pickup'; // 'pickup' | 'dropoff'
+      let currentUser = null;
 
-    function syncMarkersAndRoute() {
-      mapEngine.setMarker('pickup', pickupCoord.lat, pickupCoord.lng, {
-        type: 'pickup',
-        emoji: '🟢',
-        draggable: true,
-        popup: 'Titik Jemput (Geser pin untuk sesuaikan)',
-        onDragEnd: async (pos) => {
-          pickupCoord.lat = pos.lat;
-          pickupCoord.lng = pos.lng;
-          await reverseFill('pickup', pos.lat, pos.lng);
-          await recalculateFare();
+      // Tarif default (akan ditimpa jika konfigurasi Super Admin tersedia)
+      let rates = {
+        bikeBase: 8000,
+        bikePerKm: 2500,
+        carBase: 15000,
+        carPerKm: 4500
+      };
+
+      const cardBike = document.getElementById('cardBike');
+      const cardCar = document.getElementById('cardCar');
+      const headerTitle = document.getElementById('headerServiceTitle');
+      const inputPickup = document.getElementById('inputPickupAddress');
+      const inputDropoff = document.getElementById('inputDropoffAddress');
+      const inputNotes = document.getElementById('inputNotes');
+      const distanceSummary = document.getElementById('distanceSummary');
+      const fareDisplay = document.getElementById('fareDisplay');
+      const btnOrderLabel = document.getElementById('btnOrderLabel');
+      const btnOrderPrice = document.getElementById('btnOrderPrice');
+      const btnSubmitOrder = document.getElementById('btnSubmitOrder');
+      const alertBox = document.getElementById('orderAlert');
+
+      function showAlert(msg, type = 'error') {
+        alertBox.textContent = msg;
+        alertBox.className = `alert-box ${type}`;
+      }
+
+      function formatRp(num) {
+        return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+      }
+
+      // Ambil konfigurasi tarif dari Super Admin jika ada
+      try {
+        const cfg = await window.ReangApi.get('/api/shared/config');
+        if (cfg && cfg.ok && cfg.data?.pricing) {
+          const p = cfg.data.pricing;
+          if (p.bikeBase) rates.bikeBase = Number(p.bikeBase);
+          if (p.bikePerKm) rates.bikePerKm = Number(p.bikePerKm);
+          if (p.carBase) rates.carBase = Number(p.carBase);
+          if (p.carPerKm) rates.carPerKm = Number(p.carPerKm);
         }
+      } catch (_) {}
+
+      // Koordinat awal dari profil tersimpan customer atau pusat Indramayu
+      const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
+      let pickupLat = savedAddr.lat ? Number(savedAddr.lat) : -6.3275;
+      let pickupLng = savedAddr.lng ? Number(savedAddr.lng) : 108.3249;
+      let dropoffLat = pickupLat + 0.012;
+      let dropoffLng = pickupLng + 0.012;
+
+      if (savedAddr.address) {
+        inputPickup.value = savedAddr.district ? `${savedAddr.address} (${savedAddr.district})` : savedAddr.address;
+      }
+
+      // Inisialisasi Peta RJ-Maps
+      const map = L.map('transportMap', { zoomControl: true, attributionControl: false }).setView([pickupLat, pickupLng], 14);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+
+      const pickupIcon = L.divIcon({
+        html: '<div style="background:#059669;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">📍</div>',
+        className: '', iconSize: [28, 28], iconAnchor: [14, 14]
+      });
+      const dropoffIcon = L.divIcon({
+        html: '<div style="background:#dc2626;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">🏁</div>',
+        className: '', iconSize: [28, 28], iconAnchor: [14, 14]
       });
 
-      const svc = document.getElementById('serviceTypeSelect').value;
-      if (svc !== 'REANG_RENT') {
-        mapEngine.setMarker('dropoff', dropoffCoord.lat, dropoffCoord.lng, {
-          type: 'dropoff',
-          emoji: '🔴',
-          draggable: true,
-          popup: 'Titik Tujuan (Geser pin untuk sesuaikan)',
-          onDragEnd: async (pos) => {
-            dropoffCoord.lat = pos.lat;
-            dropoffCoord.lng = pos.lng;
-            await reverseFill('dropoff', pos.lat, pos.lng);
-            await recalculateFare();
-          }
-        });
-        mapEngine.drawRoute([pickupCoord, ...stops, dropoffCoord]);
-      } else {
-        mapEngine.removeMarker('dropoff');
-        mapEngine.drawRoute([]);
-      }
-    }
+      const pickupMarker = L.marker([pickupLat, pickupLng], { icon: pickupIcon, draggable: true }).addTo(map);
+      const dropoffMarker = L.marker([dropoffLat, dropoffLng], { icon: dropoffIcon, draggable: true }).addTo(map);
+      const routeLine = L.polyline([[pickupLat, pickupLng], [dropoffLat, dropoffLng]], { color: '#059669', weight: 4, dashArray: '6, 6' }).addTo(map);
 
-    async function reverseFill(target, lat, lng) {
-      try {
-        const res = await window.ReangApi.get(`/api/maps/geocode?lat=${lat}&lng=${lng}`);
-        if (target === 'pickup') {
-          pickupCoord.address = res.data.address;
-          document.getElementById('pickupInput').value = res.data.shortName || res.data.address;
+      // Hitung jarak Haversine (km) * faktor jalan 1.25
+      function calcDistanceKm(lat1, lon1, lat2, lon2) {
+        const R = 6371;
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLon = (lon2 - lon1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return Math.max(1, Number((R * c * 1.25).toFixed(1)));
+      }
+
+      let currentDistanceKm = 2.0;
+      let currentTotalFare = 8000;
+
+      function recalculateFare() {
+        currentDistanceKm = calcDistanceKm(pickupLat, pickupLng, dropoffLat, dropoffLng);
+        routeLine.setLatLngs([[pickupLat, pickupLng], [dropoffLat, dropoffLng]]);
+
+        const base = serviceMode === 'car' ? rates.carBase : rates.bikeBase;
+        const perKm = serviceMode === 'car' ? rates.carPerKm : rates.bikePerKm;
+        const extraKm = Math.max(0, currentDistanceKm - 2);
+        currentTotalFare = Math.round((base + extraKm * perKm) / 500) * 500;
+
+        distanceSummary.textContent = `Estimasi jarak: ${currentDistanceKm} km`;
+        fareDisplay.textContent = formatRp(currentTotalFare);
+        btnOrderPrice.textContent = `${formatRp(currentTotalFare)} →`;
+      }
+
+      function updateModeUI() {
+        cardBike.className = serviceMode === 'bike' ? 'mode-card active-bike' : 'mode-card';
+        cardCar.className = serviceMode === 'car' ? 'mode-card active-car' : 'mode-card';
+        headerTitle.textContent = serviceMode === 'car' ? 'ReangCar • Taksi Mobil' : 'ReangBike • Antar Jemput';
+        btnOrderLabel.textContent = serviceMode === 'car' ? 'Pesan ReangCar Sekarang' : 'Pesan ReangBike Sekarang';
+        btnSubmitOrder.style.background = serviceMode === 'car' ? '#2563eb' : '#059669';
+        recalculateFare();
+      }
+
+      cardBike.addEventListener('click', () => { serviceMode = 'bike'; updateModeUI(); });
+      cardCar.addEventListener('click', () => { serviceMode = 'car'; updateModeUI(); });
+
+      // Pin switcher
+      const btnPinPickup = document.getElementById('btnPinPickup');
+      const btnPinDropoff = document.getElementById('btnPinDropoff');
+      btnPinPickup.addEventListener('click', () => {
+        activePinTarget = 'pickup';
+        btnPinPickup.className = 'pin-mode-btn active-pickup';
+        btnPinDropoff.className = 'pin-mode-btn';
+      });
+      btnPinDropoff.addEventListener('click', () => {
+        activePinTarget = 'dropoff';
+        btnPinDropoff.className = 'pin-mode-btn active-dropoff';
+        btnPinPickup.className = 'pin-mode-btn';
+      });
+
+      map.on('click', (e) => {
+        if (activePinTarget === 'pickup') {
+          pickupLat = Number(e.latlng.lat.toFixed(6));
+          pickupLng = Number(e.latlng.lng.toFixed(6));
+          pickupMarker.setLatLng([pickupLat, pickupLng]);
         } else {
-          dropoffCoord.address = res.data.address;
-          document.getElementById('dropoffInput').value = res.data.shortName || res.data.address;
+          dropoffLat = Number(e.latlng.lat.toFixed(6));
+          dropoffLng = Number(e.latlng.lng.toFixed(6));
+          dropoffMarker.setLatLng([dropoffLat, dropoffLng]);
         }
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
+        recalculateFare();
+      });
 
-    async function searchLocation(target) {
-      const inputEl = document.getElementById(target === 'pickup' ? 'pickupInput' : 'dropoffInput');
-      const resContainer = document.getElementById(target === 'pickup' ? 'pickupResults' : 'dropoffResults');
-      try {
-        const res = await window.ReangApi.get(`/api/maps/geocode?q=${encodeURIComponent(inputEl.value)}`);
-        const items = res.data.results || [];
-        if (!items.length) {
-          resContainer.innerHTML = '<div style="font-size:11px; color:var(--text-muted);">Lokasi tidak ditemukan di Indramayu.</div>';
+      pickupMarker.on('dragend', () => {
+        const p = pickupMarker.getLatLng();
+        pickupLat = Number(p.lat.toFixed(6));
+        pickupLng = Number(p.lng.toFixed(6));
+        recalculateFare();
+      });
+
+      dropoffMarker.on('dragend', () => {
+        const p = dropoffMarker.getLatLng();
+        dropoffLat = Number(p.lat.toFixed(6));
+        dropoffLng = Number(p.lng.toFixed(6));
+        recalculateFare();
+      });
+
+      // GPS Jemput
+      document.getElementById('btnGpsPickup').addEventListener('click', () => {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition((pos) => {
+          pickupLat = Number(pos.coords.latitude.toFixed(6));
+          pickupLng = Number(pos.coords.longitude.toFixed(6));
+          pickupMarker.setLatLng([pickupLat, pickupLng]);
+          map.setView([pickupLat, pickupLng], 15);
+          recalculateFare();
+        });
+      });
+
+      // Metode Pembayaran
+      document.querySelectorAll('.pay-opt').forEach((opt) => {
+        opt.addEventListener('click', () => {
+          document.querySelectorAll('.pay-opt').forEach((o) => o.classList.remove('active'));
+          opt.classList.add('active');
+          paymentMethod = opt.getAttribute('data-pay');
+        });
+      });
+
+      updateModeUI();
+
+      // Auth Guard: Wajib Login Google
+      firebase.auth().onAuthStateChanged(async (firebaseUser) => {
+        if (!firebaseUser) {
+          window.location.replace('/index.html');
           return;
         }
-        resContainer.innerHTML = items.slice(0, 5).map((item, idx) => `
-          <button type="button" class="btn btn-sm btn-outline btn-block" style="justify-content:flex-start; text-align:left; margin-bottom:4px; font-size:11px;"
-            onclick='selectGeoPoint("${target}", ${JSON.stringify(item).replace(/'/g, "&apos;")})'>
-            ${item.isPoi ? '🌿' : '📍'} ${window.ReangUtil.escapeHtml(item.name)} — ${window.ReangUtil.escapeHtml(item.address)}
-          </button>
-        `).join('');
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
-
-    async function selectGeoPoint(target, item) {
-      if (target === 'pickup') {
-        pickupCoord = { lat: item.lat, lng: item.lng, address: item.address };
-        document.getElementById('pickupInput').value = item.name;
-        document.getElementById('pickupResults').innerHTML = '';
-      } else {
-        dropoffCoord = { lat: item.lat, lng: item.lng, address: item.address };
-        document.getElementById('dropoffInput').value = item.name;
-        document.getElementById('dropoffResults').innerHTML = '';
-      }
-      syncMarkersAndRoute();
-      await recalculateFare();
-    }
-
-    function addMultiStop() {
-      if (stops.length >= 2) {
-        window.ReangUtil.toast('Maksimal 2 titik singgah tambahan.', 'error');
-        return;
-      }
-      const stopName = prompt('Masukkan nama lokasi mampir di Indramayu (misal: Pasar Jatibarang):');
-      if (!stopName) return;
-      // Geser sedikit dari titik tengah rute agar terlihat di peta
-      const midLat = Number(((pickupCoord.lat + dropoffCoord.lat) / 2 + 0.002).toFixed(6));
-      const midLng = Number(((pickupCoord.lng + dropoffCoord.lng) / 2 + 0.002).toFixed(6));
-      stops.push({ address: stopName, lat: midLat, lng: midLng });
-      renderStops();
-      syncMarkersAndRoute();
-      recalculateFare();
-    }
-
-    function removeStop(idx) {
-      stops.splice(idx, 1);
-      renderStops();
-      syncMarkersAndRoute();
-      recalculateFare();
-    }
-
-    function renderStops() {
-      const box = document.getElementById('stopsList');
-      box.innerHTML = stops.map((s, i) => `
-        <div class="flex-between" style="background:var(--bg-elevated); padding:8px 10px; border-radius:10px; margin-bottom:6px; font-size:12px;">
-          <span>🟡 Mampir ${i + 1}: <strong>${window.ReangUtil.escapeHtml(s.address)}</strong></span>
-          <button type="button" class="btn btn-sm btn-danger" style="padding:3px 8px;" onclick="removeStop(${i})">✕</button>
-        </div>
-      `).join('');
-    }
-
-    async function onServiceChange() {
-      const svc = document.getElementById('serviceTypeSelect').value;
-      const isRent = svc === 'REANG_RENT';
-      document.getElementById('rentHoursBox').style.display = isRent ? 'block' : 'none';
-      document.getElementById('dropoffSection').style.display = isRent ? 'none' : 'block';
-      document.getElementById('multiStopWrapper').style.display = isRent ? 'none' : 'block';
-      syncMarkersAndRoute();
-      await recalculateFare();
-    }
-
-    async function recalculateFare() {
-      const svc = document.getElementById('serviceTypeSelect').value;
-      try {
-        const res = await window.ReangApi.post('/api/customer/order-create', {
-          action: 'QUOTE',
-          serviceType: svc,
-          pickup: pickupCoord,
-          dropoff: dropoffCoord,
-          stops,
-          rentHours: Number(document.getElementById('rentHoursInput').value || 2)
-        });
-        currentQuote = res.data;
-        document.getElementById('estDistanceText').textContent = svc === 'REANG_RENT' ? 'Paket Sewa Jam' : window.ReangUtil.km(currentQuote.distanceKm);
-        document.getElementById('estFareText').textContent = window.ReangUtil.rupiah(currentQuote.totalAmount);
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
-
-    function proceedToCheckout() {
-      if (!currentQuote) {
-        window.ReangUtil.toast('Menghitung tarif terlebih dahulu...', 'error');
-        return;
-      }
-      const svc = document.getElementById('serviceTypeSelect').value;
-      const draftOrder = {
-        serviceType: svc,
-        deliveryMode: document.getElementById('bookingScheduleType').value,
-        scheduledTime: document.getElementById('scheduledTimeInput').value || '',
-        rentHours: Number(document.getElementById('rentHoursInput').value || 2),
-        pickup: {
-          ...pickupCoord,
-          landmarkNote: document.getElementById('pickupLandmark').value
-        },
-        dropoff: dropoffCoord,
-        stops,
-        items: [],
-        quote: currentQuote
-      };
-      sessionStorage.setItem('rj_checkout_draft', JSON.stringify(draftOrder));
-      window.location.href = '/customer/checkout.html';
-    }
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      await window.ReangGuard.protect(['customer', 'super_admin']);
-
-      const params = new URLSearchParams(window.location.search);
-      const presetSvc = params.get('service');
-      if (presetSvc) {
-        const sel = document.getElementById('serviceTypeSelect');
-        if ([...sel.options].some((o) => o.value === presetSvc)) {
-          sel.value = presetSvc;
-        }
-      }
-
-      document.getElementById('pickupInput').value = pickupCoord.address;
-      document.getElementById('dropoffInput').value = dropoffCoord.address;
-
-      mapEngine = window.RJMaps.create('transportMap', {
-        zoom: 14,
-        onGpsFound: async (pos) => {
-          pickupCoord.lat = pos.lat;
-          pickupCoord.lng = pos.lng;
-          await reverseFill('pickup', pos.lat, pos.lng);
-          syncMarkersAndRoute();
-          await recalculateFare();
-        }
+        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+        currentUser = {
+          uid: firebaseUser.uid,
+          name: savedAddr.name || cached.name || firebaseUser.displayName || 'Pelanggan',
+          phone: savedAddr.phone || cached.phone || '',
+          email: firebaseUser.email
+        };
       });
 
-      await onServiceChange();
+      // Kirim Pesanan ke Backend Aplikasi
+      btnSubmitOrder.addEventListener('click', async () => {
+        const pickupText = inputPickup.value.trim();
+        const dropoffText = inputDropoff.value.trim();
+
+        if (!pickupText || !dropoffText) {
+          showAlert('Mohon isi alamat titik jemput dan tujuan pengantaran terlebih dahulu.', 'error');
+          return;
+        }
+
+        btnSubmitOrder.disabled = true;
+        btnOrderLabel.textContent = 'Memproses Pesanan...';
+
+        const orderPayload = {
+          serviceType: serviceMode === 'car' ? 'reangcar' : 'reangbike',
+          serviceName: serviceMode === 'car' ? 'ReangCar' : 'ReangBike',
+          customerName: currentUser?.name || 'Pelanggan',
+          customerPhone: currentUser?.phone || '',
+          pickup: { address: pickupText, lat: pickupLat, lng: pickupLng },
+          dropoff: { address: dropoffText, lat: dropoffLat, lng: dropoffLng },
+          distanceKm: currentDistanceKm,
+          totalAmount: currentTotalFare,
+          paymentMethod,
+          notes: inputNotes.value.trim(),
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          const res = await window.ReangApi.post('/api/orders', orderPayload);
+          const orderId = res?.data?.id || res?.data?.orderId || ('RJ-' + Date.now());
+          localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...orderPayload, status: 'searching_driver' }));
+          window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
+        } catch (err) {
+          btnSubmitOrder.disabled = false;
+          updateModeUI();
+          showAlert(err.message || 'Gagal membuat pesanan. Pastikan koneksi internet stabil.', 'error');
+        }
+      });
     });
   </script>
 </body>

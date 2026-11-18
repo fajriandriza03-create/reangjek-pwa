@@ -3,117 +3,219 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Beranda Mitra Driver • ReangJek Indramayu</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#047857" />
+  <title>ReangJek — Dashboard Mitra Driver</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
-  <link rel="stylesheet" href="/assets/css/rj-maps.css" />
   <style>
-    .power-toggle-btn {
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 16px;
-      border: none;
-      font-size: 15px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: all 0.2s ease;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #e5e7eb; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 40px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
+    .leaflet-control-attribution { display: none !important; }
+
+    /* Header Hijau Khas ReangJek */
+    .driver-header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fff; padding: 18px 16px 24px;
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
     }
-    .power-toggle-btn.online {
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.35);
+    .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand-tag { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px;
     }
-    .power-toggle-btn.offline {
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      border: 1.5px solid var(--border-color);
+    .btn-logout {
+      background: rgba(255,255,255,0.18); border: none; color: #fff;
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Switch Online / Offline */
+    .status-banner {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 16px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .status-dot {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      background: #9ca3af; margin-right: 6px;
+    }
+    .status-dot.online { background: #34d399; box-shadow: 0 0 8px #34d399; }
+    .btn-toggle-online {
+      padding: 8px 16px; border-radius: 999px; border: none;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      background: #fff; color: #065f46;
+    }
+    .btn-toggle-online.off { background: #fee2e2; color: #b91c1c; }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      margin: -14px 16px 0; position: relative; z-index: 5;
+    }
+    .stat-card {
+      background: #fff; border-radius: 16px; padding: 13px 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #f1f5f9;
+    }
+    .stat-lbl { font-size: 11px; color: #6b7280; font-weight: 700; }
+    .stat-val { font-size: 17px; font-weight: 900; color: #065f46; margin-top: 3px; }
+
+    /* Section Card */
+    .card-box {
+      background: #fff; margin: 14px 16px 0; border-radius: 18px; padding: 16px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;
+    }
+    .sec-title {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14.5px; font-weight: 800; color: #111827; margin-bottom: 12px;
+    }
+    .btn-refresh {
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    /* Order Card */
+    .order-item {
+      border: 1.5px solid #e5e7eb; border-radius: 15px; padding: 13px; margin-bottom: 10px;
+      background: #f9fafb;
+    }
+    .order-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .svc-badge {
+      background: #ecfdf5; color: #065f46; font-size: 11px; font-weight: 800;
+      padding: 4px 9px; border-radius: 8px; border: 1px solid #a7f3d0;
+    }
+    .pay-badge {
+      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+      background: #fef3c7; color: #92400e;
+    }
+    .route-line { font-size: 12.5px; color: #374151; margin-bottom: 5px; line-height: 1.4; }
+    .order-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 9px; margin-top: 8px; border-top: 1px dashed #d1d5db;
+    }
+    .btn-primary {
+      background: #047857; color: #fff; border: none; border-radius: 12px;
+      padding: 10px 16px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.6; }
+
+    /* Active Order & Jastip Multi-Stop Panel */
+    .map-box {
+      position: relative; height: 185px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid #e5e7eb; margin-bottom: 12px;
+    }
+    #driverMap { width: 100%; height: 100%; z-index: 1; }
+    .rj-watermark {
+      position: absolute; bottom: 8px; right: 8px; z-index: 800; pointer-events: none;
+      background: rgba(255,255,255,0.92); color: #065f46;
+      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+    }
+
+    .stop-card {
+      border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 12px; margin-bottom: 10px;
+      background: #fff;
+    }
+    .stop-card.active-stop { border-color: #f59e0b; background: #fffbeb; }
+    .stop-card.done-stop { border-color: #10b981; background: #ecfdf5; }
+    .text-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      font-size: 13px; margin-top: 8px; background: #fff;
+    }
+    .upload-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 10px; border-radius: 10px; border: 1.5px dashed #047857;
+      background: #fff; color: #065f46; font-size: 12px; font-weight: 800; cursor: pointer; margin-top: 8px;
+    }
+
+    /* Dialog */
+    .dialog-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .dialog-backdrop.open { display: flex; }
+    .dialog-box {
+      background: #fff; border-radius: 20px; padding: 22px 20px; max-width: 340px; width: 100%; text-align: center;
+    }
+    .dialog-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .dialog-msg { font-size: 12.5px; color: #4b5563; line-height: 1.5; margin-bottom: 16px; }
+    .dialog-btn {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
   </style>
 </head>
 <body>
+
   <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <div class="topbar-title">🏍️ Mitra Driver ReangJek</div>
-        <span class="topbar-subtitle" id="drvHeaderSub">Memuat status armada...</span>
-      </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-icon" onclick="window.ReangUtil.toggleTheme()">🌓</button>
-        <button type="button" class="btn-icon" onclick="window.ReangAuth.signOut()">🚪</button>
-      </div>
-    </header>
-
-    <main class="page-content">
-      <!-- Tombol Power Online / Offline -->
-      <div style="margin-bottom:12px;">
-        <button type="button" id="btnPowerOnline" class="power-toggle-btn offline" onclick="toggleDriverOnline()">
-          <span id="powerStatusText">🔴 STATUS: OFFLINE (Ketuk untuk Narik)</span>
-          <span style="font-size:20px;">⚡</span>
-        </button>
-      </div>
-
-      <!-- Ringkasan Dua Dompet & Performa -->
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="card" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">DOMPET KREDIT (DEPOSIT)</div>
-          <div id="drvCreditBal" style="font-size:17px; font-weight:800; color:#38bdf8; margin-top:2px;">Rp 0</div>
-          <div style="font-size:10px; color:var(--text-muted);">Potongan komisi order Cash</div>
+    <div class="driver-header">
+      <div class="header-top">
+        <div class="brand-tag">
+          <div class="brand-logo">RJ</div>
+          <div>
+            <div style="font-size:15px; font-weight:800;" id="driverNameTitle">Mitra Driver</div>
+            <div style="font-size:11px; opacity:0.9;" id="driverPlateText">Indramayu • Memuat...</div>
+          </div>
         </div>
-        <div class="card card-glow" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">DOMPET TUNAI (PENDAPATAN)</div>
-          <div id="drvCashBal" style="font-size:17px; font-weight:800; color:var(--emerald-400); margin-top:2px;">Rp 0</div>
-          <a href="/driver/earnings.html" style="font-size:10px; color:var(--emerald-400); font-weight:700;">Tarik Cash Out →</a>
+        <button type="button" class="btn-logout" onclick="logoutDriver()">Keluar</button>
+      </div>
+
+      <div class="status-banner">
+        <div>
+          <div style="font-size:13px; font-weight:800;">
+            <span class="status-dot" id="onlineDot"></span>
+            <span id="onlineStatusText">Status: Offline</span>
+          </div>
+          <div style="font-size:11px; opacity:0.9; margin-top:2px;" id="onlineSubText">Aktifkan untuk menerima order masuk</div>
         </div>
+        <button type="button" class="btn-toggle-online" id="btnToggleOnline" onclick="toggleOnlineStatus()">On-Bid</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-lbl">Total Trip Selesai</div>
+        <div class="stat-val" id="statTrips">0 Trip</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">Pendapatan Ongkir</div>
+        <div class="stat-val" id="statEarnings">Rp 0</div>
+      </div>
+    </div>
+
+    <!-- PANEL ORDER AKTIF -->
+    <div class="card-box" id="activeOrderSection" style="display:none;">
+      <div class="sec-title">
+        <span><i class="fas fa-route" style="color:#047857;"></i> Order Sedang Berjalan</span>
+        <span class="svc-badge" id="activeSvcBadge">-</span>
       </div>
 
-      <!-- Peta Heatmap & Radar Posisi Driver -->
-      <div class="card" style="padding:12px;">
-        <div class="section-title">
-          <span>🔥 Heatmap Zona Ramai Indramayu</span>
-          <button type="button" class="btn btn-sm btn-outline" onclick="syncGpsAndOrders()">Update GPS</button>
-        </div>
-        <div id="driverRadarMap"></div>
-        <div id="hotspotBadges" style="display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;"></div>
+      <div class="map-box">
+        <div id="driverMap"></div>
+        <div class="rj-watermark">ReangjekMaps</div>
       </div>
 
-      <!-- Peringatan Jika Ada Order Aktif -->
-      <div id="ongoingTripAlert" style="display:none; margin-bottom:12px;"></div>
+      <div id="activeOrderBody"></div>
+    </div>
 
-      <!-- Antrean Order Masuk (Job Card) -->
-      <div class="section-title">
-        <span>📡 Radar Order Masuk Indramayu</span>
-        <span id="poolCountBadge" class="badge badge-emerald">0 Order</span>
+    <!-- RADAR ORDER MASUK -->
+    <div class="card-box" id="radarSection">
+      <div class="sec-title">
+        <span><i class="fas fa-satellite-dish" style="color:#047857;"></i> Radar Order Masuk</span>
+        <button type="button" class="btn-refresh" onclick="loadDriverDashboard()"><i class="fas fa-rotate"></i> Segarkan</button>
       </div>
-      <div id="incomingOrdersList">
-        <div class="empty-state">Memindai pesanan di sekitar Indramayu...</div>
+      <div id="availableOrdersList">
+        <div style="text-align:center; padding:24px 10px; color:#6b7280; font-size:12.5px;">Memuat order di sekitar Indramayu...</div>
       </div>
-    </main>
+    </div>
+  </div>
 
-    <nav class="bottom-nav">
-      <a href="/driver/home.html" class="nav-item active">
-        <span class="nav-icon">📡</span>
-        <span>Radar</span>
-      </a>
-      <a href="/driver/trip.html" class="nav-item">
-        <span class="nav-icon">🧭</span>
-        <span>Trip Aktif</span>
-      </a>
-      <a href="/driver/earnings.html" class="nav-item">
-        <span class="nav-icon">💰</span>
-        <span>Dompet</span>
-      </a>
-      <a href="/driver/settings.html" class="nav-item">
-        <span class="nav-icon">⚙️</span>
-        <span>Setelan</span>
-      </a>
-    </nav>
+  <!-- DIALOG -->
+  <div class="dialog-backdrop" id="customDialog">
+    <div class="dialog-box">
+      <div class="dialog-title" id="dialogTitle">Informasi</div>
+      <div class="dialog-msg" id="dialogMsg">-</div>
+      <button type="button" class="dialog-btn" onclick="closeDialog()">Oke, Mengerti</button>
+    </div>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -121,170 +223,284 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/guard.js"></script>
-  <script src="/assets/js/core/rj-maps.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
 
   <script>
-    let drvMap = null;
-    let driverProfile = null;
-    let autoAcceptTimer = null;
+    const dState = {
+      isOnline: false,
+      activeOrder: null,
+      receiptFiles: {}
+    };
 
-    function updatePowerUi(isOnline) {
-      const btn = document.getElementById('btnPowerOnline');
-      const txt = document.getElementById('powerStatusText');
-      if (isOnline) {
-        btn.className = 'power-toggle-btn online';
-        txt.textContent = '🟢 STATUS: ONLINE (Siap Terima Order)';
+    let driverMap = null;
+
+    function showDialog(title, msg) {
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMsg').textContent = msg;
+      document.getElementById('customDialog').classList.add('open');
+    }
+    function closeDialog() {
+      document.getElementById('customDialog').classList.remove('open');
+    }
+
+    function updateOnlineUI(online) {
+      dState.isOnline = Boolean(online);
+      const dot = document.getElementById('onlineDot');
+      const txt = document.getElementById('onlineStatusText');
+      const sub = document.getElementById('onlineSubText');
+      const btn = document.getElementById('btnToggleOnline');
+
+      if (dState.isOnline) {
+        dot.classList.add('online');
+        txt.textContent = 'Status: ONLINE (Siap Terima Order)';
+        sub.textContent = 'Radar pesanan Indramayu aktif';
+        btn.textContent = 'Matikan';
+        btn.classList.add('off');
       } else {
-        btn.className = 'power-toggle-btn offline';
-        txt.textContent = '🔴 STATUS: OFFLINE (Ketuk untuk Narik)';
+        dot.classList.remove('online');
+        txt.textContent = 'Status: OFFLINE';
+        sub.textContent = 'Aktifkan untuk menerima order masuk';
+        btn.textContent = 'On-Bid';
+        btn.classList.remove('off');
       }
     }
 
-    async function toggleDriverOnline() {
-      if (!driverProfile) return;
-      const nextState = !driverProfile.isOnline;
+    async function toggleOnlineStatus() {
       try {
-        const res = await window.ReangApi.post('/api/driver/status-location', { isOnline: nextState });
-        driverProfile = res.data.profile;
-        updatePowerUi(driverProfile.isOnline);
-        window.ReangUtil.toast(driverProfile.isOnline ? 'Anda sekarang ONLINE di wilayah Indramayu!' : 'Anda sekarang OFFLINE.');
-        await loadOrderPool();
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
-
-    async function loadDriverStatus() {
-      try {
-        const res = await window.ReangApi.get('/api/driver/status-location');
-        driverProfile = res.data.profile;
-        const hotspots = res.data.hotspots || [];
-
-        updatePowerUi(driverProfile.isOnline);
-        document.getElementById('drvCreditBal').textContent = window.ReangUtil.rupiah(driverProfile.creditBalance);
-        document.getElementById('drvCashBal').textContent = window.ReangUtil.rupiah(driverProfile.cashBalance);
-
-        if (drvMap && driverProfile.lat && driverProfile.lng) {
-          drvMap.setMarker('me', driverProfile.lat, driverProfile.lng, {
-            type: 'driver',
-            emoji: driverProfile.vehicleType === 'CAR' ? '🚗' : '🏍️',
-            popup: 'Posisi Anda Saat Ini'
-          });
-        }
-
-        const hsBox = document.getElementById('hotspotBadges');
-        hsBox.innerHTML = hotspots.map((h) => `
-          <span class="badge badge-warning" style="font-size:10px;">🔥 ${window.ReangUtil.escapeHtml(h.area)} (${h.demand})</span>
-        `).join('');
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
-
-    async function loadOrderPool() {
-      try {
-        const res = await window.ReangApi.get('/api/driver/order-flow');
-        const { activeOrders, availableOrders } = res.data;
-
-        const ongoingBox = document.getElementById('ongoingTripAlert');
-        if (activeOrders && activeOrders.length > 0) {
-          const trip = activeOrders[0];
-          ongoingBox.style.display = 'block';
-          ongoingBox.innerHTML = `
-            <a href="/driver/trip.html" class="card card-glow" style="display:block; background:rgba(16,185,129,0.14);">
-              <div class="flex-between">
-                <span class="badge badge-emerald">⚡ TRIP SEDANG BERJALAN (${trip.orderStatus})</span>
-                <strong style="color:var(--emerald-400);">Buka Navigasi →</strong>
-              </div>
-              <div style="font-size:13px; font-weight:800; margin-top:4px;">Tujuan: ${window.ReangUtil.escapeHtml(trip.dropoff?.address || '-')}</div>
-            </a>
-          `;
-        } else {
-          ongoingBox.style.display = 'none';
-        }
-
-        const poolList = availableOrders || [];
-        document.getElementById('poolCountBadge').textContent = `${poolList.length} Order`;
-        const container = document.getElementById('incomingOrdersList');
-
-        if (!driverProfile?.isOnline) {
-          container.innerHTML = '<div class="card empty-state">Aktifkan tombol <strong>STATUS: ONLINE</strong> di atas untuk melihat dan mengambil pesanan masuk.</div>';
-          return;
-        }
-
-        if (!poolList.length) {
-          container.innerHTML = '<div class="card empty-state">Belum ada pesanan baru yang masuk. Menunggu order warga Indramayu...</div>';
-          return;
-        }
-
-        container.innerHTML = poolList.map((o) => `
-          <div class="card card-glow">
-            <div class="flex-between" style="margin-bottom:6px;">
-              <span class="badge badge-emerald">${window.ReangUtil.escapeHtml(o.serviceType)}</span>
-              <span class="badge badge-info">${window.ReangUtil.escapeHtml(o.paymentMethod)} • ${window.ReangUtil.km(o.distanceKm)}</span>
-            </div>
-            <div style="font-size:12px; margin-bottom:8px;">
-              <div>🟢 <strong>Jemput:</strong> ${window.ReangUtil.escapeHtml(o.pickup?.address || '-')}</div>
-              <div style="margin-top:3px;">🔴 <strong>Tujuan:</strong> ${window.ReangUtil.escapeHtml(o.dropoff?.address || '-')}</div>
-            </div>
-            <div class="flex-between" style="background:var(--bg-elevated); padding:8px 10px; border-radius:10px; margin-bottom:10px;">
-              <span style="font-size:11px; color:var(--text-muted);">Pendapatan Bersih Anda:</span>
-              <strong style="font-size:16px; color:var(--emerald-400);">${window.ReangUtil.rupiah(o.driverNetEarning)}</strong>
-            </div>
-            <button type="button" class="btn btn-primary btn-block" onclick="acceptOrder('${o.orderId}', this)">✅ Ambil Order Sekarang</button>
-          </div>
-        `).join('');
-
-        // Mode Order Turbo: otomatis ambil order pertama jika diaktifkan
-        if (driverProfile.turboAccept && poolList.length > 0 && (!activeOrders || activeOrders.length === 0)) {
-          if (!autoAcceptTimer) {
-            window.ReangUtil.toast('Mode Order Turbo aktif! Mengambil order dalam 5 detik...');
-            autoAcceptTimer = setTimeout(() => {
-              autoAcceptTimer = null;
-              acceptOrder(poolList[0].orderId);
-            }, 5000);
-          }
-        }
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
-
-    async function acceptOrder(orderId, btnEl) {
-      if (btnEl) btnEl.disabled = true;
-      try {
-        const res = await window.ReangApi.post('/api/driver/order-flow', {
-          action: 'ACCEPT',
-          orderId
+        const target = !dState.isOnline;
+        const res = await window.ReangApi.post('/api/driver/orders', {
+          action: 'toggle_online',
+          isOnline: target
         });
-        window.ReangUtil.toast(res.message);
-        window.location.href = '/driver/trip.html';
+        updateOnlineUI(res?.data?.isOnline);
+        if (target) loadDriverDashboard();
       } catch (err) {
-        if (btnEl) btnEl.disabled = false;
-        window.ReangUtil.toast(err.message, 'error');
-        await loadOrderPool();
+        showDialog('Gagal Ubah Status', err?.message || 'Periksa koneksi internet Anda.');
       }
     }
 
-    async function syncGpsAndOrders() {
-      drvMap.locateUser(async (pos) => {
-        if (pos.inBounds) {
-          await window.ReangApi.post('/api/driver/status-location', { lat: pos.lat, lng: pos.lng });
-          await loadDriverStatus();
-        }
-      });
-      await loadOrderPool();
+    function renderDriverMap(order) {
+      const pLat = order?.pickup?.lat || -6.3275;
+      const pLng = order?.pickup?.lng || 108.3249;
+      const dLat = order?.dropoff?.lat || -6.3310;
+      const dLng = order?.dropoff?.lng || 108.3290;
+
+      if (!driverMap) {
+        driverMap = L.map('driverMap', { zoomControl: false, attributionControl: false }).setView([pLat, pLng], 15);
+        L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(driverMap);
+      } else {
+        setTimeout(() => driverMap.invalidateSize(), 60);
+      }
+
+      L.marker([pLat, pLng]).addTo(driverMap).bindPopup('Titik Jemput / Toko');
+      L.marker([dLat, dLng]).addTo(driverMap).bindPopup('Titik Antar Pelanggan');
+      driverMap.fitBounds([[pLat, pLng], [dLat, dLng]], { padding: [30, 30] });
     }
 
-    document.addEventListener('DOMContentLoaded', async () => {
-      const ctx = await window.ReangGuard.protect(['driver', 'super_admin']);
-      document.getElementById('drvHeaderSub').textContent = `${ctx.user.name} • ⭐ ${Number(ctx.partnerProfile?.rating || 5).toFixed(1)}`;
-      drvMap = window.RJMaps.create('driverRadarMap', { zoom: 13 });
-      await loadDriverStatus();
-      await loadOrderPool();
-      setInterval(loadOrderPool, 12000);
+    function handleReceiptFile(stopIdx, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const lbl = document.getElementById(`receiptLbl_${stopIdx}`);
+      if (lbl) lbl.textContent = '✅ ' + file.name;
+      const reader = new FileReader();
+      reader.onload = () => { dState.receiptFiles[stopIdx] = reader.result; };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitStopReceipt(orderId, stopIdx) {
+      const amtInput = document.getElementById(`spentInput_${stopIdx}`);
+      const spent = Number(amtInput?.value);
+      const photo = dState.receiptFiles[stopIdx];
+
+      if (!amtInput || amtInput.value === '' || Number.isNaN(spent) || spent < 0) {
+        showDialog('Nominal Belanja Wajib Diisi', 'Masukkan total harga belanja riil sesuai struk di toko ini.');
+        return;
+      }
+      if (!photo) {
+        showDialog('Foto Struk Wajib Diunggah', 'Unggah foto struk/nota asli toko sebelum lanjut ke pemberhentian berikutnya.');
+        return;
+      }
+
+      try {
+        await window.ReangApi.post('/api/driver/orders', {
+          action: 'confirm_jastip_stop',
+          orderId,
+          stopIndex: stopIdx,
+          actualSpentAmount: spent,
+          receiptPhotoUrl: photo
+        });
+        showDialog('Struk Tersimpan', `Nominal & foto struk Toko ${stopIdx + 1} berhasil dikonfirmasi ke pelanggan.`);
+        loadDriverDashboard();
+      } catch (err) {
+        showDialog('Gagal Simpan Struk', err?.message || 'Terjadi kesalahan saat menyimpan struk.');
+      }
+    }
+
+    async function advanceOrderStatus(orderId, nextStatus) {
+      try {
+        await window.ReangApi.post('/api/driver/orders', {
+          action: 'update_status',
+          orderId,
+          nextStatus
+        });
+        if (nextStatus === 'completed') {
+          showDialog('Order Selesai!', 'Terima kasih, perjalanan & pendapatan telah dicatat.');
+        }
+        loadDriverDashboard();
+      } catch (err) {
+        showDialog('Gagal Update Status', err?.message || 'Terjadi kesalahan.');
+      }
+    }
+
+    function renderActiveOrder(order) {
+      const sec = document.getElementById('activeOrderSection');
+      const radar = document.getElementById('radarSection');
+      if (!order) {
+        sec.style.display = 'none';
+        radar.style.display = 'block';
+        return;
+      }
+
+      sec.style.display = 'block';
+      radar.style.display = 'none';
+      document.getElementById('activeSvcBadge').textContent = order.serviceName || order.serviceType;
+
+      const body = document.getElementById('activeOrderBody');
+      const isJastip = order.serviceType === 'reangjastip';
+
+      let stopsHtml = '';
+      if (isJastip && Array.isArray(order.stops)) {
+        stopsHtml = `
+          <div style="font-size:12px; font-weight:800; color:#92400e; margin:10px 0 6px;">
+            CHECKLIST BELANJA PER TOKO (WAJIB STRUK ASLI):
+          </div>
+          ${order.stops.map((st, idx) => {
+            const isDone = st.status === 'completed';
+            const isCurrent = st.status === 'in_progress';
+            const itemsText = (st.items || []).map(it => `${it.name} (${it.qty})`).join(', ') || 'Sesuai daftar belanja';
+            return `
+              <div class="stop-card ${isDone ? 'done-stop' : (isCurrent ? 'active-stop' : '')}">
+                <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:800;">
+                  <span>Toko ${idx + 1}: ${st.storeName}</span>
+                  <span>${isDone ? '✅ Selesai' : (isCurrent ? '⏳ Sedang Belanja' : 'Menunggu')}</span>
+                </div>
+                <div style="font-size:11.5px; color:#4b5563; margin-top:3px;">${st.address}</div>
+                <div style="font-size:11.5px; color:#065f46; font-weight:700; margin-top:4px;">Barang: ${itemsText}</div>
+                ${isDone
+                  ? `<div style="font-size:12px; font-weight:800; color:#047857; margin-top:6px;">Total Struk Riil: Rp ${Number(st.actualSpentAmount || 0).toLocaleString('id-ID')}</div>`
+                  : (isCurrent ? `
+                      <input type="number" id="spentInput_${idx}" class="text-input" placeholder="Input total belanja riil Toko ${idx + 1} (Rp)..." />
+                      <label class="upload-btn">
+                        <i class="fas fa-camera"></i>
+                        <span id="receiptLbl_${idx}">Foto Struk / Nota Toko ${idx + 1} *Wajib</span>
+                        <input type="file" accept="image/*" style="display:none;" onchange="handleReceiptFile(${idx}, this)" />
+                      </label>
+                      <button type="button" class="btn-primary" style="width:100%; margin-top:8px;" onclick="submitStopReceipt('${order.id}', ${idx})">
+                        Simpan Struk & Lanjut
+                      </button>
+                    ` : '')
+                }
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+
+      let actionBtnHtml = '';
+      if (order.status === 'driver_assigned') {
+        actionBtnHtml = `<button type="button" class="btn-primary" style="width:100%; margin-top:10px;" onclick="advanceOrderStatus('${order.id}', 'driver_arrived')">Saya Sudah Tiba di Titik Jemput</button>`;
+      } else if (order.status === 'driver_arrived') {
+        actionBtnHtml = `<button type="button" class="btn-primary" style="width:100%; margin-top:10px;" onclick="advanceOrderStatus('${order.id}', 'on_the_way')">Mulai Pengantaran ke Pelanggan</button>`;
+      } else if (order.status === 'on_the_way') {
+        actionBtnHtml = `<button type="button" class="btn-primary" style="width:100%; margin-top:10px;" onclick="advanceOrderStatus('${order.id}', 'completed')">Selesaikan Order & Terima Pembayaran</button>`;
+      }
+
+      const displayTotal = order.finalGrandTotal || order.totalAmount || 0;
+      body.innerHTML = `
+        <div class="route-line"><b>Pelanggan:</b> ${order.customerName || 'Warga Indramayu'} (${order.customerPhone || '-'})</div>
+        <div class="route-line"><b>Antar ke:</b> ${order.dropoff?.address || '-'}</div>
+        <div class="route-line"><b>Metode Bayar:</b> <span style="text-transform:uppercase; font-weight:800; color:#047857;">${order.paymentMethod || 'tunai'}</span> • Tagihan: <b>Rp ${Number(displayTotal).toLocaleString('id-ID')}</b></div>
+        ${stopsHtml}
+        ${actionBtnHtml}
+      `;
+
+      renderDriverMap(order);
+    }
+
+    async function acceptOrder(orderId) {
+      try {
+        await window.ReangApi.post('/api/driver/orders', { action: 'accept', orderId });
+        loadDriverDashboard();
+      } catch (err) {
+        showDialog('Order Tidak Tersedia', err?.message || 'Order sudah diambil driver lain.');
+        loadDriverDashboard();
+      }
+    }
+
+    function renderAvailableOrders(list) {
+      const box = document.getElementById('availableOrdersList');
+      if (!dState.isOnline) {
+        box.innerHTML = '<div style="text-align:center; padding:22px 10px; color:#6b7280; font-size:12.5px;">Anda sedang <b>Offline</b>. Tekan tombol <b>On-Bid</b> di atas untuk mulai menerima orderan.</div>';
+        return;
+      }
+      if (!list || !list.length) {
+        box.innerHTML = '<div style="text-align:center; padding:22px 10px; color:#6b7280; font-size:12.5px;">Belum ada order masuk saat ini. Radar tetap memantau...</div>';
+        return;
+      }
+
+      box.innerHTML = list.map(o => `
+        <div class="order-item">
+          <div class="order-top">
+            <span class="svc-badge">${o.serviceName || o.serviceType}</span>
+            <span class="pay-badge">${(o.paymentMethod || 'TUNAI').toUpperCase()}</span>
+          </div>
+          <div class="route-line"><i class="fas fa-circle-dot" style="color:#059669;"></i> <b>Jemput/Toko:</b> ${o.pickup?.address || '-'}</div>
+          <div class="route-line"><i class="fas fa-location-dot" style="color:#dc2626;"></i> <b>Antar:</b> ${o.dropoff?.address || '-'}</div>
+          <div class="order-foot">
+            <div>
+              <div style="font-size:10.5px; color:#6b7280;">Ongkos (${o.distanceKm || 1} km)</div>
+              <div style="font-size:15px; font-weight:900; color:#065f46;">Rp ${Number(o.totalAmount || 0).toLocaleString('id-ID')}</div>
+            </div>
+            <button type="button" class="btn-primary" onclick="acceptOrder('${o.id}')">Ambil Order</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadDriverDashboard() {
+      try {
+        const res = await window.ReangApi.get('/api/driver/orders');
+        const data = res?.data || {};
+        const drv = data.driver || {};
+
+        document.getElementById('driverNameTitle').textContent = drv.name || 'Mitra Driver';
+        document.getElementById('driverPlateText').textContent = `${drv.plateNumber || 'Indramayu'} • ${drv.phone || ''}`;
+        document.getElementById('statTrips').textContent = `${data.stats?.totalCompleted || 0} Trip`;
+        document.getElementById('statEarnings').textContent = 'Rp ' + Number(data.stats?.totalEarnings || 0).toLocaleString('id-ID');
+
+        updateOnlineUI(drv.isOnline);
+        renderActiveOrder(data.activeOrder);
+        renderAvailableOrders(data.availableOrders);
+      } catch (err) {
+        if (err?.status === 403) {
+          showDialog('Akses Khusus Mitra Driver', 'Akun Anda terdaftar sebagai Pelanggan. Gunakan akun Mitra Driver untuk mengakses halaman ini.');
+          setTimeout(() => window.location.replace('/index.html'), 1600);
+        }
+      }
+    }
+
+    function logoutDriver() {
+      localStorage.removeItem('rj_user_profile');
+      firebase.auth().signOut().finally(() => window.location.replace('/index.html'));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged((user) => {
+        if (!user) {
+          window.location.replace('/index.html');
+          return;
+        }
+        loadDriverDashboard();
+      });
     });
   </script>
 </body>

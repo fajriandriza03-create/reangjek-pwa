@@ -416,6 +416,7 @@
       padding: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
 
@@ -567,20 +568,20 @@
 
     <!-- Navigasi Bawah -->
     <nav class="bottom-nav">
-      <button type="button" class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-        <span class="nav-ico">🏠</span>
+      <button type="button" class="nav-btn active" onclick="window.location.href='/index.html'">
+        <span class="nav-ico"><i class="fas fa-house"></i></span>
         <span>Beranda</span>
       </button>
-      <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/active-order.html', 'Aktivitas Pesanan')">
-        <span class="nav-ico">🧾</span>
+      <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/activity.html', 'Aktivitas Pesanan')">
+        <span class="nav-ico"><i class="fas fa-receipt"></i></span>
         <span>Aktivitas</span>
       </button>
       <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/active-order.html?tab=chat', 'Kotak Masuk')">
-        <span class="nav-ico">💬</span>
+        <span class="nav-ico"><i class="fas fa-comment-dots"></i></span>
         <span>Kotak Masuk</span>
       </button>
       <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/account.html', 'Akun & Alamat')">
-        <span class="nav-ico">👤</span>
+        <span class="nav-ico"><i class="fas fa-user"></i></span>
         <span>Akun</span>
       </button>
     </nav>
@@ -647,35 +648,41 @@
     };
 
     window.openLoginModal = function(targetUrl, label) {
-      window.rjState.pendingTargetUrl = targetUrl || '/customer/account.html';
-      window.rjState.pendingServiceLabel = label || 'Layanan ReangJek';
-      document.getElementById('modalServiceBadge').textContent = 'Layanan: ' + window.rjState.pendingServiceLabel;
-      const alertEl = document.getElementById('modalAuthAlert');
-      alertEl.className = 'modal-alert';
-      alertEl.textContent = '';
-      window.switchAuthTab('login');
-      document.getElementById('loginModal').classList.add('open');
-    };
+    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || (() => { try { const u = JSON.parse(localStorage.getItem("rj_user_profile") || "null"); return u && (u.uid || u.email); } catch (_) { return false; } })())) {
+      const m = document.getElementById("loginModal");
+      if (m) m.remove();
+      window.location.href = targetUrl || "/customer/account.html";
+      return;
+    }
+    window.rjState.pendingTargetUrl = targetUrl || '/customer/account.html';
+    window.rjState.pendingServiceLabel = label || 'Layanan ReangJek';
+    document.getElementById('modalServiceBadge').textContent = 'Layanan: ' + window.rjState.pendingServiceLabel;
+    const alertEl = document.getElementById('modalAuthAlert');
+    alertEl.className = 'modal-alert';
+    alertEl.textContent = '';
+    window.switchAuthTab('login');
+    document.getElementById('loginModal').classList.add('open');
+  };
 
     window.closeLoginModal = function() {
       document.getElementById('loginModal').classList.remove('open');
     };
 
     window.handleServiceClick = function(targetUrl, label) {
-      if (window.rjState.currentUserProfile) {
-        window.location.href = targetUrl;
-      } else {
-        window.openLoginModal(targetUrl, label);
-      }
-    };
+    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || (() => { try { const u = JSON.parse(localStorage.getItem("rj_user_profile") || "null"); return u && (u.uid || u.email); } catch (_) { return false; } })())) {
+      window.location.href = targetUrl || "/index.html";
+    } else {
+      window.openLoginModal(targetUrl, label);
+    }
+  };
 
     window.handleHeaderAuthClick = function() {
-      if (window.rjState.currentUserProfile) {
-        window.location.href = '/customer/account.html';
-      } else {
-        window.openLoginModal('/customer/account.html', 'Masuk / Daftar Akun');
-      }
-    };
+    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || (() => { try { const u = JSON.parse(localStorage.getItem("rj_user_profile") || "null"); return u && (u.uid || u.email); } catch (_) { return false; } })())) {
+      window.location.href = "/customer/account.html";
+    } else {
+      window.openLoginModal("/customer/account.html", "Masuk / Daftar Akun");
+    }
+  };
 
     window.triggerWhatsAppDirect = function() {
       const label = window.rjState.pendingServiceLabel || 'Layanan ReangJek';

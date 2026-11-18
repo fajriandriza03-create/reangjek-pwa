@@ -3,93 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dapur & Pesanan Resto • ReangJek Indramayu</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
+  <title>Pesanan Dapur & Toko — ReangMerchant Indramayu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 84px; }
+    .gm-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #fff; padding: 16px 16px 14px; position: sticky; top: 0; z-index: 900;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+    }
+    .gm-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .gm-store-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+    .gm-store-sub { font-size: 11px; opacity: 0.88; margin-top: 2px; }
+    .gm-icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+    .gm-card {
+      background: #fff; border-radius: 16px; padding: 14px; margin: 12px 14px 0;
+      border: 1px solid #eef2f6; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+    }
+    .gm-label { font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .gm-input, .gm-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #d1d5db;
+      background: #f9fafb; font-size: 13px; color: #111827; outline: none; margin-bottom: 10px;
+    }
+    .gm-btn-primary {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-sm {
+      padding: 8px 12px; border-radius: 10px; border: none;
+      background: #047857; color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-outline {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      background: #fff; color: #1f2937; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-danger {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #fecaca;
+      background: #fef2f2; color: #dc2626; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(0,0,0,0.18); padding: 4px; border-radius: 13px; margin-top: 12px;
+    }
+    .gm-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.86);
+      padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tab.active { background: #fff; color: #065f46; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .badge-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff;
+      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px; z-index: 950;
+    }
+    .nav-item {
+      text-decoration: none; color: #6b7280; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: #047857; font-weight: 900; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <div class="topbar-title" id="restoNameHeader">🍜 Mitra Resto ReangJek</div>
-        <span class="topbar-subtitle">Manajemen Pesanan Dapur & Status Toko</span>
+    <header class="gm-header">
+      <div class="gm-top-row">
+        <div>
+          <div class="gm-store-title"><i class="fas fa-store"></i> <span id="merchantStoreName">ReangMerchant</span></div>
+          <div class="gm-store-sub" id="merchantStoreSub">Memuat status toko...</div>
+        </div>
+        <div style="display:flex; gap:7px;">
+          <button type="button" class="gm-icon-btn" onclick="loadMerchantOrders()" title="Muat Ulang"><i class="fas fa-rotate-right" id="spinSync"></i></button>
+          <button type="button" class="gm-icon-btn" onclick="firebase.auth().signOut().then(()=>location.replace('/index.html'))" title="Keluar"><i class="fas fa-right-from-bracket"></i></button>
+        </div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-icon" onclick="window.ReangUtil.toggleTheme()">🌓</button>
-        <button type="button" class="btn-icon" onclick="window.ReangAuth.signOut()">🚪</button>
+
+      <div class="gm-tabs">
+        <button type="button" id="tabIncoming" class="gm-tab active" onclick="switchOrderTab('incoming')">Baru (<span id="cntIncoming">0</span>)</button>
+        <button type="button" id="tabPreparing" class="gm-tab" onclick="switchOrderTab('preparing')">Disiapkan (<span id="cntPreparing">0</span>)</button>
+        <button type="button" id="tabCompleted" class="gm-tab" onclick="switchOrderTab('completed')">Selesai</button>
       </div>
     </header>
 
-    <main class="page-content">
-      <!-- Kontrol Cepat Status Buka/Tutup & Mode Sibuk -->
-      <div class="card card-glow">
-        <div class="flex-between" style="margin-bottom:10px;">
-          <div>
-            <div style="font-size:11px; color:var(--text-muted); font-weight:700;">STATUS OPERASIONAL TOKO</div>
-            <div id="storeStatusLabel" style="font-size:15px; font-weight:800; color:var(--emerald-400); margin-top:2px;">🟢 TOKO BUKA</div>
-          </div>
-          <button type="button" id="btnToggleOpen" class="btn btn-sm btn-primary" onclick="toggleStoreOpen()">Ubah Buka/Tutup</button>
+    <!-- Kontrol Cepat Buka/Tutup & Busy Mode Ala GrabMerchant -->
+    <div class="gm-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-bottom:10px; border-bottom:1px dashed #e5e7eb;">
+        <div>
+          <div class="gm-label">Status Penerimaan Pesanan</div>
+          <div id="statusOpenText" style="font-size:14px; font-weight:900; color:#047857;">● TOKO BUKA</div>
         </div>
-
-        <div class="flex-between" style="border-top:1px dashed var(--border-color); padding-top:10px;">
-          <div>
-            <div style="font-size:12px; font-weight:700;">🔥 Mode Sibuk (Busy Mode)</div>
-            <div style="font-size:11px; color:var(--text-muted);">Tampilkan peringatan antrean dapur ramai ke pelanggan</div>
-          </div>
-          <button type="button" id="btnToggleBusy" class="btn btn-sm btn-outline" onclick="toggleStoreBusy()">Nonaktif</button>
+        <button type="button" class="gm-btn-sm" id="btnToggleStoreOpen" onclick="toggleStoreFlag('isOpen')">Tutup Sementara</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding-top:10px;">
+        <div>
+          <div style="font-size:12.5px; font-weight:800; color:#111827;"><i class="fas fa-fire" style="color:#d97706;"></i> Mode Sibuk (Busy Mode)</div>
+          <div style="font-size:11px; color:#6b7280;">Beri info estimasi waktu siap lebih lama saat antrean padat</div>
         </div>
-      </div>
-
-      <!-- Pesanan Baru Menunggu Konfirmasi Dapur -->
-      <div class="section-title">
-        <span>🔔 Pesanan Baru Masuk</span>
-        <span id="newOrderCount" class="badge badge-warning">0 Baru</span>
-      </div>
-      <div id="incomingKitchenList" style="margin-bottom:14px;">
-        <div class="empty-state">Memuat antrean pesanan masuk...</div>
-      </div>
-
-      <!-- Pesanan Sedang Diproses / Menunggu Driver -->
-      <div class="section-title">
-        <span>🍳 Sedang Dimasak / Menunggu Driver</span>
-        <button type="button" class="btn btn-sm btn-outline" onclick="loadRestoOrders()">Refresh</button>
-      </div>
-      <div id="preparingOrdersList">
-        <div class="empty-state">Memuat pesanan aktif...</div>
-      </div>
-    </main>
-
-    <!-- Modal ReangChat Resto -->
-    <div id="restoChatModal" class="modal-backdrop">
-      <div class="modal-sheet">
-        <div class="flex-between" style="margin-bottom:10px;">
-          <div style="font-weight:800;">💬 ReangChat Pelanggan / Driver</div>
-          <button type="button" class="btn-icon" onclick="document.getElementById('restoChatModal').classList.remove('show')">✕</button>
-        </div>
-        <div id="restoChatMessages" style="height:240px; overflow-y:auto; background:var(--bg-primary); border-radius:12px; padding:10px; margin-bottom:10px;"></div>
-        <form id="formRestoChat" style="display:flex; gap:6px;">
-          <input type="text" id="restoChatInput" class="form-control" placeholder="Tulis pesan..." required />
-          <button type="submit" class="btn btn-primary">Kirim</button>
-        </form>
+        <button type="button" class="gm-btn-outline" id="btnToggleBusy" onclick="toggleStoreFlag('busyMode')">Nonaktif</button>
       </div>
     </div>
 
+    <div id="ordersListBox" style="padding-bottom:12px;">
+      <div class="gm-card" style="text-align:center; padding:28px 16px;">
+        <i class="fas fa-spinner fa-spin" style="font-size:22px; color:#047857; margin-bottom:8px;"></i>
+        <div style="font-size:13px; font-weight:700; color:#4b5563;">Menghubungkan ke server pesanan...</div>
+      </div>
+    </div>
+
+    
     <nav class="bottom-nav">
-      <a href="/resto/dashboard.html" class="nav-item active">
-        <span class="nav-icon">🍳</span>
-        <span>Pesanan</span>
-      </a>
-      <a href="/resto/menu.html" class="nav-item">
-        <span class="nav-icon">📋</span>
-        <span>Menu</span>
-      </a>
-      <a href="/resto/store.html" class="nav-item">
-        <span class="nav-icon">🏪</span>
-        <span>Toko & Saldo</span>
-      </a>
+      <a href="/resto/dashboard.html" class="nav-item active"><i class="fas fa-receipt"></i><span>Pesanan</span></a>
+      <a href="/resto/menu.html" class="nav-item "><i class="fas fa-utensils"></i><span>Katalog</span></a>
+      <a href="/resto/finance.html" class="nav-item "><i class="fas fa-wallet"></i><span>Keuangan</span></a>
+      <a href="/resto/store.html" class="nav-item "><i class="fas fa-store"></i><span>Toko</span></a>
     </nav>
   </div>
 
@@ -97,159 +132,175 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/guard.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
-
+  <script src="/assets/js/core/safe-guard.js"></script>
   <script>
-    let currentResto = null;
-    let activeChatOrderId = null;
+    let storeProfile = null;
+    let merchantOrders = [];
+    let currentTab = 'incoming';
 
-    function renderStoreToggles() {
-      if (!currentResto) return;
-      document.getElementById('restoNameHeader').textContent = `🍜 ${currentResto.name}`;
-      const lbl = document.getElementById('storeStatusLabel');
-      if (currentResto.isOpen) {
-        lbl.textContent = '🟢 TOKO BUKA (Menerima Order)';
-        lbl.style.color = 'var(--emerald-400)';
-      } else {
-        lbl.textContent = '🔴 TOKO TUTUP';
-        lbl.style.color = '#f87171';
-      }
-
-      const busyBtn = document.getElementById('btnToggleBusy');
-      busyBtn.textContent = currentResto.busyMode ? '🔥 Mode Sibuk AKTIF' : 'Nonaktif';
-      busyBtn.className = currentResto.busyMode ? 'btn btn-sm btn-danger' : 'btn btn-sm btn-outline';
+    function esc(v) {
+      return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    async function toggleStoreOpen() {
-      if (!currentResto) return;
-      try {
-        const res = await window.ReangApi.post('/api/resto/store-finance', {
-          action: 'UPDATE_STORE',
-          isOpen: !currentResto.isOpen
-        });
-        currentResto = res.data.resto;
-        renderStoreToggles();
-        window.ReangUtil.toast(currentResto.isOpen ? 'Toko sekarang BUKA!' : 'Toko ditutup sementara.');
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
+    function switchOrderTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabIncoming').classList.toggle('active', tab === 'incoming');
+      document.getElementById('tabPreparing').classList.toggle('active', tab === 'preparing');
+      document.getElementById('tabCompleted').classList.toggle('active', tab === 'completed');
+      renderOrderCards();
     }
 
-    async function toggleStoreBusy() {
-      if (!currentResto) return;
-      try {
-        const res = await window.ReangApi.post('/api/resto/store-finance', {
-          action: 'UPDATE_STORE',
-          busyMode: !currentResto.busyMode
-        });
-        currentResto = res.data.resto;
-        renderStoreToggles();
-        window.ReangUtil.toast(currentResto.busyMode ? 'Mode Sibuk diaktifkan!' : 'Mode Sibuk dimatikan.');
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    }
-
-    async function loadRestoOrders() {
+    async function loadMerchantOrders() {
+      const sp = document.getElementById('spinSync');
+      if (sp) sp.classList.add('fa-spin');
       try {
         const res = await window.ReangApi.get('/api/resto/orders');
-        currentResto = res.data.resto;
-        renderStoreToggles();
+        const data = res?.data || res || {};
+        storeProfile = data.resto || storeProfile;
+        merchantOrders = Array.isArray(data.orders) ? data.orders : [];
 
-        const orders = res.data.orders || [];
-        const waitingList = orders.filter((o) => o.orderStatus === 'WAITING_RESTO');
-        const activeList = orders.filter((o) => ['SEARCHING_DRIVER', 'ACCEPTED', 'PICKED_UP', 'ON_THE_WAY'].includes(o.orderStatus));
+        if (storeProfile) {
+          document.getElementById('merchantStoreName').textContent = storeProfile.name || 'ReangMerchant';
+          const jenis = storeProfile.storeType === 'mart' ? 'Toko Mart & Sembako' : 'Resto & Kuliner';
+          document.getElementById('merchantStoreSub').textContent = `${jenis} • Jam ${storeProfile.openHours || '08:00 - 21:00'}`;
 
-        document.getElementById('newOrderCount').textContent = `${waitingList.length} Baru`;
+          const isOpen = storeProfile.isOpen !== false;
+          const isBusy = Boolean(storeProfile.busyMode);
+          const stText = document.getElementById('statusOpenText');
+          stText.textContent = isOpen ? '● TOKO BUKA (Menerima Order)' : '● TOKO TUTUP SEMENTARA';
+          stText.style.color = isOpen ? '#047857' : '#dc2626';
+          document.getElementById('btnToggleStoreOpen').textContent = isOpen ? 'Tutup Toko' : 'Buka Toko';
 
-        const incBox = document.getElementById('incomingKitchenList');
-        incBox.innerHTML = waitingList.length
-          ? waitingList.map((o) => `
-              <div class="card card-glow">
-                <div class="flex-between" style="margin-bottom:6px;">
-                  <span class="badge badge-warning">ORDER BARU • ${window.ReangUtil.escapeHtml(o.paymentMethod)}</span>
-                  <span style="font-size:11px; color:var(--text-muted);">${window.ReangUtil.formatTimeWIB(o.createdAt)}</span>
-                </div>
-                <div style="font-size:13px; font-weight:800; margin-bottom:6px;">Pemesan: ${window.ReangUtil.escapeHtml(o.customerName)}</div>
-                <div style="background:var(--bg-elevated); padding:8px 10px; border-radius:10px; font-size:12px; margin-bottom:8px;">
-                  ${(o.items || []).map((it) => `<div>• <strong>${it.qty}x</strong> ${window.ReangUtil.escapeHtml(it.name)}</div>`).join('')}
-                  ${o.notes ? `<div style="color:#fbbf24; margin-top:4px;">Catatan: ${window.ReangUtil.escapeHtml(o.notes)}</div>` : ''}
-                </div>
-                <div class="flex-between" style="margin-bottom:10px;">
-                  <span style="font-size:11px; color:var(--text-muted);">Total Nilai Makanan:</span>
-                  <strong style="font-size:15px; color:var(--emerald-400);">${window.ReangUtil.rupiah(o.itemsSubtotal)}</strong>
-                </div>
-                <div class="grid-2">
-                  <button type="button" class="btn btn-sm btn-primary" onclick="processKitchenOrder('${o.orderId}', 'ACCEPT_ORDER')">✅ Terima & Masak</button>
-                  <button type="button" class="btn btn-sm btn-danger" onclick="processKitchenOrder('${o.orderId}', 'REJECT_ORDER')">✕ Tolak Stok Habis</button>
-                </div>
-              </div>
-            `).join('')
-          : '<div class="card empty-state" style="padding:14px;">Belum ada pesanan baru yang masuk ke dapur.</div>';
+          const btnBusy = document.getElementById('btnToggleBusy');
+          btnBusy.textContent = isBusy ? 'Aktif (Ramai)' : 'Nonaktif';
+          btnBusy.style.background = isBusy ? '#fef3c7' : '#fff';
+          btnBusy.style.borderColor = isBusy ? '#f59e0b' : '#d1d5db';
+          btnBusy.style.color = isBusy ? '#92400e' : '#1f2937';
+        }
 
-        const prepBox = document.getElementById('preparingOrdersList');
-        prepBox.innerHTML = activeList.length
-          ? activeList.map((o) => `
-              <div class="card">
-                <div class="flex-between" style="margin-bottom:6px;">
-                  <span class="badge badge-emerald">${window.ReangUtil.escapeHtml(o.orderStatus)}</span>
-                  <span class="badge ${o.kitchenReady ? 'badge-info' : 'badge-warning'}">${o.kitchenReady ? 'SIAP DIAMBIL' : 'SEDANG DIMASAK'}</span>
-                </div>
-                <div style="font-size:12px; margin-bottom:6px;">
-                  ${(o.items || []).map((it) => `• ${it.qty}x ${window.ReangUtil.escapeHtml(it.name)}`).join('<br/>')}
-                </div>
-                <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
-                  Driver: <strong>${window.ReangUtil.escapeHtml(o.driverSnapshot?.name || 'Mencari driver terdekat...')}</strong> (${window.ReangUtil.escapeHtml(o.driverSnapshot?.plateNumber || '-')})
-                </div>
-                <div style="display:flex; gap:8px;">
-                  ${!o.kitchenReady ? `<button type="button" class="btn btn-sm btn-primary" style="flex:1;" onclick="processKitchenOrder('${o.orderId}', 'MARK_READY')">🔔 Tandai Siap Diambil</button>` : ''}
-                  <button type="button" class="btn btn-sm btn-outline" onclick="openRestoChat('${o.orderId}')">💬 Chat</button>
-                </div>
-              </div>
-            `).join('')
-          : '<div class="card empty-state">Tidak ada pesanan yang sedang dimasak saat ini.</div>';
+        const incCnt = merchantOrders.filter(o => ['searching_driver', 'pending_merchant', 'driver_assigned'].includes(o.status || 'searching_driver') && o.orderStatus !== 'PREPARING' && o.orderStatus !== 'READY_FOR_PICKUP').length;
+        const prepCnt = merchantOrders.filter(o => ['preparing', 'cooking', 'ready_for_pickup'].includes(o.status) || ['PREPARING', 'READY_FOR_PICKUP'].includes(o.orderStatus)).length;
+        document.getElementById('cntIncoming').textContent = String(incCnt);
+        document.getElementById('cntPreparing').textContent = String(prepCnt);
+
+        renderOrderCards();
       } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
+        document.getElementById('ordersListBox').innerHTML = `<div class="gm-card" style="text-align:center; color:#dc2626; font-size:12.5px; font-weight:700;">${esc(err?.message || 'Gagal memuat pesanan.')}</div>`;
+      } finally {
+        if (sp) sp.classList.remove('fa-spin');
       }
     }
 
-    async function processKitchenOrder(orderId, action) {
+    function renderOrderCards() {
+      const box = document.getElementById('ordersListBox');
+      const filtered = merchantOrders.filter(o => {
+        const st = o.status || 'searching_driver';
+        const ost = o.orderStatus || '';
+        const isPrep = ['preparing', 'cooking', 'ready_for_pickup'].includes(st) || ['PREPARING', 'READY_FOR_PICKUP'].includes(ost);
+        const isDone = ['completed', 'cancelled', 'picked_up', 'in_transit'].includes(st) || ['COMPLETED', 'CANCELLED'].includes(ost);
+        if (currentTab === 'incoming') return !isPrep && !isDone;
+        if (currentTab === 'preparing') return isPrep && !isDone;
+        return isDone;
+      });
+
+      if (!filtered.length) {
+        const msg = currentTab === 'incoming'
+          ? 'Belum ada pesanan baru masuk. Pastikan status toko BUKA.'
+          : currentTab === 'preparing'
+          ? 'Tidak ada pesanan yang sedang disiapkan.'
+          : 'Belum ada riwayat pesanan selesai/batal.';
+        box.innerHTML = `
+          <div class="gm-card" style="text-align:center; padding:34px 18px;">
+            <div style="width:52px; height:52px; border-radius:50%; background:#ecfdf5; color:#047857; display:flex; align-items:center; justify-content:center; font-size:22px; margin:0 auto 10px;"><i class="fas fa-bell-concierge"></i></div>
+            <div style="font-size:14px; font-weight:900; margin-bottom:4px;">Antrean Kosong</div>
+            <div style="font-size:12px; color:#6b7280;">${msg}</div>
+          </div>`;
+        return;
+      }
+
+      box.innerHTML = filtered.map(ord => {
+        const items = Array.isArray(ord.items) ? ord.items : [];
+        const subtotal = Number(ord.itemsSubtotal || ord.foodSubtotal || ord.totalAmount || 0);
+        const st = ord.status || 'searching_driver';
+        const ost = ord.orderStatus || '';
+        const isReady = st === 'ready_for_pickup' || ost === 'READY_FOR_PICKUP';
+
+        return `
+          <div class="gm-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div>
+                <div style="font-size:13.5px; font-weight:900;">#${esc(String(ord.id || '').slice(0, 8).toUpperCase())} • ${esc(ord.customerName || 'Pelanggan')}</div>
+                <div style="font-size:11px; color:#6b7280;">Driver: ${esc(ord.driverName || 'Mencari Driver...')} • ${esc((ord.paymentMethod || 'cash').toUpperCase())}</div>
+              </div>
+              <span class="badge-pill" style="background:${st==='cancelled'?'#fee2e2':isReady?'#dbeafe':'#dcfce7'}; color:${st==='cancelled'?'#991b1b':isReady?'#1e40af':'#065f46'};">
+                ${esc(st === 'cancelled' ? 'Dibatalkan' : isReady ? 'Siap Diambil' : currentTab === 'preparing' ? 'Disiapkan' : currentTab === 'completed' ? 'Selesai' : 'Pesanan Baru')}
+              </span>
+            </div>
+
+            <div style="background:#f8fafc; border-radius:12px; padding:10px; margin-bottom:10px; border:1px solid #f1f5f9;">
+              ${items.map(it => `
+                <div style="display:flex; justify-content:space-between; font-size:12.5px; padding:3px 0;">
+                  <span><strong>${Number(it.qty || 1)}x</strong> ${esc(it.name)}</span>
+                  <span style="font-weight:700;">Rp ${Number((it.price || 0) * (it.qty || 1)).toLocaleString('id-ID')}</span>
+                </div>
+              `).join('')}
+              ${ord.notes ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #e2e8f0; font-size:11.5px; color:#92400e;"><b>Catatan:</b> ${esc(ord.notes)}</div>` : ''}
+              ${ord.substitutionRule ? `<div style="margin-top:4px; font-size:11px; color:#065f46;"><b>Jika Stok Habis:</b> ${esc(ord.substitutionRule)}</div>` : ''}
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:10.5px; color:#6b7280;">Total Item Toko</div>
+                <div style="font-size:15px; font-weight:900; color:#065f46;">Rp ${subtotal.toLocaleString('id-ID')}</div>
+              </div>
+              <div style="display:flex; gap:7px;">
+                ${currentTab === 'incoming' ? `
+                  <button type="button" class="gm-btn-danger" onclick="updateOrderAction('${esc(ord.id)}', 'REJECT_ORDER')">Tolak</button>
+                  <button type="button" class="gm-btn-sm" onclick="updateOrderAction('${esc(ord.id)}', 'ACCEPT_ORDER')">Terima & Siapkan</button>
+                ` : currentTab === 'preparing' && !isReady ? `
+                  <button type="button" class="gm-btn-sm" onclick="updateOrderAction('${esc(ord.id)}', 'MARK_READY')">Siap Diambil Driver</button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateOrderAction(orderId, action) {
+      let reason = '';
+      if (action === 'REJECT_ORDER') {
+        reason = prompt('Alasan penolakan pesanan (misal: Stok bahan habis):', 'Stok produk sedang habis');
+        if (reason === null) return;
+      }
       try {
-        const res = await window.ReangApi.post('/api/resto/orders', { orderId, action });
-        window.ReangUtil.toast(res.message);
-        await loadRestoOrders();
+        await window.ReangApi.post('/api/resto/orders', { orderId, action, reason });
+        await loadMerchantOrders();
       } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
+        alert(err?.message || 'Gagal memperbarui status pesanan.');
       }
     }
 
-    async function openRestoChat(orderId) {
-      activeChatOrderId = orderId;
-      document.getElementById('restoChatModal').classList.add('show');
-      const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(orderId)}`);
-      const msgs = res.data.messages || [];
-      const box = document.getElementById('restoChatMessages');
-      box.innerHTML = msgs.length
-        ? msgs.map((m) => `<div style="margin-bottom:6px; padding:8px; background:var(--bg-card); border-radius:10px;"><strong style="font-size:10px; color:var(--emerald-400);">${window.ReangUtil.escapeHtml(m.senderName)}</strong><div style="font-size:13px;">${window.ReangUtil.escapeHtml(m.message)}</div></div>`).join('')
-        : '<div class="empty-state">Belum ada pesan obrolan.</div>';
+    async function toggleStoreFlag(flagName) {
+      if (!storeProfile) return;
+      const nextVal = flagName === 'isOpen' ? !(storeProfile.isOpen !== false) : !Boolean(storeProfile.busyMode);
+      try {
+        await window.ReangApi.post('/api/resto/store-finance', {
+          action: 'UPDATE_STORE',
+          [flagName]: nextVal
+        });
+        await loadMerchantOrders();
+      } catch (err) {
+        alert(err?.message || 'Gagal mengubah status toko.');
+      }
     }
 
-    document.getElementById('formRestoChat').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!activeChatOrderId) return;
-      const inp = document.getElementById('restoChatInput');
-      const msg = inp.value.trim();
-      if (!msg) return;
-      inp.value = '';
-      await window.ReangApi.post('/api/shared/chat', { orderId: activeChatOrderId, message: msg });
-      await openRestoChat(activeChatOrderId);
-    });
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      await window.ReangGuard.protect(['resto', 'super_admin']);
-      await loadRestoOrders();
-      setInterval(loadRestoOrders, 15000);
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged(user => {
+        if (!user) { location.replace('/index.html'); return; }
+        loadMerchantOrders();
+        setInterval(loadMerchantOrders, 12000);
+      });
     });
   </script>
 </body>

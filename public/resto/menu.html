@@ -3,77 +3,150 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Katalog Menu & Stok • Resto ReangJek</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
+  <title>Katalog & Menu — ReangMerchant Indramayu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 84px; }
+    .gm-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #fff; padding: 16px 16px 14px; position: sticky; top: 0; z-index: 900;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+    }
+    .gm-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .gm-store-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+    .gm-store-sub { font-size: 11px; opacity: 0.88; margin-top: 2px; }
+    .gm-icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+    .gm-card {
+      background: #fff; border-radius: 16px; padding: 14px; margin: 12px 14px 0;
+      border: 1px solid #eef2f6; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+    }
+    .gm-label { font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .gm-input, .gm-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #d1d5db;
+      background: #f9fafb; font-size: 13px; color: #111827; outline: none; margin-bottom: 10px;
+    }
+    .gm-btn-primary {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-sm {
+      padding: 8px 12px; border-radius: 10px; border: none;
+      background: #047857; color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-outline {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      background: #fff; color: #1f2937; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-danger {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #fecaca;
+      background: #fef2f2; color: #dc2626; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(0,0,0,0.18); padding: 4px; border-radius: 13px; margin-top: 12px;
+    }
+    .gm-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.86);
+      padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tab.active { background: #fff; color: #065f46; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .badge-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff;
+      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px; z-index: 950;
+    }
+    .nav-item {
+      text-decoration: none; color: #6b7280; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: #047857; font-weight: 900; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <div class="topbar-title">📋 Katalog Menu & Stok</div>
-        <span class="topbar-subtitle">Atur Harga, Kategori, Diskon & Stok Habis</span>
+    <header class="gm-header">
+      <div class="gm-top-row">
+        <div>
+          <div class="gm-store-title"><i class="fas fa-utensils"></i> Katalog Produk & Menu</div>
+          <div class="gm-store-sub">Alur GrabMerchant: Kategori → Variasi → Produk & Stok</div>
+        </div>
+        <button type="button" class="gm-icon-btn" onclick="loadCatalogData()"><i class="fas fa-rotate-right"></i></button>
       </div>
-      <button type="button" class="btn btn-sm btn-outline" onclick="loadRestoMenus()">Refresh</button>
+      <div class="gm-tabs">
+        <button type="button" id="mTabProducts" class="gm-tab active" onclick="switchCatalogTab('products')">Produk (<span id="cntProd">0</span>)</button>
+        <button type="button" id="mTabCategories" class="gm-tab" onclick="switchCatalogTab('categories')">1. Kategori</button>
+        <button type="button" id="mTabVariations" class="gm-tab" onclick="switchCatalogTab('variations')">2. Variasi</button>
+      </div>
     </header>
 
-    <main class="page-content">
-      <!-- Form Tambah / Edit Menu -->
-      <div class="card card-glow">
-        <div class="section-title" id="menuFormTitle">➕ Tambah Menu Baru</div>
-        <form id="formSaveMenu">
-          <input type="hidden" id="editMenuId" value="" />
-          <div class="form-group">
-            <label class="form-label">Nama Menu / Produk</label>
-            <input type="text" id="menuNameInput" class="form-control" placeholder="Contoh: Nasi Lengko Spesial Indramayu" required />
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Kategori</label>
-              <input type="text" id="menuCategoryInput" class="form-control" value="Menu Utama" placeholder="Makanan / Minuman / Paket" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Harga Normal (Rp)</label>
-              <input type="number" id="menuPriceInput" class="form-control" min="500" step="500" placeholder="15000" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Harga Promo / Coret (Opsional, kosongkan jika tidak diskon)</label>
-            <input type="number" id="menuDiscountInput" class="form-control" min="0" step="500" placeholder="Contoh: 12000" />
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="submit" class="btn btn-primary" style="flex:1;">💾 Simpan Menu</button>
-            <button type="button" id="btnCancelEditMenu" class="btn btn-outline" style="display:none;" onclick="resetMenuForm()">Batal</button>
-          </div>
-        </form>
+    <!-- PANEL 1: KATEGORI -->
+    <section id="secCategories" style="display:none;">
+      <div class="gm-card">
+        <div class="gm-label">Langkah 1 — Tambah Kategori Menu / Barang</div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="newCatInput" class="gm-input" style="margin-bottom:0;" placeholder="Cth: Cimol Goreng, Minuman, Sembako..." maxlength="45" />
+          <button type="button" class="gm-btn-sm" style="white-space:nowrap;" onclick="addCategory()">+ Tambah</button>
+        </div>
+      </div>
+      <div id="catListContainer"></div>
+    </section>
+
+    <!-- PANEL 2: VARIASI -->
+    <section id="secVariations" style="display:none;">
+      <div class="gm-card">
+        <div class="gm-label">Langkah 2 — Buat Grup Variasi / Porsi / Topping</div>
+        <input type="text" id="varGroupInput" class="gm-input" placeholder="Nama Grup Variasi (cth: Pilih Porsi / Level Pedas)" maxlength="50" />
+        <input type="text" id="varOptionsInput" class="gm-input" placeholder="Opsi pisahkan koma (cth: Porsi Pas:0, Porsi Puas:5000)" maxlength="180" />
+        <button type="button" class="gm-btn-primary" onclick="addVariationGroup()">Simpan Grup Variasi</button>
+      </div>
+      <div id="varListContainer"></div>
+    </section>
+
+    <!-- PANEL 3: PRODUK & TOGGLE STOK -->
+    <section id="secProducts">
+      <div class="gm-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="gm-label" style="margin:0;">Langkah 3 — Tambah / Edit Produk Katalog</div>
+          <button type="button" class="gm-btn-outline" style="padding:5px 9px; font-size:11px;" onclick="resetProductForm()">Reset</button>
+        </div>
+        <input type="hidden" id="editMenuId" />
+        <select id="prodCatSelect" class="gm-select">
+          <option value="">-- Wajib Pilih Kategori Dahulu --</option>
+        </select>
+        <input type="text" id="prodNameInput" class="gm-input" placeholder="Nama Menu / Barang (cth: Cimol Krezz Daun Jeruk)" maxlength="90" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input type="number" id="prodPriceInput" class="gm-input" placeholder="Harga Normal (Rp)" min="500" />
+          <input type="number" id="prodPromoInput" class="gm-input" placeholder="Harga Coret/Promo (Opsional)" min="0" />
+        </div>
+        <input type="text" id="prodDescInput" class="gm-input" placeholder="Deskripsi singkat produk..." maxlength="200" />
+        <div id="prodVarCheckboxes" style="margin-bottom:10px;"></div>
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#065f46; margin-bottom:10px; cursor:pointer;">
+          <i class="fas fa-camera"></i> <span id="prodImgLabel">Pilih Foto Produk (Opsional, Otomatis Kompres)</span>
+          <input type="file" id="prodImgFile" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleProdPhoto(this)" />
+        </label>
+        <button type="button" class="gm-btn-primary" id="btnSaveProduct" onclick="saveProduct()">Simpan ke Katalog Toko</button>
       </div>
 
-      <!-- Daftar Katalog Menu -->
-      <div class="section-title">
-        <span>🍽️ Daftar Menu Anda</span>
-        <span id="menuTotalBadge" class="badge badge-emerald">0 Menu</span>
-      </div>
-      <div id="restoMenuCatalog">
-        <div class="empty-state">Memuat daftar menu...</div>
-      </div>
-    </main>
+      <div id="productsListContainer"></div>
+    </section>
 
+    
     <nav class="bottom-nav">
-      <a href="/resto/dashboard.html" class="nav-item">
-        <span class="nav-icon">🍳</span>
-        <span>Pesanan</span>
-      </a>
-      <a href="/resto/menu.html" class="nav-item active">
-        <span class="nav-icon">📋</span>
-        <span>Menu</span>
-      </a>
-      <a href="/resto/store.html" class="nav-item">
-        <span class="nav-icon">🏪</span>
-        <span>Toko & Saldo</span>
-      </a>
+      <a href="/resto/dashboard.html" class="nav-item "><i class="fas fa-receipt"></i><span>Pesanan</span></a>
+      <a href="/resto/menu.html" class="nav-item active"><i class="fas fa-utensils"></i><span>Katalog</span></a>
+      <a href="/resto/finance.html" class="nav-item "><i class="fas fa-wallet"></i><span>Keuangan</span></a>
+      <a href="/resto/store.html" class="nav-item "><i class="fas fa-store"></i><span>Toko</span></a>
     </nav>
   </div>
 
@@ -81,115 +154,234 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/guard.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
-
+  <script src="/assets/js/core/safe-guard.js"></script>
   <script>
-    let cachedMenus = [];
+    let catList = [];
+    let varList = [];
+    let menuList = [];
+    let uploadedImgBase64 = '';
 
-    function resetMenuForm() {
-      document.getElementById('editMenuId').value = '';
-      document.getElementById('menuFormTitle').textContent = '➕ Tambah Menu Baru';
-      document.getElementById('formSaveMenu').reset();
-      document.getElementById('menuCategoryInput').value = 'Menu Utama';
-      document.getElementById('btnCancelEditMenu').style.display = 'none';
+    function esc(v) {
+      return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
-    function editMenuItem(menuId) {
-      const m = cachedMenus.find((x) => x.menuId === menuId);
+    function switchCatalogTab(tab) {
+      document.getElementById('mTabProducts').classList.toggle('active', tab === 'products');
+      document.getElementById('mTabCategories').classList.toggle('active', tab === 'categories');
+      document.getElementById('mTabVariations').classList.toggle('active', tab === 'variations');
+      document.getElementById('secProducts').style.display = tab === 'products' ? 'block' : 'none';
+      document.getElementById('secCategories').style.display = tab === 'categories' ? 'block' : 'none';
+      document.getElementById('secVariations').style.display = tab === 'variations' ? 'block' : 'none';
+    }
+
+    async function loadCatalogData() {
+      try {
+        const res = await window.ReangApi.get('/api/resto/menu-crud');
+        const d = res?.data || res || {};
+        catList = Array.isArray(d.categories) ? d.categories : [];
+        varList = Array.isArray(d.variations) ? d.variations : [];
+        menuList = Array.isArray(d.menus) ? d.menus : [];
+        document.getElementById('cntProd').textContent = String(menuList.length);
+        renderCatalogUI();
+      } catch (err) {
+        alert(err?.message || 'Gagal memuat katalog.');
+      }
+    }
+
+    function renderCatalogUI() {
+      // Dropdown Kategori di Form Produk
+      const sel = document.getElementById('prodCatSelect');
+      const curVal = sel.value;
+      sel.innerHTML = '<option value="">-- Wajib Pilih Kategori Dahulu --</option>' +
+        catList.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+      if (catList.includes(curVal)) sel.value = curVal;
+
+      // Checkbox Variasi di Form Produk
+      const vBox = document.getElementById('prodVarCheckboxes');
+      vBox.innerHTML = varList.length
+        ? '<div class="gm-label">Tautkan Grup Variasi (Opsional)</div>' + varList.map(v => `
+            <label style="display:inline-flex; align-items:center; gap:5px; margin:3px 8px 3px 0; font-size:12px; font-weight:700;">
+              <input type="checkbox" class="var-link-cb" value="${esc(v.varId)}" /> ${esc(v.groupName)}
+            </label>`).join('')
+        : '';
+
+      // Daftar Kategori
+      document.getElementById('catListContainer').innerHTML = catList.length
+        ? catList.map(c => `
+            <div class="gm-card" style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13.5px;">${esc(c)}</strong>
+              <button type="button" class="gm-btn-danger" onclick="deleteCategory('${esc(c)}')">Hapus</button>
+            </div>`).join('')
+        : '<div class="gm-card" style="text-align:center; font-size:12px; color:#6b7280;">Belum ada kategori. Tambahkan kategori pertama di atas (Langkah 1 GrabMerchant).</div>';
+
+      // Daftar Variasi
+      document.getElementById('varListContainer').innerHTML = varList.length
+        ? varList.map(v => `
+            <div class="gm-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                <strong style="font-size:13.5px;">${esc(v.groupName)}</strong>
+                <button type="button" class="gm-btn-danger" onclick="deleteVariation('${esc(v.varId)}')">Hapus</button>
+              </div>
+              <div style="font-size:11.5px; color:#4b5563;">
+                ${(v.options || []).map(o => `${esc(o.label)} (+Rp ${Number(o.extraPrice || 0).toLocaleString('id-ID')})`).join(' • ')}
+              </div>
+            </div>`).join('')
+        : '<div class="gm-card" style="text-align:center; font-size:12px; color:#6b7280;">Belum ada grup variasi.</div>';
+
+      // Daftar Produk
+      document.getElementById('productsListContainer').innerHTML = menuList.length
+        ? menuList.map(m => {
+            const avail = m.isAvailable !== false;
+            return `
+              <div class="gm-card">
+                <div style="display:flex; gap:11px; align-items:center;">
+                  ${m.imageUrl ? `<img src="${esc(m.imageUrl)}" alt="Foto" style="width:58px; height:58px; border-radius:12px; object-fit:cover; flex-shrink:0;" />` : `<div style="width:58px; height:58px; border-radius:12px; background:#ecfdf5; color:#047857; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;"><i class="fas fa-bowl-food"></i></div>`}
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:10.5px; font-weight:800; color:#047857;">${esc(m.category)}</div>
+                    <div style="font-size:14px; font-weight:900; color:#111827;">${esc(m.name)}</div>
+                    <div style="font-size:12.5px; font-weight:800; color:#065f46;">Rp ${Number(m.promoPrice || m.price || 0).toLocaleString('id-ID')}</div>
+                  </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; padding-top:9px; border-top:1px solid #f1f5f9;">
+                  <button type="button" class="${avail ? 'gm-btn-sm' : 'gm-btn-danger'}" onclick="toggleStock('${esc(m.menuId)}')">
+                    ${avail ? '● Stok Tersedia' : '● Stok Habis'}
+                  </button>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="gm-btn-outline" onclick="editProduct('${esc(m.menuId)}')">Edit</button>
+                    <button type="button" class="gm-btn-danger" onclick="deleteProduct('${esc(m.menuId)}')">Hapus</button>
+                  </div>
+                </div>
+              </div>`;
+          }).join('')
+        : '<div class="gm-card" style="text-align:center; font-size:12px; color:#6b7280;">Belum ada produk di katalog. Buat Kategori (Langkah 1) lalu tambahkan produk di atas.</div>';
+    }
+
+    async function addCategory() {
+      const name = document.getElementById('newCatInput').value.trim();
+      if (!name) return;
+      try {
+        await window.ReangApi.post('/api/resto/menu-crud', { action: 'ADD_CATEGORY', name });
+        document.getElementById('newCatInput').value = '';
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal menambah kategori.'); }
+    }
+
+    async function deleteCategory(name) {
+      if (!confirm('Hapus kategori "' + name + '"?')) return;
+      try {
+        await window.ReangApi.post('/api/resto/menu-crud', { action: 'DELETE_CATEGORY', name });
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal menghapus kategori.'); }
+    }
+
+    async function addVariationGroup() {
+      const groupName = document.getElementById('varGroupInput').value.trim();
+      const raw = document.getElementById('varOptionsInput').value.trim();
+      if (!groupName || !raw) { alert('Isi nama grup dan opsi variasi.'); return; }
+      const options = raw.split(',').map(part => {
+        const [lbl, prc] = part.split(':');
+        return { label: (lbl || '').trim(), extraPrice: Number((prc || '0').trim()) || 0 };
+      }).filter(o => o.label);
+      try {
+        await window.ReangApi.post('/api/resto/menu-crud', { action: 'ADD_VARIATION', groupName, options });
+        document.getElementById('varGroupInput').value = '';
+        document.getElementById('varOptionsInput').value = '';
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal menyimpan variasi.'); }
+    }
+
+    async function deleteVariation(varId) {
+      try {
+        await window.ReangApi.post('/api/resto/menu-crud', { action: 'DELETE_VARIATION', varId });
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal menghapus variasi.'); }
+    }
+
+    async function handleProdPhoto(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      try {
+        uploadedImgBase64 = await window.ReangSafe.compressImageFile(f, 700, 0.72);
+        document.getElementById('prodImgLabel').textContent = 'Foto Siap Diunggah ✓';
+      } catch (err) { alert(err?.message || 'Foto tidak valid.'); }
+    }
+
+    function editProduct(menuId) {
+      const m = menuList.find(x => x.menuId === menuId);
       if (!m) return;
       document.getElementById('editMenuId').value = m.menuId;
-      document.getElementById('menuFormTitle').textContent = '✏️ Edit Menu';
-      document.getElementById('menuNameInput').value = m.name;
-      document.getElementById('menuCategoryInput').value = m.category || 'Menu Utama';
-      document.getElementById('menuPriceInput').value = m.price;
-      document.getElementById('menuDiscountInput').value = m.discountPrice || '';
-      document.getElementById('btnCancelEditMenu').style.display = 'inline-flex';
+      document.getElementById('prodCatSelect').value = m.category || '';
+      document.getElementById('prodNameInput').value = m.name || '';
+      document.getElementById('prodPriceInput').value = m.price || '';
+      document.getElementById('prodPromoInput').value = m.promoPrice || '';
+      document.getElementById('prodDescInput').value = m.desc || '';
+      uploadedImgBase64 = m.imageUrl || '';
+      document.querySelectorAll('.var-link-cb').forEach(cb => {
+        cb.checked = Array.isArray(m.variationIds) && m.variationIds.includes(cb.value);
+      });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    async function toggleMenuStock(menuId) {
+    function resetProductForm() {
+      document.getElementById('editMenuId').value = '';
+      document.getElementById('prodNameInput').value = '';
+      document.getElementById('prodPriceInput').value = '';
+      document.getElementById('prodPromoInput').value = '';
+      document.getElementById('prodDescInput').value = '';
+      uploadedImgBase64 = '';
+      document.getElementById('prodImgLabel').textContent = 'Pilih Foto Produk (Opsional, Otomatis Kompres)';
+      document.querySelectorAll('.var-link-cb').forEach(cb => { cb.checked = false; });
+    }
+
+    async function saveProduct() {
+      const category = document.getElementById('prodCatSelect').value;
+      const name = document.getElementById('prodNameInput').value.trim();
+      const price = Number(document.getElementById('prodPriceInput').value || 0);
+      const promoPrice = Number(document.getElementById('prodPromoInput').value || 0);
+      const desc = document.getElementById('prodDescInput').value.trim();
+      const menuId = document.getElementById('editMenuId').value;
+      const variationIds = Array.from(document.querySelectorAll('.var-link-cb:checked')).map(c => c.value);
+
+      if (!category) { alert('Sesuai standar GrabMerchant, pilih Kategori terlebih dahulu.'); switchCatalogTab('categories'); return; }
+      if (!name || price <= 0) { alert('Nama produk dan harga wajib diisi.'); return; }
+
       try {
-        const res = await window.ReangApi.post('/api/resto/menu-crud', {
-          action: 'TOGGLE_STOCK',
-          menuId
+        await window.ReangApi.post('/api/resto/menu-crud', {
+          action: 'SAVE_MENU',
+          menuId,
+          category,
+          name,
+          price,
+          promoPrice,
+          desc,
+          variationIds,
+          imageUrl: uploadedImgBase64
         });
-        window.ReangUtil.toast(res.message);
-        await loadRestoMenus();
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
+        resetProductForm();
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal menyimpan produk.'); }
     }
 
-    async function deleteMenuItem(menuId) {
-      if (!confirm('Hapus menu ini secara permanen?')) return;
+    async function toggleStock(menuId) {
       try {
-        const res = await window.ReangApi.del(`/api/resto/menu-crud?menuId=${encodeURIComponent(menuId)}`);
-        window.ReangUtil.toast(res.message);
-        await loadRestoMenus();
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
+        await window.ReangApi.post('/api/resto/menu-crud', { action: 'TOGGLE_STOCK', menuId });
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal mengubah stok.'); }
     }
 
-    async function loadRestoMenus() {
+    async function deleteProduct(menuId) {
+      if (!confirm('Hapus produk ini dari katalog?')) return;
       try {
-        const res = await window.ReangApi.get('/api/resto/menu-crud');
-        cachedMenus = res.data.menus || [];
-        document.getElementById('menuTotalBadge').textContent = `${cachedMenus.length} Menu`;
-
-        const container = document.getElementById('restoMenuCatalog');
-        if (!cachedMenus.length) {
-          container.innerHTML = '<div class="card empty-state">Belum ada menu yang ditambahkan. Tambahkan menu pertama Anda di atas!</div>';
-          return;
-        }
-
-        container.innerHTML = cachedMenus.map((m) => `
-          <div class="card" style="opacity:${m.isAvailable ? '1' : '0.65'};">
-            <div class="flex-between" style="margin-bottom:4px;">
-              <span class="badge badge-info">${window.ReangUtil.escapeHtml(m.category || 'Menu')}</span>
-              <span class="badge ${m.isAvailable ? 'badge-emerald' : 'badge-danger'}">${m.isAvailable ? 'Tersedia' : 'Stok Habis'}</span>
-            </div>
-            <div style="font-weight:800; font-size:14px; margin-top:4px;">${window.ReangUtil.escapeHtml(m.name)}</div>
-            <div style="font-size:13px; font-weight:800; color:var(--emerald-400); margin:4px 0 8px;">
-              ${window.ReangUtil.rupiah(m.discountPrice || m.price)}
-              ${m.discountPrice ? `<span style="text-decoration:line-through; color:var(--text-muted); font-size:11px; margin-left:4px;">${window.ReangUtil.rupiah(m.price)}</span>` : ''}
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn btn-sm btn-outline" style="flex:1;" onclick="toggleMenuStock('${m.menuId}')">
-                ${m.isAvailable ? 'Set Habis' : 'Set Tersedia'}
-              </button>
-              <button type="button" class="btn btn-sm btn-outline" onclick="editMenuItem('${m.menuId}')">Edit</button>
-              <button type="button" class="btn btn-sm btn-danger" onclick="deleteMenuItem('${m.menuId}')">🗑️</button>
-            </div>
-          </div>
-        `).join('');
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
+        await window.ReangApi.delete('/api/resto/menu-crud?menuId=' + encodeURIComponent(menuId));
+        await loadCatalogData();
+      } catch (err) { alert(err?.message || 'Gagal menghapus produk.'); }
     }
 
-    document.getElementById('formSaveMenu').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        const res = await window.ReangApi.post('/api/resto/menu-crud', {
-          menuId: document.getElementById('editMenuId').value,
-          name: document.getElementById('menuNameInput').value,
-          category: document.getElementById('menuCategoryInput').value,
-          price: Number(document.getElementById('menuPriceInput').value),
-          discountPrice: Number(document.getElementById('menuDiscountInput').value || 0)
-        });
-        window.ReangUtil.toast(res.message);
-        resetMenuForm();
-        await loadRestoMenus();
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      await window.ReangGuard.protect(['resto', 'super_admin']);
-      await loadRestoMenus();
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged(user => {
+        if (!user) { location.replace('/index.html'); return; }
+        loadCatalogData();
+      });
     });
   </script>
 </body>

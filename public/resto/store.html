@@ -3,126 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Profil Toko, SmartLink & Keuangan • Resto ReangJek</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
+  <title>Profil & Lokasi Toko — ReangMerchant Indramayu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 84px; }
+    .gm-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #fff; padding: 16px 16px 14px; position: sticky; top: 0; z-index: 900;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+    }
+    .gm-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .gm-store-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+    .gm-store-sub { font-size: 11px; opacity: 0.88; margin-top: 2px; }
+    .gm-icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+    .gm-card {
+      background: #fff; border-radius: 16px; padding: 14px; margin: 12px 14px 0;
+      border: 1px solid #eef2f6; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+    }
+    .gm-label { font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .gm-input, .gm-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #d1d5db;
+      background: #f9fafb; font-size: 13px; color: #111827; outline: none; margin-bottom: 10px;
+    }
+    .gm-btn-primary {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-sm {
+      padding: 8px 12px; border-radius: 10px; border: none;
+      background: #047857; color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-outline {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      background: #fff; color: #1f2937; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-danger {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #fecaca;
+      background: #fef2f2; color: #dc2626; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(0,0,0,0.18); padding: 4px; border-radius: 13px; margin-top: 12px;
+    }
+    .gm-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.86);
+      padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tab.active { background: #fff; color: #065f46; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .badge-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff;
+      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px; z-index: 950;
+    }
+    .nav-item {
+      text-decoration: none; color: #6b7280; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: #047857; font-weight: 900; }
+  </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <div>
-        <div class="topbar-title">🏪 Toko, Promo & Keuangan</div>
-        <span class="topbar-subtitle">SmartLink, Omzet & Pencairan Saldo Resto</span>
+    <header class="gm-header">
+      <div class="gm-top-row">
+        <div>
+          <div class="gm-store-title"><i class="fas fa-store"></i> Pengaturan Profil Toko</div>
+          <div class="gm-store-sub">Identitas toko, jam buka & titik jemput driver</div>
+        </div>
       </div>
-      <button type="button" class="btn btn-sm btn-danger" onclick="window.ReangAuth.signOut()">Keluar</button>
     </header>
 
-    <main class="page-content">
-      <!-- Ringkasan Keuangan Resto -->
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="card" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">TOTAL PENJUALAN SELESAI</div>
-          <div id="stGrossSales" style="font-size:17px; font-weight:800; color:#38bdf8; margin-top:2px;">Rp 0</div>
-          <div style="font-size:10px; color:var(--text-muted);"><span id="stOrderCount">0</span> transaksi sukses</div>
+    <div class="gm-card">
+      <div class="gm-label">Nama Resto / Toko Mitra</div>
+      <input type="text" id="stName" class="gm-input" placeholder="Cth: Cimol Lezat Mang Uji / Toko Sembako Dermayu" maxlength="80" />
+
+      <div class="gm-label">Jenis Layanan Mitra</div>
+      <select id="stType" class="gm-select">
+        <option value="food">ReangFood (Resto / Kuliner / Minuman)</option>
+        <option value="mart">ReangMart (Toko Sembako / Minimarket / Harian)</option>
+      </select>
+
+      <div class="gm-label">Kategori Utama</div>
+      <input type="text" id="stCategory" class="gm-input" placeholder="Cth: Jajanan & Cimol / Sembako & Minuman" maxlength="60" />
+
+      <div class="gm-label">Jam Operasional</div>
+      <input type="text" id="stHours" class="gm-input" placeholder="Cth: 15:00 - 22:00" maxlength="40" />
+
+      <div class="gm-label">Info Promo Singkat Toko (Opsional)</div>
+      <input type="text" id="stPromo" class="gm-input" placeholder="Cth: Gratis bumbu ekstra setiap pembelian Porsi Puas!" maxlength="120" />
+
+      <div class="gm-label">Alamat Lengkap Toko di Indramayu</div>
+      <input type="text" id="stAddress" class="gm-input" placeholder="Jl. / Desa / Kecamatan Indramayu" maxlength="160" />
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <div class="gm-label">Latitude</div>
+          <input type="number" step="any" id="stLat" class="gm-input" value="-6.3264" />
         </div>
-        <div class="card card-glow" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted); font-weight:700;">SALDO SIAP CAIR (TF/QRIS)</div>
-          <div id="stBalance" style="font-size:17px; font-weight:800; color:var(--emerald-400); margin-top:2px;">Rp 0</div>
-          <div style="font-size:10px; color:var(--text-muted);">Penjualan non-tunai masuk</div>
+        <div>
+          <div class="gm-label">Longitude</div>
+          <input type="number" step="any" id="stLng" class="gm-input" value="108.3200" />
         </div>
       </div>
+      <button type="button" class="gm-btn-outline" style="width:100%; margin-bottom:10px;" onclick="useCurrentGpsForStore()">
+        <i class="fas fa-location-crosshairs"></i> Ambil Koordinat GPS Toko Saat Ini
+      </button>
 
-      <!-- Bagikan Tautan Langsung Toko (SmartLink) -->
-      <div class="card">
-        <div class="section-title">🔗 Tautan Promosi Toko (SmartLink)</div>
-        <p style="font-size:11px; color:var(--text-secondary); margin-bottom:8px;">
-          Bagikan tautan ini ke WhatsApp, Facebook, atau Instagram agar warga Indramayu langsung membuka menu toko Anda di ReangJek:
-        </p>
-        <div style="display:flex; gap:6px;">
-          <input type="text" id="smartLinkInput" class="form-control" readonly style="font-size:11px;" />
-          <button type="button" class="btn btn-sm btn-primary" onclick="copySmartLink()">Salin</button>
-        </div>
-      </div>
+      <button type="button" class="gm-btn-primary" onclick="saveStoreProfile()">Simpan Pengaturan Toko</button>
+    </div>
 
-      <!-- Pengaturan Profil Toko & Jam Operasional -->
-      <div class="card">
-        <div class="section-title">⚙️ Pengaturan Profil & Jam Buka Toko</div>
-        <form id="formStoreProfile">
-          <div class="form-group">
-            <label class="form-label">Nama Resto / Usaha Kuliner</label>
-            <input type="text" id="stNameInput" class="form-control" required />
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Kategori Kuliner</label>
-              <input type="text" id="stCategoryInput" class="form-control" />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Jam Operasional</label>
-              <input type="text" id="stHoursInput" class="form-control" placeholder="08:00 - 21:00" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Alamat Lengkap di Kabupaten Indramayu</label>
-            <input type="text" id="stAddressInput" class="form-control" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label">Banner Info Promo Toko (Opsional)</label>
-            <input type="text" id="stPromoInput" class="form-control" placeholder="Misal: Gratis Es Teh setiap pembelian 2 porsi!" />
-          </div>
-          <button type="submit" class="btn btn-primary btn-block">💾 Simpan Profil Toko</button>
-        </form>
-      </div>
-
-      <!-- Form Pencairan Saldo Resto -->
-      <div class="card">
-        <div class="section-title">💸 Ajukan Pencairan Dana Resto</div>
-        <form id="formRestoWithdraw">
-          <div class="form-group">
-            <label class="form-label">Nominal Penarikan (Min. Rp 20.000)</label>
-            <input type="number" id="rWdAmount" class="form-control" min="20000" step="5000" required />
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Bank / E-Wallet</label>
-              <input type="text" id="rWdBank" class="form-control" placeholder="BRI / BCA / BJB" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label">Nomor Rekening</label>
-              <input type="text" id="rWdAccNum" class="form-control" inputmode="numeric" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Atas Nama Rekening</label>
-            <input type="text" id="rWdHolder" class="form-control" required />
-          </div>
-          <button type="submit" class="btn btn-outline btn-block">Ajukan Transfer ke Rekening</button>
-        </form>
-      </div>
-
-      <!-- Riwayat Pencairan Resto -->
-      <div class="section-title">📜 Riwayat Pencairan Dana</div>
-      <div id="restoWdList">
-        <div class="empty-state">Memuat riwayat pencairan...</div>
-      </div>
-    </main>
-
+    
     <nav class="bottom-nav">
-      <a href="/resto/dashboard.html" class="nav-item">
-        <span class="nav-icon">🍳</span>
-        <span>Pesanan</span>
-      </a>
-      <a href="/resto/menu.html" class="nav-item">
-        <span class="nav-icon">📋</span>
-        <span>Menu</span>
-      </a>
-      <a href="/resto/store.html" class="nav-item active">
-        <span class="nav-icon">🏪</span>
-        <span>Toko & Saldo</span>
-      </a>
+      <a href="/resto/dashboard.html" class="nav-item "><i class="fas fa-receipt"></i><span>Pesanan</span></a>
+      <a href="/resto/menu.html" class="nav-item "><i class="fas fa-utensils"></i><span>Katalog</span></a>
+      <a href="/resto/finance.html" class="nav-item "><i class="fas fa-wallet"></i><span>Keuangan</span></a>
+      <a href="/resto/store.html" class="nav-item active"><i class="fas fa-store"></i><span>Toko</span></a>
     </nav>
   </div>
 
@@ -130,93 +136,52 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/core/guard.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
-
   <script>
-    function copySmartLink() {
-      const inp = document.getElementById('smartLinkInput');
-      inp.select();
-      navigator.clipboard?.writeText(inp.value);
-      window.ReangUtil.toast('Tautan SmartLink toko disalin!');
-    }
-
-    async function loadStoreFinance() {
+    async function loadStoreProfile() {
       try {
         const res = await window.ReangApi.get('/api/resto/store-finance');
-        const { resto, stats, withdrawals } = res.data;
-
-        document.getElementById('stGrossSales').textContent = window.ReangUtil.rupiah(stats.totalGrossSales);
-        document.getElementById('stOrderCount').textContent = stats.completedOrdersCount;
-        document.getElementById('stBalance').textContent = window.ReangUtil.rupiah(stats.withdrawableBalance);
-
-        document.getElementById('smartLinkInput').value = `${window.location.origin}/customer/food-shop.html?mode=FOOD&restoId=${encodeURIComponent(resto.restoId)}`;
-        document.getElementById('stNameInput').value = resto.name || '';
-        document.getElementById('stCategoryInput').value = resto.category || '';
-        document.getElementById('stHoursInput').value = resto.openHours || '08:00 - 21:00';
-        document.getElementById('stAddressInput').value = resto.address || '';
-        document.getElementById('stPromoInput').value = resto.promoText || '';
-
-        const wdEl = document.getElementById('restoWdList');
-        wdEl.innerHTML = withdrawals.length
-          ? withdrawals.map((w) => {
-              const badge = w.status === 'APPROVED' ? 'badge-emerald' : w.status === 'REJECTED' ? 'badge-danger' : 'badge-warning';
-              return `
-                <div class="card" style="padding:11px;">
-                  <div class="flex-between">
-                    <strong>${window.ReangUtil.rupiah(w.amount)}</strong>
-                    <span class="badge ${badge}">${window.ReangUtil.escapeHtml(w.status)}</span>
-                  </div>
-                  <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">
-                    ${window.ReangUtil.escapeHtml(w.bankInfo?.bankName || '-')} • ${window.ReangUtil.escapeHtml(w.bankInfo?.accountNumber || '-')} • ${window.ReangUtil.formatTimeWIB(w.createdAt)}
-                  </div>
-                </div>
-              `;
-            }).join('')
-          : '<div class="card empty-state" style="padding:14px;">Belum ada riwayat penarikan dana.</div>';
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
+        const r = res?.data?.resto || res?.resto || {};
+        document.getElementById('stName').value = r.name || '';
+        document.getElementById('stType').value = r.storeType || 'food';
+        document.getElementById('stCategory').value = r.category || '';
+        document.getElementById('stHours').value = r.openHours || '08:00 - 21:00';
+        document.getElementById('stPromo').value = r.promoText || '';
+        document.getElementById('stAddress').value = r.address || '';
+        if (r.lat) document.getElementById('stLat').value = r.lat;
+        if (r.lng) document.getElementById('stLng').value = r.lng;
+      } catch (err) { alert(err?.message || 'Gagal memuat profil toko.'); }
     }
 
-    document.getElementById('formStoreProfile').addEventListener('submit', async (e) => {
-      e.preventDefault();
+    function useCurrentGpsForStore() {
+      if (!navigator.geolocation) { alert('GPS tidak didukung.'); return; }
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById('stLat').value = pos.coords.latitude.toFixed(6);
+        document.getElementById('stLng').value = pos.coords.longitude.toFixed(6);
+      }, () => alert('Gagal membaca GPS. Pastikan izin lokasi aktif.'));
+    }
+
+    async function saveStoreProfile() {
       try {
-        const res = await window.ReangApi.post('/api/resto/store-finance', {
+        await window.ReangApi.post('/api/resto/store-finance', {
           action: 'UPDATE_STORE',
-          name: document.getElementById('stNameInput').value,
-          category: document.getElementById('stCategoryInput').value,
-          openHours: document.getElementById('stHoursInput').value,
-          address: document.getElementById('stAddressInput').value,
-          promoText: document.getElementById('stPromoInput').value
+          name: document.getElementById('stName').value.trim(),
+          storeType: document.getElementById('stType').value,
+          category: document.getElementById('stCategory').value.trim(),
+          openHours: document.getElementById('stHours').value.trim(),
+          promoText: document.getElementById('stPromo').value.trim(),
+          address: document.getElementById('stAddress').value.trim(),
+          lat: Number(document.getElementById('stLat').value),
+          lng: Number(document.getElementById('stLng').value)
         });
-        window.ReangUtil.toast(res.message);
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    });
+        alert('Profil & titik jemput toko berhasil disimpan ke Firestore!');
+      } catch (err) { alert(err?.message || 'Gagal menyimpan profil toko.'); }
+    }
 
-    document.getElementById('formRestoWithdraw').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      try {
-        const res = await window.ReangApi.post('/api/resto/store-finance', {
-          action: 'REQUEST_WITHDRAW',
-          amount: Number(document.getElementById('rWdAmount').value),
-          bankName: document.getElementById('rWdBank').value,
-          accountNumber: document.getElementById('rWdAccNum').value,
-          accountHolder: document.getElementById('rWdHolder').value
-        });
-        window.ReangUtil.toast(res.message);
-        e.target.reset();
-        await loadStoreFinance();
-      } catch (err) {
-        window.ReangUtil.toast(err.message, 'error');
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', async () => {
-      await window.ReangGuard.protect(['resto', 'super_admin']);
-      await loadStoreFinance();
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged(user => {
+        if (!user) { location.replace('/index.html'); return; }
+        loadStoreProfile();
+      });
     });
   </script>
 </body>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Keuangan & Pencairan — ReangMerchant Indramayu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 84px; }
+    .gm-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #fff; padding: 16px 16px 14px; position: sticky; top: 0; z-index: 900;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.22);
+    }
+    .gm-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .gm-store-title { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 7px; }
+    .gm-store-sub { font-size: 11px; opacity: 0.88; margin-top: 2px; }
+    .gm-icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0;
+    }
+    .gm-card {
+      background: #fff; border-radius: 16px; padding: 14px; margin: 12px 14px 0;
+      border: 1px solid #eef2f6; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+    }
+    .gm-label { font-size: 11px; font-weight: 800; color: #6b7280; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 4px; }
+    .gm-input, .gm-select {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #d1d5db;
+      background: #f9fafb; font-size: 13px; color: #111827; outline: none; margin-bottom: 10px;
+    }
+    .gm-btn-primary {
+      width: 100%; padding: 12px; border-radius: 12px; border: none;
+      background: #047857; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-sm {
+      padding: 8px 12px; border-radius: 10px; border: none;
+      background: #047857; color: #fff; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-outline {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
+      background: #fff; color: #1f2937; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-btn-danger {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid #fecaca;
+      background: #fef2f2; color: #dc2626; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: rgba(0,0,0,0.18); padding: 4px; border-radius: 13px; margin-top: 12px;
+    }
+    .gm-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.86);
+      padding: 8px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .gm-tab.active { background: #fff; color: #065f46; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .badge-pill {
+      display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 800;
+    }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff;
+      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px; z-index: 950;
+    }
+    .nav-item {
+      text-decoration: none; color: #6b7280; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: #047857; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="gm-header">
+      <div class="gm-top-row">
+        <div>
+          <div class="gm-store-title"><i class="fas fa-wallet"></i> Keuangan ReangMerchant</div>
+          <div class="gm-store-sub">Laporan penjualan & pencairan saldo mitra</div>
+        </div>
+        <button type="button" class="gm-icon-btn" onclick="loadFinanceData()"><i class="fas fa-rotate-right"></i></button>
+      </div>
+    </header>
+
+    <div class="gm-card" style="background:linear-gradient(135deg,#065f46,#047857); color:#fff; border:none;">
+      <div style="font-size:11.5px; opacity:0.88;">Saldo Pendapatan Mitra Tersedia</div>
+      <div id="finBalanceVal" style="font-size:26px; font-weight:900; margin:4px 0 12px;">Rp 0</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; background:rgba(0,0,0,0.16); padding:10px; border-radius:12px;">
+        <div>
+          <div style="font-size:10.5px; opacity:0.85;">Total Omzet Selesai</div>
+          <div id="finGrossVal" style="font-size:14px; font-weight:800;">Rp 0</div>
+        </div>
+        <div>
+          <div style="font-size:10.5px; opacity:0.85;">Pesanan Selesai</div>
+          <div id="finCountVal" style="font-size:14px; font-weight:800;">0 Order</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gm-card">
+      <div class="gm-label">Ajukan Pencairan Dana (Withdraw)</div>
+      <input type="number" id="wdAmountInput" class="gm-input" placeholder="Nominal pencairan (min. Rp 20.000)" min="20000" />
+      <input type="text" id="wdBankInput" class="gm-input" placeholder="Tujuan Rekening / E-Wallet (cth: BRI 12345678 a.n. Nama)" maxlength="100" />
+      <button type="button" class="gm-btn-primary" onclick="submitMerchantWithdraw()">Ajukan Pencairan Sekarang</button>
+    </div>
+
+    <div class="gm-card">
+      <div class="gm-label" style="margin-bottom:8px;">Riwayat Pencairan Dana</div>
+      <div id="wdHistoryList"><div style="font-size:12px; color:#6b7280;">Memuat riwayat...</div></div>
+    </div>
+
+    
+    <nav class="bottom-nav">
+      <a href="/resto/dashboard.html" class="nav-item "><i class="fas fa-receipt"></i><span>Pesanan</span></a>
+      <a href="/resto/menu.html" class="nav-item "><i class="fas fa-utensils"></i><span>Katalog</span></a>
+      <a href="/resto/finance.html" class="nav-item active"><i class="fas fa-wallet"></i><span>Keuangan</span></a>
+      <a href="/resto/store.html" class="nav-item "><i class="fas fa-store"></i><span>Toko</span></a>
+    </nav>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script>
+    function esc(v) { return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    async function loadFinanceData() {
+      try {
+        const res = await window.ReangApi.get('/api/resto/store-finance');
+        const d = res?.data || res || {};
+        const resto = d.resto || {};
+        const stats = d.stats || {};
+        const wds = Array.isArray(d.withdrawals) ? d.withdrawals : [];
+
+        document.getElementById('finBalanceVal').textContent = 'Rp ' + Number(resto.balance || 0).toLocaleString('id-ID');
+        document.getElementById('finGrossVal').textContent = 'Rp ' + Number(stats.totalGrossSales || 0).toLocaleString('id-ID');
+        document.getElementById('finCountVal').textContent = (stats.completedOrdersCount || 0) + ' Order';
+
+        const box = document.getElementById('wdHistoryList');
+        box.innerHTML = wds.length
+          ? wds.map(w => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #e5e7eb; font-size:12.5px;">
+                <div>
+                  <strong>Rp ${Number(w.amount || 0).toLocaleString('id-ID')}</strong>
+                  <div style="font-size:11px; color:#6b7280;">${esc(w.bankAccount || '-')}</div>
+                </div>
+                <span class="badge-pill" style="background:#fef3c7; color:#92400e;">${esc(w.status || 'PENDING')}</span>
+              </div>`).join('')
+          : '<div style="font-size:12px; color:#6b7280;">Belum ada riwayat pencairan dana.</div>';
+      } catch (err) { alert(err?.message || 'Gagal memuat keuangan.'); }
+    }
+
+    async function submitMerchantWithdraw() {
+      const amount = Number(document.getElementById('wdAmountInput').value || 0);
+      const bankAccount = document.getElementById('wdBankInput').value.trim();
+      if (amount < 20000 || !bankAccount) { alert('Isi nominal minimal Rp 20.000 dan tujuan rekening.'); return; }
+      try {
+        await window.ReangApi.post('/api/resto/store-finance', { action: 'REQUEST_WITHDRAW', amount, bankAccount });
+        document.getElementById('wdAmountInput').value = '';
+        alert('Pengajuan pencairan berhasil dikirim ke Admin Keuangan.');
+        await loadFinanceData();
+      } catch (err) { alert(err?.message || 'Gagal mengajukan pencairan.'); }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged(user => {
+        if (!user) { location.replace('/index.html'); return; }
+        loadFinanceData();
+      });
+    });
+  </script>
+</body>
+</html>

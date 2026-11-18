@@ -847,30 +847,53 @@
       return `RJX-${ymd}-${rand}`;
     }
 
-    function saveLocalResi(record) {
-      const list = JSON.parse(localStorage.getItem('rj_express_resi_history') || '[]');
-      list.unshift(record);
-      localStorage.setItem('rj_express_resi_history', JSON.stringify(list.slice(0, 15)));
+    let serverExpressOrders = [];
+
+    function escHtml(v) {
+      return String(v ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function renderRecentResiHistory() {
-      const list = JSON.parse(localStorage.getItem('rj_express_resi_history') || '[]');
+    async function fetchServerExpressOrders() {
+      try {
+        const apiRes = await window.ReangApi.get('/api/customer/order-list');
+        const list = apiRes?.data?.orders || apiRes?.orders || apiRes?.data || [];
+        serverExpressOrders = Array.isArray(list)
+          ? list.filter(o => o.serviceType === 'reangexpress' || String(o.resiNumber || '').startsWith('RJX-'))
+          : [];
+      } catch (_) {
+        serverExpressOrders = [];
+      }
+      return serverExpressOrders;
+    }
+
+    async function renderRecentResiHistory() {
       const card = document.getElementById('recentResiCard');
       const box = document.getElementById('recentResiList');
+      if (!card || !box) return;
+
+      const list = await fetchServerExpressOrders();
       if (!list.length) {
         card.style.display = 'none';
         return;
       }
       card.style.display = 'block';
-      box.innerHTML = list.map(item => `
-        <div class="history-resi-item" onclick="loadResiDetail('${item.resi}')">
-          <div>
-            <div style="font-size:13px; font-weight:800; color:#065f46;">${item.resi}</div>
-            <div style="font-size:11px; color:#6b7280;">Penerima: ${item.receiverName} • ${item.packageType}</div>
+      box.innerHTML = list.slice(0, 15).map(item => {
+        const code = item.resiNumber || item.id;
+        const st = item.status || 'searching_driver';
+        const stText = st === 'cancelled' ? 'Dibatalkan' : st === 'completed' ? 'Selesai' : 'Aktif';
+        const stColor = st === 'cancelled' ? '#dc2626' : st === 'completed' ? '#047857' : '#d97706';
+        return `
+          <div class="history-resi-item" onclick="loadResiDetail('${escHtml(code)}')">
+            <div>
+              <div style="font-size:13px; font-weight:800; color:#065f46;">${escHtml(code)} <span style="font-size:10.5px; color:${stColor}; margin-left:4px;">• ${stText}</span></div>
+              <div style="font-size:11px; color:#6b7280;">Penerima: ${escHtml(item.recipientName || 'Penerima')} • ${escHtml(item.packageType || 'Paket Express')}</div>
+            </div>
+            <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
           </div>
-          <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function loadResiDetail(resiCode) {
@@ -886,37 +909,53 @@
       }
 
       const container = document.getElementById('resiResultContainer');
-      container.innerHTML = '<div style="font-size:12px; color:#6b7280; margin-top:12px;">Memeriksa status resi...</div>';
+      container.innerHTML = '<div style="font-size:12px; color:#6b7280; margin-top:12px;">Memeriksa status resi langsung dari server...</div>';
 
-      const localList = JSON.parse(localStorage.getItem('rj_express_resi_history') || '[]');
-      let found = localList.find(r => r.resi === code);
+      const orders = await fetchServerExpressOrders();
+      const match = orders.find(o =>
+        String(o.resiNumber || '').toUpperCase() === code ||
+        String(o.id || '').toUpperCase() === code
+      );
 
-      try {
-        const apiRes = await window.ReangApi.get('/api/customer/order-list');
-        const orders = apiRes?.data?.orders || apiRes?.data || [];
-        const match = Array.isArray(orders) ? orders.find(o => (o.resiNumber || o.id || '').toUpperCase() === code) : null;
-        if (match) {
-          found = {
-            resi: code,
-            status: match.status || 'searching_driver',
-            senderName: match.customerName || 'Pengirim',
-            receiverName: match.receiverName || 'Penerima',
-            packageType: match.packageType || 'Paket Express',
-            pickupAddress: match.pickup?.address || '-',
-            dropoffAddress: match.dropoff?.address || '-',
-            driverName: match.driverName || 'Menunggu Konfirmasi Kurir',
-            createdAt: match.createdAt || new Date().toISOString()
-          };
-        }
-      } catch (_) {}
-
-      if (!found) {
-        container.innerHTML = `<div style="margin-top:12px; padding:12px; border-radius:12px; background:#fef2f2; color:#b91c1c; font-size:12px; font-weight:700;">Nomor resi <b>${code}</b> tidak ditemukan. Pastikan penulisan resi benar.</div>`;
+      if (!match) {
+        container.innerHTML = `<div style="margin-top:12px; padding:12px; border-radius:12px; background:#fef2f2; color:#b91c1c; font-size:12px; font-weight:700;">Nomor resi <b>${escHtml(code)}</b> tidak ditemukan di server. Pastikan penulisan resi benar.</div>`;
         return;
       }
 
-      const st = found.status || 'searching_driver';
-      const step2Done = ['driver_assigned', 'picked_up', 'in_transit', 'completed'].includes(st);
+      const displayCode = match.resiNumber || code;
+      const st = match.status || 'searching_driver';
+      const senderName = match.customerName || 'Pengirim';
+      const receiverName = match.recipientName || 'Penerima';
+      const pkgType = match.packageType || 'Paket Express';
+      const pickupAddr = match.pickup?.address || '-';
+      const dropoffAddr = match.dropoff?.address || '-';
+      const driverName = match.driverName || 'Menunggu Konfirmasi Kurir';
+      const pkgMeta = match.packageMeta
+        ? ` • ${match.packageMeta.chargeableKg} kg (${match.packageMeta.lenCm}×${match.packageMeta.widCm}×${match.packageMeta.heiCm} cm)`
+        : '';
+
+      if (st === 'cancelled') {
+        container.innerHTML = `
+          <div class="resi-badge-card" style="background:#fef2f2; border-color:#fecaca;">
+            <div>
+              <div style="font-size:10.5px; font-weight:800; color:#dc2626;">STATUS RESI: DIBATALKAN</div>
+              <div style="font-size:15px; font-weight:900; color:#991b1b; text-decoration:line-through;">${escHtml(displayCode)}</div>
+            </div>
+            <span style="padding:5px 10px; border-radius:99px; background:#fee2e2; color:#991b1b; font-size:11px; font-weight:800;">Dibatalkan</span>
+          </div>
+          <div style="margin-top:10px; padding:11px 12px; border-radius:12px; background:#fff1f2; border:1px solid #fecdd3; font-size:12px; color:#9f1239; line-height:1.45;">
+            <b>Alasan Pembatalan:</b> ${escHtml(match.cancelReason || 'Pesanan dibatalkan sebelum penjemputan.')}
+          </div>
+          <div style="margin-top:10px; font-size:12px; color:#374151; line-height:1.5;">
+            <b>Jenis Paket:</b> ${escHtml(pkgType)}${escHtml(pkgMeta)}<br/>
+            <b>Pengirim:</b> ${escHtml(senderName)} (${escHtml(pickupAddr)})<br/>
+            <b>Penerima:</b> ${escHtml(receiverName)} (${escHtml(dropoffAddr)})
+          </div>
+        `;
+        return;
+      }
+
+      const step2Done = ['driver_assigned', 'arrived_pickup', 'picked_up', 'in_transit', 'completed'].includes(st);
       const step3Done = ['picked_up', 'in_transit', 'completed'].includes(st);
       const step4Done = ['in_transit', 'completed'].includes(st);
       const step5Done = st === 'completed';
@@ -924,47 +963,49 @@
       container.innerHTML = `
         <div class="resi-badge-card">
           <div>
-            <div style="font-size:10.5px; font-weight:800; color:#047857;">NOMOR RESI AKTIF</div>
-            <div style="font-size:15px; font-weight:900; color:#065f46;">${found.resi}</div>
+            <div style="font-size:10.5px; font-weight:800; color:#047857;">NOMOR RESI RESMI</div>
+            <div style="font-size:15px; font-weight:900; color:#065f46;">${escHtml(displayCode)}</div>
           </div>
-          <button type="button" class="btn-copy-resi" onclick="navigator.clipboard?.writeText('${found.resi}'); showDialog('Resi Disalin', 'Nomor resi ${found.resi} berhasil disalin untuk dibagikan ke penerima.');">
+          <button type="button" class="btn-copy-resi" onclick="navigator.clipboard?.writeText('${escHtml(displayCode)}'); showDialog('Resi Disalin', 'Nomor resi ${escHtml(displayCode)} berhasil disalin untuk dibagikan ke penerima.');">
             <i class="fas fa-copy"></i> Salin
           </button>
         </div>
 
         <div style="margin-top:10px; font-size:12px; color:#374151; line-height:1.5;">
-          <b>Jenis Paket:</b> ${found.packageType}<br/>
-          <b>Pengirim:</b> ${found.senderName} (${found.pickupAddress})<br/>
-          <b>Penerima:</b> ${found.receiverName} (${found.dropoffAddress})
+          <b>Jenis Paket:</b> ${escHtml(pkgType)}${escHtml(pkgMeta)}<br/>
+          <b>Kurir Motor:</b> ${escHtml(driverName)}<br/>
+          <b>Pengirim:</b> ${escHtml(senderName)} (${escHtml(pickupAddr)})<br/>
+          <b>Penerima:</b> ${escHtml(receiverName)} (${escHtml(dropoffAddr)})
         </div>
 
-        <div class="timeline-list">
-          <div class="tl-item done">
+        <div class="timeline-box">
+          <div class="tl-step done">
             <div class="tl-dot"></div>
             <div class="tl-title">1. Pesanan Dibuat & Resi Terbit</div>
-            <div class="tl-sub">Sistem sedang menghubungkan dengan kurir ReangExpress terdekat.</div>
+            <div class="tl-sub">Sistem menghubungkan paket dengan kurir motor ReangExpress terdekat.</div>
           </div>
-          <div class="tl-item ${step2Done ? 'done' : ''}">
+          <div class="tl-step ${step2Done ? 'done' : ''}">
             <div class="tl-dot"></div>
             <div class="tl-title">2. Kurir Menuju Lokasi Penjemputan</div>
-            <div class="tl-sub">${found.driverName || 'Kurir menuju alamat pengirim'}</div>
+            <div class="tl-sub">Kurir menuju alamat pengirim.</div>
           </div>
-          <div class="tl-item ${step3Done ? 'done' : ''}">
+          <div class="tl-step ${step3Done ? 'done' : ''}">
             <div class="tl-dot"></div>
             <div class="tl-title">3. Paket Sudah Dijemput Kurir</div>
-            <div class="tl-sub">Paket telah diterima oleh kurir dari pengirim.</div>
+            <div class="tl-sub">Paket telah diterima oleh kurir motor dari pengirim.</div>
           </div>
-          <div class="tl-item ${step4Done ? 'done' : ''}">
+          <div class="tl-step ${step4Done ? 'done' : ''}">
             <div class="tl-dot"></div>
             <div class="tl-title">4. Paket Dalam Perjalanan ke Penerima</div>
             <div class="tl-sub">Kurir sedang menuju titik pengantaran tujuan.</div>
           </div>
-          <div class="tl-item ${step5Done ? 'done' : ''}">
+          <div class="tl-step ${step5Done ? 'done' : ''}">
             <div class="tl-dot"></div>
             <div class="tl-title">5. Paket Selesai Diterima</div>
             <div class="tl-sub">Pengiriman selesai dengan aman.</div>
           </div>
         </div>
+        ${match.deliveryProofUrl ? `<div style="margin-top:10px;"><div style="font-size:11px; font-weight:800; color:#065f46; margin-bottom:4px;">Bukti Foto Penerimaan Paket:</div><img src="${escHtml(match.deliveryProofUrl)}" alt="Bukti Serah Terima" style="width:100%; max-height:180px; object-fit:cover; border-radius:12px;" /></div>` : ''}
       `;
     }
 
@@ -1056,21 +1097,9 @@
         createdAt: new Date().toISOString()
       };
 
-      saveLocalResi({
-        resi: resiNumber,
-        status: 'searching_driver',
-        senderName: payload.customerName,
-        receiverName,
-        packageType: state.packageType,
-        pickupAddress: pickupFull,
-        dropoffAddress: dropoffFull,
-        createdAt: payload.createdAt
-      });
-
       try {
         const res = await window.ReangApi.post('/api/customer/order-create', payload);
         const orderId = res?.data?.id || res?.data?.orderId || resiNumber;
-        localStorage.setItem('rj_last_active_order', JSON.stringify({ id: orderId, ...payload, status: 'searching_driver' }));
         window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}&resi=${encodeURIComponent(resiNumber)}`;
       } catch (err) {
         btn.disabled = false;

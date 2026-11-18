@@ -1,156 +1,579 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#059669" />
-  <meta name="description" content="ReangJek - Aplikasi Ojek Online, Kuliner, Belanja & Kurir Lokal Kabupaten Indramayu" />
-  <title>ReangJek • Super App Lokal Indramayu</title>
+  <title>ReangJek — Aplikasi Ojek, Kuliner & Kurir Warga Indramayu</title>
   <link rel="manifest" href="/manifest.json" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-  <link rel="stylesheet" href="/assets/css/layout-mobile.css" />
-  <link rel="stylesheet" href="/assets/css/components.css" />
   <style>
-    .hero-landing {
-      min-height: 100dvh;
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ecfdf5;
+      --accent: #f59e0b;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #e2e8f0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg);
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 86px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.08);
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: linear-gradient(160deg, #047857 0%, #059669 55%, #10b981 100%);
+      color: #fff;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 28px 20px 24px;
-      background:
-        radial-gradient(circle at top right, rgba(16, 185, 129, 0.22), transparent 55%),
-        radial-gradient(circle at bottom left, rgba(5, 150, 105, 0.18), transparent 50%),
-        var(--bg-primary);
-    }
-    .brand-emblem {
-      width: 68px;
-      height: 68px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
-      display: flex;
       align-items: center;
       justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-logo {
+      width: 84px; height: 84px; border-radius: 26px;
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 38px; margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      border: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .splash-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
+    .splash-sub { font-size: 11px; letter-spacing: 2px; opacity: 0.9; margin-top: 6px; font-weight: 600; }
+
+    /* Header Hijau Melengkung */
+    .top-header {
+      background: linear-gradient(145deg, #047857 0%, #059669 70%, #10b981 100%);
       color: #fff;
-      font-weight: 800;
-      font-size: 26px;
-      letter-spacing: -0.5px;
-      box-shadow: 0 12px 28px rgba(5, 150, 105, 0.35);
-      margin-bottom: 18px;
+      padding: 18px 18px 46px;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      position: relative;
     }
-    .service-pills {
+    .header-top-row {
       display: flex;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
       gap: 8px;
-      margin: 18px 0 24px;
     }
-    .service-pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-primary);
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px;
     }
-    .btn-google {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      padding: 15px 20px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(5, 150, 105, 0.32);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+    .brand-name { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .location-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; background: rgba(255,255,255,0.16);
+      padding: 4px 10px; border-radius: 999px; margin-top: 10px;
     }
-    .btn-google:active {
-      transform: scale(0.98);
-    }
-    .btn-google:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-    .google-icon-box {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+
+    .auth-chip {
       background: #ffffff;
+      color: var(--primary-dark);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .auth-chip img {
+      width: 20px; height: 20px; border-radius: 50%; object-fit: cover;
+    }
+
+    .greeting-box { margin-top: 12px; }
+    .greeting-title { font-size: 19px; font-weight: 800; line-height: 1.25; }
+    .greeting-sub { font-size: 12.5px; opacity: 0.92; margin-top: 3px; }
+
+    /* Search Bar Mengambang */
+    .search-wrapper {
+      padding: 0 18px;
+      margin-top: -24px;
+      position: relative;
+      z-index: 10;
+    }
+    .search-bar {
+      background: var(--surface);
+      border-radius: 999px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .search-bar span.icon { font-size: 16px; color: var(--primary); }
+    .search-bar span.placeholder { font-size: 13px; color: var(--text-muted); flex: 1; }
+    .search-bar span.tag {
+      font-size: 10.5px; font-weight: 700;
+      background: var(--primary-light); color: var(--primary-dark);
+      padding: 4px 9px; border-radius: 999px;
+    }
+
+    /* Section Card */
+    .section { padding: 16px 18px 0; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .section-title { font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .section-link { font-size: 12px; font-weight: 700; color: var(--primary); text-decoration: none; cursor: pointer; }
+
+    /* Grid Layanan Utama */
+    .services-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px 12px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px 8px;
+    }
+    .service-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-radius: 14px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .service-item:active { transform: scale(0.95); background: #f8fafc; }
+    .service-icon-box {
+      width: 54px; height: 54px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 7px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    }
+    .bg-bike { background: #dcfce7; }
+    .bg-food { background: #ffedd5; }
+    .bg-car { background: #dbeafe; }
+    .bg-jastip { background: #fce7f3; }
+    .bg-express { background: #fef3c7; }
+    .bg-mart { background: #e0e7ff; }
+    .service-label { font-size: 12px; font-weight: 700; color: var(--text-main); }
+    .service-desc { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+
+    /* Promo Carousel */
+    .promo-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    .promo-track::-webkit-scrollbar { display: none; }
+    .promo-banner {
+      min-width: 86%;
+      scroll-snap-align: start;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .promo-1 { background: linear-gradient(135deg, #059669, #0d9488); }
+    .promo-2 { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+    .promo-3 { background: linear-gradient(135deg, #2563eb, #4f46e5); }
+    .promo-badge {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      background: rgba(255,255,255,0.22); padding: 3px 8px;
+      border-radius: 999px; margin-bottom: 8px;
+    }
+    .promo-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .promo-banner p { font-size: 12px; opacity: 0.92; line-height: 1.4; }
+    .promo-dots {
+      display: flex; justify-content: center; gap: 6px; margin-top: 8px;
+    }
+    .promo-dot {
+      width: 6px; height: 6px; border-radius: 999px; background: #cbd5e1;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .promo-dot.active { width: 18px; background: var(--primary); }
+
+    /* Info Pembayaran & Keunggulan */
+    .info-strip {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .info-strip-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--primary-light); color: var(--primary);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .info-strip h4 { font-size: 12.5px; font-weight: 800; }
+    .info-strip p { font-size: 11px; color: var(--text-sub); margin-top: 2px; line-height: 1.35; }
+
+    /* Highlight Kuliner / Mitra */
+    .merchant-list { display: flex; flex-direction: column; gap: 10px; }
+    .merchant-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .merchant-thumb {
+      width: 58px; height: 58px; border-radius: 14px;
+      background: #fef3c7;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; flex-shrink: 0;
+    }
+    .merchant-info { flex: 1; min-width: 0; }
+    .merchant-title { font-size: 13.5px; font-weight: 800; color: var(--text-main); }
+    .merchant-meta { font-size: 11px; color: var(--text-sub); margin-top: 3px; }
+    .merchant-tag {
+      display: inline-block; margin-top: 5px;
+      font-size: 10px; font-weight: 700;
+      color: var(--primary-dark); background: var(--primary-light);
+      padding: 2px 8px; border-radius: 6px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px;
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15,23,42,0.04);
+    }
+    .nav-btn {
+      background: none; border: none;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 11px; font-weight: 600; color: var(--text-muted);
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--primary); font-weight: 800; }
+    .nav-btn span.nav-ico { font-size: 19px; }
+
+    /* Modal Login Google */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
       justify-content: center;
-      font-weight: 800;
-      font-size: 14px;
-      color: #059669;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 480px;
+      background: var(--surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 20px 20px 28px;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .modal-handle {
+      width: 42px; height: 4px; border-radius: 999px;
+      background: #cbd5e1; margin: 0 auto 16px;
+    }
+    .modal-badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      background: var(--primary-light); color: var(--primary-dark);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .modal-title { font-size: 19px; font-weight: 800; color: var(--text-main); }
+    .modal-desc { font-size: 13px; color: var(--text-sub); line-height: 1.5; margin-top: 6px; }
+    .modal-alert {
+      display: none; margin-top: 12px; padding: 10px 12px;
+      border-radius: 12px; font-size: 12px; font-weight: 600;
+    }
+    .modal-alert.info { display: block; background: #eff6ff; color: #1d4ed8; }
+    .modal-alert.error { display: block; background: #fef2f2; color: #b91c1c; }
+
+    .btn-google-full {
+      width: 100%; margin-top: 18px;
+      background: #0f172a; color: #ffffff;
+      border: none; border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+    }
+    .btn-google-full:disabled { opacity: 0.6; cursor: not-allowed; }
+    .g-badge {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; color: #0f172a;
+      font-weight: 900; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .btn-cancel-modal {
+      width: 100%; margin-top: 10px;
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text-sub); border-radius: 14px;
+      padding: 11px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <main class="hero-landing">
-      <div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
-          <span class="badge badge-emerald">Kabupaten Indramayu • 31 Kecamatan</span>
-          <button type="button" id="btnToggleTheme" class="btn-icon" aria-label="Ganti Tema">🌓</button>
-        </div>
 
-        <div class="brand-emblem">RJ</div>
-
-        <h1 style="font-size: 28px; font-weight: 800; line-height: 1.2; margin-bottom: 10px;">
-          Sugeng Rawuh ning <span style="color: var(--emerald-500);">ReangJek</span>
-        </h1>
-        <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.6;">
-          Aplikasi mobilitas, kuliner, belanja harian, dan kirim paket karya warga Indramayu. Cepat, aman, dan transparan.
-        </p>
-
-        <div class="service-pills">
-          <span class="service-pill">🏍️ ReangBike</span>
-          <span class="service-pill">🚗 ReangCar</span>
-          <span class="service-pill">🍜 ReangFood</span>
-          <span class="service-pill">🛒 ReangMart</span>
-          <span class="service-pill">🛍️ ReangJastip</span>
-          <span class="service-pill">📦 ReangExpress</span>
-        </div>
-
-        <div class="card" style="padding: 16px;">
-          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--emerald-500);">
-            💳 Pembayaran Praktis & Fleksibel
-          </div>
-          <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin: 0;">
-            Mendukung pembayaran <strong>Cash (Tunai)</strong>, <strong>Transfer Bank (TF)</strong>, dan <strong>QRIS Resmi ReangJek</strong> dengan pelacakan langsung <strong>RJ-Maps</strong>.
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div id="authStatusBox" class="alert alert-info" style="display:none; margin-bottom: 14px;"></div>
-
-        <button type="button" id="btnGoogleLogin" class="btn-google">
-          <span class="google-icon-box">G</span>
-          <span>Masuk dengan Akun Google</span>
-        </button>
-
-        <button type="button" id="btnInstallPwa" class="btn btn-outline" style="width:100%; margin-top: 10px; display:none;">
-          📲 Pasang Aplikasi ReangJek di HP
-        </button>
-
-        <p style="text-align:center; font-size: 11px; color: var(--text-muted); margin-top: 14px;">
-          Otomatis mengarahkan ke Dashboard Customer, Driver, Resto, Admin Ops, atau Super Admin sesuai peran akun Anda.
-        </p>
-      </div>
-    </main>
+  <!-- Splash Screen -->
+  <div id="splashScreen">
+    <div class="splash-logo">🛵</div>
+    <div class="splash-title">ReangJek</div>
+    <div class="splash-sub">AMAN • CEPAT • HEMAT</div>
   </div>
 
-  <!-- Firebase Compat SDK (Hanya Auth, Zero-Frontend-DB) -->
+  <div class="app-container">
+    <!-- Header -->
+    <header class="top-header">
+      <div class="header-top-row">
+        <div class="brand-badge">
+          <div class="brand-icon">RJ</div>
+          <span class="brand-name">ReangJek</span>
+        </div>
+        <button type="button" id="btnHeaderAuth" class="auth-chip">
+          <span>Masuk / Daftar</span>
+        </button>
+      </div>
+
+      <div class="location-pill">📍 Kabupaten Indramayu • 31 Kecamatan</div>
+
+      <div class="greeting-box">
+        <h1 class="greeting-title" id="greetingTitle">Sugeng Rawuh, Warga Indramayu!</h1>
+        <p class="greeting-sub" id="greetingSub">Jelajahi layanan ojek, kuliner, dan kurir lokal terpercaya.</p>
+      </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-wrapper">
+      <div class="search-bar" data-target="/customer/food-shop.html">
+        <span class="icon">🔍</span>
+        <span class="placeholder">Mau pesan makan, ojek, atau kirim paket?</span>
+        <span class="tag">Indramayu</span>
+      </div>
+    </div>
+
+    <!-- Layanan Utama -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Layanan Utama ReangJek</h2>
+        <span class="section-link" id="guestBadgeStatus">Mode Tamu</span>
+      </div>
+      <div class="services-card">
+        <div class="services-grid">
+          <div class="service-item" data-target="/customer/transport.html?mode=bike" data-label="ReangBike (Ojek Motor)">
+            <div class="service-icon-box bg-bike">🛵</div>
+            <div class="service-label">Motor</div>
+            <div class="service-desc">Antar jemput cepat</div>
+          </div>
+
+          <div class="service-item" data-target="/customer/food-shop.html?type=food" data-label="ReangFood (Kuliner)">
+            <div class="service-icon-box bg-food">🍜</div>
+            <div class="service-label">Makanan</div>
+            <div class="service-desc">Kuliner favorit</div>
+          </div>
+
+          <div class="service-item" data-target="/customer/transport.html?mode=car" data-label="ReangCar (Taksi Mobil)">
+            <div class="service-icon-box bg-car">🚗</div>
+            <div class="service-label">Mobil</div>
+            <div class="service-desc">Nyaman sekeluarga</div>
+          </div>
+
+          <div class="service-item" data-target="/customer/food-shop.html?type=jastip" data-label="ReangJastip">
+            <div class="service-icon-box bg-jastip">🛍️</div>
+            <div class="service-label">Jastip</div>
+            <div class="service-desc">Titip beli apa saja</div>
+          </div>
+
+          <div class="service-item" data-target="/customer/express.html" data-label="ReangExpress (Kirim Paket)">
+            <div class="service-icon-box bg-express">📦</div>
+            <div class="service-label">Express</div>
+            <div class="service-desc">Kirim paket kilat</div>
+          </div>
+
+          <div class="service-item" data-target="/customer/food-shop.html?type=mart" data-label="ReangMart (Belanja)">
+            <div class="service-icon-box bg-mart">🛒</div>
+            <div class="service-label">Belanja</div>
+            <div class="service-desc">Kebutuhan harian</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Promo Geser -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Promo & Info Spesial</h2>
+      </div>
+      <div class="promo-track" id="promoTrack">
+        <div class="promo-banner promo-1" data-target="/customer/transport.html?mode=bike" data-label="Promo ReangBike">
+          <span class="promo-badge">TARIF HEMAT WARGA</span>
+          <h3>Keliling Indramayu Makin Irit!</h3>
+          <p>Antar jemput sekolah, pasar, dan kantor dengan tarif transparan berbasis RJ-Maps.</p>
+        </div>
+        <div class="promo-banner promo-2" data-target="/customer/food-shop.html?type=food" data-label="Promo ReangFood">
+          <span class="promo-badge">KULINER LOKAL</span>
+          <h3>Jajan Enak Tanpa Keluar Rumah</h3>
+          <p>Dukung UMKM & warung kuliner asli Indramayu, diantar hangat sampai depan pintu.</p>
+        </div>
+        <div class="promo-banner promo-3" data-target="/customer/express.html" data-label="ReangExpress">
+          <span class="promo-badge">KIRIM SEHARI SAMPAI</span>
+          <h3>Kirim Paket & Dokumen Antar Kecamatan</h3>
+          <p>Lacak posisi kurir secara langsung lewat peta dengan pembayaran Cash, TF, atau QRIS.</p>
+        </div>
+      </div>
+      <div class="promo-dots" id="promoDots">
+        <span class="promo-dot active"></span>
+        <span class="promo-dot"></span>
+        <span class="promo-dot"></span>
+      </div>
+    </section>
+
+    <!-- Pembayaran Fleksibel -->
+    <section class="section">
+      <div class="info-strip">
+        <div class="info-strip-icon">💳</div>
+        <div>
+          <h4>Pembayaran Praktis & Aman</h4>
+          <p>Bisa bayar <strong>Cash (Tunai)</strong> ke driver, <strong>Transfer Bank</strong>, atau <strong>QRIS Resmi ReangJek</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pilihan Mitra Populer -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Pilihan Populer Hari Ini</h2>
+        <span class="section-link" data-target="/customer/food-shop.html" data-label="Semua Mitra">Lihat Semua</span>
+      </div>
+      <div class="merchant-list">
+        <div class="merchant-card" data-target="/customer/food-shop.html?type=food" data-label="Kuliner Indramayu">
+          <div class="merchant-thumb">🍢</div>
+          <div class="merchant-info">
+            <div class="merchant-title">Jajanan & Kuliner Khas Dermayu</div>
+            <div class="merchant-meta">Buka • Pengantaran cepat area kota & kecamatan</div>
+            <span class="merchant-tag">ReangFood • Siap Antar</span>
+          </div>
+        </div>
+
+        <div class="merchant-card" data-target="/customer/food-shop.html?type=mart" data-label="Belanja Harian">
+          <div class="merchant-thumb">🥬</div>
+          <div class="merchant-info">
+            <div class="merchant-title">Belanja Pasar & Sembako Harian</div>
+            <div class="merchant-meta">Titip belanja kebutuhan dapur lebih praktis</div>
+            <span class="merchant-tag">ReangMart & Jastip</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigasi Bawah -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span class="nav-ico">🏠</span>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="/customer/active-order.html" data-label="Aktivitas Pesanan">
+        <span class="nav-ico">🧾</span>
+        <span>Aktivitas</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="/customer/active-order.html?tab=chat" data-label="Kotak Masuk">
+        <span class="nav-ico">💬</span>
+        <span>Kotak Masuk</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="/customer/account.html" data-label="Akun Saya">
+        <span class="nav-ico">👤</span>
+        <span>Akun</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Wajib Login Google Saat Hendak Memesan -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <span class="modal-badge" id="modalServiceBadge">Akses Layanan ReangJek</span>
+      <h3 class="modal-title">Masuk Terlebih Dahulu</h3>
+      <p class="modal-desc">
+        Untuk melanjutkan pemesanan dan pelacakan driver secara langsung, silakan masuk atau daftar otomatis menggunakan <strong>Akun Google</strong> Anda.
+      </p>
+
+      <div id="modalAuthAlert" class="modal-alert"></div>
+
+      <button type="button" id="btnGoogleModalLogin" class="btn-google-full">
+        <span class="g-badge">G</span>
+        <span>Lanjutkan dengan Akun Google</span>
+      </button>
+      <button type="button" id="btnCloseModal" class="btn-cancel-modal">Nanti Saja, Lihat-lihat Dulu</button>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 
@@ -161,52 +584,145 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      const btnLogin = document.getElementById('btnGoogleLogin');
-      const statusBox = document.getElementById('authStatusBox');
-      const btnTheme = document.getElementById('btnToggleTheme');
+      // 1. Splash screen singkat
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        if (splash) splash.classList.add('hide');
+      }, 950);
 
-      btnTheme.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') || 'dark';
-        const next = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('rj_theme', next);
-      });
+      // 2. Ucapan sesuai jam
+      const hour = new Date().getHours();
+      const greetEl = document.getElementById('greetingTitle');
+      let sapaan = 'Sugeng Dalu';
+      if (hour >= 4 && hour < 11) sapaan = 'Sugeng Enjing';
+      else if (hour >= 11 && hour < 15) sapaan = 'Sugeng Siang';
+      else if (hour >= 15 && hour < 18) sapaan = 'Sugeng Sonten';
+      greetEl.textContent = `${sapaan}, Warga Indramayu!`;
 
-      function showStatus(msg, isError = false) {
-        statusBox.style.display = 'block';
-        statusBox.className = isError ? 'alert alert-danger' : 'alert alert-info';
-        statusBox.textContent = msg;
+      // 3. Indikator carousel promo
+      const promoTrack = document.getElementById('promoTrack');
+      const dots = document.querySelectorAll('.promo-dot');
+      if (promoTrack && dots.length) {
+        promoTrack.addEventListener('scroll', () => {
+          const idx = Math.round(promoTrack.scrollLeft / (promoTrack.offsetWidth * 0.8));
+          dots.forEach((d, i) => d.classList.toggle('active', i === Math.min(idx, dots.length - 1)));
+        });
       }
 
-      // Pantau status sesi login Google
+      // 4. State Autentikasi & Modal Login Google
+      let currentUserProfile = null;
+      let pendingTargetUrl = '/customer/home.html';
+
+      const loginModal = document.getElementById('loginModal');
+      const modalBadge = document.getElementById('modalServiceBadge');
+      const modalAlert = document.getElementById('modalAuthAlert');
+      const btnGoogleModal = document.getElementById('btnGoogleModalLogin');
+      const btnCloseModal = document.getElementById('btnCloseModal');
+      const btnHeaderAuth = document.getElementById('btnHeaderAuth');
+      const guestBadge = document.getElementById('guestBadgeStatus');
+
+      function showModalAlert(msg, type = 'info') {
+        modalAlert.textContent = msg;
+        modalAlert.className = `modal-alert ${type}`;
+      }
+
+      function openLoginModal(targetUrl, label) {
+        pendingTargetUrl = targetUrl || '/customer/home.html';
+        modalBadge.textContent = label ? `Layanan: ${label}` : 'Akses Layanan ReangJek';
+        modalAlert.className = 'modal-alert';
+        modalAlert.textContent = '';
+        loginModal.classList.add('open');
+      }
+
+      function closeLoginModal() {
+        loginModal.classList.remove('open');
+      }
+
+      btnCloseModal.addEventListener('click', closeLoginModal);
+      loginModal.addEventListener('click', (e) => {
+        if (e.target === loginModal) closeLoginModal();
+      });
+
+      // Klik seluruh kartu layanan / pencarian / navigasi
+      document.querySelectorAll('[data-target]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-target');
+          const label = el.getAttribute('data-label') || 'Pesan Layanan';
+          if (currentUserProfile) {
+            window.location.href = target;
+          } else {
+            openLoginModal(target, label);
+          }
+        });
+      });
+
+      btnHeaderAuth.addEventListener('click', () => {
+        if (currentUserProfile) {
+          window.location.href = '/customer/account.html';
+        } else {
+          openLoginModal('/customer/home.html', 'Masuk / Daftar Akun');
+        }
+      });
+
+      // Pantau sesi Firebase + sinkronisasi ke backend /api/auth/session
       firebase.auth().onAuthStateChanged(async (firebaseUser) => {
         if (!firebaseUser) {
-          btnLogin.disabled = false;
+          currentUserProfile = null;
+          btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
+          guestBadge.textContent = 'Mode Tamu';
           return;
         }
 
         try {
-          btnLogin.disabled = true;
-          showStatus('Memverifikasi sesi & peran akun ReangJek...');
+          if (loginModal.classList.contains('open')) {
+            btnGoogleModal.disabled = true;
+            showModalAlert('Memverifikasi akun Google Anda...', 'info');
+          }
+
           const res = await window.ReangApi.get('/api/auth/session');
-          if (res.ok && res.data?.redirectUrl) {
-            localStorage.setItem('rj_user_profile', JSON.stringify(res.data.user));
-            window.location.replace(res.data.redirectUrl);
+          if (res && res.ok && res.data?.user) {
+            currentUserProfile = res.data.user;
+            localStorage.setItem('rj_user_profile', JSON.stringify(currentUserProfile));
+
+            // Jika role bukan customer (Super Admin / Admin Ops / Driver / Resto), langsung ke dashboardnya
+            const role = currentUserProfile.role || 'customer';
+            if (role !== 'customer' && res.data.redirectUrl) {
+              window.location.replace(res.data.redirectUrl);
+              return;
+            }
+
+            // Perbarui header untuk Customer yang sudah login
+            const firstName = (currentUserProfile.name || firebaseUser.displayName || 'Pelanggan').split(' ')[0];
+            const photo = currentUserProfile.photoURL || firebaseUser.photoURL;
+            greetEl.textContent = `${sapaan}, ${firstName}!`;
+            guestBadge.textContent = 'Akun Terverifikasi ✓';
+            btnHeaderAuth.innerHTML = photo
+              ? `<img src="${photo}" alt="Profil" /><span>${firstName}</span>`
+              : `<span>👤 ${firstName}</span>`;
+
+            // Jika barusan login dari modal pesanan, langsung teruskan ke layanan yang dipilih
+            if (loginModal.classList.contains('open')) {
+              closeLoginModal();
+              window.location.href = pendingTargetUrl;
+            }
           }
         } catch (err) {
-          btnLogin.disabled = false;
-          showStatus(err.message || 'Gagal sinkronisasi sesi. Silakan coba masuk ulang.', true);
+          btnGoogleModal.disabled = false;
+          if (loginModal.classList.contains('open')) {
+            showModalAlert(err.message || 'Gagal memverifikasi sesi. Coba lagi.', 'error');
+          }
         }
       });
 
-      btnLogin.addEventListener('click', async () => {
+      // Tombol Login Google di dalam Modal
+      btnGoogleModal.addEventListener('click', async () => {
         try {
-          btnLogin.disabled = true;
-          showStatus('Membuka jendela login Google...');
+          btnGoogleModal.disabled = true;
+          showModalAlert('Membuka jendela login Google...', 'info');
           await window.ReangAuth.signInWithGoogle();
         } catch (err) {
-          btnLogin.disabled = false;
-          showStatus(err.message || 'Login Google dibatalkan atau gagal.', true);
+          btnGoogleModal.disabled = false;
+          showModalAlert(err.message || 'Login Google dibatalkan atau gagal.', 'error');
         }
       });
     });

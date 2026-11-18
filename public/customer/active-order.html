@@ -4,249 +4,121 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#047857" />
-  <title>ReangJek — Status Pesanan Aktif</title>
+  <title>Pelacakan Pesanan — ReangJek</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: #e5e7eb; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 92px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 28px; }
     .leaflet-control-attribution { display: none !important; }
-
-    /* Header Hijau */
-    .top-header {
-      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
-      color: #fff; padding: 16px 16px 20px;
-      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+    .map-wrap { position: relative; width: 100%; height: 38vh; min-height: 240px; }
+    #trackMap { width: 100%; height: 100%; }
+    .btn-back {
+      position: absolute; top: 12px; left: 12px; z-index: 850; width: 40px; height: 40px;
+      border-radius: 50%; background: #fff; border: none; color: #111827; font-size: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2); cursor: pointer;
     }
-    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .circle-btn {
-      width: 38px; height: 38px; border-radius: 50%;
-      background: rgba(255,255,255,0.18); border: none; color: #fff;
-      display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer;
+    .rj-wm {
+      position: absolute; bottom: 24px; right: 10px; z-index: 800; background: rgba(255,255,255,0.92);
+      color: #065f46; font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
+    }
+    .sheet {
+      position: relative; margin-top: -18px; z-index: 860; background: #fff;
+      border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 16px;
+      box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
     }
     .status-pill {
-      background: rgba(255,255,255,0.2); padding: 6px 12px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px;
+      display: inline-block; background: #ecfdf5; color: #047857; font-size: 12px;
+      font-weight: 900; padding: 5px 12px; border-radius: 999px; margin-bottom: 8px;
     }
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #fde047; animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
-    .top-header h1 { font-size: 20px; font-weight: 800; }
-    .top-header p { font-size: 12px; opacity: 0.9; margin-top: 2px; }
-
-    /* Peta */
-    .map-section { padding: 12px 16px 0; }
-    .map-frame {
-      position: relative; height: 230px; border-radius: 18px; overflow: hidden;
-      border: 1.5px solid #e5e7eb; background: #e5e7eb; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    }
-    #orderMap { width: 100%; height: 100%; z-index: 1; }
-    .rj-watermark {
-      position: absolute; bottom: 8px; right: 8px; z-index: 800; pointer-events: none;
-      background: rgba(255,255,255,0.92); color: #065f46;
-      font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-    }
-
-    /* Card Box */
-    .card-box {
-      background: #fff; margin: 12px 16px 0; border-radius: 18px; padding: 14px 16px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;
-    }
-    .section-label { font-size: 11px; font-weight: 800; color: #6b7280; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
-
-    /* Resi Banner (Khusus ReangExpress) */
-    .resi-box {
-      display: none; background: #ecfdf5; border: 1.5px solid #10b981;
-      border-radius: 14px; padding: 11px 14px; margin: 12px 16px 0;
-      align-items: center; justify-content: space-between;
-    }
-    .resi-box.show { display: flex; }
-    .btn-copy {
-      background: #047857; color: #fff; border: none; border-radius: 10px;
-      padding: 7px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-    }
-
-    /* Driver Card */
-    .driver-row { display: flex; align-items: center; gap: 12px; }
-    .driver-avatar {
-      width: 48px; height: 48px; border-radius: 50%; background: #d1fae5; color: #065f46;
-      display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; flex-shrink: 0;
-    }
-    .driver-info { flex: 1; }
-    .driver-name { font-size: 14.5px; font-weight: 800; color: #111827; }
-    .driver-plate { font-size: 12px; color: #047857; font-weight: 700; margin-top: 2px; }
-    .driver-actions { display: flex; gap: 8px; }
-    .icon-action {
-      width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #e5e7eb;
-      background: #f9fafb; color: #047857; display: flex; align-items: center; justify-content: center;
-      font-size: 15px; cursor: pointer; text-decoration: none;
-    }
-
-    /* Timeline */
-    .timeline { border-left: 2px solid #d1d5db; padding-left: 14px; margin-left: 6px; }
-    .tl-step { position: relative; padding-left: 14px; padding-bottom: 14px; }
-    .tl-step:last-child { padding-bottom: 0; }
-    .tl-dot {
-      position: absolute; left: -21px; top: 2px; width: 12px; height: 12px;
-      border-radius: 50%; background: #d1d5db; border: 2px solid #fff;
-    }
-    .tl-step.active .tl-dot { background: #059669; box-shadow: 0 0 0 3px #d1fae5; }
-    .tl-title { font-size: 13px; font-weight: 800; color: #111827; }
-    .tl-step:not(.active) .tl-title { color: #9ca3af; }
-    .tl-desc { font-size: 11.5px; color: #6b7280; margin-top: 2px; }
-
-    /* Rute & Rincian Biaya */
-    .loc-line { display: flex; gap: 10px; align-items: flex-start; font-size: 12.5px; margin-bottom: 10px; }
-    .loc-line:last-child { margin-bottom: 0; }
-    .price-row { display: flex; justify-content: space-between; font-size: 13px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e5e7eb; }
-
-    /* Bottom Action */
-    .bottom-bar {
-      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 480px; background: #fff; padding: 12px 16px 16px;
-      border-top: 1px solid #e5e7eb; z-index: 40; display: flex; gap: 10px;
-    }
-    .btn-secondary {
-      flex: 1; padding: 13px; border-radius: 14px; border: 1.5px solid #fca5a5;
-      background: #fef2f2; color: #dc2626; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    .driver-card {
+      background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 12px;
+      margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .btn-primary {
-      flex: 1; padding: 13px; border-radius: 14px; border: none;
-      background: #047857; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      width: 100%; padding: 12px; border-radius: 13px; border: none; background: #047857;
+      color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer; margin-top: 8px;
     }
-
-    /* Chat Modal */
-    .chat-modal {
-      position: fixed; inset: 0; max-width: 480px; margin: 0 auto; background: #fff;
-      z-index: 9999; display: none; flex-direction: column;
+    .btn-danger {
+      width: 100%; padding: 11px; border-radius: 13px; border: none; background: #fee2e2;
+      color: #b91c1c; font-size: 13px; font-weight: 800; cursor: pointer; margin-top: 8px;
     }
-    .chat-modal.open { display: flex; }
-    .chat-head {
-      padding: 14px 16px; background: #047857; color: #fff;
-      display: flex; align-items: center; gap: 12px;
+    .chat-panel {
+      border: 1.5px solid #e5e7eb; border-radius: 16px; padding: 12px; margin-top: 12px; background: #fff;
     }
-    .chat-body { flex: 1; padding: 14px; overflow-y: auto; background: #f3f4f6; display: flex; flex-direction: column; gap: 8px; }
-    .msg-bubble { max-width: 78%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.4; }
-    .msg-me { align-self: flex-end; background: #047857; color: #fff; border-bottom-right-radius: 4px; }
-    .msg-other { align-self: flex-start; background: #fff; color: #111827; border-bottom-left-radius: 4px; }
-    .chat-foot { padding: 10px 12px; border-top: 1px solid #e5e7eb; display: flex; gap: 8px; background: #fff; }
-    .chat-input { flex: 1; padding: 10px 12px; border-radius: 999px; border: 1.5px solid #e5e7eb; font-size: 13px; outline: none; }
+    .chat-list {
+      max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 7px;
+      background: #f9fafb; border-radius: 12px; padding: 10px; margin: 8px 0;
+    }
+    .bubble { max-width: 82%; padding: 8px 12px; border-radius: 13px; font-size: 12.5px; line-height: 1.4; word-break: break-word; }
+    .bubble.me { align-self: flex-end; background: #047857; color: #fff; }
+    .bubble.drv { align-self: flex-start; background: #e5e7eb; color: #111827; }
+    .text-inp {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db; font-size: 13px; outline: none;
+    }
   </style>
 </head>
 <body>
-
   <div class="app-shell">
-    <div class="top-header">
-      <div class="header-row">
-        <button type="button" class="circle-btn" onclick="window.location.href='/index.html'">
-          <i class="fas fa-house"></i>
-        </button>
-        <div class="status-pill"><span class="pulse-dot"></span> <span id="statusBadgeText">Mencari Driver</span></div>
-      </div>
-      <h1 id="serviceHeading">Pesanan ReangJek</h1>
-      <p id="orderSubText">Mohon tunggu, sistem sedang menghubungkan driver terdekat...</p>
+    <div class="map-wrap">
+      <button type="button" class="btn-back" onclick="window.location.href='/customer/home.html'"><i class="fas fa-arrow-left"></i></button>
+      <div id="trackMap"></div>
+      <div class="rj-wm">ReangjekMaps</div>
     </div>
 
-    <!-- Banner Resi Khusus Express -->
-    <div class="resi-box" id="resiBanner">
-      <div>
-        <div style="font-size:10px; font-weight:800; color:#047857;">NOMOR RESI REANGEXPRESS</div>
-        <div style="font-size:15px; font-weight:900; color:#065f46;" id="resiCodeText">RJX-...</div>
-      </div>
-      <button type="button" class="btn-copy" onclick="copyResiCode()"><i class="fas fa-copy"></i> Salin Resi</button>
-    </div>
+    <div class="sheet">
+      <span class="status-pill" id="orderStatusText">Memuat Pesanan...</span>
+      <h2 style="font-size:18px; font-weight:900;" id="orderServiceTitle">-</h2>
+      <div style="font-size:12px; color:#6b7280; margin-top:2px;" id="orderIdSub">ID: -</div>
 
-    <!-- Peta ReangjekMaps -->
-    <div class="map-section">
-      <div class="map-frame">
-        <div id="orderMap"></div>
-        <div class="rj-watermark">ReangjekMaps</div>
-      </div>
-    </div>
-
-    <!-- Kartu Driver -->
-    <div class="card-box">
-      <div class="section-label">INFORMASI DRIVER / KURIR</div>
-      <div class="driver-row">
-        <div class="driver-avatar"><i class="fas fa-helmet-safety"></i></div>
-        <div class="driver-info">
-          <div class="driver-name" id="driverNameText">Mencari Driver Terdekat...</div>
-          <div class="driver-plate" id="driverPlateText">Area Indramayu • Siap Meluncur</div>
+      <div class="driver-card" id="driverInfoBox">
+        <div>
+          <strong style="font-size:14px;" id="drvNameText">Sedang Mencari Mitra Driver...</strong>
+          <div style="font-size:12px; color:#4b5563; margin-top:2px;" id="drvVehicleText">Pesanan Anda sudah tampil di radar driver Indramayu</div>
         </div>
-        <div class="driver-actions">
-          <button type="button" class="icon-action" onclick="openChatModal()" title="Chat Driver"><i class="fas fa-comment-dots"></i></button>
-          <a href="#" id="callDriverBtn" class="icon-action" title="Hubungi Driver"><i class="fas fa-phone"></i></a>
+        <div id="drvPlateBadge" style="background:#111827; color:#fff; font-size:11.5px; font-weight:800; padding:5px 10px; border-radius:8px; display:none;">-</div>
+      </div>
+
+      <div style="background:#f9fafb; border-radius:14px; padding:12px; font-size:12.5px; line-height:1.5;">
+        <div><b>Titik Jemput / Toko:</b> <span id="pickupAddrText">-</span></div>
+        <div style="margin-top:4px;"><b>Tujuan Antar:</b> <span id="dropoffAddrText">-</span></div>
+        <div style="margin-top:6px; padding-top:6px; border-top:1px dashed #d1d5db; display:flex; justify-content:space-between; font-size:14px;">
+          <span>Total Tagihan (<span id="payMethodText">-</span>)</span>
+          <strong style="color:#065f46;" id="grandTotalText">Rp 0</strong>
         </div>
       </div>
-    </div>
 
-    <!-- Status Timeline -->
-    <div class="card-box">
-      <div class="section-label">PROGRES PERJALANAN</div>
-      <div class="timeline">
-        <div class="tl-step active" id="step1">
-          <div class="tl-dot"></div>
-          <div class="tl-title">1. Pesanan Diterima Sistem</div>
-          <div class="tl-desc">Mencocokkan dengan mitra driver aktif di sekitar lokasi jemput.</div>
+      <div id="jastipReceiptsBox" style="margin-top:10px;"></div>
+
+      <!-- LIVE CHAT AMAN ANTI-XSS -->
+      <div class="chat-panel" id="liveChatSection">
+        <div style="font-size:13px; font-weight:800; color:#065f46;"><i class="fas fa-shield-halved"></i> Live Chat Aman dengan Driver</div>
+        <div class="chat-list" id="custChatList">
+          <div style="font-size:12px; color:#9ca3af; text-align:center;">Belum ada pesan.</div>
         </div>
-        <div class="tl-step" id="step2">
-          <div class="tl-dot"></div>
-          <div class="tl-title">2. Driver Menuju Titik Jemput</div>
-          <div class="tl-desc">Harap bersiap di titik penjemputan yang Anda tentukan.</div>
-        </div>
-        <div class="tl-step" id="step3">
-          <div class="tl-dot"></div>
-          <div class="tl-title">3. Dalam Perjalanan ke Tujuan</div>
-          <div class="tl-desc">Perjalanan dipantau melalui rute ReangjekMaps.</div>
-        </div>
-        <div class="tl-step" id="step4">
-          <div class="tl-dot"></div>
-          <div class="tl-title">4. Tiba di Tujuan & Selesai</div>
-          <div class="tl-desc">Terima kasih telah menggunakan layanan ReangJek!</div>
+        <div style="display:flex; gap:6px;">
+          <label style="background:#ecfdf5; border:1.5px solid #a7f3d0; color:#047857; border-radius:10px; padding:0 12px; display:flex; align-items:center; cursor:pointer;" title="Kirim Foto Aman">
+            <i class="fas fa-camera"></i>
+            <input type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="sendSafeChatPhoto(this)" />
+          </label>
+          <input type="text" id="custChatInput" class="text-inp" placeholder="Tulis pesan ke driver..." maxlength="400" />
+          <button type="button" onclick="sendSafeChatText()" style="background:#047857; color:#fff; border:none; border-radius:10px; padding:0 14px; font-weight:800; cursor:pointer;">Kirim</button>
         </div>
       </div>
-    </div>
 
-    <!-- Detail Rute & Tarif -->
-    <div class="card-box">
-      <div class="section-label">DETAIL RUTE & PEMBAYARAN</div>
-      <div class="loc-line">
-        <i class="fas fa-circle" style="color:#2563eb; margin-top:3px;"></i>
-        <div><b>Jemput:</b> <span id="pickupAddrText">-</span></div>
+      <div id="ratingBox" style="display:none; margin-top:12px; background:#ecfdf5; padding:12px; border-radius:14px;">
+        <div style="font-size:13px; font-weight:800; color:#065f46; margin-bottom:6px;">Beri Rating Mitra Driver</div>
+        <select id="ratingSelect" class="text-inp" style="margin-bottom:6px;">
+          <option value="5">⭐⭐⭐⭐⭐ (5 - Sangat Memuaskan)</option>
+          <option value="4">⭐⭐⭐⭐ (4 - Baik)</option>
+          <option value="3">⭐⭐⭐ (3 - Cukup)</option>
+        </select>
+        <input type="text" id="reviewInput" class="text-inp" placeholder="Tulis ulasan singkat..." maxlength="250" />
+        <button type="button" class="btn-primary" onclick="submitDriverRating()">Kirim Penilaian</button>
       </div>
-      <div class="loc-line">
-        <i class="fas fa-location-dot" style="color:#dc2626; margin-top:3px;"></i>
-        <div><b>Tujuan:</b> <span id="dropoffAddrText">-</span></div>
-      </div>
-      <div class="price-row">
-        <span>Total Ongkos (<span id="payMethodText">Tunai</span>)</span>
-        <strong style="color:#065f46; font-size:15px;" id="totalFareText">Rp 0</strong>
-      </div>
-    </div>
 
-    <!-- Tombol Bawah -->
-    <div class="bottom-bar">
-      <button type="button" id="btnCancelOrder" class="btn-secondary" onclick="cancelActiveOrder()">Batalkan</button>
-      <button type="button" class="btn-primary" onclick="window.location.href='/index.html'">Beranda Layanan</button>
-    </div>
-  </div>
-
-  <!-- MODAL CHAT DRIVER -->
-  <div class="chat-modal" id="chatModal">
-    <div class="chat-head">
-      <button type="button" class="circle-btn" onclick="closeChatModal()"><i class="fas fa-arrow-left"></i></button>
-      <div>
-        <div style="font-size:14.5px; font-weight:800;" id="chatDriverTitle">Chat dengan Driver</div>
-        <div style="font-size:11px; opacity:0.85;">Pesan langsung dalam aplikasi ReangJek</div>
-      </div>
-    </div>
-    <div class="chat-body" id="chatMessages">
-      <div class="msg-bubble msg-other">Halo! Silakan kirim pesan jika ada patokan tambahan untuk driver.</div>
-    </div>
-    <div class="chat-foot">
-      <input type="text" id="chatInput" class="chat-input" placeholder="Ketik pesan ke driver..." />
-      <button type="button" class="circle-btn" style="background:#047857;" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+      <button type="button" id="btnCancelOrder" class="btn-danger" style="display:none;" onclick="cancelMyOrder()">Batalkan Pesanan</button>
     </div>
   </div>
 
@@ -255,144 +127,167 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="/assets/js/config/firebase-auth.js"></script>
   <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/safe-guard.js"></script>
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const orderId = params.get('orderId') || '';
-    const resiParam = params.get('resi') || '';
-    let activeOrder = JSON.parse(localStorage.getItem('rj_last_active_order') || '{}');
+    const orderId = params.get('id');
+    const trackMap = L.map('trackMap', { zoomControl: false, attributionControl: false }).setView([-6.3275, 108.3249], 14);
+    L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(trackMap);
+    let markers = [];
 
-    // Inisialisasi Peta ReangjekMaps
-    const pLat = activeOrder?.pickup?.lat || -6.3275;
-    const pLng = activeOrder?.pickup?.lng || 108.3249;
-    const dLat = activeOrder?.dropoff?.lat || -6.3320;
-    const dLng = activeOrder?.dropoff?.lng || 108.3310;
+    const STATUS_NAMES = {
+      searching_driver: 'Mencari Mitra Driver Terdekat...',
+      driver_assigned: 'Mitra Driver Menuju Titik Jemput',
+      driver_arrived: 'Driver Sudah Tiba di Titik Jemput',
+      shopping_in_progress: 'Driver Sedang Membelanjakan Pesanan',
+      on_the_way: 'Driver Sedang Mengantar ke Tujuan',
+      completed: 'Pesanan Selesai',
+      cancelled: 'Pesanan Dibatalkan'
+    };
 
-    const orderMap = L.map('orderMap', { zoomControl: false, attributionControl: false }).setView([pLat, pLng], 15);
-    L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(orderMap);
-
-    const pickupIcon = L.divIcon({
-      html: '<div style="background:#2563eb;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-circle"></i></div>',
-      className: '', iconSize: [26, 26], iconAnchor: [13, 13]
-    });
-    const dropoffIcon = L.divIcon({
-      html: '<div style="background:#dc2626;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-location-dot"></i></div>',
-      className: '', iconSize: [28, 28], iconAnchor: [14, 14]
-    });
-
-    L.marker([pLat, pLng], { icon: pickupIcon }).addTo(orderMap);
-    L.marker([dLat, dLng], { icon: dropoffIcon }).addTo(orderMap);
-
-    async function drawRoadRoute() {
-      try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${pLng},${pLat};${dLng},${dLat}?overview=full&geometries=geojson`;
-        const resp = await fetch(url);
-        const data = await resp.json();
-        if (data.routes && data.routes[0]) {
-          const coords = data.routes[0].geometry.coordinates.map(c => [c[1], c[0]]);
-          const poly = L.polyline(coords, { color: '#059669', weight: 5, opacity: 0.9 }).addTo(orderMap);
-          orderMap.fitBounds(poly.getBounds(), { padding: [30, 30] });
-        }
-      } catch (_) {}
-    }
-    drawRoadRoute();
-
-    function renderOrderUI(ord) {
-      if (!ord) return;
-      document.getElementById('serviceHeading').textContent = ord.serviceName || 'Pesanan ReangJek';
-      document.getElementById('pickupAddrText').textContent = ord.pickup?.address || '-';
-      document.getElementById('dropoffAddrText').textContent = ord.dropoff?.address || '-';
-      document.getElementById('payMethodText').textContent = (ord.paymentMethod || 'cash').toUpperCase();
-      document.getElementById('totalFareText').textContent = 'Rp ' + Number(ord.totalAmount || 0).toLocaleString('id-ID');
-
-      const resi = ord.resiNumber || resiParam;
-      if (resi) {
-        document.getElementById('resiBanner').classList.add('show');
-        document.getElementById('resiCodeText').textContent = resi;
-      }
-
-      if (ord.driverName) {
-        document.getElementById('driverNameText').textContent = ord.driverName;
-        document.getElementById('driverPlateText').textContent = ord.driverVehicle || 'Mitra Driver Terverifikasi';
-        if (ord.driverPhone) {
-          document.getElementById('callDriverBtn').href = 'tel:' + ord.driverPhone;
-        }
-      }
-
-      const st = ord.status || 'searching_driver';
-      const statusLabels = {
-        searching_driver: 'Mencari Driver',
-        driver_assigned: 'Driver Menuju Jemput',
-        picked_up: 'Dalam Perjalanan',
-        in_transit: 'Dalam Perjalanan',
-        completed: 'Pesanan Selesai',
-        cancelled: 'Dibatalkan'
-      };
-      document.getElementById('statusBadgeText').textContent = statusLabels[st] || 'Aktif';
-
-      document.getElementById('step2').classList.toggle('active', ['driver_assigned', 'picked_up', 'in_transit', 'completed'].includes(st));
-      document.getElementById('step3').classList.toggle('active', ['picked_up', 'in_transit', 'completed'].includes(st));
-      document.getElementById('step4').classList.toggle('active', st === 'completed');
-
-      if (st !== 'searching_driver') {
-        document.getElementById('btnCancelOrder').style.display = 'none';
-      }
-    }
-    renderOrderUI(activeOrder);
-
-    function copyResiCode() {
-      const code = document.getElementById('resiCodeText').textContent;
-      navigator.clipboard?.writeText(code);
-      alert('Nomor resi ' + code + ' berhasil disalin!');
-    }
-
-    async function refreshOrderStatus() {
+    async function loadOrderDetail() {
       if (!orderId) return;
       try {
-        const res = await window.ReangApi.get('/api/customer/order-list');
-        const list = res?.data?.orders || res?.data || [];
-        const match = Array.isArray(list) ? list.find(o => o.id === orderId || o.resiNumber === orderId) : null;
-        if (match) {
-          activeOrder = { ...activeOrder, ...match };
-          localStorage.setItem('rj_last_active_order', JSON.stringify(activeOrder));
-          renderOrderUI(activeOrder);
+        const res = await window.ReangApi.get(`/api/customer/order-list?orderId=${encodeURIComponent(orderId)}`);
+        const o = res?.data?.order;
+        if (!o) return;
+
+        document.getElementById('orderStatusText').textContent = STATUS_NAMES[o.status] || o.status;
+        document.getElementById('orderServiceTitle').textContent = o.serviceName || o.serviceType;
+        document.getElementById('orderIdSub').textContent = `ID Order: ${o.id}`;
+        document.getElementById('pickupAddrText').textContent = o.pickup?.address || '-';
+        document.getElementById('dropoffAddrText').textContent = o.dropoff?.address || '-';
+        document.getElementById('payMethodText').textContent = (o.paymentMethod || 'tunai').toUpperCase();
+        document.getElementById('grandTotalText').textContent = 'Rp ' + Number(o.finalGrandTotal || o.totalAmount || 0).toLocaleString('id-ID');
+
+        if (o.driverId) {
+          document.getElementById('drvNameText').textContent = o.driverName || 'Mitra Driver ReangJek';
+          document.getElementById('drvVehicleText').textContent = `${o.driverVehicle || 'Motor'} • HP: ${o.driverPhone || '-'}`;
+          const pb = document.getElementById('drvPlateBadge');
+          pb.style.display = 'block';
+          pb.textContent = o.driverPlate || '-';
         }
+
+        document.getElementById('btnCancelOrder').style.display = ['searching_driver', 'driver_assigned'].includes(o.status) ? 'block' : 'none';
+        document.getElementById('ratingBox').style.display = (o.status === 'completed' && !o.customerRating) ? 'block' : 'none';
+
+        // Tampilkan rincian struk Jastip & biaya tambahan jika ada
+        const esc = window.ReangSafe.escapeHtml;
+        let extraHtml = '';
+        if (Array.isArray(o.stops) && o.stops.length) {
+          extraHtml += `<div style="font-size:12px; font-weight:800; color:#92400e; margin-bottom:4px;">Rincian Belanja Toko:</div>`;
+          extraHtml += o.stops.map((st, i) => `
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:8px 10px; margin-bottom:6px; font-size:12px;">
+              <b>Toko ${i + 1}: ${esc(st.storeName)}</b> — ${st.receiptVerified ? 'Struk Riil: Rp ' + Number(st.actualSpentAmount || 0).toLocaleString('id-ID') : 'Sedang diproses'}
+            </div>
+          `).join('');
+        }
+        if (Array.isArray(o.extraFees) && o.extraFees.length) {
+          extraHtml += o.extraFees.map(ef => `
+            <div style="background:#f3f4f6; border-radius:10px; padding:7px 10px; margin-bottom:5px; font-size:12px;">
+              <b>+ Biaya Tambahan:</b> ${esc(ef.reason)} (Rp ${Number(ef.amount || 0).toLocaleString('id-ID')})
+            </div>
+          `).join('');
+        }
+        document.getElementById('jastipReceiptsBox').innerHTML = extraHtml;
+
+        // Update Pin Peta (Jemput, Tujuan, & Live GPS Driver)
+        markers.forEach(m => trackMap.removeLayer(m));
+        markers = [];
+        const pts = [];
+        if (o.pickup?.lat && o.pickup?.lng) {
+          markers.push(L.marker([o.pickup.lat, o.pickup.lng]).addTo(trackMap).bindPopup('Titik Jemput'));
+          pts.push([o.pickup.lat, o.pickup.lng]);
+        }
+        if (o.dropoff?.lat && o.dropoff?.lng) {
+          markers.push(L.marker([o.dropoff.lat, o.dropoff.lng]).addTo(trackMap).bindPopup('Tujuan Antar'));
+          pts.push([o.dropoff.lat, o.dropoff.lng]);
+        }
+        if (o.driverLat && o.driverLng) {
+          const drvIcon = L.divIcon({
+            html: '<div style="background:#047857;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><i class="fas fa-motorcycle"></i></div>',
+            className: '', iconSize: [30, 30], iconAnchor: [15, 15]
+          });
+          markers.push(L.marker([o.driverLat, o.driverLng], { icon: drvIcon }).addTo(trackMap).bindPopup('Posisi Driver'));
+          pts.push([o.driverLat, o.driverLng]);
+        }
+        if (pts.length >= 2) trackMap.fitBounds(pts, { padding: [30, 30] });
       } catch (_) {}
     }
 
-    async function cancelActiveOrder() {
-      if (!confirm('Yakin ingin membatalkan pesanan ini?')) return;
-      activeOrder.status = 'cancelled';
-      localStorage.setItem('rj_last_active_order', JSON.stringify(activeOrder));
-      window.location.href = '/index.html';
-    }
-
-    function openChatModal() {
-      document.getElementById('chatModal').classList.add('open');
-    }
-    function closeChatModal() {
-      document.getElementById('chatModal').classList.remove('open');
-    }
-
-    async function sendChatMessage() {
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-
-      const box = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg-bubble msg-me';
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-
+    async function loadSafeChat() {
+      if (!orderId) return;
+      const esc = window.ReangSafe.escapeHtml;
       try {
-        await window.ReangApi.post('/api/shared/chat', {
-          orderId: activeOrder.id || orderId,
-          message: text
-        });
+        const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(orderId)}`);
+        const msgs = res?.data?.messages || [];
+        const box = document.getElementById('custChatList');
+        if (!msgs.length) {
+          box.innerHTML = '<div style="font-size:12px; color:#9ca3af; text-align:center;">Belum ada pesan. Tulis pesan ke driver di bawah.</div>';
+          return;
+        }
+        box.innerHTML = msgs.map(m => {
+          const isMe = m.senderRole === 'customer';
+          const safeImg = (m.imageUrl && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(m.imageUrl))
+            ? `<img src="${m.imageUrl}" style="max-width:100%; border-radius:8px; margin-top:4px; display:block;" alt="Lampiran" />`
+            : '';
+          return `<div class="bubble ${isMe ? 'me' : 'drv'}">${esc(m.text || '')}${safeImg}</div>`;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
       } catch (_) {}
+    }
+
+    async function sendSafeChatText() {
+      const inp = document.getElementById('custChatInput');
+      const txt = inp.value.trim();
+      if (!txt || !orderId) return;
+      inp.value = '';
+      try {
+        await window.ReangApi.post('/api/shared/chat', { orderId, text: txt });
+        await loadSafeChat();
+      } catch (err) {
+        alert(err?.message || 'Gagal mengirim pesan.');
+      }
+    }
+
+    async function sendSafeChatPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file || !orderId) return;
+      try {
+        const cleanDataUrl = await window.ReangSafe.compressImageFile(file, 900, 0.75);
+        await window.ReangApi.post('/api/shared/chat', { orderId, text: '[Foto Lampiran]', imageUrl: cleanDataUrl });
+        await loadSafeChat();
+      } catch (err) {
+        alert(err?.message || 'Foto ditolak demi keamanan.');
+      } finally {
+        input.value = '';
+      }
+    }
+
+    async function cancelMyOrder() {
+      if (!confirm('Batalkan pesanan ini?')) return;
+      try {
+        await window.ReangApi.post('/api/customer/order-list', { action: 'cancel_order', orderId, reason: 'Dibatalkan pelanggan' });
+        loadOrderDetail();
+      } catch (err) {
+        alert(err?.message || 'Gagal membatalkan pesanan.');
+      }
+    }
+
+    async function submitDriverRating() {
+      try {
+        await window.ReangApi.post('/api/customer/order-list', {
+          action: 'rate_driver',
+          orderId,
+          rating: Number(document.getElementById('ratingSelect').value || 5),
+          review: document.getElementById('reviewInput').value
+        });
+        alert('Terima kasih atas penilaian Anda!');
+        loadOrderDetail();
+      } catch (err) {
+        alert(err?.message || 'Gagal mengirim penilaian.');
+      }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -401,8 +296,12 @@
           window.location.replace('/index.html');
           return;
         }
-        refreshOrderStatus();
-        setInterval(refreshOrderStatus, 8000);
+        loadOrderDetail();
+        loadSafeChat();
+        setInterval(() => {
+          loadOrderDetail();
+          loadSafeChat();
+        }, 8000);
       });
     });
   </script>

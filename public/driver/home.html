@@ -87,7 +87,6 @@
     }
     .btn-grab-power.off-mode { background: #dc2626; }
 
-    /* Auto-Bid Bar */
     .autobid-bar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 9px 13px; border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb;
@@ -137,7 +136,6 @@
       background: #047857; color: #fff; font-size: 13.5px; font-weight: 900; cursor: pointer;
     }
 
-    /* Quick Action Bar (Chat In-App + WA + Maps + Extra Fee) */
     .quick-comm-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0;
     }
@@ -147,13 +145,12 @@
       text-decoration: none; border: 1.5px solid #a7f3d0; background: #fff; color: #065f46; cursor: pointer;
     }
 
-    /* Jastip Multi-Stop & Express POD */
     .stop-card {
       border: 1.5px solid #e5e7eb; border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff;
     }
     .stop-card.active-stop { border-color: #f59e0b; background: #fffbeb; }
     .stop-card.done-stop { border-color: #10b981; background: #ecfdf5; }
-    .text-input, .select-input {
+    .text-input {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
       font-size: 13px; margin-top: 6px; background: #fff; outline: none;
     }
@@ -177,7 +174,30 @@
     }
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .metric-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
-    .field-lbl { display: block; font-size: 11px; font-weight: 800; color: #4b5563; margin-top: 10px; }
+
+    /* PROFIL MITRA READ-ONLY */
+    .profile-hero {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .profile-avatar {
+      width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.2);
+      border: 2px solid rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #fff; overflow: hidden; flex-shrink: 0;
+    }
+    .profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-kpi {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px;
+      background: rgba(0,0,0,0.16); border-radius: 14px; padding: 10px; text-align: center;
+    }
+    .profile-kpi div strong { display: block; font-size: 14px; font-weight: 900; }
+    .profile-kpi div span { font-size: 10.5px; opacity: 0.85; }
+    .info-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row span { color: #6b7280; }
+    .info-row strong { color: #111827; text-align: right; }
 
     /* BOTTOM NAV */
     .bottom-nav {
@@ -243,7 +263,7 @@
         <div class="top-hud">
           <div class="hud-pill">
             <i class="fas fa-motorcycle" id="hudVehicleIcon" style="color:#34d399;"></i>
-            <span id="hudPlate">Belum Diisi</span>
+            <span id="hudPlate">-</span>
           </div>
           <div class="hud-earning" id="hudWallet">Saldo: Rp 0</div>
         </div>
@@ -273,7 +293,6 @@
           </button>
         </div>
 
-        <!-- Pengaturan Auto-Bid ala Grab Driver -->
         <div class="autobid-bar">
           <div>
             <strong>Mode Auto-Bid</strong>
@@ -282,10 +301,8 @@
           <button type="button" class="btn-autobid" id="btnAutoBid" onclick="toggleAutoBid()">Nonaktif</button>
         </div>
 
-        <!-- PANEL ORDER AKTIF -->
         <div id="activeOrderPanel" style="display:none;"></div>
 
-        <!-- RADAR ORDER MASUK -->
         <div id="radarContainer">
           <div class="filter-row">
             <button type="button" class="f-chip active" onclick="setServiceFilter('all', this)">Semua</button>
@@ -365,75 +382,64 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 4: AKUN, KENDARAAN & DOKUMEN MITRA ==================== -->
+    <!-- ==================== TAB 4: PROFIL MITRA DRIVER (READ-ONLY) ==================== -->
     <div class="tab-page" id="tabAccount">
       <div class="page-header">
-        <h2 id="accDriverName">Mitra Driver ReangJek</h2>
-        <p id="accDriverEmail">driver@reangjek.web.id</p>
+        <div class="profile-hero">
+          <div class="profile-avatar" id="accAvatarBox">
+            <i class="fas fa-user"></i>
+          </div>
+          <div>
+            <h2 id="accDriverName">-</h2>
+            <p id="accDriverEmail">-</p>
+            <span id="accStatusPill" style="display:inline-block; margin-top:5px; font-size:10.5px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,0.22);">Mitra Aktif</span>
+          </div>
+        </div>
+
+        <div class="profile-kpi">
+          <div>
+            <strong id="kpiRating">⭐ 5.0</strong>
+            <span>Rating Mitra</span>
+          </div>
+          <div>
+            <strong id="kpiTrips">0</strong>
+            <span>Order Selesai</span>
+          </div>
+          <div>
+            <strong id="kpiArea">Indramayu</strong>
+            <span>Wilayah</span>
+          </div>
+        </div>
       </div>
 
       <div class="section-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:14px; font-weight:800;">Data Kendaraan & Rekening</span>
-          <span id="verifyBadge" style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#ecfdf5; color:#047857;">Terverifikasi</span>
-        </div>
+        <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:4px;">Informasi Pribadi</div>
+        <div class="info-row"><span>ID Mitra</span><strong id="valDriverUid">-</strong></div>
+        <div class="info-row"><span>Nomor HP / WA</span><strong id="valPhone">-</strong></div>
+        <div class="info-row"><span>Alamat Domisili</span><strong id="valAddress">-</strong></div>
+      </div>
 
-        <label class="field-lbl">Nama Lengkap Mitra</label>
-        <input type="text" id="profName" class="text-input" placeholder="Nama lengkap sesuai KTP" />
+      <div class="section-card">
+        <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:4px;">Armada & Dokumen Terdaftar</div>
+        <div class="info-row"><span>Jenis Armada</span><strong id="valVehicle">-</strong></div>
+        <div class="info-row"><span>Merk & Warna</span><strong id="valBrand">-</strong></div>
+        <div class="info-row"><span>Nomor Polisi</span><strong id="valPlate">-</strong></div>
+        <div class="info-row"><span>Dokumen KTP / SIM / STNK</span><strong id="valDocs">-</strong></div>
+      </div>
 
-        <label class="field-lbl">Nomor HP / WhatsApp Aktif</label>
-        <input type="tel" id="profPhone" class="text-input" placeholder="0812xxxxxxxx" />
+      <div class="section-card">
+        <div style="font-size:14px; font-weight:800; color:#065f46; margin-bottom:4px;">Rekening Pencairan Terdaftar</div>
+        <div class="info-row"><span>Bank / E-Wallet</span><strong id="valBank">-</strong></div>
+        <div class="info-row"><span>Nomor Rekening</span><strong id="valBankNum">-</strong></div>
+        <div class="info-row"><span>Atas Nama</span><strong id="valBankHolder">-</strong></div>
+      </div>
 
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div>
-            <label class="field-lbl">Jenis Armada</label>
-            <select id="profVehicle" class="select-input">
-              <option value="Motor">Motor (ReangBike/Food/Jastip)</option>
-              <option value="Mobil">Mobil (ReangCar)</option>
-            </select>
-          </div>
-          <div>
-            <label class="field-lbl">Nomor Polisi (Plat)</label>
-            <input type="text" id="profPlate" class="text-input" placeholder="E 1234 RJ" />
-          </div>
-        </div>
+      <div style="margin:12px 16px 0; font-size:11.5px; color:#6b7280; text-align:center; line-height:1.5;">
+        Data mitra dikelola & diverifikasi oleh Super Admin ReangJek. Hubungi Admin Operasional jika ada perubahan data kendaraan atau rekening.
+      </div>
 
-        <label class="field-lbl">Merk & Warna Kendaraan</label>
-        <input type="text" id="profBrand" class="text-input" placeholder="Cth: Honda Beat Hitam" />
-
-        <div style="font-size:13px; font-weight:800; margin-top:14px; color:#065f46;">Rekening / E-Wallet Pencairan Saldo</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div>
-            <label class="field-lbl">Bank / E-Wallet</label>
-            <input type="text" id="profBank" class="text-input" placeholder="BRI / BCA / DANA" />
-          </div>
-          <div>
-            <label class="field-lbl">Nomor Rekening / HP</label>
-            <input type="text" id="profBankNum" class="text-input" placeholder="Nomor rekening" />
-          </div>
-        </div>
-        <label class="field-lbl">Nama Pemilik Rekening</label>
-        <input type="text" id="profBankHolder" class="text-input" placeholder="Atas nama rekening" />
-
-        <div style="font-size:13px; font-weight:800; margin-top:14px; color:#065f46;">Dokumen Legalitas Mitra (KTP, SIM, STNK)</div>
-        <label class="upload-btn">
-          <i class="fas fa-id-card"></i> <span id="lblDocKtp">Unggah Foto KTP</span>
-          <input type="file" accept="image/*" style="display:none;" onchange="handleDocUpload('ktp', this)" />
-        </label>
-        <label class="upload-btn">
-          <i class="fas fa-address-card"></i> <span id="lblDocSim">Unggah Foto SIM C / A</span>
-          <input type="file" accept="image/*" style="display:none;" onchange="handleDocUpload('sim', this)" />
-        </label>
-        <label class="upload-btn">
-          <i class="fas fa-file-invoice"></i> <span id="lblDocStnk">Unggah Foto STNK Aktif</span>
-          <input type="file" accept="image/*" style="display:none;" onchange="handleDocUpload('stnk', this)" />
-        </label>
-
-        <button type="button" class="btn-accept-grab" style="margin-top:14px;" onclick="saveDriverProfile()">
-          Simpan Profil & Dokumen Mitra
-        </button>
-
-        <button type="button" onclick="logoutDriver()" style="width:100%; margin-top:10px; padding:12px; border-radius:14px; border:none; background:#fee2e2; color:#b91c1c; font-size:13px; font-weight:800; cursor:pointer;">
+      <div style="margin:12px 16px 20px;">
+        <button type="button" onclick="logoutDriver()" style="width:100%; padding:13px; border-radius:14px; border:none; background:#fee2e2; color:#b91c1c; font-size:13.5px; font-weight:800; cursor:pointer;">
           <i class="fas fa-right-from-bracket"></i> Keluar dari Akun Driver
         </button>
       </div>
@@ -454,8 +460,8 @@
         <span>Riwayat</span>
       </button>
       <button type="button" class="nav-btn" onclick="switchDriverTab('tabAccount', this)">
-        <i class="fas fa-id-card"></i>
-        <span>Akun</span>
+        <i class="fas fa-user-circle"></i>
+        <span>Profil</span>
       </button>
     </nav>
   </div>
@@ -518,7 +524,6 @@
       receiptFiles: {},
       podProofBase64: '',
       extraPhotoBase64: '',
-      docPhotos: { ktp: '', sim: '', stnk: '' },
       driverLat: -6.3275,
       driverLng: 108.3249
     };
@@ -651,7 +656,6 @@
       renderAvailableOrders();
     }
 
-    // In-App Chat
     async function openChatModal() {
       if (!dState.activeOrder) return;
       document.getElementById('chatModal').classList.add('open');
@@ -687,7 +691,6 @@
       } catch (_) {}
     }
 
-    // Biaya Tambahan (Parkir / Tol)
     function openExtraModal() {
       document.getElementById('extraFeeModal').classList.add('open');
     }
@@ -970,42 +973,7 @@
         showDialog('Pengajuan Cashout Terkirim', `Permintaan pencairan Rp ${amt.toLocaleString('id-ID')} sedang diproses oleh Admin.`);
         loadDriverDashboard();
       } catch (err) {
-        showDialog('Gagal Tarik Dana', err?.message || 'Periksa saldo & rekening Anda.');
-      }
-    }
-
-    function handleDocUpload(type, input) {
-      const f = input.files && input.files[0];
-      if (!f) return;
-      const mapLbl = { ktp: 'lblDocKtp', sim: 'lblDocSim', stnk: 'lblDocStnk' };
-      document.getElementById(mapLbl[type]).textContent = '✅ ' + f.name;
-      const r = new FileReader();
-      r.onload = () => { dState.docPhotos[type] = r.result; };
-      r.readAsDataURL(f);
-    }
-
-    async function saveDriverProfile() {
-      try {
-        await window.ReangApi.post('/api/driver/orders', {
-          action: 'update_driver_profile',
-          profileData: {
-            name: document.getElementById('profName').value,
-            phone: document.getElementById('profPhone').value,
-            vehicleType: document.getElementById('profVehicle').value,
-            plateNumber: document.getElementById('profPlate').value,
-            vehicleBrand: document.getElementById('profBrand').value,
-            bankName: document.getElementById('profBank').value,
-            bankAccountNumber: document.getElementById('profBankNum').value,
-            bankAccountName: document.getElementById('profBankHolder').value,
-            ktpPhotoUrl: dState.docPhotos.ktp || '',
-            simPhotoUrl: dState.docPhotos.sim || '',
-            stnkPhotoUrl: dState.docPhotos.stnk || ''
-          }
-        });
-        showDialog('Profil Mitra Tersimpan', 'Identitas armada, rekening pencairan, & dokumen berhasil diperbarui.');
-        loadDriverDashboard();
-      } catch (err) {
-        showDialog('Gagal Simpan Profil', err?.message || 'Terjadi kesalahan.');
+        showDialog('Gagal Tarik Dana', err?.message || 'Periksa saldo & rekening terdaftar Anda.');
       }
     }
 
@@ -1053,26 +1021,41 @@
         const res = await window.ReangApi.get('/api/driver/orders');
         const data = res?.data || {};
         const drv = data.driver || {};
+        const stats = data.stats || {};
 
-        document.getElementById('hudPlate').textContent = drv.plateNumber || 'Isi Plat';
-        document.getElementById('accDriverName').textContent = drv.name || 'Mitra Driver';
-        document.getElementById('accDriverEmail').textContent = drv.email || '';
+        // HUD & Profil Read-Only (Tampilkan '-' jika belum diinput Admin)
+        document.getElementById('hudPlate').textContent = drv.plateNumber || '-';
+        document.getElementById('accDriverName').textContent = drv.name || '-';
+        document.getElementById('accDriverEmail').textContent = drv.email || '-';
+        document.getElementById('accStatusPill').textContent = drv.accountStatus === 'suspended' ? 'Ditangguhkan' : 'Mitra Terdaftar';
 
-        document.getElementById('profName').value = drv.name || '';
-        document.getElementById('profPhone').value = drv.phone || '';
-        document.getElementById('profVehicle').value = drv.vehicleType || 'Motor';
-        document.getElementById('profPlate').value = drv.plateNumber || '';
-        document.getElementById('profBrand').value = drv.vehicleBrand || '';
-        document.getElementById('profBank').value = drv.bankName || '';
-        document.getElementById('profBankNum').value = drv.bankAccountNumber || '';
-        document.getElementById('profBankHolder').value = drv.bankAccountName || '';
+        const avatarBox = document.getElementById('accAvatarBox');
+        if (drv.photoUrl) {
+          avatarBox.innerHTML = `<img src="${drv.photoUrl}" alt="Foto Mitra" />`;
+        } else {
+          const initial = (drv.name || 'M').charAt(0).toUpperCase();
+          avatarBox.textContent = initial;
+        }
 
-        if (drv.ktpPhotoUrl) document.getElementById('lblDocKtp').textContent = '✅ KTP Terunggah';
-        if (drv.simPhotoUrl) document.getElementById('lblDocSim').textContent = '✅ SIM Terunggah';
-        if (drv.stnkPhotoUrl) document.getElementById('lblDocStnk').textContent = '✅ STNK Terunggah';
+        document.getElementById('kpiRating').textContent = '⭐ ' + (drv.rating || '5.0');
+        document.getElementById('kpiTrips').textContent = String(stats.totalCompleted || 0);
 
-        const vBadge = document.getElementById('verifyBadge');
-        vBadge.textContent = drv.verificationStatus === 'pending_review' ? 'Menunggu Verifikasi' : 'Terverifikasi';
+        document.getElementById('valDriverUid').textContent = drv.uid ? drv.uid.slice(0, 10).toUpperCase() : '-';
+        document.getElementById('valPhone').textContent = drv.phone || '-';
+        document.getElementById('valAddress').textContent = drv.address || '-';
+        document.getElementById('valVehicle').textContent = drv.vehicleType || '-';
+        document.getElementById('valBrand').textContent = drv.vehicleBrand || '-';
+        document.getElementById('valPlate').textContent = drv.plateNumber || '-';
+
+        const docList = [];
+        if (drv.hasKtp) docList.push('KTP');
+        if (drv.hasSim) docList.push('SIM');
+        if (drv.hasStnk) docList.push('STNK');
+        document.getElementById('valDocs').textContent = docList.length ? docList.join(', ') + ' (Lengkap)' : '-';
+
+        document.getElementById('valBank').textContent = drv.bankName || '-';
+        document.getElementById('valBankNum').textContent = drv.bankAccountNumber || '-';
+        document.getElementById('valBankHolder').textContent = drv.bankAccountName || '-';
 
         if (String(drv.vehicleType || '').toLowerCase().includes('mobil')) {
           document.getElementById('hudVehicleIcon').className = 'fas fa-car';
@@ -1092,7 +1075,7 @@
         updateOnlineUI(drv.isOnline, drv.autoBid);
         renderActiveOrder(data.activeOrder);
         renderAvailableOrders();
-        renderEarningsHistoryAndCashouts(data.historyOrders, data.cashouts, data.stats, drv.walletBalance);
+        renderEarningsHistoryAndCashouts(data.historyOrders, data.cashouts, stats, drv.walletBalance);
       } catch (err) {
         if (err?.status === 403) {
           showDialog('Akses Khusus Mitra Driver', 'Akun Anda terdaftar sebagai Pelanggan.');

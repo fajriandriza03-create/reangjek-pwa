@@ -360,11 +360,34 @@
       } catch (_) {}
     }
 
-    async function cancelActiveOrder() {
-      if (!confirm('Yakin ingin membatalkan pesanan ini?')) return;
-      activeOrder.status = 'cancelled';
-      localStorage.setItem('rj_last_active_order', JSON.stringify(activeOrder));
-      window.location.href = '/index.html';
+    function cancelActiveOrder() {
+      const st = activeOrder?.status || "searching_driver";
+      if (st !== "searching_driver" && st !== "driver_assigned") {
+        alert("Pesanan sudah dalam proses pengantaran. Pembatalan mandiri sudah dikunci.");
+        return;
+      }
+      document.getElementById("grabCancelSheet").style.display = "flex";
+    }
+
+    async function submitGrabCancelOrder() {
+      const selected = document.querySelector("input[name=\"rjCancelReason\"]:checked");
+      const reason = selected ? selected.value : "";
+      if (!reason) return;
+      const btn = document.getElementById("btnConfirmCancelOrder");
+      if (btn) { btn.disabled = true; btn.textContent = "Memproses..."; }
+      try {
+        await window.ReangApi.post("/api/customer/order-cancel", {
+          orderId: activeOrder.id || orderId,
+          reason
+        });
+        activeOrder.status = "cancelled";
+        activeOrder.cancelReason = reason;
+        localStorage.setItem("rj_last_active_order", JSON.stringify(activeOrder));
+        window.location.href = "/index.html";
+      } catch (err) {
+        alert(err?.message || "Pembatalan ditolak oleh sistem.");
+        if (btn) { btn.disabled = false; btn.textContent = "Konfirmasi Batal"; }
+      }
     }
 
     function openChatModal() {
@@ -406,5 +429,31 @@
       });
     });
   </script>
+
+  <div id="grabCancelSheet" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); z-index:2600; align-items:flex-end; justify-content:center;">
+    <div style="width:100%; max-width:480px; background:#fff; border-top-left-radius:22px; border-top-right-radius:22px; padding:18px 16px 24px;">
+      <div style="font-size:16px; font-weight:900; color:#111827; margin-bottom:4px;">Pilih Alasan Pembatalan</div>
+      <div style="font-size:12px; color:#6b7280; margin-bottom:12px;">Sesuai kebijakan ReangJek, pembatalan dibatasi maksimal 3x dalam 24 jam dan tidak berlaku jika pesanan sudah diproses.</div>
+      <div id="cancelReasonList" style="display:grid; gap:8px; margin-bottom:14px;">
+        <label style="display:flex; align-items:center; gap:9px; padding:11px 12px; border:1.5px solid #e5e7eb; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;">
+          <input type="radio" name="rjCancelReason" value="Salah menentukan titik jemput atau tujuan" checked /> Salah menentukan titik jemput atau tujuan
+        </label>
+        <label style="display:flex; align-items:center; gap:9px; padding:11px 12px; border:1.5px solid #e5e7eb; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;">
+          <input type="radio" name="rjCancelReason" value="Waktu tunggu driver terlalu lama" /> Waktu tunggu driver terlalu lama
+        </label>
+        <label style="display:flex; align-items:center; gap:9px; padding:11px 12px; border:1.5px solid #e5e7eb; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;">
+          <input type="radio" name="rjCancelReason" value="Ingin mengubah detail pesanan atau metode bayar" /> Ingin mengubah detail pesanan atau metode bayar
+        </label>
+        <label style="display:flex; align-items:center; gap:9px; padding:11px 12px; border:1.5px solid #e5e7eb; border-radius:12px; font-size:13px; font-weight:700; cursor:pointer;">
+          <input type="radio" name="rjCancelReason" value="Perubahan rencana mendadak" /> Perubahan rencana mendadak
+        </label>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" onclick="document.getElementById('grabCancelSheet').style.display='none'" style="padding:12px; border-radius:12px; border:1.5px solid #d1d5db; background:#fff; font-weight:800; cursor:pointer;">Tutup</button>
+        <button type="button" id="btnConfirmCancelOrder" onclick="submitGrabCancelOrder()" style="padding:12px; border-radius:12px; border:none; background:#dc2626; color:#fff; font-weight:800; cursor:pointer;">Konfirmasi Batal</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

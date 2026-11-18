@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kotak Masuk — ReangJek Indramayu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 480px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 84px; }
+
+    /* Header Ala Grab Messages */
+    .top-header {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #fff;
+      padding: 18px 16px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 4px 14px rgba(4, 120, 87, 0.22);
+    }
+    .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .header-title { font-size: 19px; font-weight: 900; letter-spacing: -0.2px; }
+    .header-sub { font-size: 11.5px; opacity: 0.88; margin-top: 2px; }
+    .header-actions { display: flex; gap: 8px; }
+    .btn-icon-top {
+      height: 34px; padding: 0 11px; border-radius: 99px; border: none;
+      background: rgba(255,255,255,0.18); color: #fff; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; display: flex; align-items: center; gap: 5px;
+    }
+
+    /* Segmented Tabs Ala Grab */
+    .grab-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(0, 0, 0, 0.18); padding: 4px; border-radius: 14px;
+    }
+    .grab-tab {
+      border: none; background: transparent; color: rgba(255,255,255,0.85);
+      padding: 9px 10px; border-radius: 11px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; transition: 0.18s; display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .grab-tab.active { background: #fff; color: #065f46; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .tab-badge {
+      background: #dc2626; color: #fff; font-size: 10px; font-weight: 900;
+      padding: 1px 6px; border-radius: 99px; display: none;
+    }
+    .grab-tab.active .tab-badge { background: #047857; }
+
+    /* Content & Thread List */
+    .content-area { padding: 12px 14px; }
+    .thread-card {
+      background: #fff; border-radius: 16px; padding: 13px 14px;
+      margin-bottom: 10px; border: 1px solid #eef2f6;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
+      display: flex; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .thread-card.unread { border-left: 4px solid #047857; background: #f0fdf4; }
+    .avatar-circle {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900;
+    }
+    .thread-main { flex: 1; min-width: 0; }
+    .thread-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
+    .thread-name { font-size: 13.5px; font-weight: 900; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thread-time { font-size: 10.5px; color: #6b7280; white-space: nowrap; }
+    .thread-sub { font-size: 11px; font-weight: 700; color: #047857; margin-bottom: 3px; }
+    .thread-preview { font-size: 12px; color: #4b5563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .st-chip {
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px;
+    }
+    .st-live { background: #dcfce7; color: #065f46; }
+    .st-end { background: #f3f4f6; color: #6b7280; }
+
+    /* Notif Item */
+    .notif-card {
+      background: #fff; border-radius: 16px; padding: 13px 14px;
+      margin-bottom: 10px; border: 1px solid #eef2f6;
+      display: flex; align-items: flex-start; gap: 11px; cursor: pointer;
+    }
+    .notif-card.unread { background: #f0fdf4; border-color: #bbf7d0; }
+    .notif-ico {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+    }
+
+    /* Empty State */
+    .empty-box {
+      text-align: center; background: #fff; border-radius: 18px;
+      padding: 36px 20px; border: 1px solid #eef2f6; margin-top: 8px;
+    }
+    .empty-ico {
+      width: 58px; height: 58px; border-radius: 50%; background: #ecfdf5; color: #047857;
+      display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px;
+    }
+
+    /* Fullscreen Chat Drawer Ala Grab */
+    .chat-drawer {
+      display: none; position: fixed; inset: 0; background: #f1f5f9;
+      z-index: 2600; flex-direction: column; max-width: 480px; margin: 0 auto;
+    }
+    .chat-drawer.open { display: flex; }
+    .chat-topbar {
+      background: #065f46; color: #fff; padding: 12px 14px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .chat-back {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.16); color: #fff; cursor: pointer;
+    }
+    .chat-order-banner {
+      background: #ecfdf5; border-bottom: 1px solid #d1fae5; padding: 8px 14px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #065f46;
+    }
+    .chat-messages {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .bubble {
+      max-width: 78%; padding: 10px 13px; border-radius: 16px; font-size: 13px; line-height: 1.4; word-break: break-word;
+    }
+    .bubble-me {
+      align-self: flex-end; background: #047857; color: #fff; border-bottom-right-radius: 4px;
+    }
+    .bubble-other {
+      align-self: flex-start; background: #fff; color: #111827; border: 1px solid #e5e7eb; border-bottom-left-radius: 4px;
+    }
+    .bubble-time { font-size: 10px; opacity: 0.72; margin-top: 4px; text-align: right; }
+    .quick-replies {
+      display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; background: #fff;
+      border-top: 1px solid #e5e7eb; scrollbar-width: none;
+    }
+    .quick-replies::-webkit-scrollbar { display: none; }
+    .qr-chip {
+      white-space: nowrap; padding: 6px 11px; border-radius: 99px;
+      border: 1px solid #d1d5db; background: #f9fafb; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .chat-composer {
+      background: #fff; padding: 9px 12px 12px; border-top: 1px solid #e5e7eb;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .chat-inp {
+      flex: 1; padding: 10px 13px; border-radius: 99px; border: 1.5px solid #d1d5db;
+      font-size: 13px; outline: none;
+    }
+    .btn-send {
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: #047857; color: #fff; cursor: pointer; font-size: 15px; flex-shrink: 0;
+    }
+
+    /* Bottom Navigation Seragam */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; background: #fff;
+      border-top: 1px solid #e5e7eb; display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px 10px; z-index: 950;
+    }
+    .nav-item {
+      text-decoration: none; color: #6b7280; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; font-size: 11px; font-weight: 700;
+    }
+    .nav-item i { font-size: 17px; }
+    .nav-item.active { color: #047857; font-weight: 900; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-row">
+        <div>
+          <div class="header-title">Kotak Masuk</div>
+          <div class="header-sub">Obrolan mitra driver & notifikasi resmi ReangJek</div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn-icon-top" onclick="markAllNotifsRead()" title="Tandai Semua Dibaca">
+            <i class="fas fa-check-double"></i> Dibaca
+          </button>
+          <button type="button" class="btn-icon-top" onclick="openSupportModal()" title="Bantuan">
+            <i class="fas fa-headset"></i> Bantuan
+          </button>
+        </div>
+      </div>
+
+      <div class="grab-tabs">
+        <button type="button" id="tabChats" class="grab-tab active" onclick="switchInboxTab('chats')">
+          <span>Obrolan</span>
+          <span class="tab-badge" id="chatCountBadge">0</span>
+        </button>
+        <button type="button" id="tabNotifs" class="grab-tab" onclick="switchInboxTab('notifs')">
+          <span>Notifikasi</span>
+          <span class="tab-badge" id="notifCountBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="content-area" id="inboxContainer">
+      <div class="empty-box">
+        <div class="empty-ico"><i class="fas fa-spinner fa-spin"></i></div>
+        <div style="font-size:14px; font-weight:800;">Memuat Kotak Masuk...</div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Seragam dengan Index, Activity, & Account -->
+    <nav class="bottom-nav">
+      <a href="/index.html" class="nav-item"><i class="fas fa-house"></i><span>Beranda</span></a>
+      <a href="/customer/activity.html" class="nav-item"><i class="fas fa-receipt"></i><span>Aktivitas</span></a>
+      <a href="/customer/inbox.html" class="nav-item active"><i class="fas fa-comment-dots"></i><span>Kotak Masuk</span></a>
+      <a href="/customer/account.html" class="nav-item"><i class="fas fa-user"></i><span>Akun</span></a>
+    </nav>
+  </div>
+
+  <!-- Fullscreen Chat Room Ala Grab -->
+  <div class="chat-drawer" id="chatDrawer">
+    <div class="chat-topbar">
+      <button type="button" class="chat-back" onclick="closeChatDrawer()"><i class="fas fa-arrow-left"></i></button>
+      <div style="flex:1; min-width:0;">
+        <div style="font-size:14.5px; font-weight:900;" id="drawerDriverName">Mitra Driver ReangJek</div>
+        <div style="font-size:11px; opacity:0.88;" id="drawerOrderMeta">Pesanan Aktif</div>
+      </div>
+      <a id="drawerTrackLink" href="/customer/activity.html" style="padding:7px 11px; border-radius:99px; background:rgba(255,255,255,0.18); color:#fff; text-decoration:none; font-size:11px; font-weight:800;">
+        Lacak
+      </a>
+    </div>
+
+    <div class="chat-order-banner">
+      <span id="drawerRouteSummary" style="font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:75%;">-</span>
+      <span id="drawerStatusChip" class="st-chip st-live">Aktif</span>
+    </div>
+
+    <div class="chat-messages" id="drawerMessages"></div>
+
+    <div class="quick-replies" id="quickReplyStrip">
+      <button type="button" class="qr-chip" onclick="sendQuickReply('Saya sudah di titik jemput ya Pak')">Saya sudah di titik jemput</button>
+      <button type="button" class="qr-chip" onclick="sendQuickReply('Mohon ditunggu sebentar ya')">Mohon ditunggu sebentar</button>
+      <button type="button" class="qr-chip" onclick="sendQuickReply('Sesuai titik peta ReangjekMaps')">Sesuai titik peta</button>
+      <button type="button" class="qr-chip" onclick="sendQuickReply('Terima kasih banyak Pak')">Terima kasih</button>
+    </div>
+
+    <form class="chat-composer" id="chatComposerForm" onsubmit="event.preventDefault(); sendDrawerMessage();">
+      <label style="width:36px; height:36px; border-radius:50%; background:#f3f4f6; color:#374151; display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0;" title="Kirim Foto Patokan">
+        <i class="fas fa-camera"></i>
+        <input type="file" id="chatPhotoInput" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="sendChatPhoto(this)" />
+      </label>
+      <input type="text" id="drawerChatInput" class="chat-inp" placeholder="Tulis pesan ke driver..." maxlength="500" autocomplete="off" />
+      <button type="submit" class="btn-send"><i class="fas fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- Modal Pusat Bantuan / Tiket Kendala -->
+  <div id="supportModal" onclick="if(event.target===this) this.style.display='none'" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.62); z-index:2700; align-items:flex-end; justify-content:center;">
+    <div style="width:100%; max-width:480px; background:#fff; border-top-left-radius:24px; border-top-right-radius:24px; padding:18px 16px 24px;">
+      <div style="font-size:16px; font-weight:900; margin-bottom:4px;">Pusat Bantuan ReangJek</div>
+      <div style="font-size:12px; color:#6b7280; margin-bottom:12px;">Kirim laporan kendala pesanan atau hubungi Admin Operasional Indramayu.</div>
+      <textarea id="supportMsgInput" rows="3" maxlength="400" placeholder="Jelaskan kendala Anda (contoh: barang tertinggal, kendala QRIS, atau rute)..." style="width:100%; padding:11px; border-radius:12px; border:1.5px solid #d1d5db; font-size:13px; margin-bottom:10px; outline:none;"></textarea>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" onclick="document.getElementById('supportModal').style.display='none'" style="padding:12px; border-radius:12px; border:1.5px solid #d1d5db; background:#fff; font-weight:800; cursor:pointer;">Tutup</button>
+        <button type="button" id="btnSubmitSupport" onclick="submitSupportTicket()" style="padding:12px; border-radius:12px; border:none; background:#047857; color:#fff; font-weight:800; cursor:pointer;">Kirim Laporan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/core/safe-guard.js"></script>
+  <script>
+    const ONGOING_STATUSES = [
+      'searching_driver', 'driver_assigned', 'arrived_pickup',
+      'cooking', 'preparing', 'shopping', 'picked_up', 'in_transit'
+    ];
+
+    let currentTab = 'chats';
+    let ordersList = [];
+    let notifications = [];
+    let activeOrderChat = null;
+    let chatPollTimer = null;
+    let currentUid = '';
+
+    function esc(v) {
+      if (window.ReangSafe && typeof window.ReangSafe.escapeHtml === 'function') {
+        return window.ReangSafe.escapeHtml(v);
+      }
+      return String(v ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function fmtTime(raw) {
+      if (!raw) return 'Baru saja';
+      let dt = raw._seconds ? new Date(raw._seconds * 1000) : new Date(raw);
+      if (Number.isNaN(dt.getTime())) return 'Baru saja';
+      return dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function switchInboxTab(tab) {
+      currentTab = tab;
+      document.getElementById('tabChats').classList.toggle('active', tab === 'chats');
+      document.getElementById('tabNotifs').classList.toggle('active', tab === 'notifs');
+      renderInbox();
+    }
+
+    function buildNotificationsFromOrders(orders) {
+      let readIds = [];
+      try { readIds = JSON.parse(localStorage.getItem('rj_read_notifs') || '[]'); } catch (_) {}
+
+      const items = [
+        {
+          id: 'welcome_indramayu',
+          title: 'Selamat Datang di ReangJek Indramayu',
+          body: 'Nikmati layanan ojek motor, mobil, kuliner UMKM, jastip, dan kurir paket se-31 Kecamatan Indramayu.',
+          icon: 'fa-shield-halved',
+          bg: '#dcfce7',
+          color: '#047857',
+          time: 'Info Sistem',
+          read: readIds.includes('welcome_indramayu'),
+          url: '/index.html'
+        }
+      ];
+
+      orders.forEach(ord => {
+        const st = ord.status || 'searching_driver';
+        const svc = ord.serviceName || 'Pesanan ReangJek';
+        let title = `${svc} • Diproses`;
+        let body = `Rute ke ${ord.dropoff?.address || 'tujuan Anda'}.`;
+        let icon = 'fa-motorcycle';
+        let bg = '#dbeafe';
+        let color = '#1d4ed8';
+
+        if (st === 'completed') {
+          title = `${svc} Selesai`;
+          body = `Perjalanan selesai • Total Rp ${Number(ord.finalGrandTotal || ord.totalAmount || 0).toLocaleString('id-ID')}.`;
+          icon = 'fa-circle-check';
+          bg = '#dcfce7';
+          color = '#047857';
+        } else if (st === 'cancelled') {
+          title = `${svc} Dibatalkan`;
+          body = ord.cancelReason ? `Alasan: ${ord.cancelReason}` : 'Pesanan telah dibatalkan.';
+          icon = 'fa-circle-xmark';
+          bg = '#fee2e2';
+          color = '#dc2626';
+        } else if (st === 'driver_assigned' || st === 'picked_up' || st === 'in_transit') {
+          title = `Driver Aktif • ${svc}`;
+          body = `${ord.driverName || 'Mitra Driver'} sedang menangani pesanan Anda.`;
+          icon = 'fa-route';
+          bg = '#fef3c7';
+          color = '#d97706';
+        }
+
+        const nId = `ord_${ord.id}_${st}`;
+        items.push({
+          id: nId,
+          title,
+          body,
+          icon,
+          bg,
+          color,
+          time: fmtTime(ord.updatedAt || ord.createdAt),
+          read: readIds.includes(nId),
+          url: ONGOING_STATUSES.includes(st) ? `/customer/active-order.html?orderId=${encodeURIComponent(ord.id)}` : '/customer/activity.html'
+        });
+      });
+
+      return items;
+    }
+
+    function markAllNotifsRead() {
+      const allIds = notifications.map(n => n.id);
+      localStorage.setItem('rj_read_notifs', JSON.stringify(allIds));
+      notifications.forEach(n => { n.read = true; });
+      updateBadges();
+      renderInbox();
+    }
+
+    function updateBadges() {
+      const liveChats = ordersList.filter(o => ONGOING_STATUSES.includes(o.status || 'searching_driver')).length;
+      const unreadNotifs = notifications.filter(n => !n.read).length;
+
+      const cBadge = document.getElementById('chatCountBadge');
+      const nBadge = document.getElementById('notifCountBadge');
+      if (cBadge) {
+        cBadge.textContent = String(liveChats);
+        cBadge.style.display = liveChats > 0 ? 'inline-block' : 'none';
+      }
+      if (nBadge) {
+        nBadge.textContent = String(unreadNotifs);
+        nBadge.style.display = unreadNotifs > 0 ? 'inline-block' : 'none';
+      }
+    }
+
+    async function loadInboxData() {
+      try {
+        const res = await window.ReangApi.get('/api/customer/order-list');
+        const list = res?.data?.orders || res?.orders || res?.data || [];
+        ordersList = Array.isArray(list) ? list : [];
+        notifications = buildNotificationsFromOrders(ordersList);
+        updateBadges();
+        renderInbox();
+
+        // Jika ada query ?orderId=... langsung buka ruang chat pesanan tersebut
+        const params = new URLSearchParams(window.location.search);
+        const targetOrderId = params.get('orderId');
+        if (targetOrderId) {
+          const found = ordersList.find(o => o.id === targetOrderId);
+          if (found) openChatDrawer(found);
+        }
+      } catch (err) {
+        notifications = buildNotificationsFromOrders([]);
+        updateBadges();
+        renderInbox();
+      }
+    }
+
+    function renderInbox() {
+      const box = document.getElementById('inboxContainer');
+
+      if (currentTab === 'chats') {
+        if (!ordersList.length) {
+          box.innerHTML = `
+            <div class="empty-box">
+              <div class="empty-ico"><i class="fas fa-comments"></i></div>
+              <div style="font-size:15px; font-weight:900; margin-bottom:5px;">Belum Ada Obrolan</div>
+              <div style="font-size:12px; color:#6b7280; line-height:1.45; margin-bottom:16px;">
+                Percakapan dengan Mitra Driver atau Kurir ReangJek saat memesan layanan akan muncul otomatis di sini.
+              </div>
+              <button type="button" onclick="window.location.href='/index.html'" style="padding:10px 16px; border-radius:11px; border:none; background:#047857; color:#fff; font-size:12.5px; font-weight:800; cursor:pointer;">Mulai Pesan Layanan</button>
+            </div>
+          `;
+          return;
+        }
+
+        box.innerHTML = ordersList.map(ord => {
+          const st = ord.status || 'searching_driver';
+          const isLive = ONGOING_STATUSES.includes(st);
+          const driverLabel = ord.driverName || (isLive ? 'Mencari Mitra Driver...' : 'Mitra Driver ReangJek');
+          const svcLabel = ord.serviceName || 'Layanan ReangJek';
+          const lastMsg = ord.lastMessage || (isLive ? 'Ketuk untuk mengirim patokan lokasi ke driver' : 'Riwayat percakapan pesanan');
+
+          return `
+            <div class="thread-card ${isLive ? 'unread' : ''}" onclick='openChatDrawerById("${esc(ord.id)}")'>
+              <div class="avatar-circle" style="background:${isLive ? '#dcfce7' : '#f3f4f6'}; color:${isLive ? '#047857' : '#6b7280'};">
+                <i class="fas ${isLive ? 'fa-helmet-safety' : 'fa-user-check'}"></i>
+              </div>
+              <div class="thread-main">
+                <div class="thread-top">
+                  <div class="thread-name">${esc(driverLabel)}</div>
+                  <div class="thread-time">${esc(fmtTime(ord.updatedAt || ord.createdAt))}</div>
+                </div>
+                <div class="thread-sub">${esc(svcLabel)} • <span class="st-chip ${isLive ? 'st-live' : 'st-end'}">${isLive ? 'Aktif' : 'Selesai'}</span></div>
+                <div class="thread-preview">${esc(lastMsg)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      // Tab Notifikasi
+      box.innerHTML = notifications.map(n => `
+        <div class="notif-card ${n.read ? '' : 'unread'}" onclick="openNotifItem('${esc(n.id)}', '${esc(n.url)}')">
+          <div class="notif-ico" style="background:${n.bg}; color:${n.color};">
+            <i class="fas ${n.icon}"></i>
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; justify-content:space-between; gap:6px; margin-bottom:3px;">
+              <strong style="font-size:13px; color:#111827;">${esc(n.title)}</strong>
+              <span style="font-size:10.5px; color:#6b7280; white-space:nowrap;">${esc(n.time)}</span>
+            </div>
+            <div style="font-size:12px; color:#4b5563; line-height:1.4;">${esc(n.body)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openNotifItem(id, url) {
+      let readIds = [];
+      try { readIds = JSON.parse(localStorage.getItem('rj_read_notifs') || '[]'); } catch (_) {}
+      if (!readIds.includes(id)) {
+        readIds.push(id);
+        localStorage.setItem('rj_read_notifs', JSON.stringify(readIds));
+      }
+      if (url) window.location.href = url;
+    }
+
+    function openChatDrawerById(id) {
+      const ord = ordersList.find(o => o.id === id);
+      if (ord) openChatDrawer(ord);
+    }
+
+    function openChatDrawer(ord) {
+      activeOrderChat = ord;
+      const isLive = ONGOING_STATUSES.includes(ord.status || 'searching_driver');
+      document.getElementById('drawerDriverName').textContent = ord.driverName || 'Mitra Driver ReangJek';
+      document.getElementById('drawerOrderMeta').textContent = `${ord.serviceName || 'ReangJek'} • ID ${String(ord.id || '').slice(0, 8)}`;
+      document.getElementById('drawerRouteSummary').textContent = `${ord.pickup?.address || 'Jemput'} → ${ord.dropoff?.address || 'Tujuan'}`;
+      const chip = document.getElementById('drawerStatusChip');
+      chip.textContent = isLive ? 'Aktif' : 'Arsip';
+      chip.className = 'st-chip ' + (isLive ? 'st-live' : 'st-end');
+      document.getElementById('drawerTrackLink').href = `/customer/active-order.html?orderId=${encodeURIComponent(ord.id)}`;
+      document.getElementById('chatComposerForm').style.display = isLive ? 'flex' : 'none';
+      document.getElementById('quickReplyStrip').style.display = isLive ? 'flex' : 'none';
+
+      document.getElementById('chatDrawer').classList.add('open');
+      fetchDrawerMessages();
+      if (chatPollTimer) clearInterval(chatPollTimer);
+      if (isLive) {
+        chatPollTimer = setInterval(fetchDrawerMessages, 5000);
+      }
+    }
+
+    function closeChatDrawer() {
+      document.getElementById('chatDrawer').classList.remove('open');
+      if (chatPollTimer) clearInterval(chatPollTimer);
+      activeOrderChat = null;
+    }
+
+    async function fetchDrawerMessages() {
+      if (!activeOrderChat?.id) return;
+      try {
+        const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(activeOrderChat.id)}`);
+        const msgs = res?.data?.messages || res?.messages || res?.data || [];
+        const box = document.getElementById('drawerMessages');
+        if (!Array.isArray(msgs) || !msgs.length) {
+          box.innerHTML = `<div class="bubble bubble-other">Halo! Gunakan obrolan dalam aplikasi ini untuk koordinasi titik jemput atau patokan alamat.</div>`;
+          return;
+        }
+        box.innerHTML = msgs.map(m => {
+          const isMe = m.senderId === currentUid || m.senderRole === 'customer';
+          const imgHtml = m.imageUrl && String(m.imageUrl).startsWith('data:image/')
+            ? `<img src="${esc(m.imageUrl)}" alt="Lampiran" style="max-width:100%; border-radius:10px; margin-bottom:5px; display:block;" />`
+            : '';
+          return `
+            <div class="bubble ${isMe ? 'bubble-me' : 'bubble-other'}">
+              ${imgHtml}
+              <div>${esc(m.text || m.message || '')}</div>
+              <div class="bubble-time">${esc(fmtTime(m.createdAt))}</div>
+            </div>
+          `;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+      } catch (_) {}
+    }
+
+    function sendQuickReply(txt) {
+      const inp = document.getElementById('drawerChatInput');
+      if (inp) {
+        inp.value = txt;
+        sendDrawerMessage();
+      }
+    }
+
+    async function sendDrawerMessage(imageDataUrl = null) {
+      if (!activeOrderChat?.id) return;
+      const inp = document.getElementById('drawerChatInput');
+      const text = (inp?.value || '').trim();
+      if (!text && !imageDataUrl) return;
+      if (inp) inp.value = '';
+
+      try {
+        await window.ReangApi.post('/api/shared/chat', {
+          orderId: activeOrderChat.id,
+          text: text || '📷 Foto patokan lokasi',
+          imageUrl: imageDataUrl || null
+        });
+        await fetchDrawerMessages();
+      } catch (err) {
+        alert(err?.message || 'Gagal mengirim pesan.');
+      }
+    }
+
+    async function sendChatPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const compressed = await window.ReangSafe.compressImageFile(file, 850, 0.75);
+        await sendDrawerMessage(compressed);
+      } catch (err) {
+        alert(err?.message || 'Foto tidak valid.');
+      } finally {
+        input.value = '';
+      }
+    }
+
+    function openSupportModal() {
+      document.getElementById('supportModal').style.display = 'flex';
+    }
+
+    async function submitSupportTicket() {
+      const msg = (document.getElementById('supportMsgInput')?.value || '').trim();
+      if (!msg) {
+        alert('Tuliskan pesan kendala terlebih dahulu.');
+        return;
+      }
+      const btn = document.getElementById('btnSubmitSupport');
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
+      try {
+        await window.ReangApi.post('/api/customer/support-sos', {
+          type: 'inbox_support',
+          message: msg,
+          orderId: ordersList[0]?.id || null
+        });
+        document.getElementById('supportMsgInput').value = '';
+        document.getElementById('supportModal').style.display = 'none';
+        alert('Laporan bantuan Anda berhasil diterima oleh Admin Operasional ReangJek.');
+      } catch (err) {
+        alert(err?.message || 'Gagal mengirim laporan bantuan.');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Kirim Laporan'; }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      firebase.auth().onAuthStateChanged(user => {
+        if (!user) {
+          window.location.replace('/index.html');
+          return;
+        }
+        currentUid = user.uid;
+        loadInboxData();
+      });
+    });
+  </script>
+</body>
+</html>

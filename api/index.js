@@ -8,6 +8,7 @@ const handlers = {
   "customer/payment-proof": require("../lib/api-handlers/customer/payment-proof"),
   "customer/support-sos": require("../lib/api-handlers/customer/support-sos"),
   "driver/extra-fee": require("../lib/api-handlers/driver/extra-fee"),
+  "driver/orders": require("../lib/api-handlers/driver/orders"),
   "driver/order-flow": require("../lib/api-handlers/driver/order-flow"),
   "driver/status-location": require("../lib/api-handlers/driver/status-location"),
   "driver/wallet-cashout": require("../lib/api-handlers/driver/wallet-cashout"),

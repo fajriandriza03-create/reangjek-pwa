@@ -371,8 +371,19 @@
           <button type="button" class="pkg-chip" onclick="selectPkgType(this, 'Kardus Sedang')"><i class="fas fa-boxes-stacked"></i> Kardus Sedang</button>
         </div>
 
-        <div class="field-group">
-          <label class="mini-lbl">Catatan Isi Paket / Instruksi Kurir (Opsional)</label>
+                    <div class="field-group" style="margin-top:8px;">
+              <label class="mini-lbl">Berat & Dimensi Paket (Khusus Motor: Maks. 20 kg • 50×40×40 cm)</label>
+              <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;">
+                <input type="number" id="pkgWeightInput" class="text-input" min="0.1" max="20" step="0.1" value="1" oninput="recalcExpressFare()" placeholder="Berat (kg)" />
+                <input type="number" id="pkgLengthInput" class="text-input" min="1" max="50" value="20" oninput="recalcExpressFare()" placeholder="P (cm)" />
+                <input type="number" id="pkgWidthInput" class="text-input" min="1" max="40" value="15" oninput="recalcExpressFare()" placeholder="L (cm)" />
+                <input type="number" id="pkgHeightInput" class="text-input" min="1" max="40" value="10" oninput="recalcExpressFare()" placeholder="T (cm)" />
+              </div>
+              <div id="pkgChargeInfo" style="font-size:11px; color:#047857; font-weight:700; margin-top:4px;">Berat terhitung: 1.0 kg (Tarif standar motor)</div>
+            </div>
+
+            <div class="field-group">
+              <label class="mini-lbl">Catatan Isi Paket / Instruksi Kurir (Opsional)</label>
           <input type="text" id="pkgNoteInput" class="text-input" placeholder="Contoh: Jangan dibanting, titip di pos satpam" />
         </div>
       </div>
@@ -520,7 +531,7 @@
       },
       dropoff: null,
       pickerMode: 'pickup',
-      packageType: 'Dokumen / Surat',
+      packageType: 'Dokumen / Surat', weightKg: 1, lengthCm: 20, widthCm: 15, heightCm: 10, pkgSurcharge: 0,
       distanceKm: 0,
       baseFare: 9000,
       perKmFare: 2500,
@@ -561,6 +572,11 @@
       document.querySelectorAll('.pkg-chip').forEach(el => el.classList.remove('active'));
       btn.classList.add('active');
       state.packageType = label;
+      if (label === 'Kardus Sedang') {
+        const wEl = document.getElementById('pkgWeightInput');
+        if (wEl && Number(wEl.value) < 6) wEl.value = 6;
+      }
+      if (typeof recalcExpressFare === 'function') recalcExpressFare();
     }
 
     // Inisialisasi Peta Utama
@@ -626,12 +642,64 @@
         state.distanceKm = Math.max(1, Number((Math.sqrt(dLat * dLat + dLng * dLng) * 1.3).toFixed(1)));
       }
 
-      const extraKm = Math.max(0, state.distanceKm - 2);
+      recalcExpressFare(); return; const extraKm = Math.max(0, state.distanceKm - 2);
       const rawFare = Math.round((state.baseFare + extraKm * state.perKmFare) / 500) * 500;
       state.totalFare = Math.max(6000, rawFare - state.discount);
 
       document.getElementById('distanceDisplay').textContent = `Jarak: ${state.distanceKm} km • ${state.packageType}`;
       document.getElementById('priceDisplay').textContent = 'Rp ' + state.totalFare.toLocaleString('id-ID');
+    }
+
+    
+    function getExpressPkgCalc() {
+      const actualKg = Math.max(0.1, Number(document.getElementById('pkgWeightInput')?.value || 1));
+      const lenCm = Math.max(1, Number(document.getElementById('pkgLengthInput')?.value || 20));
+      const widCm = Math.max(1, Number(document.getElementById('pkgWidthInput')?.value || 15));
+      const heiCm = Math.max(1, Number(document.getElementById('pkgHeightInput')?.value || 10));
+
+      const dimsSorted = [lenCm, widCm, heiCm].sort((a, b) => b - a);
+      const overLimit = actualKg > 20 || dimsSorted[0] > 50 || dimsSorted[1] > 40 || dimsSorted[2] > 40;
+      const volKg = Number(((lenCm * widCm * heiCm) / 6000).toFixed(1));
+      const chargeableKg = Math.max(actualKg, volKg);
+
+      let surcharge = 0;
+      let tierLabel = 'Tarif standar motor';
+      if (chargeableKg > 12) {
+        surcharge = 7000;
+        tierLabel = 'Paket besar motor (+Rp 7.000)';
+      } else if (chargeableKg > 5 || state.packageType === 'Kardus Sedang') {
+        surcharge = 3000;
+        tierLabel = 'Paket sedang (+Rp 3.000)';
+      }
+
+      state.weightKg = actualKg;
+      state.lengthCm = lenCm;
+      state.widthCm = widCm;
+      state.heightCm = heiCm;
+      state.pkgSurcharge = surcharge;
+
+      const infoEl = document.getElementById('pkgChargeInfo');
+      if (infoEl) {
+        if (overLimit) {
+          infoEl.style.color = '#dc2626';
+          infoEl.textContent = '⚠️ Melebihi batas motor (Maks. 20 kg & 50×40×40 cm)';
+        } else {
+          infoEl.style.color = '#047857';
+          infoEl.textContent = `Berat terhitung: ${chargeableKg.toFixed(1)} kg • ${tierLabel}`;
+        }
+      }
+      return { actualKg, lenCm, widCm, heiCm, chargeableKg, surcharge, overLimit };
+    }
+
+    function recalcExpressFare() {
+      const pkg = getExpressPkgCalc();
+      const extraKm = Math.max(0, state.distanceKm - 2);
+      const rawFare = Math.round((state.baseFare + extraKm * state.perKmFare + pkg.surcharge) / 500) * 500;
+      state.totalFare = Math.max(6000, rawFare - state.discount);
+      const dEl = document.getElementById('distanceDisplay');
+      const pEl = document.getElementById('priceDisplay');
+      if (dEl) dEl.textContent = `Jarak: ${state.distanceKm} km • ${pkg.chargeableKg.toFixed(1)} kg`;
+      if (pEl) pEl.textContent = 'Rp ' + state.totalFare.toLocaleString('id-ID');
     }
 
     // FULLSCREEN PICKER
@@ -960,6 +1028,11 @@
       const pickupFull = `${state.pickup.street} (${state.pickup.detail})`;
       const dropoffFull = `${state.dropoff.street} (${state.dropoff.detail})`;
 
+      const pkgCheck = getExpressPkgCalc();
+      if (pkgCheck.overLimit) {
+        showDialog('Melebihi Kapasitas Motor', 'ReangExpress khusus armada motor (maksimal 20 kg dan dimensi 50×40×40 cm). Kurangi ukuran atau berat paket Anda.', true);
+        return;
+      }
       const payload = {
         serviceType: 'reangexpress',
         serviceName: 'ReangExpress Kurir',
@@ -969,6 +1042,10 @@
         receiverName,
         receiverPhone,
         packageType: state.packageType,
+        weightKg: state.weightKg,
+        lengthCm: state.lengthCm,
+        widthCm: state.widthCm,
+        heightCm: state.heightCm,
         packageNote: pkgNote,
         pickup: { address: pickupFull, lat: state.pickup.lat, lng: state.pickup.lng },
         dropoff: { address: dropoffFull, lat: state.dropoff.lat, lng: state.dropoff.lng },

@@ -488,6 +488,8 @@
     const MART_STORES_CATALOG = [
       {
         id: 'mart_indramayu_1',
+        storeType: 'mart',
+        soldCount: 420,
         name: 'Toko Sembako & Minimarket Dermayu',
         address: 'Jl. Jend. Sudirman, Indramayu',
         lat: -6.3278,
@@ -509,6 +511,8 @@
       },
       {
         id: 'mart_jatibarang_2',
+        storeType: 'mart',
+        soldCount: 310,
         name: 'Warung Segar & Kebutuhan Harian Karangsong',
         address: 'Jl. Pantai Song, Indramayu',
         lat: -6.3185,
@@ -528,36 +532,90 @@
     ];
 
     
-    function activateGrabMartMode() {
-      const isMart = new URLSearchParams(window.location.search).get('type') === 'mart';
-      if (!isMart) return;
-      document.title = 'ReangJek — ReangMart Belanja Harian Indramayu';
+    function getCatalogMode() {
+      const t = new URLSearchParams(window.location.search).get('type');
+      if (t === 'mart') return 'mart';
+      if (t === 'food') return 'food';
+      return 'all';
+    }
+
+    function sortByBestSellerAndNearest(list) {
+      return [...list].sort((a, b) => {
+        const distA = calcStraightApproxKm(a.lat, a.lng, state.dropoff.lat, state.dropoff.lng);
+        const distB = calcStraightApproxKm(b.lat, b.lng, state.dropoff.lat, state.dropoff.lng);
+        const soldA = Number(a.soldCount || a.orderCount || Math.round(Number(a.rating || 4.7) * 60));
+        const soldB = Number(b.soldCount || b.orderCount || Math.round(Number(b.rating || 4.7) * 60));
+        // Skor kombinasi terlaris (bobot penjualan & rating) + terdekat (penalti jarak km)
+        const scoreA = soldA - (distA * 35);
+        const scoreB = soldB - (distB * 35);
+        return scoreB - scoreA;
+      });
+    }
+
+    function activateUnifiedCatalogMode() {
+      const mode = getCatalogMode();
       const h1El = document.querySelector('.top-header h1');
       const pEl = document.querySelector('.top-header p');
       const sInp = document.getElementById('searchRestoInput');
-      if (h1El) h1El.textContent = 'ReangMart Belanja';
-      if (pEl) pEl.textContent = 'Sembako, sayur segar & kebutuhan harian diantar cepat!';
-      if (sInp) sInp.placeholder = 'Cari toko sembako, beras, kopi, atau kebutuhan rumah...';
-
       const catScroll = document.getElementById('directoryCatScroll');
-      if (catScroll) {
-        catScroll.innerHTML = [
-          ['all', 'Semua Toko'],
-          ['Sembako', 'Sembako'],
-          ['Minuman & Kopi', 'Minuman & Kopi'],
-          ['Kebutuhan Rumah', 'Kebutuhan Rumah'],
-          ['Sayur & Buah', 'Sayur & Buah']
-        ].map(([val, lbl], i) => `<button type="button" class="cat-chip ${i === 0 ? 'active' : ''}" onclick="selectDirCategory(this, '${val}')">${lbl}</button>`).join('');
+
+      if (mode === 'mart') {
+        document.title = 'ReangJek — ReangMart Belanja Harian Indramayu';
+        if (h1El) h1El.textContent = 'ReangMart Belanja';
+        if (pEl) pEl.textContent = 'Sembako, sayur segar & kebutuhan harian diantar cepat!';
+        if (sInp) sInp.placeholder = 'Cari toko sembako, beras, kopi, atau kebutuhan rumah...';
+        if (catScroll) {
+          catScroll.innerHTML = [
+            ['all', 'Semua Toko'],
+            ['Sembako', 'Sembako'],
+            ['Minuman & Kopi', 'Minuman & Kopi'],
+            ['Kebutuhan Rumah', 'Kebutuhan Rumah'],
+            ['Sayur & Buah', 'Sayur & Buah']
+          ].map(([val, lbl], i) => `<button type="button" class="cat-chip ${i === 0 ? 'active' : ''}" onclick="selectDirCategory(this, '${val}')">${lbl}</button>`).join('');
+        }
+        if (typeof state !== 'undefined') {
+          state.restos = sortByBestSellerAndNearest(MART_STORES_CATALOG);
+        }
+        const subBox = document.getElementById('martSubstitutionBox');
+        if (subBox) subBox.style.display = 'block';
+        const subBtn = document.getElementById('btnSubmitFood');
+        if (subBtn) subBtn.textContent = 'Pesan Belanja Sekarang';
+        return;
       }
 
-      if (typeof state !== 'undefined') {
-        state.restos = MART_STORES_CATALOG;
+      if (mode === 'all') {
+        document.title = 'ReangJek — Semua Mitra Resto & Toko Terdekat Indramayu';
+        if (h1El) h1El.textContent = 'Mitra Resto & Belanja';
+        if (pEl) pEl.textContent = 'Gabungan resto kuliner & toko sembako terlaris terdekat di Indramayu';
+        if (sInp) sInp.placeholder = 'Cari kuliner, cimol, nasi lengko, atau toko sembako...';
+
+        if (typeof state !== 'undefined' && Array.isArray(state.restos)) {
+          const existingFood = state.restos
+            .filter(r => r.storeType !== 'mart')
+            .map(r => ({ ...r, storeType: 'food', soldCount: r.soldCount || 380 }));
+          const mergedAll = [...existingFood, ...MART_STORES_CATALOG];
+          // Hilangkan duplikat id bila ada
+          const uniqueMap = new Map();
+          mergedAll.forEach(item => uniqueMap.set(item.id, item));
+          state.restos = sortByBestSellerAndNearest(Array.from(uniqueMap.values()));
+        }
+
+        if (catScroll) {
+          catScroll.innerHTML = [
+            ['all', 'Terlaris Terdekat'],
+            ['food_only', 'Kuliner (Resto)'],
+            ['mart_only', 'Belanja (Mart)'],
+            ['Sembako', 'Sembako'],
+            ['Minuman', 'Minuman & Kopi']
+          ].map(([val, lbl], i) => `<button type="button" class="cat-chip ${i === 0 ? 'active' : ''}" onclick="selectDirCategory(this, '${val}')">${lbl}</button>`).join('');
+        }
+        return;
       }
 
-      const subBox = document.getElementById('martSubstitutionBox');
-      if (subBox) subBox.style.display = 'block';
-      const subBtn = document.getElementById('btnSubmitFood');
-      if (subBtn) subBtn.textContent = 'Pesan Belanja Sekarang';
+      // Mode 'food': tetap urutkan resto berdasarkan terlaris terdekat
+      if (typeof state !== 'undefined' && Array.isArray(state.restos)) {
+        state.restos = sortByBestSellerAndNearest(state.restos);
+      }
     }
 
     function calcStraightApproxKm(lat1, lng1, lat2, lng2) {
@@ -619,7 +677,10 @@
     function renderRestoList() {
       const q = document.getElementById('searchRestoInput').value.trim().toLowerCase();
       const filtered = state.restos.filter(r => {
-        const matchCat = state.dirCategory === 'all' || r.categories.some(c => c.toLowerCase().includes(state.dirCategory.toLowerCase()));
+        const matchCat = state.dirCategory === 'all'
+          || (state.dirCategory === 'food_only' && r.storeType !== 'mart')
+          || (state.dirCategory === 'mart_only' && r.storeType === 'mart')
+          || r.categories.some(c => c.toLowerCase().includes(state.dirCategory.toLowerCase()));
         const matchQ = !q ||
           r.name.toLowerCase().includes(q) ||
           r.address.toLowerCase().includes(q) ||
@@ -687,6 +748,11 @@
 
       document.getElementById('viewRestoDirectory').style.display = 'none';
       document.getElementById('viewRestoDetail').style.display = 'block';
+      const isSelectedMart = resto.storeType === 'mart' || getCatalogMode() === 'mart';
+      const subBox = document.getElementById('martSubstitutionBox');
+      if (subBox) subBox.style.display = isSelectedMart ? 'block' : 'none';
+      const subBtn = document.getElementById('btnSubmitFood');
+      if (subBtn) subBtn.textContent = isSelectedMart ? 'Pesan Belanja Sekarang' : 'Pesan ReangFood Sekarang';
       window.scrollTo(0, 0);
       renderStoreProducts();
     }
@@ -814,7 +880,7 @@
     async function openCheckoutModal() {
       const { resto, count, subtotal, items } = getCartSummary();
       if (!count || !resto) return;
-      if (isMartMode && count > 25) {
+      if ((resto.storeType === 'mart' || getCatalogMode() === 'mart') && count > 25) {
         alert('Maksimal 25 item per pesanan ReangMart agar muat aman di armada motor.');
         return;
       }
@@ -918,8 +984,8 @@
       btn.textContent = 'Mengirim Pesanan ke Resto & Driver...';
 
       const payload = {
-        serviceType: isMartMode ? 'reangmart' : 'reangfood',
-        serviceName: isMartMode ? 'ReangMart (Belanja Harian)' : 'ReangFood Kuliner',
+        serviceType: (resto.storeType === 'mart' || getCatalogMode() === 'mart') ? 'reangmart' : 'reangfood',
+        serviceName: (resto.storeType === 'mart' || getCatalogMode() === 'mart') ? 'ReangMart (Belanja Harian)' : 'ReangFood Kuliner',
         restoId: resto.id,
         restoName: resto.name,
         customerName: state.currentUser?.name || 'Pelanggan',
@@ -950,7 +1016,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
-      activateGrabMartMode();
+      activateUnifiedCatalogMode();
       renderRestoList();
       try {
         const cfg = await window.ReangApi.get('/api/shared/config', { public: true });

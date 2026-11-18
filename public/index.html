@@ -58,13 +58,12 @@
       align-items: center;
       justify-content: center;
       z-index: 9999;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
     #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo {
       width: 84px; height: 84px; border-radius: 26px;
       background: rgba(255,255,255,0.16);
-      backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
       font-size: 38px; margin-bottom: 16px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.18);
@@ -111,15 +110,18 @@
       color: var(--primary-dark);
       border: none;
       border-radius: 999px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+      position: relative;
+      z-index: 20;
     }
+    .auth-chip:active { transform: scale(0.96); }
     .auth-chip img {
       width: 20px; height: 20px; border-radius: 50%; object-fit: cover;
     }
@@ -184,9 +186,9 @@
       cursor: pointer;
       padding: 6px 4px;
       border-radius: 14px;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.12s ease;
     }
-    .service-item:active { transform: scale(0.95); background: #f8fafc; }
+    .service-item:active { transform: scale(0.94); background: #f1f5f9; }
     .service-icon-box {
       width: 54px; height: 54px; border-radius: 18px;
       display: flex; align-items: center; justify-content: center;
@@ -317,7 +319,6 @@
     .modal-backdrop {
       position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.55);
-      backdrop-filter: blur(3px);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -330,7 +331,7 @@
       border-top-left-radius: 26px;
       border-top-right-radius: 26px;
       padding: 20px 20px 26px;
-      animation: slideUp 0.25s ease;
+      animation: slideUp 0.22s ease;
     }
     @keyframes slideUp {
       from { transform: translateY(100%); }
@@ -356,7 +357,7 @@
       border: none; background: transparent;
       padding: 9px; border-radius: 9px;
       font-size: 13px; font-weight: 700; color: var(--text-sub);
-      cursor: pointer; transition: all 0.15s ease;
+      cursor: pointer;
     }
     .auth-tab.active {
       background: #ffffff; color: var(--text-main);
@@ -433,7 +434,7 @@
           <div class="brand-icon">RJ</div>
           <span class="brand-name">ReangJek</span>
         </div>
-        <button type="button" id="btnHeaderAuth" class="auth-chip">
+        <button type="button" id="btnHeaderAuth" class="auth-chip" onclick="window.handleHeaderAuthClick()">
           <span>Masuk / Daftar</span>
         </button>
       </div>
@@ -448,7 +449,7 @@
 
     <!-- Search Bar -->
     <div class="search-wrapper">
-      <div class="search-bar" data-target="/customer/food-shop.html" data-label="Cari Makanan & Layanan">
+      <div class="search-bar" onclick="window.handleServiceClick('/customer/food-shop.html', 'Cari Makanan & Layanan')">
         <span class="icon">🔍</span>
         <span class="placeholder">Mau pesan makan, ojek, atau kirim paket?</span>
         <span class="tag">Indramayu</span>
@@ -463,37 +464,37 @@
       </div>
       <div class="services-card">
         <div class="services-grid">
-          <div class="service-item" data-target="/customer/transport.html?mode=bike" data-label="ReangBike (Ojek Motor)">
+          <div class="service-item" onclick="window.handleServiceClick('/customer/transport.html?mode=bike', 'ReangBike (Ojek Motor)')">
             <div class="service-icon-box bg-bike">🛵</div>
             <div class="service-label">Motor</div>
             <div class="service-desc">Antar jemput cepat</div>
           </div>
 
-          <div class="service-item" data-target="/customer/food-shop.html?type=food" data-label="ReangFood (Kuliner)">
+          <div class="service-item" onclick="window.handleServiceClick('/customer/food-shop.html?type=food', 'ReangFood (Kuliner)')">
             <div class="service-icon-box bg-food">🍜</div>
             <div class="service-label">Makanan</div>
             <div class="service-desc">Kuliner favorit</div>
           </div>
 
-          <div class="service-item" data-target="/customer/transport.html?mode=car" data-label="ReangCar (Taksi Mobil)">
+          <div class="service-item" onclick="window.handleServiceClick('/customer/transport.html?mode=car', 'ReangCar (Taksi Mobil)')">
             <div class="service-icon-box bg-car">🚗</div>
             <div class="service-label">Mobil</div>
             <div class="service-desc">Nyaman sekeluarga</div>
           </div>
 
-          <div class="service-item" data-target="/customer/food-shop.html?type=jastip" data-label="ReangJastip">
+          <div class="service-item" onclick="window.handleServiceClick('/customer/food-shop.html?type=jastip', 'ReangJastip')">
             <div class="service-icon-box bg-jastip">🛍️</div>
             <div class="service-label">Jastip</div>
             <div class="service-desc">Titip beli apa saja</div>
           </div>
 
-          <div class="service-item" data-target="/customer/express.html" data-label="ReangExpress (Kirim Paket)">
+          <div class="service-item" onclick="window.handleServiceClick('/customer/express.html', 'ReangExpress (Kirim Paket)')">
             <div class="service-icon-box bg-express">📦</div>
             <div class="service-label">Express</div>
             <div class="service-desc">Kirim paket kilat</div>
           </div>
 
-          <div class="service-item" data-target="/customer/food-shop.html?type=mart" data-label="ReangMart (Belanja)">
+          <div class="service-item" onclick="window.handleServiceClick('/customer/food-shop.html?type=mart', 'ReangMart (Belanja)')">
             <div class="service-icon-box bg-mart">🛒</div>
             <div class="service-label">Belanja</div>
             <div class="service-desc">Kebutuhan harian</div>
@@ -508,17 +509,17 @@
         <h2 class="section-title">Promo & Info Spesial</h2>
       </div>
       <div class="promo-track" id="promoTrack">
-        <div class="promo-banner promo-1" data-target="/customer/transport.html?mode=bike" data-label="ReangBike (Ojek Motor)">
+        <div class="promo-banner promo-1" onclick="window.handleServiceClick('/customer/transport.html?mode=bike', 'ReangBike (Ojek Motor)')">
           <span class="promo-badge">TARIF HEMAT WARGA</span>
           <h3>Keliling Indramayu Makin Irit!</h3>
           <p>Antar jemput sekolah, pasar, dan kantor dengan tarif transparan berbasis RJ-Maps.</p>
         </div>
-        <div class="promo-banner promo-2" data-target="/customer/food-shop.html?type=food" data-label="ReangFood (Kuliner)">
+        <div class="promo-banner promo-2" onclick="window.handleServiceClick('/customer/food-shop.html?type=food', 'ReangFood (Kuliner)')">
           <span class="promo-badge">KULINER LOKAL</span>
           <h3>Jajan Enak Tanpa Keluar Rumah</h3>
           <p>Dukung UMKM & warung kuliner asli Indramayu, diantar hangat sampai depan pintu.</p>
         </div>
-        <div class="promo-banner promo-3" data-target="/customer/express.html" data-label="ReangExpress (Kirim Paket)">
+        <div class="promo-banner promo-3" onclick="window.handleServiceClick('/customer/express.html', 'ReangExpress (Kirim Paket)')">
           <span class="promo-badge">KIRIM SEHARI SAMPAI</span>
           <h3>Kirim Paket & Dokumen Antar Kecamatan</h3>
           <p>Lacak posisi kurir secara langsung lewat peta dengan pembayaran Cash, TF, atau QRIS.</p>
@@ -546,10 +547,10 @@
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Pilihan Populer Hari Ini</h2>
-        <span class="section-link" data-target="/customer/food-shop.html" data-label="Semua Mitra">Lihat Semua</span>
+        <span class="section-link" onclick="window.handleServiceClick('/customer/food-shop.html', 'Semua Mitra')">Lihat Semua</span>
       </div>
       <div class="merchant-list">
-        <div class="merchant-card" data-target="/customer/food-shop.html?type=food" data-label="ReangFood (Kuliner)">
+        <div class="merchant-card" onclick="window.handleServiceClick('/customer/food-shop.html?type=food', 'ReangFood (Kuliner)')">
           <div class="merchant-thumb">🍢</div>
           <div class="merchant-info">
             <div class="merchant-title">Jajanan & Kuliner Khas Dermayu</div>
@@ -558,7 +559,7 @@
           </div>
         </div>
 
-        <div class="merchant-card" data-target="/customer/food-shop.html?type=mart" data-label="ReangMart & Jastip">
+        <div class="merchant-card" onclick="window.handleServiceClick('/customer/food-shop.html?type=mart', 'ReangMart & Jastip')">
           <div class="merchant-thumb">🥬</div>
           <div class="merchant-info">
             <div class="merchant-title">Belanja Pasar & Sembako Harian</div>
@@ -575,15 +576,15 @@
         <span class="nav-ico">🏠</span>
         <span>Beranda</span>
       </button>
-      <button type="button" class="nav-btn" data-target="/customer/active-order.html" data-label="Aktivitas Pesanan">
+      <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/active-order.html', 'Aktivitas Pesanan')">
         <span class="nav-ico">🧾</span>
         <span>Aktivitas</span>
       </button>
-      <button type="button" class="nav-btn" data-target="/customer/active-order.html?tab=chat" data-label="Kotak Masuk">
+      <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/active-order.html?tab=chat', 'Kotak Masuk')">
         <span class="nav-ico">💬</span>
         <span>Kotak Masuk</span>
       </button>
-      <button type="button" class="nav-btn" data-target="/customer/account.html" data-label="Akun & Alamat">
+      <button type="button" class="nav-btn" onclick="window.handleServiceClick('/customer/account.html', 'Akun & Alamat')">
         <span class="nav-ico">👤</span>
         <span>Akun</span>
       </button>
@@ -591,15 +592,15 @@
   </div>
 
   <!-- Modal Masuk / Daftar + Pesan Langsung Lewat WhatsApp -->
-  <div class="modal-backdrop" id="loginModal">
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) window.closeLoginModal()">
     <div class="modal-sheet">
       <div class="modal-handle"></div>
       <span class="modal-badge" id="modalServiceBadge">Layanan ReangJek</span>
 
       <!-- Pilihan Tab Masuk / Daftar -->
       <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabLogin">Masuk Akun</button>
-        <button type="button" class="auth-tab" id="tabRegister">Daftar Baru</button>
+        <button type="button" class="auth-tab active" id="tabLogin" onclick="window.switchAuthTab('login')">Masuk Akun</button>
+        <button type="button" class="auth-tab" id="tabRegister" onclick="window.switchAuthTab('register')">Daftar Baru</button>
       </div>
 
       <h3 class="modal-title" id="modalAuthTitle">Masuk ke ReangJek</h3>
@@ -609,50 +610,118 @@
 
       <div id="modalAuthAlert" class="modal-alert"></div>
 
-      <button type="button" id="btnGoogleModalLogin" class="btn-google-full">
+      <button type="button" id="btnGoogleModalLogin" class="btn-google-full" onclick="window.triggerGoogleLogin()">
         <span class="g-badge">G</span>
         <span id="btnGoogleLabel">Masuk dengan Akun Google</span>
       </button>
 
       <div class="divider-or">ATAU ORDER CEPAT</div>
 
-      <button type="button" id="btnWhatsAppDirect" class="btn-wa-direct">
+      <button type="button" id="btnWhatsAppDirect" class="btn-wa-direct" onclick="window.triggerWhatsAppDirect()">
         <span>💬</span>
         <span>Pesan Langsung Lewat WhatsApp</span>
       </button>
 
-      <button type="button" id="btnCloseModal" class="btn-cancel-modal">Nanti Saja, Lihat-lihat Dulu</button>
+      <button type="button" id="btnCloseModal" class="btn-cancel-modal" onclick="window.closeLoginModal()">Nanti Saja, Lihat-lihat Dulu</button>
     </div>
   </div>
 
-  <!-- Firebase Compat SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-  <script src="/assets/js/config/firebase-auth.js"></script>
-  <script src="/assets/js/core/api.js"></script>
-  <script src="/assets/js/utils/format.js"></script>
-  <script src="/assets/js/utils/pwa.js"></script>
-
+  <!-- 1. Script Interaksi UI Instan (Tidak Pernah Terblokir Jaringan / SDK) -->
   <script>
-    setTimeout(() => { const s = document.getElementById("splashScreen"); if (s) s.classList.add("hide"); }, 850);
-    document.addEventListener(x27DOMContentLoadedx27, async () => {
-      // 1. Splash screen singkat
-      setTimeout(() => {
-        const splash = document.getElementById('splashScreen');
-        if (splash) splash.classList.add('hide');
-      }, 950);
+    setTimeout(() => {
+      const s = document.getElementById('splashScreen');
+      if (s) s.classList.add('hide');
+    }, 800);
 
-      // 2. Ucapan sesuai jam
+    window.rjState = {
+      currentUserProfile: null,
+      pendingTargetUrl: '/customer/account.html',
+      pendingServiceLabel: 'Layanan ReangJek',
+      adminWhatsappNumber: '6281234567890'
+    };
+
+    window.switchAuthTab = function(mode) {
+      const isReg = mode === 'register';
+      document.getElementById('tabLogin').classList.toggle('active', !isReg);
+      document.getElementById('tabRegister').classList.toggle('active', isReg);
+      document.getElementById('modalAuthTitle').textContent = isReg ? 'Daftar Akun Pelanggan Baru' : 'Masuk ke ReangJek';
+      document.getElementById('modalAuthDesc').innerHTML = isReg
+        ? 'Daftar cepat 1 klik memakai <strong>Akun Google</strong>, lalu lengkapi Nama, No. WhatsApp, dan Alamat pengantaran Anda.'
+        : 'Masuk menggunakan <strong>Akun Google</strong> Anda untuk memesan layanan dan melacak driver langsung di peta.';
+      document.getElementById('btnGoogleLabel').textContent = isReg ? 'Daftar dengan Akun Google' : 'Masuk dengan Akun Google';
+    };
+
+    window.openLoginModal = function(targetUrl, label) {
+      window.rjState.pendingTargetUrl = targetUrl || '/customer/account.html';
+      window.rjState.pendingServiceLabel = label || 'Layanan ReangJek';
+      document.getElementById('modalServiceBadge').textContent = 'Layanan: ' + window.rjState.pendingServiceLabel;
+      const alertEl = document.getElementById('modalAuthAlert');
+      alertEl.className = 'modal-alert';
+      alertEl.textContent = '';
+      window.switchAuthTab('login');
+      document.getElementById('loginModal').classList.add('open');
+    };
+
+    window.closeLoginModal = function() {
+      document.getElementById('loginModal').classList.remove('open');
+    };
+
+    window.handleServiceClick = function(targetUrl, label) {
+      if (window.rjState.currentUserProfile) {
+        window.location.href = targetUrl;
+      } else {
+        window.openLoginModal(targetUrl, label);
+      }
+    };
+
+    window.handleHeaderAuthClick = function() {
+      if (window.rjState.currentUserProfile) {
+        window.location.href = '/customer/account.html';
+      } else {
+        window.openLoginModal('/customer/account.html', 'Masuk / Daftar Akun');
+      }
+    };
+
+    window.triggerWhatsAppDirect = function() {
+      const label = window.rjState.pendingServiceLabel || 'Layanan ReangJek';
+      const text = `Halo Admin ReangJek 👋, saya mau order layanan *${label}*. Mohon dibantu proses pemesanannya ya.`;
+      const waUrl = `https://wa.me/${window.rjState.adminWhatsappNumber}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank');
+    };
+
+    window.showModalAlert = function(msg, type = 'info') {
+      const alertEl = document.getElementById('modalAuthAlert');
+      alertEl.textContent = msg;
+      alertEl.className = `modal-alert ${type}`;
+    };
+
+    window.triggerGoogleLogin = async function() {
+      const btn = document.getElementById('btnGoogleModalLogin');
+      try {
+        if (!window.ReangAuth || typeof window.ReangAuth.signInWithGoogle !== 'function') {
+          window.showModalAlert('SDK Login Google belum siap atau koneksi terputus. Periksa internet lalu coba lagi.', 'error');
+          return;
+        }
+        btn.disabled = true;
+        window.showModalAlert('Membuka jendela login Google...', 'info');
+        await window.ReangAuth.signInWithGoogle();
+      } catch (err) {
+        btn.disabled = false;
+        window.showModalAlert(err?.message || 'Login Google dibatalkan atau gagal.', 'error');
+      }
+    };
+
+    // Ucapan waktu & indikator promo
+    (function initGreetingAndPromo() {
       const hour = new Date().getHours();
-      const greetEl = document.getElementById('greetingTitle');
       let sapaan = 'Sugeng Dalu';
       if (hour >= 4 && hour < 11) sapaan = 'Sugeng Enjing';
       else if (hour >= 11 && hour < 15) sapaan = 'Sugeng Siang';
       else if (hour >= 15 && hour < 18) sapaan = 'Sugeng Sonten';
-      greetEl.textContent = `${sapaan}, Warga Indramayu!`;
+      window.rjSapaan = sapaan;
+      const greetEl = document.getElementById('greetingTitle');
+      if (greetEl) greetEl.textContent = `${sapaan}, Warga Indramayu!`;
 
-      // 3. Indikator carousel promo
       const promoTrack = document.getElementById('promoTrack');
       const dots = document.querySelectorAll('.promo-dot');
       if (promoTrack && dots.length) {
@@ -661,108 +730,31 @@
           dots.forEach((d, i) => d.classList.toggle('active', i === Math.min(idx, dots.length - 1)));
         });
       }
+    })();
+  </script>
 
-      // 4. Ambil Nomor WhatsApp Admin dari konfigurasi Super Admin
-      let adminWhatsappNumber = '6281234567890';
+  <!-- 2. Firebase Compat SDK & Modul Backend -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script src="/assets/js/utils/format.js"></script>
+  <script src="/assets/js/utils/pwa.js"></script>
+
+  <!-- 3. Sinkronisasi Sesi & Config di Belakang Layar (Non-Blocking) -->
+  <script>
+    (async function syncBackgroundConfigAndAuth() {
+      // Ambil nomor WA admin dari Super Admin di background tanpa menahan tombol UI
       try {
-        const cfg = await window.ReangApi.get('/api/shared/config');
-        const rawWa = cfg?.data?.adminWhatsapp || cfg?.data?.whatsapp || cfg?.data?.csPhone;
-        if (rawWa) {
-          adminWhatsappNumber = String(rawWa).replace(/\D/g, '').replace(/^0/, '62');
+        if (window.ReangApi) {
+          const cfg = await window.ReangApi.get('/api/shared/config');
+          const rawWa = cfg?.data?.adminWhatsapp || cfg?.data?.whatsapp || cfg?.data?.csPhone;
+          if (rawWa) {
+            window.rjState.adminWhatsappNumber = String(rawWa).replace(/\D/g, '').replace(/^0/, '62');
+          }
         }
       } catch (_) {}
 
-      // 5. State Autentikasi & Modal Masuk / Daftar
-      let currentUserProfile = null;
-      let pendingTargetUrl = '/customer/transport.html?mode=bike';
-      let pendingServiceLabel = 'Layanan ReangJek';
-      let isRegisterMode = false;
-
-      const loginModal = document.getElementById('loginModal');
-      const modalBadge = document.getElementById('modalServiceBadge');
-      const modalTitle = document.getElementById('modalAuthTitle');
-      const modalDesc = document.getElementById('modalAuthDesc');
-      const btnGoogleLabel = document.getElementById('btnGoogleLabel');
-      const tabLogin = document.getElementById('tabLogin');
-      const tabRegister = document.getElementById('tabRegister');
-      const modalAlert = document.getElementById('modalAuthAlert');
-      const btnGoogleModal = document.getElementById('btnGoogleModalLogin');
-      const btnWhatsAppDirect = document.getElementById('btnWhatsAppDirect');
-      const btnCloseModal = document.getElementById('btnCloseModal');
-      const btnHeaderAuth = document.getElementById('btnHeaderAuth');
-      const guestBadge = document.getElementById('guestBadgeStatus');
-
-      function switchAuthTab(mode) {
-        isRegisterMode = (mode === 'register');
-        tabLogin.classList.toggle('active', !isRegisterMode);
-        tabRegister.classList.toggle('active', isRegisterMode);
-        if (isRegisterMode) {
-          modalTitle.textContent = 'Daftar Akun Pelanggan Baru';
-          modalDesc.innerHTML = 'Daftar cepat 1 klik memakai <strong>Akun Google</strong>, lalu lengkapi Nama, No. WhatsApp, dan Alamat pengantaran Anda.';
-          btnGoogleLabel.textContent = 'Daftar dengan Akun Google';
-        } else {
-          modalTitle.textContent = 'Masuk ke ReangJek';
-          modalDesc.innerHTML = 'Masuk menggunakan <strong>Akun Google</strong> Anda untuk memesan layanan dan melacak driver langsung di peta.';
-          btnGoogleLabel.textContent = 'Masuk dengan Akun Google';
-        }
-      }
-
-      tabLogin.addEventListener('click', () => switchAuthTab('login'));
-      tabRegister.addEventListener('click', () => switchAuthTab('register'));
-
-      function showModalAlert(msg, type = 'info') {
-        modalAlert.textContent = msg;
-        modalAlert.className = `modal-alert ${type}`;
-      }
-
-      function openLoginModal(targetUrl, label) {
-        pendingTargetUrl = targetUrl || '/customer/account.html';
-        pendingServiceLabel = label || 'Layanan ReangJek';
-        modalBadge.textContent = `Layanan: ${pendingServiceLabel}`;
-        modalAlert.className = 'modal-alert';
-        modalAlert.textContent = '';
-        switchAuthTab('login');
-        loginModal.classList.add('open');
-      }
-
-      function closeLoginModal() {
-        loginModal.classList.remove('open');
-      }
-
-      btnCloseModal.addEventListener('click', closeLoginModal);
-      loginModal.addEventListener('click', (e) => {
-        if (e.target === loginModal) closeLoginModal();
-      });
-
-      // Tombol Pesan Langsung Lewat WhatsApp (Hanya di Modal Login/Daftar)
-      btnWhatsAppDirect.addEventListener('click', () => {
-        const text = `Halo Admin ReangJek 👋, saya mau order layanan *${pendingServiceLabel}*. Mohon dibantu proses pemesanannya ya.`;
-        const waUrl = `https://wa.me/${adminWhatsappNumber}?text=${encodeURIComponent(text)}`;
-        window.open(waUrl, '_blank');
-      });
-
-      // Klik seluruh kartu layanan / pencarian / navigasi
-      document.querySelectorAll('[data-target]').forEach((el) => {
-        el.addEventListener('click', () => {
-          const target = el.getAttribute('data-target');
-          const label = el.getAttribute('data-label') || 'Pesan Layanan';
-          if (currentUserProfile) {
-            window.location.href = target;
-          } else {
-            openLoginModal(target, label);
-          }
-        });
-      });
-
-      btnHeaderAuth.addEventListener('click', () => {
-        if (currentUserProfile) {
-          window.location.href = '/customer/account.html';
-        } else {
-          openLoginModal('/customer/account.html', 'Masuk / Daftar Akun');
-        }
-      });
-
-      // Cek apakah profil customer sudah lengkap (Nama, No WA, Alamat)
       function isCustomerProfileComplete(userObj) {
         const savedLocal = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
         const hasPhone = Boolean((userObj && userObj.phone) || savedLocal.phone);
@@ -770,70 +762,65 @@
         return hasPhone && hasAddress;
       }
 
-      // Pantau sesi Firebase + sinkronisasi ke backend /api/auth/session
-      firebase.auth().onAuthStateChanged(async (firebaseUser) => {
-        if (!firebaseUser) {
-          currentUserProfile = null;
-          btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
-          guestBadge.textContent = 'Mode Tamu';
-          return;
-        }
+      if (typeof firebase !== 'undefined' && firebase.auth) {
+        firebase.auth().onAuthStateChanged(async (firebaseUser) => {
+          const btnHeaderAuth = document.getElementById('btnHeaderAuth');
+          const guestBadge = document.getElementById('guestBadgeStatus');
+          const greetEl = document.getElementById('greetingTitle');
+          const btnGoogleModal = document.getElementById('btnGoogleModalLogin');
 
-        try {
-          if (loginModal.classList.contains('open')) {
-            btnGoogleModal.disabled = true;
-            showModalAlert('Memverifikasi akun Google Anda...', 'info');
+          if (!firebaseUser) {
+            window.rjState.currentUserProfile = null;
+            btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
+            guestBadge.textContent = 'Mode Tamu';
+            return;
           }
 
-          const res = await window.ReangApi.get('/api/auth/session');
-          if (res && res.ok && res.data?.user) {
-            currentUserProfile = res.data.user;
-            localStorage.setItem('rj_user_profile', JSON.stringify(currentUserProfile));
-
-            const role = currentUserProfile.role || 'customer';
-            if (role !== 'customer' && res.data.redirectUrl) {
-              window.location.replace(res.data.redirectUrl);
-              return;
+          try {
+            const modalOpen = document.getElementById('loginModal').classList.contains('open');
+            if (modalOpen) {
+              btnGoogleModal.disabled = true;
+              window.showModalAlert('Memverifikasi akun Google Anda...', 'info');
             }
 
-            const firstName = (currentUserProfile.name || firebaseUser.displayName || 'Pelanggan').split(' ')[0];
-            const photo = currentUserProfile.photoURL || firebaseUser.photoURL;
-            greetEl.textContent = `${sapaan}, ${firstName}!`;
-            guestBadge.textContent = 'Akun Terverifikasi ✓';
-            btnHeaderAuth.innerHTML = photo
-              ? `<img src="${photo}" alt="Profil" /><span>${firstName}</span>`
-              : `<span>👤 ${firstName}</span>`;
+            const res = await window.ReangApi.get('/api/auth/session');
+            if (res && res.ok && res.data?.user) {
+              const user = res.data.user;
+              window.rjState.currentUserProfile = user;
+              localStorage.setItem('rj_user_profile', JSON.stringify(user));
 
-            if (loginModal.classList.contains('open')) {
-              closeLoginModal();
-              // Jika baru daftar / belum isi No WA & Alamat, wajib isi profil dulu
-              if (!isCustomerProfileComplete(currentUserProfile)) {
-                window.location.href = '/customer/account.html';
-              } else {
-                window.location.href = pendingTargetUrl;
+              const role = user.role || 'customer';
+              if (role !== 'customer' && res.data.redirectUrl) {
+                window.location.replace(res.data.redirectUrl);
+                return;
+              }
+
+              const firstName = (user.name || firebaseUser.displayName || 'Pelanggan').split(' ')[0];
+              const photo = user.photoURL || firebaseUser.photoURL;
+              greetEl.textContent = `${window.rjSapaan || 'Sugeng Rawuh'}, ${firstName}!`;
+              guestBadge.textContent = 'Akun Terverifikasi ✓';
+              btnHeaderAuth.innerHTML = photo
+                ? `<img src="${photo}" alt="Profil" /><span>${firstName}</span>`
+                : `<span>👤 ${firstName}</span>`;
+
+              if (modalOpen) {
+                window.closeLoginModal();
+                if (!isCustomerProfileComplete(user)) {
+                  window.location.href = '/customer/account.html';
+                } else {
+                  window.location.href = window.rjState.pendingTargetUrl;
+                }
               }
             }
+          } catch (err) {
+            btnGoogleModal.disabled = false;
+            if (document.getElementById('loginModal').classList.contains('open')) {
+              window.showModalAlert(err?.message || 'Gagal memverifikasi sesi. Coba lagi.', 'error');
+            }
           }
-        } catch (err) {
-          btnGoogleModal.disabled = false;
-          if (loginModal.classList.contains('open')) {
-            showModalAlert(err.message || 'Gagal memverifikasi sesi. Coba lagi.', 'error');
-          }
-        }
-      });
-
-      // Tombol Login / Daftar Google
-      btnGoogleModal.addEventListener('click', async () => {
-        try {
-          btnGoogleModal.disabled = true;
-          showModalAlert('Membuka jendela login Google...', 'info');
-          await window.ReangAuth.signInWithGoogle();
-        } catch (err) {
-          btnGoogleModal.disabled = false;
-          showModalAlert(err.message || 'Login Google dibatalkan atau gagal.', 'error');
-        }
-      });
-    });
+        });
+      }
+    })();
   </script>
 </body>
 </html>

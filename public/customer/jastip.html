@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#047857" />
-  <title>ReangJek — ReangJastip (Titip Beli)</title>
+  <title>ReangJek — ReangJastip Multi-Toko</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -46,63 +46,54 @@
       box-shadow: 0 3px 12px rgba(0,0,0,0.04); border: 1px solid #f1f5f9;
     }
     .step-heading {
-      display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #111827; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 14px; font-weight: 800; color: #111827; margin-bottom: 10px;
     }
+    .step-left { display: flex; align-items: center; gap: 8px; }
     .step-num {
       width: 22px; height: 22px; border-radius: 50%; background: #047857; color: #fff;
       font-size: 11.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .badge-max {
+      font-size: 10.5px; font-weight: 800; background: #ecfdf5; color: #047857;
+      padding: 3px 8px; border-radius: 999px; border: 1px solid #a7f3d0;
+    }
 
-    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .cat-btn {
-      border: 1.5px solid #e5e7eb; border-radius: 12px; padding: 9px 10px;
-      background: #fff; color: #374151; font-size: 12px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; gap: 7px; text-align: left;
+    /* Multi-Stop Cards */
+    .stop-list { display: flex; flex-direction: column; gap: 8px; }
+    .stop-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border: 1.5px solid #e5e7eb; border-radius: 14px; background: #f9fafb;
     }
-    .cat-btn.active { border-color: #059669; background: #ecfdf5; color: #065f46; }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 88px; gap: 8px; margin-bottom: 8px; }
-    .text-input {
-      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
-      font-size: 12.5px; outline: none; background: #f9fafb; margin-bottom: 8px;
+    .stop-num-ico {
+      width: 28px; height: 28px; border-radius: 50%; background: #fef3c7; color: #b45309;
+      font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .text-input:focus { border-color: #059669; background: #fff; }
-    .btn-add-item {
-      width: 100%; padding: 10px; border-radius: 12px; border: 1.5px dashed #059669;
-      background: #ecfdf5; color: #065f46; font-size: 12.5px; font-weight: 800; cursor: pointer;
-    }
-    .item-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .item-card {
-      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .btn-remove {
+    .stop-meta { flex: 1; min-width: 0; cursor: pointer; }
+    .stop-lbl { font-size: 10px; font-weight: 800; color: #6b7280; text-transform: uppercase; }
+    .stop-val { font-size: 12.5px; font-weight: 700; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .stop-val.empty { color: #9ca3af; font-weight: 600; }
+    .btn-del-stop {
       width: 28px; height: 28px; border-radius: 8px; border: none;
       background: #fee2e2; color: #dc2626; font-size: 12px; cursor: pointer; flex-shrink: 0;
     }
-
-    .talangan-box {
-      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
-      background: #fffbeb; border: 1px solid #fde68a; font-size: 11.5px; color: #92400e; line-height: 1.45;
+    .btn-add-stop {
+      width: 100%; margin-top: 8px; padding: 9px; border-radius: 12px;
+      border: 1.5px dashed #d97706; background: #fffbeb; color: #b45309;
+      font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
-    .loc-picker-btn {
-      display: flex; align-items: center; gap: 12px; padding: 11px 12px;
+    .home-row {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-top: 10px;
       border: 1.5px solid #e5e7eb; border-radius: 14px; background: #f9fafb; cursor: pointer;
     }
-    .loc-picker-btn + .loc-picker-btn { margin-top: 8px; }
-    .pin-ico {
-      width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px;
+    .pin-home {
+      width: 28px; height: 28px; border-radius: 50%; background: #fee2e2; color: #dc2626;
+      display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0;
     }
-    .pin-store { background: #fef3c7; color: #d97706; }
-    .pin-home { background: #fee2e2; color: #dc2626; }
-    .loc-meta { flex: 1; min-width: 0; }
-    .loc-lbl { font-size: 10px; font-weight: 800; color: #6b7280; text-transform: uppercase; }
-    .loc-val { font-size: 12.5px; font-weight: 700; color: #111827; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .loc-val.empty { color: #9ca3af; font-weight: 600; }
 
     .map-frame {
-      position: relative; height: 185px; border-radius: 14px; overflow: hidden;
+      position: relative; height: 190px; border-radius: 14px; overflow: hidden;
       border: 1.5px solid #e5e7eb; margin-top: 10px; background: #e5e7eb;
     }
     #mainMap { width: 100%; height: 100%; z-index: 1; }
@@ -113,6 +104,33 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.12);
     }
 
+    /* Form Barang Belanja */
+    .row-2 { display: grid; grid-template-columns: 1fr 88px; gap: 8px; margin-bottom: 8px; }
+    .text-input, .select-input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb;
+      font-size: 12.5px; outline: none; background: #f9fafb; margin-bottom: 8px; color: #111827;
+    }
+    .text-input:focus, .select-input:focus { border-color: #059669; background: #fff; }
+    .btn-add-item {
+      width: 100%; padding: 10px; border-radius: 12px; border: 1.5px dashed #059669;
+      background: #ecfdf5; color: #065f46; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .item-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .item-card {
+      background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .store-tag-pill {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 6px; margin-bottom: 3px;
+    }
+
+    .talangan-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: #fffbeb; border: 1px solid #fde68a; font-size: 11.5px; color: #92400e; line-height: 1.45;
+    }
+
+    /* Rincian Biaya */
     .fee-summary {
       background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 14px; padding: 12px 14px;
     }
@@ -164,6 +182,7 @@
     }
     .btn-submit:disabled { opacity: 0.6; }
 
+    /* Fullscreen Picker */
     .picker-overlay {
       position: fixed; inset: 0; max-width: 480px; margin: 0 auto;
       background: #fff; z-index: 9999; display: none; flex-direction: column;
@@ -202,6 +221,7 @@
       background: #047857; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
     }
 
+    /* Dialog */
     .dialog-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000;
       display: none; align-items: center; justify-content: center; padding: 20px;
@@ -234,62 +254,33 @@
         <div class="vehicle-badge"><i class="fas fa-bag-shopping"></i></div>
       </div>
       <h1>ReangJastip</h1>
-      <p>Asisten belanja pribadi — titip beli apa saja di Indramayu!</p>
+      <p>Titip beli hingga 3 toko sekaligus — lengkap dengan bukti struk tiap toko!</p>
 
       <div class="step-bar">
-        <div class="step-pill active" id="pillStep1">1. Daftar Beli</div>
-        <div class="step-pill" id="pillStep2">2. Toko & Antar</div>
+        <div class="step-pill active" id="pillStep1">1. Titik Toko</div>
+        <div class="step-pill" id="pillStep2">2. Daftar Beli</div>
         <div class="step-pill" id="pillStep3">3. Konfirmasi</div>
       </div>
     </div>
 
-    <!-- LANGKAH 1: MAU BELI APA? -->
+    <!-- LANGKAH 1: PILIH TITIK TOKO (MAKSIMAL 3 STOP) & ALAMAT ANTAR -->
     <div class="card-box">
-      <div class="step-heading"><span class="step-num">1</span> Mau titip beli apa?</div>
-
-      <div class="cat-grid">
-        <button type="button" class="cat-btn active" onclick="selectCategory(this, 'Minimarket / Toko')"><i class="fas fa-shop"></i> Minimarket / Toko</button>
-        <button type="button" class="cat-btn" onclick="selectCategory(this, 'Pasar Tradisional')"><i class="fas fa-basket-shopping"></i> Pasar Tradisional</button>
-        <button type="button" class="cat-btn" onclick="selectCategory(this, 'Apotek / Obat')"><i class="fas fa-capsules"></i> Apotek / Obat</button>
-        <button type="button" class="cat-btn" onclick="selectCategory(this, 'Kuliner / Bebas')"><i class="fas fa-utensils"></i> Kuliner / Bebas</button>
+      <div class="step-heading">
+        <div class="step-left"><span class="step-num">1</span> Titik Toko & Pengantaran</div>
+        <span class="badge-max">Maks. 3 Toko</span>
       </div>
 
-      <div class="row-2">
-        <input type="text" id="itemNameInput" class="text-input" style="margin-bottom:0;" placeholder="Nama barang (cth: Beras 5kg, Minyak)" />
-        <input type="text" id="itemQtyInput" class="text-input" style="margin-bottom:0;" placeholder="Jml (1 pcs)" />
-      </div>
-      <input type="text" id="itemAltInput" class="text-input" placeholder="Catatan / opsi cadangan jika habis (opsional)" />
-      <input type="number" id="itemPriceInput" class="text-input" placeholder="Perkiraan harga barang Rp (misal: 35000)" />
+      <div class="stop-list" id="stopsContainer"></div>
 
-      <button type="button" class="btn-add-item" onclick="addItemToList()">
-        <i class="fas fa-plus-circle"></i> Tambahkan Barang ke Daftar Belanja
+      <button type="button" id="btnAddStop" class="btn-add-stop" onclick="addNewStoreStop()">
+        <i class="fas fa-plus-circle"></i> + Tambah Pemberhentian Toko (+Rp 3.000/toko)
       </button>
 
-      <div class="item-list" id="shoppingListBox"></div>
-
-      <div class="talangan-box">
-        <i class="fas fa-circle-info"></i> <b>Info Harga & Konfirmasi Driver:</b> Nominal di bawah hanya <b>estimasi sementara</b> (maksimal talangan Rp 200.000). Harga akhir bisa berubah menyesuaikan harga riil di toko setelah <b>konfirmasi driver</b> & struk asli.
-      </div>
-    </div>
-
-    <!-- LANGKAH 2: BELI DI MANA & ANTAR KE MANA? -->
-    <div class="card-box">
-      <div class="step-heading"><span class="step-num">2</span> Beli di mana & antar ke mana?</div>
-
-      <div class="loc-picker-btn" onclick="openLocationPicker('store')">
-        <div class="pin-ico pin-store"><i class="fas fa-store"></i></div>
-        <div class="loc-meta">
-          <div class="loc-lbl">BELI DI TOKO / PASAR MANA?</div>
-          <div class="loc-val empty" id="storeDisplay">Ketuk untuk pilih titik toko / pasar...</div>
-        </div>
-        <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
-      </div>
-
-      <div class="loc-picker-btn" onclick="openLocationPicker('dropoff')">
-        <div class="pin-ico pin-home"><i class="fas fa-location-dot"></i></div>
-        <div class="loc-meta">
-          <div class="loc-lbl">ANTAR KE ALAMAT ANDA</div>
-          <div class="loc-val" id="dropoffDisplay">Mendeteksi alamat utama...</div>
+      <div class="home-row" onclick="openPicker('dropoff', 0)">
+        <div class="pin-home"><i class="fas fa-location-dot"></i></div>
+        <div style="flex:1; min-width:0;">
+          <div class="stop-lbl">ANTAR KE ALAMAT ANDA</div>
+          <div class="stop-val" id="dropoffDisplay">Mendeteksi alamat rumah...</div>
         </div>
         <i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>
       </div>
@@ -300,9 +291,39 @@
       </div>
     </div>
 
-    <!-- LANGKAH 3: ESTIMASI BIAYA & PEMBAYARAN -->
+    <!-- LANGKAH 2: DAFTAR BELANJAAN PER TOKO -->
     <div class="card-box">
-      <div class="step-heading"><span class="step-num">3</span> Estimasi Biaya & Pembayaran</div>
+      <div class="step-heading">
+        <div class="step-left"><span class="step-num">2</span> Daftar Barang Belanjaan</div>
+      </div>
+
+      <select id="itemStopSelect" class="select-input" aria-label="Pilih Toko Pemberhentian">
+        <option value="0">Untuk Toko 1 (Pilih lokasi toko dulu)</option>
+      </select>
+
+      <div class="row-2">
+        <input type="text" id="itemNameInput" class="text-input" style="margin-bottom:0;" placeholder="Nama barang (cth: Beras 5kg, Obat)" />
+        <input type="text" id="itemQtyInput" class="text-input" style="margin-bottom:0;" placeholder="Jml (1 pcs)" />
+      </div>
+      <input type="text" id="itemAltInput" class="text-input" placeholder="Catatan / opsi cadangan jika habis (opsional)" />
+      <input type="number" id="itemPriceInput" class="text-input" placeholder="Perkiraan harga barang Rp (misal: 35000)" />
+
+      <button type="button" class="btn-add-item" onclick="addItemToList()">
+        <i class="fas fa-plus-circle"></i> Tambahkan ke Daftar Belanja
+      </button>
+
+      <div class="item-list" id="shoppingListBox"></div>
+
+      <div class="talangan-box">
+        <i class="fas fa-shield-halved"></i> <b>Transparansi Struk Tiap Toko:</b> Setelah selesai belanja di tiap toko, driver <b>wajib menginput nominal belanja riil & mengunggah foto struk/nota</b> sebelum lanjut ke titik berikutnya. Total akhir menyesuaikan struk asli (maksimal talangan Rp 200.000).
+      </div>
+    </div>
+
+    <!-- LANGKAH 3: RINCIAN ESTIMASI BIAYA & PEMBAYARAN -->
+    <div class="card-box">
+      <div class="step-heading">
+        <div class="step-left"><span class="step-num">3</span> Estimasi Biaya & Pembayaran</div>
+      </div>
 
       <div class="fee-summary">
         <div class="fee-line">
@@ -310,11 +331,15 @@
           <strong id="goodsEstDisplay">Rp 0</strong>
         </div>
         <div class="fee-line">
-          <span>Ongkos Jasa Titip (<span id="distanceDisplay">- km</span>)</span>
-          <strong id="feeDisplay">Rp 0</strong>
+          <span>Ongkos Rute Jarak (<span id="distanceDisplay">- km</span>)</span>
+          <strong id="distanceFeeDisplay">Rp 0</strong>
+        </div>
+        <div class="fee-line">
+          <span>Biaya Singgah Tambahan (<span id="extraStopCountText">0 toko tambahan</span>)</span>
+          <strong id="stopFeeDisplay">Rp 0</strong>
         </div>
         <div class="fee-total">
-          <span>Estimasi Sementara <small style="display:block;font-size:10.5px;font-weight:600;color:#047857;">(Menunggu konfirmasi harga riil dari driver)</small></span>
+          <span>Estimasi Sementara <small style="display:block;font-size:10.5px;font-weight:600;color:#047857;">(Menunggu konfirmasi harga & foto struk driver)</small></span>
           <span id="grandTotalDisplay">Rp 0</span>
         </div>
       </div>
@@ -324,13 +349,13 @@
         <button type="button" class="btn-coupon" onclick="applyCoupon()">Gunakan</button>
       </div>
 
-      <div style="font-size:11px; font-weight:800; color:#6b7280; margin-top:12px;">METODE PEMBAYARAN (DIBAYAR SETELAH KONFIRMASI DRIVER)</div>
+      <div style="font-size:11px; font-weight:800; color:#6b7280; margin-top:12px;">METODE PEMBAYARAN (DIBAYAR SETELAH KONFIRMASI STRUK)</div>
       <div class="pay-grid">
         <div class="pay-card active" id="payCash" onclick="selectPayment('cash')">
           <i class="fas fa-wallet" style="color:#059669;"></i>
           <div>
             <div style="font-size:13px; font-weight:800;">Tunai</div>
-            <div style="font-size:10.5px; color:#6b7280;">Bayar sesuai struk</div>
+            <div style="font-size:10.5px; color:#6b7280;">Sesuai struk asli</div>
           </div>
         </div>
         <div class="pay-card" id="payQris" onclick="selectPayment('qris')">
@@ -361,17 +386,17 @@
   <!-- FULLSCREEN PICKER -->
   <div class="picker-overlay" id="pickerOverlay">
     <div class="picker-top">
-      <button type="button" class="circle-btn" style="background:#f3f4f6; color:#111827;" onclick="closeLocationPicker()">
+      <button type="button" class="circle-btn" style="background:#f3f4f6; color:#111827;" onclick="closePicker()">
         <i class="fas fa-arrow-left"></i>
       </button>
-      <span style="font-size:14.5px; font-weight:800;">Titik Lokasi & Alamat Lengkap</span>
+      <span style="font-size:14.5px; font-weight:800;" id="pickerTopTitle">Titik Lokasi Toko</span>
       <button type="button" style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:6px 10px; border-radius:999px; font-size:11.5px; font-weight:800;" onclick="centerPickerToGps()">GPS</button>
     </div>
 
     <div class="picker-map-wrap">
       <div id="pickerMap"></div>
       <div class="center-pin">
-        <div class="center-pin-badge" id="centerPinLabel">Titik Toko</div>
+        <div class="center-pin-badge" id="centerPinLabel">Titik Toko 1</div>
         <i class="fas fa-location-dot"></i>
       </div>
       <div class="rj-watermark">ReangjekMaps</div>
@@ -383,7 +408,7 @@
         <button type="button" class="btn-find-loc" onclick="searchPlaceOnMap()">Cari</button>
       </div>
       <input type="text" id="pickerDetailInput" class="picker-input" style="margin-top:4px;" placeholder="Nama toko / patokan lengkap (Wajib diisi)..." />
-      <button type="button" class="btn-save-loc" id="btnConfirmLocation" onclick="confirmPickedLocation()">Simpan Lokasi</button>
+      <button type="button" class="btn-save-loc" id="btnConfirmLocation" onclick="confirmPickedLocation()">Simpan Titik Lokasi</button>
     </div>
   </div>
 
@@ -404,27 +429,31 @@
   <script src="/assets/js/core/api.js"></script>
 
   <script>
+    const EXTRA_STOP_FEE = 3000; // Rp 3.000 per toko singgah tambahan (Toko 2 & Toko 3)
+    const MAX_STOPS = 3;
+
     function createGoogleDetailLayer() {
       return L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' });
     }
 
     const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
     const state = {
-      category: 'Minimarket / Toko',
+      stops: [null], // Mulai dengan 1 slot toko, bisa ditambah hingga 3
       items: [],
-      store: null,
       dropoff: {
         lat: savedAddr.lat ? Number(savedAddr.lat) : -6.3275,
         lng: savedAddr.lng ? Number(savedAddr.lng) : 108.3249,
         street: savedAddr.district ? `Indramayu, ${savedAddr.district}` : 'Jl. Jend. Sudirman, Indramayu',
         detail: savedAddr.address || ''
       },
-      pickerMode: 'store',
+      pickerMode: 'stop',
+      pickerStopIdx: 0,
       distanceKm: 0,
       baseFare: 10000,
       perKmFare: 2500,
+      distanceFee: 0,
+      stopFee: 0,
       discount: 0,
-      serviceFee: 0,
       payment: 'cash',
       qrisProofBase64: '',
       currentUser: null
@@ -441,35 +470,87 @@
     }
 
     function updateStepIndicators() {
-      document.getElementById('pillStep1').classList.toggle('active', state.items.length > 0);
-      document.getElementById('pillStep2').classList.toggle('active', Boolean(state.store));
-      document.getElementById('pillStep3').classList.toggle('active', state.items.length > 0 && Boolean(state.store));
+      const hasStop = state.stops.some(Boolean);
+      document.getElementById('pillStep1').classList.toggle('active', hasStop);
+      document.getElementById('pillStep2').classList.toggle('active', state.items.length > 0);
+      document.getElementById('pillStep3').classList.toggle('active', hasStop && state.items.length > 0);
     }
 
-    function selectCategory(btn, cat) {
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      state.category = cat;
+    function renderStopsUI() {
+      const box = document.getElementById('stopsContainer');
+      box.innerHTML = state.stops.map((st, idx) => `
+        <div class="stop-row">
+          <div class="stop-num-ico">${idx + 1}</div>
+          <div class="stop-meta" onclick="openPicker('stop', ${idx})">
+            <div class="stop-lbl">PEMBERHENTIAN TOKO ${idx + 1} ${idx === 0 ? '(UTAMA)' : '(+Rp 3.000)'}</div>
+            <div class="stop-val ${st ? '' : 'empty'}">
+              ${st ? `${st.detail} — ${st.street}` : `Ketuk untuk pilih titik Toko ${idx + 1}...`}
+            </div>
+          </div>
+          ${state.stops.length > 1
+            ? `<button type="button" class="btn-del-stop" onclick="removeStoreStop(${idx})" title="Hapus Toko"><i class="fas fa-trash"></i></button>`
+            : `<i class="fas fa-chevron-right" style="color:#9ca3af; font-size:12px;"></i>`
+          }
+        </div>
+      `).join('');
+
+      const addBtn = document.getElementById('btnAddStop');
+      addBtn.style.display = state.stops.length >= MAX_STOPS ? 'none' : 'block';
+
+      // Sinkronkan dropdown pilihan toko saat tambah barang
+      const sel = document.getElementById('itemStopSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = state.stops.map((st, idx) => `
+        <option value="${idx}">Beli di Toko ${idx + 1}${st ? ` (${st.detail})` : ' (Belum dipilih titiknya)'}</option>
+      `).join('');
+      if (Number(prevVal) < state.stops.length) sel.value = prevVal;
+
+      document.getElementById('dropoffDisplay').textContent = state.dropoff.detail
+        ? `${state.dropoff.street} (${state.dropoff.detail})`
+        : state.dropoff.street;
+    }
+
+    function addNewStoreStop() {
+      if (state.stops.length >= MAX_STOPS) return;
+      state.stops.push(null);
+      renderStopsUI();
+      updateStepIndicators();
+      calculateMultiStopRoute();
+    }
+
+    function removeStoreStop(idx) {
+      if (state.stops.length <= 1) return;
+      state.stops.splice(idx, 1);
+      // Pindahkan barang yang terikat ke stop terhapus ke Toko 1 (index 0)
+      state.items = state.items.map(it => ({
+        ...it,
+        stopIdx: it.stopIdx === idx ? 0 : (it.stopIdx > idx ? it.stopIdx - 1 : it.stopIdx)
+      }));
+      renderStopsUI();
+      renderShoppingList();
+      updateStepIndicators();
+      calculateMultiStopRoute();
     }
 
     function addItemToList() {
+      const stopIdx = Number(document.getElementById('itemStopSelect').value) || 0;
       const name = document.getElementById('itemNameInput').value.trim();
       const qty = document.getElementById('itemQtyInput').value.trim() || '1 pcs';
       const alt = document.getElementById('itemAltInput').value.trim();
       const estPrice = Math.max(0, Number(document.getElementById('itemPriceInput').value) || 0);
 
       if (!name) {
-        showDialog('Nama Barang Kosong', 'Ketik nama barang yang ingin Anda titip belikan terlebih dahulu.');
+        showDialog('Nama Barang Kosong', 'Ketik nama barang yang ingin dititip belikan terlebih dahulu.');
         return;
       }
 
       const currentEst = state.items.reduce((a, b) => a + b.estPrice, 0);
       if (currentEst + estPrice > 200000) {
-        showDialog('Melebihi Batas Talangan', 'Total perkiraan dana talangan maksimal Rp 200.000 per pesanan agar driver mudah memproses belanjaan.', true);
+        showDialog('Melebihi Batas Talangan', 'Total perkiraan dana talangan maksimal Rp 200.000 per pesanan.', true);
         return;
       }
 
-      state.items.push({ id: Date.now(), name, qty, alt, estPrice });
+      state.items.push({ id: Date.now(), stopIdx, name, qty, alt, estPrice });
       document.getElementById('itemNameInput').value = '';
       document.getElementById('itemQtyInput').value = '';
       document.getElementById('itemAltInput').value = '';
@@ -493,64 +574,76 @@
         box.innerHTML = '<div style="font-size:12px; color:#9ca3af; text-align:center; padding:8px 0;">Belum ada barang di daftar belanja Anda.</div>';
         return;
       }
-      box.innerHTML = state.items.map(i => `
-        <div class="item-card">
-          <div style="min-width:0;">
-            <div style="font-size:13px; font-weight:800;">${i.name} <span style="color:#047857;">(${i.qty})</span></div>
-            ${i.alt ? `<div style="font-size:11px; color:#6b7280;">Catatan: ${i.alt}</div>` : ''}
-            ${i.estPrice > 0 ? `<div style="font-size:11px; font-weight:700; color:#b45309;">Perkiraan: Rp ${i.estPrice.toLocaleString('id-ID')}</div>` : ''}
+      box.innerHTML = state.items.map(i => {
+        const stObj = state.stops[i.stopIdx];
+        const storeLabel = stObj ? `Toko ${i.stopIdx + 1}: ${stObj.detail}` : `Toko ${i.stopIdx + 1}`;
+        return `
+          <div class="item-card">
+            <div style="min-width:0;">
+              <span class="store-tag-pill">${storeLabel}</span>
+              <div style="font-size:13px; font-weight:800;">${i.name} <span style="color:#047857;">(${i.qty})</span></div>
+              ${i.alt ? `<div style="font-size:11px; color:#6b7280;">Catatan: ${i.alt}</div>` : ''}
+              ${i.estPrice > 0 ? `<div style="font-size:11px; font-weight:700; color:#b45309;">Perkiraan: Rp ${i.estPrice.toLocaleString('id-ID')}</div>` : ''}
+            </div>
+            <button type="button" class="btn-del-stop" onclick="removeItemFromList(${i.id})"><i class="fas fa-trash"></i></button>
           </div>
-          <button type="button" class="btn-remove" onclick="removeItemFromList(${i.id})"><i class="fas fa-trash"></i></button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
-    renderShoppingList();
 
+    // Peta ReangjekMaps Multi-Stop
     const mainMap = L.map('mainMap', { zoomControl: false, attributionControl: false }).setView([state.dropoff.lat, state.dropoff.lng], 15);
     createGoogleDetailLayer().addTo(mainMap);
 
-    const storeIcon = L.divIcon({
-      html: '<div style="background:#d97706;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-store"></i></div>',
-      className: '', iconSize: [28, 28], iconAnchor: [14, 14]
-    });
     const homeIcon = L.divIcon({
-      html: '<div style="background:#dc2626;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-location-dot"></i></div>',
+      html: '<div style="background:#dc2626;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-house"></i></div>',
       className: '', iconSize: [28, 28], iconAnchor: [14, 14]
     });
 
     const mainHomeMarker = L.marker([state.dropoff.lat, state.dropoff.lng], { icon: homeIcon }).addTo(mainMap);
-    let mainStoreMarker = null;
+    let stopMarkers = [];
     let routePolyline = null;
-
-    function updateLocationTexts() {
-      document.getElementById('dropoffDisplay').textContent = state.dropoff.detail
-        ? `${state.dropoff.street} (${state.dropoff.detail})`
-        : state.dropoff.street;
-
-      if (state.store) {
-        const el = document.getElementById('storeDisplay');
-        el.classList.remove('empty');
-        el.textContent = `${state.store.detail} — ${state.store.street}`;
-      }
-    }
-    updateLocationTexts();
 
     function updateTotals() {
       const estGoods = state.items.reduce((a, b) => a + b.estPrice, 0);
+      const grand = estGoods + state.distanceFee + state.stopFee;
       document.getElementById('goodsEstDisplay').textContent = 'Rp ' + estGoods.toLocaleString('id-ID');
-      document.getElementById('feeDisplay').textContent = 'Rp ' + state.serviceFee.toLocaleString('id-ID');
-      document.getElementById('grandTotalDisplay').textContent = 'Rp ' + (estGoods + state.serviceFee).toLocaleString('id-ID');
+      document.getElementById('distanceFeeDisplay').textContent = 'Rp ' + state.distanceFee.toLocaleString('id-ID');
+      document.getElementById('stopFeeDisplay').textContent = 'Rp ' + state.stopFee.toLocaleString('id-ID');
+      document.getElementById('grandTotalDisplay').textContent = 'Rp ' + grand.toLocaleString('id-ID');
     }
 
-    async function calculateRoadRoute() {
-      if (!state.store) return;
+    async function calculateMultiStopRoute() {
+      const validStops = state.stops.filter(Boolean);
+      stopMarkers.forEach(m => mainMap.removeLayer(m));
+      stopMarkers = [];
+
+      validStops.forEach((st, idx) => {
+        const icon = L.divIcon({
+          html: `<div style="background:#d97706;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.3);">${idx + 1}</div>`,
+          className: '', iconSize: [28, 28], iconAnchor: [14, 14]
+        });
+        stopMarkers.push(L.marker([st.lat, st.lng], { icon }).addTo(mainMap));
+      });
+
+      if (!validStops.length) {
+        state.distanceKm = 0;
+        state.distanceFee = 0;
+        state.stopFee = 0;
+        document.getElementById('distanceDisplay').textContent = '- km';
+        document.getElementById('extraStopCountText').textContent = '0 toko tambahan';
+        updateTotals();
+        return;
+      }
+
       document.getElementById('distanceDisplay').textContent = 'menghitung...';
 
-      if (mainStoreMarker) mainMap.removeLayer(mainStoreMarker);
-      mainStoreMarker = L.marker([state.store.lat, state.store.lng], { icon: storeIcon }).addTo(mainMap);
+      // Susun koordinat berurutan: Toko 1 -> Toko 2 -> Toko 3 -> Rumah Pelanggan
+      const waypoints = [...validStops, state.dropoff];
+      const coordStr = waypoints.map(w => `${w.lng},${w.lat}`).join(';');
 
       try {
-        const url = `https://router.project-osrm.org/route/v1/driving/${state.store.lng},${state.store.lat};${state.dropoff.lng},${state.dropoff.lat}?overview=full&geometries=geojson`;
+        const url = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`;
         const resp = await fetch(url);
         const data = await resp.json();
         if (data.routes && data.routes[0]) {
@@ -564,19 +657,28 @@
           throw new Error();
         }
       } catch (_) {
-        const dLat = (state.dropoff.lat - state.store.lat) * 111;
-        const dLng = (state.dropoff.lng - state.store.lng) * 110;
-        state.distanceKm = Math.max(1, Number((Math.sqrt(dLat * dLat + dLng * dLng) * 1.3).toFixed(1)));
+        let totalStraight = 0;
+        for (let i = 0; i < waypoints.length - 1; i++) {
+          const dLat = (waypoints[i + 1].lat - waypoints[i].lat) * 111;
+          const dLng = (waypoints[i + 1].lng - waypoints[i].lng) * 110;
+          totalStraight += Math.sqrt(dLat * dLat + dLng * dLng);
+        }
+        state.distanceKm = Math.max(1, Number((totalStraight * 1.3).toFixed(1)));
       }
 
       const extraKm = Math.max(0, state.distanceKm - 2);
-      const rawFare = Math.round((state.baseFare + extraKm * state.perKmFare) / 500) * 500;
-      state.serviceFee = Math.max(8000, rawFare - state.discount);
+      const rawDistFare = Math.round((state.baseFare + extraKm * state.perKmFare) / 500) * 500;
+      state.distanceFee = Math.max(8000, rawDistFare - state.discount);
+
+      const extraStops = Math.max(0, validStops.length - 1);
+      state.stopFee = extraStops * EXTRA_STOP_FEE;
 
       document.getElementById('distanceDisplay').textContent = `${state.distanceKm} km`;
+      document.getElementById('extraStopCountText').textContent = `${extraStops} toko tambahan`;
       updateTotals();
     }
 
+    // Fullscreen Picker
     let pickerMap = null;
     let reverseTimer = null;
 
@@ -593,17 +695,20 @@
       }
     }
 
-    function openLocationPicker(mode) {
+    function openPicker(mode, stopIdx) {
       state.pickerMode = mode;
-      const isStore = mode === 'store';
-      document.getElementById('centerPinLabel').textContent = isStore ? 'Titik Toko / Pasar' : 'Titik Antar Rumah';
-      document.getElementById('btnConfirmLocation').textContent = isStore ? 'Simpan Lokasi Toko' : 'Simpan Alamat Antar';
+      state.pickerStopIdx = stopIdx;
+      const isStop = mode === 'stop';
+      document.getElementById('pickerTopTitle').textContent = isStop ? `Titik Pemberhentian Toko ${stopIdx + 1}` : 'Titik Antar Rumah';
+      document.getElementById('centerPinLabel').textContent = isStop ? `Toko ${stopIdx + 1}` : 'Rumah Antar';
+      document.getElementById('btnConfirmLocation').textContent = isStop ? `Simpan Titik Toko ${stopIdx + 1}` : 'Simpan Alamat Rumah';
 
-      const initLat = isStore ? (state.store?.lat || state.dropoff.lat + 0.004) : state.dropoff.lat;
-      const initLng = isStore ? (state.store?.lng || state.dropoff.lng + 0.004) : state.dropoff.lng;
-      document.getElementById('pickerStreetInput').value = isStore ? (state.store?.street || '') : state.dropoff.street;
-      document.getElementById('pickerDetailInput').value = isStore ? (state.store?.detail || '') : state.dropoff.detail;
+      const existing = isStop ? state.stops[stopIdx] : state.dropoff;
+      const initLat = existing?.lat || (state.dropoff.lat + 0.003 * (stopIdx + 1));
+      const initLng = existing?.lng || (state.dropoff.lng + 0.003 * (stopIdx + 1));
 
+      document.getElementById('pickerStreetInput').value = existing?.street || '';
+      document.getElementById('pickerDetailInput').value = existing?.detail || '';
       document.getElementById('pickerOverlay').classList.add('open');
 
       if (!pickerMap) {
@@ -620,10 +725,10 @@
           pickerMap.setView([initLat, initLng], 17);
         }, 80);
       }
-      if (isStore && !state.store) reverseGeocode(initLat, initLng);
+      if (!existing) reverseGeocode(initLat, initLng);
     }
 
-    function closeLocationPicker() {
+    function closePicker() {
       document.getElementById('pickerOverlay').classList.remove('open');
     }
 
@@ -654,16 +759,18 @@
       }
       const c = pickerMap.getCenter();
       const loc = { lat: Number(c.lat.toFixed(6)), lng: Number(c.lng.toFixed(6)), street, detail };
-      if (state.pickerMode === 'store') {
-        state.store = loc;
+
+      if (state.pickerMode === 'stop') {
+        state.stops[state.pickerStopIdx] = loc;
       } else {
         state.dropoff = loc;
         mainHomeMarker.setLatLng([loc.lat, loc.lng]);
       }
-      updateLocationTexts();
+      renderStopsUI();
+      renderShoppingList();
       updateStepIndicators();
-      closeLocationPicker();
-      if (state.store) calculateRoadRoute();
+      closePicker();
+      calculateMultiStopRoute();
     }
 
     function applyCoupon() {
@@ -671,7 +778,7 @@
       if (code === 'REANGHEMAT' || code === 'DERMAYU') {
         state.discount = 2000;
         showDialog('Kupon Berhasil Dipakai', 'Potongan ongkos jastip Rp 2.000 berhasil diterapkan!');
-        if (state.store) calculateRoadRoute();
+        calculateMultiStopRoute();
       } else if (code) {
         showDialog('Kupon Tidak Berlaku', 'Kode kupon tidak ditemukan.', true);
       }
@@ -694,12 +801,17 @@
     }
 
     async function submitJastipOrder() {
-      if (!state.items.length) {
-        showDialog('Daftar Belanja Kosong', 'Tambahkan minimal 1 barang pada Langkah 1 sebelum memesan.', true);
+      const validStops = state.stops.filter(Boolean);
+      if (!validStops.length) {
+        showDialog('Titik Toko Belum Dipilih', 'Pilih minimal 1 lokasi toko tempat belanja pada Langkah 1.', true);
         return;
       }
-      if (!state.store) {
-        showDialog('Lokasi Toko Belum Dipilih', 'Pilih lokasi toko/pasar tempat titip beli pada Langkah 2.', true);
+      if (validStops.length !== state.stops.length) {
+        showDialog('Slot Toko Belum Lengkap', 'Lengkapi titik lokasi semua pemberhentian toko atau hapus slot toko yang kosong.', true);
+        return;
+      }
+      if (!state.items.length) {
+        showDialog('Daftar Belanja Kosong', 'Tambahkan minimal 1 barang belanjaan pada Langkah 2.', true);
         return;
       }
       if (!state.dropoff.detail) {
@@ -715,21 +827,40 @@
       btn.disabled = true;
       btn.textContent = 'Mencari Asisten Belanja Terdekat...';
 
+      // Susun struktur per pemberhentian agar driver wajib input harga riil + foto struk di setiap toko
+      const structuredStops = validStops.map((st, idx) => ({
+        stopNumber: idx + 1,
+        storeName: st.detail,
+        address: `${st.detail} — ${st.street}`,
+        lat: st.lat,
+        lng: st.lng,
+        items: state.items.filter(it => it.stopIdx === idx),
+        actualSpentAmount: null,
+        receiptPhotoUrl: null,
+        receiptVerified: false,
+        status: idx === 0 ? 'in_progress' : 'pending'
+      }));
+
       const estGoods = state.items.reduce((a, b) => a + b.estPrice, 0);
+      const totalDeliveryFee = state.distanceFee + state.stopFee;
+
       const payload = {
         serviceType: 'reangjastip',
-        serviceName: 'ReangJastip (' + state.category + ')',
-        jastipCategory: state.category,
+        serviceName: `ReangJastip (${validStops.length} Toko)`,
         customerName: state.currentUser?.name || 'Pelanggan',
         customerPhone: state.currentUser?.phone || '',
+        stops: structuredStops,
+        totalStops: validStops.length,
+        extraStopFee: state.stopFee,
         shoppingItems: state.items,
         estimatedGoodsAmount: estGoods,
-        priceStatus: 'awaiting_driver_confirmation',
+        priceStatus: 'awaiting_driver_receipt_per_stop',
         isEstimatedOnly: true,
-        pickup: { address: `${state.store.detail} — ${state.store.street}`, lat: state.store.lat, lng: state.store.lng },
+        pickup: { address: structuredStops[0].address, lat: structuredStops[0].lat, lng: structuredStops[0].lng },
         dropoff: { address: `${state.dropoff.street} (${state.dropoff.detail})`, lat: state.dropoff.lat, lng: state.dropoff.lng },
         distanceKm: state.distanceKm,
-        totalAmount: state.serviceFee,
+        distanceFee: state.distanceFee,
+        totalAmount: totalDeliveryFee,
         paymentMethod: state.payment,
         qrisProof: state.qrisProofBase64 || null,
         createdAt: new Date().toISOString()
@@ -748,6 +879,8 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
+      renderStopsUI();
+      renderShoppingList();
       try {
         const cfg = await window.ReangApi.get('/api/shared/config', { public: true });
         const qrisUrl = cfg?.data?.qrisImageUrl || cfg?.data?.qrisUrl;

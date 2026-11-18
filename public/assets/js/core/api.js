@@ -3,7 +3,8 @@
  * Menyisipkan Firebase ID Token otomatis ke setiap request /api/*
  */
 (function () {
-  async function waitForCurrentUser(timeoutMs = 5000) {
+  async function waitForCurrentUser(timeoutMs = 4000) {
+    if (typeof firebase === 'undefined' || !firebase.auth) return null;
     if (firebase.auth().currentUser) {
       return firebase.auth().currentUser;
     }
@@ -21,20 +22,26 @@
     });
   }
 
-  async function request(endpoint, options = {}) {
-    const user = await waitForCurrentUser();
-    if (!user) {
-      window.location.replace('/index.html');
-      throw new Error('Sesi login berakhir. Mengarahkan ke halaman masuk...');
-    }
+  function isOnLandingPage() {
+    const p = window.location.pathname || '/';
+    return p === '/' || p.endsWith('/index.html');
+  }
 
-    const token = await user.getIdToken(Boolean(options.forceRefreshToken));
+  async function request(endpoint, options = {}) {
+    const headers = { ...(options.headers || {}) };
     const isFormData = options.body instanceof FormData;
 
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      ...(options.headers || {})
-    };
+    if (!options.public) {
+      const user = await waitForCurrentUser();
+      if (!user) {
+        if (!isOnLandingPage()) {
+          window.location.replace('/index.html');
+        }
+        throw new Error('Sesi login belum aktif.');
+      }
+      const token = await user.getIdToken(Boolean(options.forceRefreshToken));
+      headers.Authorization = `Bearer ${token}`;
+    }
 
     if (!isFormData && !headers['Content-Type']) {
       headers['Content-Type'] = 'application/json';
@@ -51,14 +58,13 @@
 
     const response = await fetch(endpoint, fetchOptions);
     let payload = null;
-
     try {
       payload = await response.json();
     } catch (_) {
       payload = { ok: false, message: 'Respon server tidak valid.' };
     }
 
-    if (response.status === 401 && !options._retried) {
+    if (response.status === 401 && !options._retried && !options.public) {
       return request(endpoint, {
         ...options,
         forceRefreshToken: true,
@@ -77,20 +83,20 @@
   }
 
   window.ReangApi = {
-    get(endpoint) {
-      return request(endpoint, { method: 'GET' });
+    get(endpoint, options = {}) {
+      return request(endpoint, { ...options, method: 'GET' });
     },
-    post(endpoint, body) {
-      return request(endpoint, { method: 'POST', body });
+    post(endpoint, body, options = {}) {
+      return request(endpoint, { ...options, method: 'POST', body });
     },
-    put(endpoint, body) {
-      return request(endpoint, { method: 'PUT', body });
+    put(endpoint, body, options = {}) {
+      return request(endpoint, { ...options, method: 'PUT', body });
     },
-    delete(endpoint, body) {
-      return request(endpoint, { method: 'DELETE', body });
+    delete(endpoint, body, options = {}) {
+      return request(endpoint, { ...options, method: 'DELETE', body });
     },
-    upload(endpoint, formData) {
-      return request(endpoint, { method: 'POST', body: formData });
+    upload(endpoint, formData, options = {}) {
+      return request(endpoint, { ...options, method: 'POST', body: formData });
     }
   };
 })();

@@ -1,42 +1,25 @@
-const path = require('path');
-const fs = require('fs');
-
-module.exports = async (req, res) => {
-  try {
-    // Ambil path setelah /api/ (contoh: /api/auth/session -> auth/session)
-    const urlPath = (req.url || '').split('?')[0].replace(/^\/api\/?/, '').replace(/\/+$/, '');
-    const handlersRoot = path.join(process.cwd(), 'lib', 'api-handlers');
-
-    // Cegah akses langsung ke folder internal _lib atau _middleware
-    if (!urlPath || urlPath.startsWith('_') || urlPath.includes('/_')) {
-      return res.status(404).json({ ok: false, error: 'Endpoint tidak ditemukan' });
-    }
-
-    // Cari file handler yang cocok (misal auth/session.js atau auth/session/index.js)
-    const candidates = [
-      path.join(handlersRoot, `${urlPath}.js`),
-      path.join(handlersRoot, urlPath, 'index.js')
-    ];
-
-    const targetFile = candidates.find((filePath) => {
-      const resolved = path.resolve(filePath);
-      return resolved.startsWith(path.resolve(handlersRoot)) && fs.existsSync(resolved);
-    });
-
-    if (!targetFile) {
-      return res.status(404).json({ ok: false, error: `Rute /api/${urlPath} tidak ditemukan` });
-    }
-
-    const handler = require(targetFile);
-    const fn = typeof handler === 'function' ? handler : handler.default;
-
-    if (typeof fn !== 'function') {
-      return res.status(500).json({ ok: false, error: 'Handler API tidak valid' });
-    }
-
-    return await fn(req, res);
-  } catch (err) {
-    console.error('[API Router Error]', err);
-    return res.status(500).json({ ok: false, error: err.message || 'Internal Server Error' });
-  }
+const handlers = {
+  "admin-ops/live-dispatch": require("../lib/api-handlers/admin-ops/live-dispatch"),
+  "admin-ops/partner-approval": require("../lib/api-handlers/admin-ops/partner-approval"),
+  "admin-ops/payment-validate": require("../lib/api-handlers/admin-ops/payment-validate"),
+  "auth/session": require("../lib/api-handlers/auth/session"),
+  "customer/order-create": require("../lib/api-handlers/customer/order-create"),
+  "customer/order-list": require("../lib/api-handlers/customer/order-list"),
+  "customer/payment-proof": require("../lib/api-handlers/customer/payment-proof"),
+  "customer/support-sos": require("../lib/api-handlers/customer/support-sos"),
+  "driver/extra-fee": require("../lib/api-handlers/driver/extra-fee"),
+  "driver/order-flow": require("../lib/api-handlers/driver/order-flow"),
+  "driver/status-location": require("../lib/api-handlers/driver/status-location"),
+  "driver/wallet-cashout": require("../lib/api-handlers/driver/wallet-cashout"),
+  "maps/geocode": require("../lib/api-handlers/maps/geocode"),
+  "maps/tile": require("../lib/api-handlers/maps/tile"),
+  "resto/menu-crud": require("../lib/api-handlers/resto/menu-crud"),
+  "resto/orders": require("../lib/api-handlers/resto/orders"),
+  "resto/store-finance": require("../lib/api-handlers/resto/store-finance"),
+  "shared/chat": require("../lib/api-handlers/shared/chat"),
+  "super-admin/audit-finance": require("../lib/api-handlers/super-admin/audit-finance"),
+  "super-admin/payment-master": require("../lib/api-handlers/super-admin/payment-master"),
+  "super-admin/pricing-commission": require("../lib/api-handlers/super-admin/pricing-commission"),
+  "super-admin/user-rbac": require("../lib/api-handlers/super-admin/user-rbac"),
 };
+module.exports = async (req, res) => { try { const p = (req.url || "").split("?")[0].replace(/^\/api\/?/, "").replace(/\/+$/, ""); const m = handlers[p]; const fn = m && (typeof m === "function" ? m : m.default); if (typeof fn !== "function") return res.status(404).json({ ok: false, error: "Endpoint tidak ditemukan: " + p }); return await fn(req, res); } catch (e) { console.error(e); return res.status(500).json({ ok: false, error: e.message || "Server Error" }); } };

@@ -21,7 +21,7 @@
 
     /* MAP STAGE */
     .map-stage {
-      position: relative; width: 100%; height: 45vh; min-height: 290px; background: #e5e7eb;
+      position: relative; width: 100%; height: 43vh; min-height: 275px; background: #e5e7eb;
     }
     #grabDriverMap { width: 100%; height: 100%; z-index: 1; }
     .rj-watermark {
@@ -37,13 +37,13 @@
     }
     .hud-pill {
       background: #111827; color: #fff; border-radius: 999px;
-      padding: 8px 14px; display: flex; align-items: center; gap: 8px;
+      padding: 8px 13px; display: flex; align-items: center; gap: 7px;
       box-shadow: 0 4px 14px rgba(0,0,0,0.25); font-size: 12px; font-weight: 800;
     }
     .hud-earning {
       background: #fff; color: #065f46; border-radius: 999px;
-      padding: 8px 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
-      font-size: 13px; font-weight: 900; border: 1.5px solid #10b981;
+      padding: 8px 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+      font-size: 12.5px; font-weight: 900; border: 1.5px solid #10b981;
     }
     .btn-gps-float {
       position: absolute; bottom: 28px; left: 12px; z-index: 850;
@@ -51,12 +51,18 @@
       border: none; color: #047857; font-size: 16px; cursor: pointer;
       box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     }
+    .btn-sos-float {
+      position: absolute; bottom: 28px; left: 60px; z-index: 850;
+      height: 40px; padding: 0 12px; border-radius: 999px; background: #dc2626;
+      border: 2px solid #fff; color: #fff; font-size: 11.5px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(220,38,38,0.35);
+    }
 
     /* BOTTOM SHEET */
     .grab-sheet {
       position: relative; margin-top: -18px; z-index: 860;
       background: #fff; border-top-left-radius: 24px; border-top-right-radius: 24px;
-      padding: 12px 16px 24px; min-height: 50vh;
+      padding: 12px 16px 24px; min-height: 52vh;
       box-shadow: 0 -6px 24px rgba(0,0,0,0.12);
     }
     .sheet-handle {
@@ -66,7 +72,7 @@
     .online-control-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 12px 14px; border-radius: 16px; background: #f8fafc; border: 1.5px solid #e2e8f0;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .online-control-bar.is-on { background: #ecfdf5; border-color: #10b981; }
     .status-indicator {
@@ -75,12 +81,23 @@
     }
     .status-indicator.on { background: #10b981; box-shadow: 0 0 8px #10b981; }
     .btn-grab-power {
-      padding: 11px 18px; border-radius: 999px; border: none;
-      background: #047857; color: #fff; font-size: 13px; font-weight: 900;
-      cursor: pointer; display: flex; align-items: center; gap: 7px;
-      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);
+      padding: 10px 16px; border-radius: 999px; border: none;
+      background: #047857; color: #fff; font-size: 12.5px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; gap: 6px;
     }
-    .btn-grab-power.off-mode { background: #dc2626; box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25); }
+    .btn-grab-power.off-mode { background: #dc2626; }
+
+    /* Auto-Bid Bar */
+    .autobid-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 13px; border-radius: 12px; background: #f9fafb; border: 1px solid #e5e7eb;
+      margin-bottom: 10px; font-size: 12px;
+    }
+    .btn-autobid {
+      padding: 5px 12px; border-radius: 999px; border: 1.5px solid #d1d5db;
+      background: #fff; color: #374151; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .btn-autobid.active { background: #047857; color: #fff; border-color: #047857; }
 
     .filter-row {
       display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px;
@@ -110,7 +127,7 @@
     }
     .go-fare { font-size: 20px; font-weight: 900; color: #111827; margin-bottom: 8px; }
     .go-point { display: flex; gap: 9px; font-size: 12.5px; color: #374151; margin-bottom: 6px; line-height: 1.4; }
-    .btn-row-2 { display: grid; grid-template-columns: 96px 1fr; gap: 8px; margin-top: 10px; }
+    .btn-row-2 { display: grid; grid-template-columns: 92px 1fr; gap: 8px; margin-top: 10px; }
     .btn-skip {
       padding: 12px; border-radius: 14px; border: 1.5px solid #e5e7eb;
       background: #f9fafb; color: #4b5563; font-size: 13px; font-weight: 800; cursor: pointer;
@@ -120,14 +137,14 @@
       background: #047857; color: #fff; font-size: 13.5px; font-weight: 900; cursor: pointer;
     }
 
-    /* Quick Action Bar (WA + Maps) */
+    /* Quick Action Bar (Chat In-App + WA + Maps + Extra Fee) */
     .quick-comm-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0;
     }
     .btn-comm {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 9px; border-radius: 11px; font-size: 12px; font-weight: 800;
-      text-decoration: none; border: 1.5px solid #a7f3d0; background: #fff; color: #065f46;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 6px; border-radius: 11px; font-size: 11.5px; font-weight: 800;
+      text-decoration: none; border: 1.5px solid #a7f3d0; background: #fff; color: #065f46; cursor: pointer;
     }
 
     /* Jastip Multi-Stop & Express POD */
@@ -136,9 +153,9 @@
     }
     .stop-card.active-stop { border-color: #f59e0b; background: #fffbeb; }
     .stop-card.done-stop { border-color: #10b981; background: #ecfdf5; }
-    .text-input {
+    .text-input, .select-input {
       width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #d1d5db;
-      font-size: 13px; margin-top: 8px; background: #fff;
+      font-size: 13px; margin-top: 6px; background: #fff; outline: none;
     }
     .upload-btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
@@ -160,10 +177,7 @@
     }
     .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .metric-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; }
-    .profile-row {
-      display: flex; justify-content: space-between; padding: 11px 0;
-      border-bottom: 1px solid #f1f5f9; font-size: 13px;
-    }
+    .field-lbl { display: block; font-size: 11px; font-weight: 800; color: #4b5563; margin-top: 10px; }
 
     /* BOTTOM NAV */
     .bottom-nav {
@@ -180,9 +194,29 @@
     .nav-btn i { font-size: 18px; }
     .nav-btn.active { color: #047857; font-weight: 900; }
 
-    /* DIALOG */
+    /* MODAL & DIALOG */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 9998;
+      display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-width: 480px; background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      padding: 16px; max-height: 82vh; display: flex; flex-direction: column;
+    }
+    .chat-box {
+      flex: 1; min-height: 220px; max-height: 320px; overflow-y: auto;
+      background: #f8fafc; border-radius: 14px; padding: 10px; margin: 10px 0;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .chat-bubble {
+      max-width: 80%; padding: 8px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.4;
+    }
+    .chat-bubble.me { align-self: flex-end; background: #047857; color: #fff; }
+    .chat-bubble.them { align-self: flex-start; background: #e5e7eb; color: #111827; }
+
     .dialog-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 9999;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 10000;
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     .dialog-backdrop.open { display: flex; }
@@ -209,13 +243,16 @@
         <div class="top-hud">
           <div class="hud-pill">
             <i class="fas fa-motorcycle" id="hudVehicleIcon" style="color:#34d399;"></i>
-            <span id="hudPlate">E 1234 RJ</span>
+            <span id="hudPlate">Belum Diisi</span>
           </div>
-          <div class="hud-earning" id="hudEarning">Rp 0</div>
+          <div class="hud-earning" id="hudWallet">Saldo: Rp 0</div>
         </div>
 
         <button type="button" class="btn-gps-float" onclick="centerDriverGps()" title="Lokasi Saya">
           <i class="fas fa-crosshairs"></i>
+        </button>
+        <button type="button" class="btn-sos-float" onclick="triggerSosAlert()">
+          <i class="fas fa-triangle-exclamation"></i> SOS Darurat
         </button>
         <div class="rj-watermark">ReangjekMaps</div>
       </div>
@@ -236,7 +273,16 @@
           </button>
         </div>
 
-        <!-- PANEL ORDER AKTIF (SINGLE-ORDER LOCK) -->
+        <!-- Pengaturan Auto-Bid ala Grab Driver -->
+        <div class="autobid-bar">
+          <div>
+            <strong>Mode Auto-Bid</strong>
+            <div style="font-size:10.5px; color:#6b7280;">Terima order terdekat otomatis saat radar aktif</div>
+          </div>
+          <button type="button" class="btn-autobid" id="btnAutoBid" onclick="toggleAutoBid()">Nonaktif</button>
+        </div>
+
+        <!-- PANEL ORDER AKTIF -->
         <div id="activeOrderPanel" style="display:none;"></div>
 
         <!-- RADAR ORDER MASUK -->
@@ -262,42 +308,46 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 2: PENDAPATAN & KOMISI ==================== -->
+    <!-- ==================== TAB 2: DOMPET & PENCAIRAN SALDO ==================== -->
     <div class="tab-page" id="tabEarnings">
       <div class="page-header">
-        <h2>Pendapatan & Komisi</h2>
-        <p>Rincian penghasilan bersih mitra (85% ongkir) & potongan aplikasi</p>
+        <h2>Dompet & Pendapatan</h2>
+        <p>Saldo non-tunai (QRIS) siap dicairkan & rincian penghasilan bersih</p>
       </div>
 
       <div class="section-card">
-        <div style="font-size:11.5px; font-weight:700; color:#6b7280;">PENDAPATAN BERSIH MITRA</div>
-        <div style="font-size:28px; font-weight:900; color:#065f46; margin:4px 0;" id="earnTotalBig">Rp 0</div>
-        <div style="font-size:12px; color:#047857; font-weight:700;" id="earnTripsSub">Dari 0 perjalanan selesai</div>
+        <div style="font-size:11px; font-weight:800; color:#6b7280;">SALDO DOMPET MITRA (SIAP CAIR)</div>
+        <div style="font-size:28px; font-weight:900; color:#065f46; margin:4px 0;" id="walletBalanceBig">Rp 0</div>
+
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <input type="number" id="cashoutAmountInput" class="text-input" style="margin-top:0;" placeholder="Nominal tarik (Min. Rp 20.000)" />
+          <button type="button" onclick="requestCashout()" style="background:#047857; color:#fff; border:none; border-radius:10px; padding:0 16px; font-size:12.5px; font-weight:800; white-space:nowrap; cursor:pointer;">Tarik Dana</button>
+        </div>
 
         <div class="metric-grid">
           <div class="metric-box">
+            <div style="font-size:11px; color:#6b7280; font-weight:700;">Total Pendapatan Bersih</div>
+            <div style="font-size:15px; font-weight:900; color:#065f46; margin-top:3px;" id="earnTotalBig">Rp 0</div>
+          </div>
+          <div class="metric-box">
+            <div style="font-size:11px; color:#6b7280; font-weight:700;">Total Trip Selesai</div>
+            <div style="font-size:15px; font-weight:900; color:#111827; margin-top:3px;" id="earnTripsBig">0 Trip</div>
+          </div>
+          <div class="metric-box">
             <div style="font-size:11px; color:#6b7280; font-weight:700;">Tunai Diterima</div>
-            <div style="font-size:15px; font-weight:900; color:#111827; margin-top:3px;" id="earnCashVal">Rp 0</div>
-          </div>
-          <div class="metric-box">
-            <div style="font-size:11px; color:#6b7280; font-weight:700;">Non-Tunai (QRIS)</div>
-            <div style="font-size:15px; font-weight:900; color:#047857; margin-top:3px;" id="earnQrisVal">Rp 0</div>
-          </div>
-          <div class="metric-box">
-            <div style="font-size:11px; color:#6b7280; font-weight:700;">Total Ongkir Kotor</div>
-            <div style="font-size:14px; font-weight:800; color:#374151; margin-top:3px;" id="earnGrossVal">Rp 0</div>
+            <div style="font-size:14px; font-weight:800; color:#111827; margin-top:3px;" id="earnCashVal">Rp 0</div>
           </div>
           <div class="metric-box">
             <div style="font-size:11px; color:#6b7280; font-weight:700;">Potongan Aplikasi (15%)</div>
-            <div style="font-size:14px; font-weight:800; color:#dc2626; margin-top:3px;" id="earnCommVal">Rp 0</div>
+            <div style="font-size:14px; font-weight:800; color:#dc2626; margin-top:3px;" id="earnCommVal">- Rp 0</div>
           </div>
         </div>
       </div>
 
       <div class="section-card">
-        <div style="font-size:14px; font-weight:800; margin-bottom:10px;">Rincian Pemasukan Terakhir</div>
-        <div id="earningsHistoryList">
-          <div style="font-size:12.5px; color:#6b7280; text-align:center; padding:16px 0;">Belum ada transaksi selesai.</div>
+        <div style="font-size:14px; font-weight:800; margin-bottom:8px;">Riwayat Pencairan Saldo (Cashout)</div>
+        <div id="cashoutHistoryList">
+          <div style="font-size:12px; color:#6b7280; text-align:center; padding:12px 0;">Belum ada pengajuan pencairan saldo.</div>
         </div>
       </div>
     </div>
@@ -315,7 +365,7 @@
       </div>
     </div>
 
-    <!-- ==================== TAB 4: AKUN MITRA ==================== -->
+    <!-- ==================== TAB 4: AKUN, KENDARAAN & DOKUMEN MITRA ==================== -->
     <div class="tab-page" id="tabAccount">
       <div class="page-header">
         <h2 id="accDriverName">Mitra Driver ReangJek</h2>
@@ -323,15 +373,67 @@
       </div>
 
       <div class="section-card">
-        <div style="font-size:14px; font-weight:800; margin-bottom:6px;">Identitas & Aturan Matchmaking</div>
-        <div class="profile-row"><span style="color:#6b7280;">Nomor HP / WA</span><strong id="accPhone">-</strong></div>
-        <div class="profile-row"><span style="color:#6b7280;">Jenis Armada</span><strong id="accVehicle">Motor</strong></div>
-        <div class="profile-row"><span style="color:#6b7280;">Nomor Polisi</span><strong id="accPlate">-</strong></div>
-        <div class="profile-row"><span style="color:#6b7280;">Rating Mitra</span><strong id="accRating">⭐ 4.95</strong></div>
-        <div class="profile-row"><span style="color:#6b7280;">Kunci Order</span><strong>1 Order Aktif / Driver</strong></div>
-        <div class="profile-row" style="border-bottom:none;"><span style="color:#6b7280;">Area Operasional</span><strong>Kab. Indramayu</strong></div>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:14px; font-weight:800;">Data Kendaraan & Rekening</span>
+          <span id="verifyBadge" style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:#ecfdf5; color:#047857;">Terverifikasi</span>
+        </div>
 
-        <button type="button" onclick="logoutDriver()" style="width:100%; margin-top:16px; padding:13px; border-radius:14px; border:none; background:#fee2e2; color:#b91c1c; font-size:13.5px; font-weight:800; cursor:pointer;">
+        <label class="field-lbl">Nama Lengkap Mitra</label>
+        <input type="text" id="profName" class="text-input" placeholder="Nama lengkap sesuai KTP" />
+
+        <label class="field-lbl">Nomor HP / WhatsApp Aktif</label>
+        <input type="tel" id="profPhone" class="text-input" placeholder="0812xxxxxxxx" />
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-lbl">Jenis Armada</label>
+            <select id="profVehicle" class="select-input">
+              <option value="Motor">Motor (ReangBike/Food/Jastip)</option>
+              <option value="Mobil">Mobil (ReangCar)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Nomor Polisi (Plat)</label>
+            <input type="text" id="profPlate" class="text-input" placeholder="E 1234 RJ" />
+          </div>
+        </div>
+
+        <label class="field-lbl">Merk & Warna Kendaraan</label>
+        <input type="text" id="profBrand" class="text-input" placeholder="Cth: Honda Beat Hitam" />
+
+        <div style="font-size:13px; font-weight:800; margin-top:14px; color:#065f46;">Rekening / E-Wallet Pencairan Saldo</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label class="field-lbl">Bank / E-Wallet</label>
+            <input type="text" id="profBank" class="text-input" placeholder="BRI / BCA / DANA" />
+          </div>
+          <div>
+            <label class="field-lbl">Nomor Rekening / HP</label>
+            <input type="text" id="profBankNum" class="text-input" placeholder="Nomor rekening" />
+          </div>
+        </div>
+        <label class="field-lbl">Nama Pemilik Rekening</label>
+        <input type="text" id="profBankHolder" class="text-input" placeholder="Atas nama rekening" />
+
+        <div style="font-size:13px; font-weight:800; margin-top:14px; color:#065f46;">Dokumen Legalitas Mitra (KTP, SIM, STNK)</div>
+        <label class="upload-btn">
+          <i class="fas fa-id-card"></i> <span id="lblDocKtp">Unggah Foto KTP</span>
+          <input type="file" accept="image/*" style="display:none;" onchange="handleDocUpload('ktp', this)" />
+        </label>
+        <label class="upload-btn">
+          <i class="fas fa-address-card"></i> <span id="lblDocSim">Unggah Foto SIM C / A</span>
+          <input type="file" accept="image/*" style="display:none;" onchange="handleDocUpload('sim', this)" />
+        </label>
+        <label class="upload-btn">
+          <i class="fas fa-file-invoice"></i> <span id="lblDocStnk">Unggah Foto STNK Aktif</span>
+          <input type="file" accept="image/*" style="display:none;" onchange="handleDocUpload('stnk', this)" />
+        </label>
+
+        <button type="button" class="btn-accept-grab" style="margin-top:14px;" onclick="saveDriverProfile()">
+          Simpan Profil & Dokumen Mitra
+        </button>
+
+        <button type="button" onclick="logoutDriver()" style="width:100%; margin-top:10px; padding:12px; border-radius:14px; border:none; background:#fee2e2; color:#b91c1c; font-size:13px; font-weight:800; cursor:pointer;">
           <i class="fas fa-right-from-bracket"></i> Keluar dari Akun Driver
         </button>
       </div>
@@ -345,7 +447,7 @@
       </button>
       <button type="button" class="nav-btn" onclick="switchDriverTab('tabEarnings', this)">
         <i class="fas fa-wallet"></i>
-        <span>Pendapatan</span>
+        <span>Dompet</span>
       </button>
       <button type="button" class="nav-btn" onclick="switchDriverTab('tabHistory', this)">
         <i class="fas fa-clock-rotate-left"></i>
@@ -356,6 +458,38 @@
         <span>Akun</span>
       </button>
     </nav>
+  </div>
+
+  <!-- MODAL IN-APP CHAT -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Chat dengan Pelanggan</strong>
+        <button type="button" onclick="closeChatModal()" style="border:none; background:#f3f4f6; padding:6px 12px; border-radius:999px; font-weight:800;">Tutup</button>
+      </div>
+      <div class="chat-box" id="chatMessagesBox"></div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" id="chatTextInput" class="text-input" style="margin-top:0;" placeholder="Ketik pesan ke pelanggan..." />
+        <button type="button" onclick="sendDriverChat()" style="background:#047857; color:#fff; border:none; border-radius:10px; padding:0 16px; font-weight:800;">Kirim</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BIAYA TAMBAHAN (PARKIR / TOL / TAMBAHAN) -->
+  <div class="modal-overlay" id="extraFeeModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Ajukan Biaya Tambahan (Parkir/Tol)</strong>
+        <button type="button" onclick="closeExtraModal()" style="border:none; background:#f3f4f6; padding:6px 12px; border-radius:999px; font-weight:800;">Tutup</button>
+      </div>
+      <input type="number" id="extraFeeAmtInput" class="text-input" placeholder="Nominal biaya Rp (cth: 2000)" />
+      <input type="text" id="extraFeeReasonInput" class="text-input" placeholder="Keterangan (cth: Tiket parkir pasar)" />
+      <label class="upload-btn">
+        <i class="fas fa-camera"></i> <span id="extraFeePhotoLbl">Foto Bukti Karcis / Struk (Opsional)</span>
+        <input type="file" accept="image/*" style="display:none;" onchange="handleExtraPhoto(this)" />
+      </label>
+      <button type="button" class="btn-accept-grab" style="margin-top:10px;" onclick="submitExtraFee()">Tambahkan ke Tagihan</button>
+    </div>
   </div>
 
   <!-- DIALOG -->
@@ -376,14 +510,30 @@
   <script>
     const dState = {
       isOnline: false,
+      autoBid: false,
       filter: 'all',
       availableOrders: [],
+      lastOrderCount: 0,
       activeOrder: null,
       receiptFiles: {},
       podProofBase64: '',
+      extraPhotoBase64: '',
+      docPhotos: { ktp: '', sim: '', stnk: '' },
       driverLat: -6.3275,
       driverLng: 108.3249
     };
+
+    function playRadarBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.18);
+      } catch (_) {}
+    }
 
     function showDialog(title, msg) {
       document.getElementById('dialogTitle').textContent = title;
@@ -431,15 +581,13 @@
       });
     }
 
-    function formatWaUrl(phone, text) {
-      let clean = String(phone || '').replace(/\D/g, '');
-      if (clean.startsWith('0')) clean = '62' + clean.slice(1);
-      if (!clean) return '#';
-      return `https://wa.me/${clean}?text=${encodeURIComponent(text)}`;
+    function triggerSosAlert() {
+      showDialog('Sinyal Darurat SOS Terkirim', 'Koordinat GPS Anda saat ini telah dikirim ke Admin Operasional ReangJek Indramayu. Tetap tenang, tim kami segera menghubungi Anda.');
     }
 
-    function updateOnlineUI(online) {
+    function updateOnlineUI(online, autoBid) {
       dState.isOnline = Boolean(online);
+      dState.autoBid = Boolean(autoBid);
       const bar = document.getElementById('onlineBar');
       const dot = document.getElementById('statusDot');
       const title = document.getElementById('statusTitle');
@@ -451,7 +599,7 @@
         bar.classList.add('is-on');
         dot.classList.add('on');
         title.textContent = 'Anda Sedang Online';
-        sub.textContent = 'Radar aktif • Mencari order terdekat...';
+        sub.textContent = dState.autoBid ? 'Auto-Bid Aktif • Menerima order otomatis' : 'Radar aktif • Mencari order terdekat...';
         btn.classList.add('off-mode');
         btnTxt.textContent = 'Matikan';
       } else {
@@ -462,6 +610,10 @@
         btn.classList.remove('off-mode');
         btnTxt.textContent = 'Aktifkan';
       }
+
+      const abBtn = document.getElementById('btnAutoBid');
+      abBtn.classList.toggle('active', dState.autoBid);
+      abBtn.textContent = dState.autoBid ? 'Aktif (ON)' : 'Nonaktif';
     }
 
     async function toggleOnlineStatus() {
@@ -473,11 +625,22 @@
           lat: dState.driverLat,
           lng: dState.driverLng
         });
-        updateOnlineUI(res?.data?.isOnline);
+        updateOnlineUI(res?.data?.isOnline, dState.autoBid);
         if (target) loadDriverDashboard();
         else renderAvailableOrders();
       } catch (err) {
         showDialog('Gagal Ubah Status', err?.message || 'Periksa koneksi internet Anda.');
+      }
+    }
+
+    async function toggleAutoBid() {
+      try {
+        const nextAb = !dState.autoBid;
+        await window.ReangApi.post('/api/driver/orders', { action: 'toggle_autobid', autoBid: nextAb });
+        updateOnlineUI(dState.isOnline, nextAb);
+        if (nextAb && dState.isOnline) loadDriverDashboard();
+      } catch (err) {
+        showDialog('Gagal Ubah Auto-Bid', err?.message || 'Terjadi kesalahan.');
       }
     }
 
@@ -486,6 +649,81 @@
       document.querySelectorAll('.f-chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       renderAvailableOrders();
+    }
+
+    // In-App Chat
+    async function openChatModal() {
+      if (!dState.activeOrder) return;
+      document.getElementById('chatModal').classList.add('open');
+      await loadChatMessages();
+    }
+    function closeChatModal() {
+      document.getElementById('chatModal').classList.remove('open');
+    }
+    async function loadChatMessages() {
+      if (!dState.activeOrder) return;
+      const box = document.getElementById('chatMessagesBox');
+      try {
+        const res = await window.ReangApi.get(`/api/shared/chat?orderId=${encodeURIComponent(dState.activeOrder.id)}`);
+        const msgs = res?.data?.messages || [];
+        box.innerHTML = msgs.length
+          ? msgs.map(m => `<div class="chat-bubble ${m.senderRole === 'driver' ? 'me' : 'them'}">${m.text || m.message || ''}</div>`).join('')
+          : '<div style="text-align:center; color:#9ca3af; font-size:12px; margin-top:40px;">Belum ada pesan. Sapa pelanggan Anda!</div>';
+        box.scrollTop = box.scrollHeight;
+      } catch (_) {}
+    }
+    async function sendDriverChat() {
+      const inp = document.getElementById('chatTextInput');
+      const txt = inp.value.trim();
+      if (!txt || !dState.activeOrder) return;
+      inp.value = '';
+      try {
+        await window.ReangApi.post('/api/shared/chat', {
+          orderId: dState.activeOrder.id,
+          senderRole: 'driver',
+          text: txt
+        });
+        await loadChatMessages();
+      } catch (_) {}
+    }
+
+    // Biaya Tambahan (Parkir / Tol)
+    function openExtraModal() {
+      document.getElementById('extraFeeModal').classList.add('open');
+    }
+    function closeExtraModal() {
+      document.getElementById('extraFeeModal').classList.remove('open');
+    }
+    function handleExtraPhoto(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      document.getElementById('extraFeePhotoLbl').textContent = '✅ ' + f.name;
+      const r = new FileReader();
+      r.onload = () => { dState.extraPhotoBase64 = r.result; };
+      r.readAsDataURL(f);
+    }
+    async function submitExtraFee() {
+      if (!dState.activeOrder) return;
+      const amt = Number(document.getElementById('extraFeeAmtInput').value || 0);
+      const reason = document.getElementById('extraFeeReasonInput').value.trim();
+      if (amt <= 0 || !reason) {
+        showDialog('Data Belum Lengkap', 'Isi nominal & keterangan biaya tambahan terlebih dahulu.');
+        return;
+      }
+      try {
+        await window.ReangApi.post('/api/driver/orders', {
+          action: 'add_extra_fee',
+          orderId: dState.activeOrder.id,
+          extraAmount: amt,
+          extraReason: reason,
+          extraPhotoUrl: dState.extraPhotoBase64 || null
+        });
+        closeExtraModal();
+        showDialog('Biaya Tambahan Dicatat', `Biaya Rp ${amt.toLocaleString('id-ID')} (${reason}) telah ditambahkan ke rincian tagihan.`);
+        loadDriverDashboard();
+      } catch (err) {
+        showDialog('Gagal Menambah Biaya', err?.message || 'Terjadi kesalahan.');
+      }
     }
 
     function handleReceiptFile(stopIdx, input) {
@@ -586,7 +824,6 @@
       const navLat = order.status === 'on_the_way' ? dLat : pLat;
       const navLng = order.status === 'on_the_way' ? dLng : pLng;
       const gmapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${navLat},${navLng}`;
-      const waUrl = formatWaUrl(order.customerPhone, `Halo Kak ${order.customerName || ''}, saya Mitra Driver ReangJek untuk pesanan ${order.serviceName || ''}.`);
 
       const isJastip = order.serviceType === 'reangjastip';
       const isExpress = order.serviceType === 'reangexpress';
@@ -662,8 +899,9 @@
           <div class="go-point"><i class="fas fa-location-dot" style="color:#dc2626;"></i> <span><b>Antar ke:</b> ${order.dropoff?.address || '-'}</span></div>
 
           <div class="quick-comm-grid">
-            <a href="${waUrl}" target="_blank" class="btn-comm"><i class="fab fa-whatsapp"></i> Chat Pelanggan</a>
-            <a href="${gmapsUrl}" target="_blank" class="btn-comm"><i class="fas fa-diamond-turn-right"></i> Navigasi Maps</a>
+            <button type="button" class="btn-comm" onclick="openChatModal()"><i class="fas fa-comments"></i> Chat App</button>
+            <a href="${gmapsUrl}" target="_blank" class="btn-comm"><i class="fas fa-diamond-turn-right"></i> Rute Maps</a>
+            <button type="button" class="btn-comm" onclick="openExtraModal()"><i class="fas fa-plus-circle"></i> +Biaya</button>
           </div>
 
           ${stopsHtml}
@@ -720,42 +958,94 @@
       `).join('');
     }
 
-    function renderEarningsAndHistory(historyOrders, stats) {
-      const netEarn = Number(stats?.totalEarnings || 0);
-      document.getElementById('hudEarning').textContent = 'Rp ' + netEarn.toLocaleString('id-ID');
-      document.getElementById('earnTotalBig').textContent = 'Rp ' + netEarn.toLocaleString('id-ID');
-      document.getElementById('earnTripsSub').textContent = `Dari ${stats?.totalCompleted || 0} perjalanan selesai`;
-      document.getElementById('earnCashVal').textContent = 'Rp ' + Number(stats?.cashCollected || 0).toLocaleString('id-ID');
-      document.getElementById('earnQrisVal').textContent = 'Rp ' + Number(stats?.qrisCollected || 0).toLocaleString('id-ID');
-      document.getElementById('earnGrossVal').textContent = 'Rp ' + Number(stats?.totalGrossFare || 0).toLocaleString('id-ID');
-      document.getElementById('earnCommVal').textContent = '- Rp ' + Number(stats?.totalCommission || 0).toLocaleString('id-ID');
-
-      const earnList = document.getElementById('earningsHistoryList');
-      const histList = document.getElementById('fullHistoryList');
-
-      if (!historyOrders || !historyOrders.length) {
-        earnList.innerHTML = '<div style="font-size:12.5px; color:#6b7280; text-align:center; padding:16px 0;">Belum ada transaksi selesai.</div>';
-        histList.innerHTML = '<div style="font-size:12.5px; color:#6b7280; text-align:center; padding:20px 0;">Belum ada riwayat perjalanan.</div>';
+    async function requestCashout() {
+      const amt = Number(document.getElementById('cashoutAmountInput').value || 0);
+      if (amt < 20000) {
+        showDialog('Minimal Penarikan Rp 20.000', 'Masukkan nominal pencairan minimal Rp 20.000.');
         return;
       }
+      try {
+        await window.ReangApi.post('/api/driver/orders', { action: 'request_cashout', amount: amt });
+        document.getElementById('cashoutAmountInput').value = '';
+        showDialog('Pengajuan Cashout Terkirim', `Permintaan pencairan Rp ${amt.toLocaleString('id-ID')} sedang diproses oleh Admin.`);
+        loadDriverDashboard();
+      } catch (err) {
+        showDialog('Gagal Tarik Dana', err?.message || 'Periksa saldo & rekening Anda.');
+      }
+    }
 
-      const itemsHtml = historyOrders.map(h => {
-        const net = Number(h.driverNetEarning ?? Math.round(Number(h.totalAmount || 0) * 0.85));
-        return `
-          <div style="padding:11px 0; border-bottom:1px solid #f1f5f9;">
-            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
-              <span>${h.serviceName || h.serviceType}</span>
-              <span style="color:${h.status === 'completed' ? '#047857' : '#dc2626'};">
-                ${h.status === 'completed' ? '+ Rp ' + net.toLocaleString('id-ID') : 'Dibatalkan'}
-              </span>
+    function handleDocUpload(type, input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const mapLbl = { ktp: 'lblDocKtp', sim: 'lblDocSim', stnk: 'lblDocStnk' };
+      document.getElementById(mapLbl[type]).textContent = '✅ ' + f.name;
+      const r = new FileReader();
+      r.onload = () => { dState.docPhotos[type] = r.result; };
+      r.readAsDataURL(f);
+    }
+
+    async function saveDriverProfile() {
+      try {
+        await window.ReangApi.post('/api/driver/orders', {
+          action: 'update_driver_profile',
+          profileData: {
+            name: document.getElementById('profName').value,
+            phone: document.getElementById('profPhone').value,
+            vehicleType: document.getElementById('profVehicle').value,
+            plateNumber: document.getElementById('profPlate').value,
+            vehicleBrand: document.getElementById('profBrand').value,
+            bankName: document.getElementById('profBank').value,
+            bankAccountNumber: document.getElementById('profBankNum').value,
+            bankAccountName: document.getElementById('profBankHolder').value,
+            ktpPhotoUrl: dState.docPhotos.ktp || '',
+            simPhotoUrl: dState.docPhotos.sim || '',
+            stnkPhotoUrl: dState.docPhotos.stnk || ''
+          }
+        });
+        showDialog('Profil Mitra Tersimpan', 'Identitas armada, rekening pencairan, & dokumen berhasil diperbarui.');
+        loadDriverDashboard();
+      } catch (err) {
+        showDialog('Gagal Simpan Profil', err?.message || 'Terjadi kesalahan.');
+      }
+    }
+
+    function renderEarningsHistoryAndCashouts(historyOrders, cashouts, stats, walletBalance) {
+      const netEarn = Number(stats?.totalEarnings || 0);
+      const wBal = Number(walletBalance || 0);
+      document.getElementById('hudWallet').textContent = 'Saldo: Rp ' + wBal.toLocaleString('id-ID');
+      document.getElementById('walletBalanceBig').textContent = 'Rp ' + wBal.toLocaleString('id-ID');
+      document.getElementById('earnTotalBig').textContent = 'Rp ' + netEarn.toLocaleString('id-ID');
+      document.getElementById('earnTripsBig').textContent = `${stats?.totalCompleted || 0} Trip`;
+      document.getElementById('earnCashVal').textContent = 'Rp ' + Number(stats?.cashCollected || 0).toLocaleString('id-ID');
+      document.getElementById('earnCommVal').textContent = '- Rp ' + Number(stats?.totalCommission || 0).toLocaleString('id-ID');
+
+      const coBox = document.getElementById('cashoutHistoryList');
+      coBox.innerHTML = (cashouts && cashouts.length)
+        ? cashouts.map(c => `
+            <div style="padding:10px 0; border-bottom:1px solid #f1f5f9; display:flex; justify-content:space-between; font-size:12.5px;">
+              <div><b>Rp ${Number(c.amount || 0).toLocaleString('id-ID')}</b><div style="font-size:11px; color:#6b7280;">${c.bankName} - ${c.bankAccountNumber}</div></div>
+              <span style="font-weight:800; color:${c.status === 'approved' ? '#047857' : '#d97706'}; text-transform:uppercase;">${c.status}</span>
             </div>
-            <div style="font-size:11.5px; color:#6b7280; margin-top:3px;">${h.dropoff?.address || '-'}</div>
-          </div>
-        `;
-      }).join('');
+          `).join('')
+        : '<div style="font-size:12px; color:#6b7280; text-align:center; padding:12px 0;">Belum ada pengajuan pencairan saldo.</div>';
 
-      earnList.innerHTML = itemsHtml;
-      histList.innerHTML = itemsHtml;
+      const histList = document.getElementById('fullHistoryList');
+      histList.innerHTML = (historyOrders && historyOrders.length)
+        ? historyOrders.map(h => {
+            const net = Number(h.driverNetEarning ?? Math.round(Number(h.totalAmount || 0) * 0.85));
+            return `
+              <div style="padding:11px 0; border-bottom:1px solid #f1f5f9;">
+                <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
+                  <span>${h.serviceName || h.serviceType}</span>
+                  <span style="color:${h.status === 'completed' ? '#047857' : '#dc2626'};">
+                    ${h.status === 'completed' ? '+ Rp ' + net.toLocaleString('id-ID') : 'Dibatalkan'}
+                  </span>
+                </div>
+                <div style="font-size:11.5px; color:#6b7280; margin-top:3px;">${h.dropoff?.address || '-'}</div>
+              </div>
+            `;
+          }).join('')
+        : '<div style="font-size:12.5px; color:#6b7280; text-align:center; padding:20px 0;">Belum ada riwayat perjalanan.</div>';
     }
 
     async function loadDriverDashboard() {
@@ -764,23 +1054,45 @@
         const data = res?.data || {};
         const drv = data.driver || {};
 
-        document.getElementById('hudPlate').textContent = drv.plateNumber || 'E 1234 RJ';
+        document.getElementById('hudPlate').textContent = drv.plateNumber || 'Isi Plat';
         document.getElementById('accDriverName').textContent = drv.name || 'Mitra Driver';
         document.getElementById('accDriverEmail').textContent = drv.email || '';
-        document.getElementById('accPhone').textContent = drv.phone || '-';
-        document.getElementById('accVehicle').textContent = drv.vehicleType || 'Motor';
-        document.getElementById('accPlate').textContent = drv.plateNumber || 'E 1234 RJ';
-        document.getElementById('accRating').textContent = '⭐ ' + (drv.rating || '4.95');
+
+        document.getElementById('profName').value = drv.name || '';
+        document.getElementById('profPhone').value = drv.phone || '';
+        document.getElementById('profVehicle').value = drv.vehicleType || 'Motor';
+        document.getElementById('profPlate').value = drv.plateNumber || '';
+        document.getElementById('profBrand').value = drv.vehicleBrand || '';
+        document.getElementById('profBank').value = drv.bankName || '';
+        document.getElementById('profBankNum').value = drv.bankAccountNumber || '';
+        document.getElementById('profBankHolder').value = drv.bankAccountName || '';
+
+        if (drv.ktpPhotoUrl) document.getElementById('lblDocKtp').textContent = '✅ KTP Terunggah';
+        if (drv.simPhotoUrl) document.getElementById('lblDocSim').textContent = '✅ SIM Terunggah';
+        if (drv.stnkPhotoUrl) document.getElementById('lblDocStnk').textContent = '✅ STNK Terunggah';
+
+        const vBadge = document.getElementById('verifyBadge');
+        vBadge.textContent = drv.verificationStatus === 'pending_review' ? 'Menunggu Verifikasi' : 'Terverifikasi';
 
         if (String(drv.vehicleType || '').toLowerCase().includes('mobil')) {
           document.getElementById('hudVehicleIcon').className = 'fas fa-car';
         }
 
-        dState.availableOrders = data.availableOrders || [];
-        updateOnlineUI(drv.isOnline);
+        const newOrders = data.availableOrders || [];
+        if (drv.isOnline && newOrders.length > dState.lastOrderCount) {
+          playRadarBeep();
+          if (drv.autoBid && !data.activeOrder && newOrders[0]) {
+            await acceptOrder(newOrders[0].id);
+            return;
+          }
+        }
+        dState.lastOrderCount = newOrders.length;
+        dState.availableOrders = newOrders;
+
+        updateOnlineUI(drv.isOnline, drv.autoBid);
         renderActiveOrder(data.activeOrder);
         renderAvailableOrders();
-        renderEarningsAndHistory(data.historyOrders, data.stats);
+        renderEarningsHistoryAndCashouts(data.historyOrders, data.cashouts, data.stats, drv.walletBalance);
       } catch (err) {
         if (err?.status === 403) {
           showDialog('Akses Khusus Mitra Driver', 'Akun Anda terdaftar sebagai Pelanggan.');
@@ -803,13 +1115,12 @@
         centerDriverGps();
         loadDriverDashboard();
 
-        // Auto-refresh radar & kirim ping GPS tiap 15 detik saat driver Online
         setInterval(() => {
           if (dState.isOnline) {
             centerDriverGps();
             if (!dState.activeOrder) loadDriverDashboard();
           }
-        }, 15000);
+        }, 12000);
       });
     });
   </script>

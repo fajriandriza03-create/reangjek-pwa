@@ -513,7 +513,7 @@
       <div class="location-pill">📍 Kabupaten Indramayu • 31 Kecamatan</div>
 
       <div class="greeting-box">
-        <h1 class="greeting-title" id="greetingTitle">Sugeng Rawuh, Warga Indramayu!</h1>
+        <h1 class="greeting-title" id="greetingTitle">Selamat Datang, Warga Indramayu!</h1>
         <p class="greeting-sub" id="greetingSub">Jelajahi layanan ojek, kuliner, dan kurir lokal terpercaya.</p>
       </div>
     </header>
@@ -792,7 +792,7 @@
     (function initGreetingAndPromo() {
       const hour = new Date().getHours();
       let sapaan = 'Selamat Malam';
-      if (hour >= 4 && hour < 11) sapaan = 'Sugeng Enjing';
+      if (hour >= 4 && hour < 11) sapaan = 'Selamat Pagi';
       else if (hour >= 11 && hour < 15) sapaan = 'Selamat Siang';
       else if (hour >= 15 && hour < 18) sapaan = 'Selamat Sore';
       window.rjSapaan = sapaan;
@@ -874,7 +874,7 @@
 
               const firstName = (user.name || firebaseUser.displayName || 'Pelanggan').split(' ')[0];
               const photo = user.photoURL || firebaseUser.photoURL;
-              greetEl.textContent = `${window.rjSapaan || 'Sugeng Rawuh'}, ${firstName}!`;
+              greetEl.textContent = `${window.rjSapaan || 'Selamat Datang'}, ${firstName}!`;
               guestBadge.textContent = 'Akun Terverifikasi ✓';
               btnHeaderAuth.innerHTML = photo
                 ? `<img src="${photo}" alt="Profil" /><span>${firstName}</span>`

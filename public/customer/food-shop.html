@@ -527,6 +527,39 @@
       }
     ];
 
+    
+    function activateGrabMartMode() {
+      const isMart = new URLSearchParams(window.location.search).get('type') === 'mart';
+      if (!isMart) return;
+      document.title = 'ReangJek — ReangMart Belanja Harian Indramayu';
+      const h1El = document.querySelector('.top-header h1');
+      const pEl = document.querySelector('.top-header p');
+      const sInp = document.getElementById('searchRestoInput');
+      if (h1El) h1El.textContent = 'ReangMart Belanja';
+      if (pEl) pEl.textContent = 'Sembako, sayur segar & kebutuhan harian diantar cepat!';
+      if (sInp) sInp.placeholder = 'Cari toko sembako, beras, kopi, atau kebutuhan rumah...';
+
+      const catScroll = document.getElementById('directoryCatScroll');
+      if (catScroll) {
+        catScroll.innerHTML = [
+          ['all', 'Semua Toko'],
+          ['Sembako', 'Sembako'],
+          ['Minuman & Kopi', 'Minuman & Kopi'],
+          ['Kebutuhan Rumah', 'Kebutuhan Rumah'],
+          ['Sayur & Buah', 'Sayur & Buah']
+        ].map(([val, lbl], i) => `<button type="button" class="cat-chip ${i === 0 ? 'active' : ''}" onclick="selectDirCategory(this, '${val}')">${lbl}</button>`).join('');
+      }
+
+      if (typeof state !== 'undefined') {
+        state.restos = MART_STORES_CATALOG;
+      }
+
+      const subBox = document.getElementById('martSubstitutionBox');
+      if (subBox) subBox.style.display = 'block';
+      const subBtn = document.getElementById('btnSubmitFood');
+      if (subBtn) subBtn.textContent = 'Pesan Belanja Sekarang';
+    }
+
     function calcStraightApproxKm(lat1, lng1, lat2, lng2) {
       const dLat = (lat2 - lat1) * 111;
       const dLng = (lng2 - lng1) * 110;
@@ -917,6 +950,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', async () => {
+      activateGrabMartMode();
       renderRestoList();
       try {
         const cfg = await window.ReangApi.get('/api/shared/config', { public: true });

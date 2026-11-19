@@ -968,76 +968,15 @@
     })();
 
   
-    // Sinkronisasi cepat header Beranda saat user sudah login di Firebase Auth
-    (function ensureHomeHeaderSynced() {
-      let tries = 0;
-      const timer = setInterval(() => {
-        tries++;
-        if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
-          if (typeof window.applyInstantHeaderUser === 'function') {
-            window.applyInstantHeaderUser(firebase.auth().currentUser);
-          }
-          clearInterval(timer);
-        } else if (tries >= 10) {
-          clearInterval(timer);
-        }
-      }, 400);
-    })();
-
-  
-    // Unregister cache Service Worker lama agar Chrome selalu memuat versi terbaru
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then((regs) => {
-        regs.forEach((r) => r.unregister());
-      });
-    }
-
-    window.applyInstantHeaderUser = function(firebaseUser) {
-      const btnHeaderAuth = document.getElementById('btnHeaderAuth');
-      const guestBadge = document.getElementById('guestBadgeStatus');
-      const greetEl = document.getElementById('greetingTitle');
-      if (!firebaseUser) {
-        if (btnHeaderAuth) btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
-        if (guestBadge) guestBadge.textContent = 'Mode Tamu';
-        return;
-      }
-      const firstName = (firebaseUser.displayName || (firebaseUser.email || '').split('@')[0] || 'Pelanggan').split(' ')[0];
-      const photo = firebaseUser.photoURL || '';
-      if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${firstName}!`;
-      if (guestBadge) guestBadge.textContent = 'Akun Terverifikasi ✓';
-      if (btnHeaderAuth) {
-        btnHeaderAuth.innerHTML = photo
-          ? `<img src="${photo}" alt="Profil" style="width:22px;height:22px;border-radius:50%;object-fit:cover;" /><span>${firstName}</span>`
-          : `<span>👤 ${firstName}</span>`;
-      }
-      const modal = document.getElementById('loginModalOverlay');
-      if (modal) modal.style.display = 'none';
-    };
-
-    (function startDirectFirebaseHeaderSync() {
-      let count = 0;
-      const iv = setInterval(() => {
-        count++;
-        if (typeof firebase !== 'undefined' && firebase.auth) {
-          if (firebase.auth().currentUser) {
-            window.applyInstantHeaderUser(firebase.auth().currentUser);
-          }
-          if (!window.__rjAuthListenerAttached) {
-            window.__rjAuthListenerAttached = true;
-            firebase.auth().onAuthStateChanged((u) => {
-              window.applyInstantHeaderUser(u);
-            });
-          }
-          if (firebase.auth().currentUser || count >= 15) clearInterval(iv);
-        } else if (count >= 15) {
-          clearInterval(iv);
-        }
-      }, 300);
-    })();
-
-  
-    // Sinkronisasi 0ms Header Beranda dari Firebase Auth & localStorage
+    
+    // Sinkronisasi 0ms Header Beranda & Unregister SW Lama
     (function setupZeroDelayHomeAuth() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.getRegistrations().then((regs) => {
+          regs.forEach((r) => r.unregister());
+        });
+      }
+
       function paintHomeUser(u) {
         const btnHeaderAuth = document.getElementById('btnHeaderAuth');
         const guestBadge = document.getElementById('guestBadgeStatus');
@@ -1062,13 +1001,11 @@
         if (modal) modal.classList.remove('open');
       }
 
-      // 1. Cek instan dari localStorage saat halaman baru terbuka (0ms)
       try {
         const cached = JSON.parse(localStorage.getItem('rj_user_profile') || 'null');
         if (cached && (cached.uid || cached.email)) paintHomeUser(cached);
       } catch (_) {}
 
-      // 2. Pantau Firebase Auth secara real-time
       window.addEventListener('reang:auth-changed', (ev) => {
         if (ev && ev.detail) paintHomeUser(ev.detail);
       });

@@ -294,10 +294,11 @@
     }
 
     async function loadCustomerOrders() {
+      var res = null;
       const spin = document.getElementById('refreshSpin');
       if (spin) spin.classList.add('fa-spin');
       try {
-        const res = await window.ReangApi.get('/api/customer/order-list');
+        res = await window.ReangApi.get('/api/customer/order-list');
         const safeRes = typeof res !== 'undefined' ? res : {};
         const list = safeRes?.data?.orders || safeRes?.orders || safeRes?.data || [];
         allOrders = Array.isArray(list) ? list : [];

@@ -305,6 +305,7 @@
       window.location.replace('/index.html');
     }
 
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())); }
     document.addEventListener('DOMContentLoaded', () => {
       firebase.auth().onAuthStateChanged(async (user) => {
         if (!user) {

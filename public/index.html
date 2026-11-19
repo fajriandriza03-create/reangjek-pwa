@@ -984,6 +984,57 @@
       }, 400);
     })();
 
+  
+    // Unregister cache Service Worker lama agar Chrome selalu memuat versi terbaru
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister());
+      });
+    }
+
+    window.applyInstantHeaderUser = function(firebaseUser) {
+      const btnHeaderAuth = document.getElementById('btnHeaderAuth');
+      const guestBadge = document.getElementById('guestBadgeStatus');
+      const greetEl = document.getElementById('greetingTitle');
+      if (!firebaseUser) {
+        if (btnHeaderAuth) btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
+        if (guestBadge) guestBadge.textContent = 'Mode Tamu';
+        return;
+      }
+      const firstName = (firebaseUser.displayName || (firebaseUser.email || '').split('@')[0] || 'Pelanggan').split(' ')[0];
+      const photo = firebaseUser.photoURL || '';
+      if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${firstName}!`;
+      if (guestBadge) guestBadge.textContent = 'Akun Terverifikasi ✓';
+      if (btnHeaderAuth) {
+        btnHeaderAuth.innerHTML = photo
+          ? `<img src="${photo}" alt="Profil" style="width:22px;height:22px;border-radius:50%;object-fit:cover;" /><span>${firstName}</span>`
+          : `<span>👤 ${firstName}</span>`;
+      }
+      const modal = document.getElementById('loginModalOverlay');
+      if (modal) modal.style.display = 'none';
+    };
+
+    (function startDirectFirebaseHeaderSync() {
+      let count = 0;
+      const iv = setInterval(() => {
+        count++;
+        if (typeof firebase !== 'undefined' && firebase.auth) {
+          if (firebase.auth().currentUser) {
+            window.applyInstantHeaderUser(firebase.auth().currentUser);
+          }
+          if (!window.__rjAuthListenerAttached) {
+            window.__rjAuthListenerAttached = true;
+            firebase.auth().onAuthStateChanged((u) => {
+              window.applyInstantHeaderUser(u);
+            });
+          }
+          if (firebase.auth().currentUser || count >= 15) clearInterval(iv);
+        } else if (count >= 15) {
+          clearInterval(iv);
+        }
+      }, 300);
+    })();
+
   </script>
 </body>
 </html>

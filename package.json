@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "busboy": "^1.6.0",
-    "firebase-admin": "^12.6.0"
+    "firebase-admin": "^12.7.0"
   }
 }

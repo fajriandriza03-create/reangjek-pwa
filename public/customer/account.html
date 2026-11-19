@@ -191,7 +191,8 @@
     let currentLng = 108.3249;
 
     const map = L.map('profileMap', { zoomControl: true, attributionControl: false }).setView([currentLat, currentLng], 16);
-    L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(map);
+    setTimeout(() => { try { if (typeof map !== 'undefined' && map) map.invalidateSize(); } catch(_) {} }, 400);
+      L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(map);
 
     const pinMarker = L.marker([currentLat, currentLng], { draggable: true }).addTo(map);
     pinMarker.on('dragend', () => {

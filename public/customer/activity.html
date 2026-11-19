@@ -298,7 +298,8 @@
       if (spin) spin.classList.add('fa-spin');
       try {
         const res = await window.ReangApi.get('/api/customer/order-list');
-        const list = res?.data?.orders || res?.orders || res?.data || [];
+        const safeRes = typeof res !== 'undefined' ? res : {};
+        const list = safeRes?.data?.orders || safeRes?.orders || safeRes?.data || [];
         allOrders = Array.isArray(list) ? list : [];
 
         const ongoingCount = allOrders.filter(o => ONGOING_STATUSES.includes(o.status || 'searching_driver')).length;

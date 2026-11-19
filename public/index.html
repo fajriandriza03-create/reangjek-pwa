@@ -967,6 +967,23 @@
       }
     })();
 
+  
+    // Sinkronisasi cepat header Beranda saat user sudah login di Firebase Auth
+    (function ensureHomeHeaderSynced() {
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries++;
+        if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+          if (typeof window.applyInstantHeaderUser === 'function') {
+            window.applyInstantHeaderUser(firebase.auth().currentUser);
+          }
+          clearInterval(timer);
+        } else if (tries >= 10) {
+          clearInterval(timer);
+        }
+      }, 400);
+    })();
+
   </script>
 </body>
 </html>

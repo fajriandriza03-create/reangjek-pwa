@@ -826,61 +826,54 @@
           const btnHeaderAuth = document.getElementById('btnHeaderAuth');
           const guestBadge = document.getElementById('guestBadgeStatus');
           const greetEl = document.getElementById('greetingTitle');
-          const btnGoogleModal = document.getElementById('btnGoogleModalLogin');
 
           if (!firebaseUser) {
-            window.rjState.currentUserProfile = null;
-            btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
-            guestBadge.textContent = 'Mode Tamu';
+            if (window.rjState) window.rjState.currentUserProfile = null;
+            if (btnHeaderAuth) btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
+            if (guestBadge) guestBadge.textContent = 'Mode Tamu';
             return;
           }
 
+          // 1. LANGSUNG update UI Header Beranda begitu sesi Firebase Auth aktif (tidak menunggu API)
+          const instantName = (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Pelanggan').split(' ')[0];
+          const instantPhoto = firebaseUser.photoURL || '';
+          if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${instantName}!`;
+          if (guestBadge) guestBadge.textContent = 'Akun Terverifikasi ✓';
+          if (btnHeaderAuth) {
+            btnHeaderAuth.innerHTML = instantPhoto
+              ? `<img src="${instantPhoto}" alt="Profil" /><span>${instantName}</span>`
+              : `<span>👤 ${instantName}</span>`;
+          }
+          if (typeof window.closeLoginModal === 'function') window.closeLoginModal();
+
+          // 2. Sinkronisasi role & profil lengkap dari Firestore lewat /api/auth/session
           try {
-            const modalOpen = document.getElementById('loginModal').classList.contains('open');
-            if (modalOpen) {
-              btnGoogleModal.disabled = true;
-              window.showModalAlert('Memverifikasi akun Google Anda...', 'info');
+            const res = await window.ReangApi.post('/api/auth/session', {
+              name: firebaseUser.displayName || '',
+              photoURL: firebaseUser.photoURL || ''
+            });
+            const user = res?.data?.user || res?.user || {};
+            const role = user.role || 'customer';
+            if (window.rjState) window.rjState.currentUserProfile = { ...user, uid: firebaseUser.uid };
+
+            const finalName = (user.name || instantName).split(' ')[0];
+            if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${finalName}!`;
+            if (btnHeaderAuth) {
+              btnHeaderAuth.innerHTML = instantPhoto
+                ? `<img src="${instantPhoto}" alt="Profil" /><span>${finalName}</span>`
+                : `<span>👤 ${finalName}</span>`;
             }
 
-            const res = await window.ReangApi.get('/api/auth/session');
-            if (res && res.ok && res.data?.user) {
-              const user = res.data.user;
-              window.rjState.currentUserProfile = user;
-              localStorage.setItem('rj_user_profile', JSON.stringify(user));
-
-              const role = user.role || 'customer';
-              if (role !== 'customer' && res.data.redirectUrl) {
-                window.location.replace(res.data.redirectUrl);
-                return;
-              }
-
-              const firstName = (user.name || firebaseUser.displayName || 'Pelanggan').split(' ')[0];
-              const photo = user.photoURL || firebaseUser.photoURL;
-              greetEl.textContent = `${window.rjSapaan || 'Selamat Datang'}, ${firstName}!`;
-              guestBadge.textContent = 'Akun Terverifikasi ✓';
-              btnHeaderAuth.innerHTML = photo
-                ? `<img src="${photo}" alt="Profil" /><span>${firstName}</span>`
-                : `<span>👤 ${firstName}</span>`;
-
-              if (modalOpen) {
-                window.closeLoginModal();
-                if (!isCustomerProfileComplete(user)) {
-                  window.location.href = '/customer/account.html';
-                } else {
-                  window.location.href = window.rjState.pendingTargetUrl;
-                }
-              }
+            if (role !== 'customer' && res?.data?.redirectUrl) {
+              window.location.replace(res.data.redirectUrl);
+              return;
             }
-          } catch (err) {
-            btnGoogleModal.disabled = false;
-            if (document.getElementById('loginModal').classList.contains('open')) {
-              window.showModalAlert(err?.message || 'Gagal memverifikasi sesi. Coba lagi.', 'error');
-            }
+          } catch (e) {
+            console.warn('Sinkronisasi sesi tertunda:', e?.message || e);
           }
         });
       }
-    })();
-  
+
     // Auto-Slide Promo Banner & Gabungan Resto Terdekat Terlaris + Toko Mart Terdekat
     (function initAutoPromoAndPopularMerchants() {
       const track = document.getElementById('promoTrack');

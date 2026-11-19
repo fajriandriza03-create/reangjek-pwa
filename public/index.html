@@ -1035,6 +1035,86 @@
       }, 300);
     })();
 
+  
+    // Sinkronisasi 0ms Header Beranda dari Firebase Auth & localStorage
+    (function setupZeroDelayHomeAuth() {
+      function paintHomeUser(u) {
+        const btnHeaderAuth = document.getElementById('btnHeaderAuth');
+        const guestBadge = document.getElementById('guestBadgeStatus');
+        const greetEl = document.getElementById('greetingTitle');
+        const modal = document.getElementById('loginModal');
+
+        if (!u || (!u.uid && !u.email)) {
+          if (btnHeaderAuth) btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
+          if (guestBadge) guestBadge.textContent = 'Mode Tamu';
+          return;
+        }
+        const rawName = u.displayName || u.name || (u.email || '').split('@')[0] || 'Pelanggan';
+        const firstName = String(rawName).trim().split(' ')[0];
+        const photo = u.photoURL || '';
+        if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${firstName}!`;
+        if (guestBadge) guestBadge.textContent = 'Akun Terverifikasi ✓';
+        if (btnHeaderAuth) {
+          btnHeaderAuth.innerHTML = photo
+            ? `<img src="${photo}" alt="Profil" style="width:22px;height:22px;border-radius:50%;object-fit:cover;" /><span>${firstName}</span>`
+            : `<span>👤 ${firstName}</span>`;
+        }
+        if (modal) modal.classList.remove('open');
+      }
+
+      // 1. Cek instan dari localStorage saat halaman baru terbuka (0ms)
+      try {
+        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || 'null');
+        if (cached && (cached.uid || cached.email)) paintHomeUser(cached);
+      } catch (_) {}
+
+      // 2. Pantau Firebase Auth secara real-time
+      window.addEventListener('reang:auth-changed', (ev) => {
+        if (ev && ev.detail) paintHomeUser(ev.detail);
+      });
+
+      let poll = 0;
+      const t = setInterval(() => {
+        poll++;
+        if (typeof firebase !== 'undefined' && firebase.auth) {
+          const cur = firebase.auth().currentUser;
+          if (cur) {
+            try {
+              localStorage.setItem('rj_user_profile', JSON.stringify({
+                uid: cur.uid,
+                email: cur.email || '',
+                name: cur.displayName || (cur.email || '').split('@')[0] || 'Pelanggan',
+                photoURL: cur.photoURL || ''
+              }));
+            } catch (_) {}
+            paintHomeUser(cur);
+          }
+          if (!window.__rjZeroSyncBound) {
+            window.__rjZeroSyncBound = true;
+            firebase.auth().onAuthStateChanged((fbUser) => {
+              if (fbUser) {
+                try {
+                  localStorage.setItem('rj_user_profile', JSON.stringify({
+                    uid: fbUser.uid,
+                    email: fbUser.email || '',
+                    name: fbUser.displayName || (fbUser.email || '').split('@')[0] || 'Pelanggan',
+                    photoURL: fbUser.photoURL || ''
+                  }));
+                } catch (_) {}
+                paintHomeUser(fbUser);
+              } else {
+                localStorage.removeItem('rj_user_profile');
+                paintHomeUser(null);
+              }
+            });
+          }
+          if (cur || poll >= 20) clearInterval(t);
+        } else if (poll >= 20) {
+          clearInterval(t);
+        }
+      }, 250);
+    })();
+
   </script>
 </body>
 </html>

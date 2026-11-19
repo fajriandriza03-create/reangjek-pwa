@@ -30,6 +30,9 @@
 
     async signInWithGoogle() {
       const result = await authInstance.signInWithPopup(googleProvider);
+      if (result && result.user) {
+        window.dispatchEvent(new CustomEvent('reang:auth-changed', { detail: result.user }));
+      }
       return result.user;
     },
 

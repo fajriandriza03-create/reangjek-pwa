@@ -763,7 +763,11 @@
         }
         btn.disabled = true;
         window.showModalAlert('Membuka jendela login Google...', 'info');
-        await window.ReangAuth.signInWithGoogle();
+        const loggedUser = await window.ReangAuth.signInWithGoogle();
+          if (loggedUser && typeof window.applyInstantHeaderUser === 'function') {
+            window.applyInstantHeaderUser(loggedUser);
+          }
+          if (typeof window.closeLoginModal === 'function') window.closeLoginModal();
       } catch (err) {
         btn.disabled = false;
         window.showModalAlert(err?.message || 'Login Google dibatalkan atau gagal.', 'error');

@@ -365,7 +365,7 @@
   
     async function openOrActivateMerchantPortal() {
       try {
-        await window.ReangApi.post('/api/shared/profile', { action: 'ACTIVATE_MERCHANT' });
+        await window.ReangApi.post('/api/auth/session', { action: 'ACTIVATE_MERCHANT' });
         window.location.href = '/resto/dashboard.html';
       } catch (err) {
         alert(err?.message || 'Gagal membuka portal ReangMerchant.');

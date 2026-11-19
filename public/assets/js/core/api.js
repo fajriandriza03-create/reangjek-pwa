@@ -61,7 +61,7 @@
     try {
       payload = await response.json();
     } catch (_) {
-      payload = { ok: false, message: 'Koneksi ke server sedang sibuk (HTTP ' + res.status + '). Silakan coba muat ulang.' };
+      payload = { ok: false, message: 'Koneksi ke server sedang sibuk (HTTP ' + response.status + '). Silakan coba muat ulang.' };
     }
 
     if (response.status === 401 && !options._retried && !options.public) {

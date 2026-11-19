@@ -164,7 +164,6 @@
         <i class="fas fa-check-circle"></i> Simpan Profil & Lanjut ke Beranda
       </button>
 
-      
       <button type="button" class="btn-logout" onclick="handleLogout()">
         <i class="fas fa-right-from-bracket"></i> Keluar Akun (Logout)
       </button>
@@ -191,8 +190,7 @@
     let currentLng = 108.3249;
 
     const map = L.map('profileMap', { zoomControl: true, attributionControl: false }).setView([currentLat, currentLng], 16);
-    setTimeout(() => { try { if (typeof map !== 'undefined' && map) map.invalidateSize(); } catch(_) {} }, 400);
-      L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(map);
+    L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(map);
 
     const pinMarker = L.marker([currentLat, currentLng], { draggable: true }).addTo(map);
     pinMarker.on('dragend', () => {
@@ -305,7 +303,6 @@
       window.location.replace('/index.html');
     }
 
-    if ('serviceWorker' in navigator) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())); }
     document.addEventListener('DOMContentLoaded', () => {
       firebase.auth().onAuthStateChanged(async (user) => {
         if (!user) {
@@ -352,14 +349,6 @@
         } catch (_) {}
       });
     });
-  
-    );
-        window.location.href = '/resto/dashboard.html';
-      } catch (err) {
-        alert(err?.message || 'Gagal membuka portal ReangMerchant.');
-      }
-    }
-
   </script>
 </body>
 </html>

@@ -30,18 +30,6 @@
 
     async signInWithGoogle() {
       const result = await authInstance.signInWithPopup(googleProvider);
-      if (result && result.user) {
-        const u = result.user;
-        try {
-          localStorage.setItem('rj_user_profile', JSON.stringify({
-            uid: u.uid,
-            email: u.email || '',
-            name: u.displayName || (u.email || '').split('@')[0] || 'Pelanggan',
-            photoURL: u.photoURL || ''
-          }));
-        } catch (_) {}
-        window.dispatchEvent(new CustomEvent('reang:auth-changed', { detail: u }));
-      }
       return result.user;
     },
 

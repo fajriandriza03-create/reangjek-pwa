@@ -763,11 +763,7 @@
         }
         btn.disabled = true;
         window.showModalAlert('Membuka jendela login Google...', 'info');
-        const loggedUser = await window.ReangAuth.signInWithGoogle();
-          if (loggedUser && typeof window.applyInstantHeaderUser === 'function') {
-            window.applyInstantHeaderUser(loggedUser);
-          }
-          if (typeof window.closeLoginModal === 'function') window.closeLoginModal();
+        await window.ReangAuth.signInWithGoogle();
       } catch (err) {
         btn.disabled = false;
         window.showModalAlert(err?.message || 'Login Google dibatalkan atau gagal.', 'error');
@@ -830,54 +826,61 @@
           const btnHeaderAuth = document.getElementById('btnHeaderAuth');
           const guestBadge = document.getElementById('guestBadgeStatus');
           const greetEl = document.getElementById('greetingTitle');
+          const btnGoogleModal = document.getElementById('btnGoogleModalLogin');
 
           if (!firebaseUser) {
-            if (window.rjState) window.rjState.currentUserProfile = null;
-            if (btnHeaderAuth) btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
-            if (guestBadge) guestBadge.textContent = 'Mode Tamu';
+            window.rjState.currentUserProfile = null;
+            btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
+            guestBadge.textContent = 'Mode Tamu';
             return;
           }
 
-          // 1. LANGSUNG update UI Header Beranda begitu sesi Firebase Auth aktif (tidak menunggu API)
-          const instantName = (firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Pelanggan').split(' ')[0];
-          const instantPhoto = firebaseUser.photoURL || '';
-          if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${instantName}!`;
-          if (guestBadge) guestBadge.textContent = 'Akun Terverifikasi ✓';
-          if (btnHeaderAuth) {
-            btnHeaderAuth.innerHTML = instantPhoto
-              ? `<img src="${instantPhoto}" alt="Profil" /><span>${instantName}</span>`
-              : `<span>👤 ${instantName}</span>`;
-          }
-          if (typeof window.closeLoginModal === 'function') window.closeLoginModal();
-
-          // 2. Sinkronisasi role & profil lengkap dari Firestore lewat /api/auth/session
           try {
-            const res = await window.ReangApi.post('/api/auth/session', {
-              name: firebaseUser.displayName || '',
-              photoURL: firebaseUser.photoURL || ''
-            });
-            const user = res?.data?.user || res?.user || {};
-            const role = user.role || 'customer';
-            if (window.rjState) window.rjState.currentUserProfile = { ...user, uid: firebaseUser.uid };
-
-            const finalName = (user.name || instantName).split(' ')[0];
-            if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${finalName}!`;
-            if (btnHeaderAuth) {
-              btnHeaderAuth.innerHTML = instantPhoto
-                ? `<img src="${instantPhoto}" alt="Profil" /><span>${finalName}</span>`
-                : `<span>👤 ${finalName}</span>`;
+            const modalOpen = document.getElementById('loginModal').classList.contains('open');
+            if (modalOpen) {
+              btnGoogleModal.disabled = true;
+              window.showModalAlert('Memverifikasi akun Google Anda...', 'info');
             }
 
-            if (role !== 'customer' && res?.data?.redirectUrl) {
-              window.location.replace(res.data.redirectUrl);
-              return;
+            const res = await window.ReangApi.get('/api/auth/session');
+            if (res && res.ok && res.data?.user) {
+              const user = res.data.user;
+              window.rjState.currentUserProfile = user;
+              localStorage.setItem('rj_user_profile', JSON.stringify(user));
+
+              const role = user.role || 'customer';
+              if (role !== 'customer' && res.data.redirectUrl) {
+                window.location.replace(res.data.redirectUrl);
+                return;
+              }
+
+              const firstName = (user.name || firebaseUser.displayName || 'Pelanggan').split(' ')[0];
+              const photo = user.photoURL || firebaseUser.photoURL;
+              greetEl.textContent = `${window.rjSapaan || 'Selamat Datang'}, ${firstName}!`;
+              guestBadge.textContent = 'Akun Terverifikasi ✓';
+              btnHeaderAuth.innerHTML = photo
+                ? `<img src="${photo}" alt="Profil" /><span>${firstName}</span>`
+                : `<span>👤 ${firstName}</span>`;
+
+              if (modalOpen) {
+                window.closeLoginModal();
+                if (!isCustomerProfileComplete(user)) {
+                  window.location.href = '/customer/account.html';
+                } else {
+                  window.location.href = window.rjState.pendingTargetUrl;
+                }
+              }
             }
-          } catch (e) {
-            console.warn('Sinkronisasi sesi tertunda:', e?.message || e);
+          } catch (err) {
+            btnGoogleModal.disabled = false;
+            if (document.getElementById('loginModal').classList.contains('open')) {
+              window.showModalAlert(err?.message || 'Gagal memverifikasi sesi. Coba lagi.', 'error');
+            }
           }
         });
       }
-
+    })();
+  
     // Auto-Slide Promo Banner & Gabungan Resto Terdekat Terlaris + Toko Mart Terdekat
     (function initAutoPromoAndPopularMerchants() {
       const track = document.getElementById('promoTrack');
@@ -967,92 +970,6 @@
       }
     })();
 
-  
-    
-    // Sinkronisasi 0ms Header Beranda & Unregister SW Lama
-    (function setupZeroDelayHomeAuth() {
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations().then((regs) => {
-          regs.forEach((r) => r.unregister());
-        });
-      }
-
-      function paintHomeUser(u) {
-        const btnHeaderAuth = document.getElementById('btnHeaderAuth');
-        const guestBadge = document.getElementById('guestBadgeStatus');
-        const greetEl = document.getElementById('greetingTitle');
-        const modal = document.getElementById('loginModal');
-
-        if (!u || (!u.uid && !u.email)) {
-          if (btnHeaderAuth) btnHeaderAuth.innerHTML = '<span>Masuk / Daftar</span>';
-          if (guestBadge) guestBadge.textContent = 'Mode Tamu';
-          return;
-        }
-        const rawName = u.displayName || u.name || (u.email || '').split('@')[0] || 'Pelanggan';
-        const firstName = String(rawName).trim().split(' ')[0];
-        const photo = u.photoURL || '';
-        if (greetEl) greetEl.textContent = `${window.rjSapaan || 'Selamat Siang'}, ${firstName}!`;
-        if (guestBadge) guestBadge.textContent = 'Akun Terverifikasi ✓';
-        if (btnHeaderAuth) {
-          btnHeaderAuth.innerHTML = photo
-            ? `<img src="${photo}" alt="Profil" style="width:22px;height:22px;border-radius:50%;object-fit:cover;" /><span>${firstName}</span>`
-            : `<span>👤 ${firstName}</span>`;
-        }
-        if (modal) modal.classList.remove('open');
-      }
-
-      try {
-        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || 'null');
-        if (cached && (cached.uid || cached.email)) paintHomeUser(cached);
-      } catch (_) {}
-
-      window.addEventListener('reang:auth-changed', (ev) => {
-        if (ev && ev.detail) paintHomeUser(ev.detail);
-      });
-
-      let poll = 0;
-      const t = setInterval(() => {
-        poll++;
-        if (typeof firebase !== 'undefined' && firebase.auth) {
-          const cur = firebase.auth().currentUser;
-          if (cur) {
-            try {
-              localStorage.setItem('rj_user_profile', JSON.stringify({
-                uid: cur.uid,
-                email: cur.email || '',
-                name: cur.displayName || (cur.email || '').split('@')[0] || 'Pelanggan',
-                photoURL: cur.photoURL || ''
-              }));
-            } catch (_) {}
-            paintHomeUser(cur);
-          }
-          if (!window.__rjZeroSyncBound) {
-            window.__rjZeroSyncBound = true;
-            firebase.auth().onAuthStateChanged((fbUser) => {
-              if (fbUser) {
-                try {
-                  localStorage.setItem('rj_user_profile', JSON.stringify({
-                    uid: fbUser.uid,
-                    email: fbUser.email || '',
-                    name: fbUser.displayName || (fbUser.email || '').split('@')[0] || 'Pelanggan',
-                    photoURL: fbUser.photoURL || ''
-                  }));
-                } catch (_) {}
-                paintHomeUser(fbUser);
-              } else {
-                localStorage.removeItem('rj_user_profile');
-                paintHomeUser(null);
-              }
-            });
-          }
-          if (cur || poll >= 20) clearInterval(t);
-        } else if (poll >= 20) {
-          clearInterval(t);
-        }
-      }, 250);
-    })();
-
-  
-  });</script>
+  </script>
 </body>
 </html>

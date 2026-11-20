@@ -1155,5 +1155,88 @@
 </script>
 <!-- RJ_PROMO_SOLID_FIX_END -->
 
+
+<!-- RJ_CLEAN_HEADER_START -->
+<style id="rjCleanHeaderStyle">
+  header, .hero-header, .home-header, .top-hero {
+    background: #047857 !important;
+    background-image: none !important;
+    padding: 14px 16px 26px !important;
+    border-bottom-left-radius: 22px !important;
+    border-bottom-right-radius: 22px !important;
+  }
+  /* Sembunyikan badge wilayah & subjudul panjang agar header tidak penuh sesak */
+  .hero-badge, .location-pill, .hero-subtitle, .header-sub {
+    display: none !important;
+  }
+  .hero-greeting, .greeting-title, header h1 {
+    font-size: 19px !important;
+    font-weight: 800 !important;
+    margin: 10px 0 12px !important;
+    line-height: 1.25 !important;
+  }
+  /* Rampingkan kolom pencarian menjadi 1 baris bersih */
+  .search-pill, .hero-search, .search-bar-box {
+    height: 46px !important;
+    padding: 0 14px !important;
+    border-radius: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08) !important;
+  }
+  .search-pill .city-tag, .hero-search .city-tag, .search-city-badge {
+    display: none !important;
+  }
+</style>
+<script>
+  (function simplifyTopHeader() {
+    function clean() {
+      const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
+      if (!header) return;
+
+      // 1. Hapus kapsul "Kabupaten Indramayu • 31 Kecamatan" dan subjudul panjang
+      Array.from(header.querySelectorAll('div, p, span')).forEach(el => {
+        if (el.children.length > 1) return;
+        const txt = (el.textContent || '').trim();
+        if (/Kabupaten Indramayus*•s*31 Kecamatan/i.test(txt) ||
+            /Jelajahi layanan ojek, kuliner, dan kurir/i.test(txt)) {
+          el.style.display = 'none';
+        }
+      });
+
+      // 2. Rampingkan teks kolom pencarian jadi 1 baris & sembunyikan tag "Indramayu" di ujung kanan search bar
+      const searchTextEl = Array.from(header.querySelectorAll('span, div, input')).find(
+        el => /Mau pesan makan, ojek, atau kirim paket/i.test(el.textContent || el.placeholder || '')
+      );
+      if (searchTextEl) {
+        if (searchTextEl.tagName === 'INPUT') {
+          searchTextEl.placeholder = 'Cari makan, ojek, atau kirim paket...';
+        } else {
+          searchTextEl.textContent = 'Cari makan, ojek, atau kirim paket...';
+          searchTextEl.style.whiteSpace = 'nowrap';
+          searchTextEl.style.overflow = 'hidden';
+          searchTextEl.style.textOverflow = 'ellipsis';
+          searchTextEl.style.fontSize = '13.5px';
+        }
+        const searchBox = searchTextEl.closest('div, a, button');
+        if (searchBox) {
+          searchBox.style.padding = '11px 14px';
+          searchBox.style.borderRadius = '14px';
+          Array.from(searchBox.querySelectorAll('span, div')).forEach(tag => {
+            if (tag !== searchTextEl && /^Indramayu$/i.test((tag.textContent || '').trim())) {
+              tag.style.display = 'none';
+            }
+          });
+        }
+      }
+    }
+    clean();
+    document.addEventListener('DOMContentLoaded', clean);
+    setTimeout(clean, 250);
+  })();
+</script>
+<!-- RJ_CLEAN_HEADER_END -->
+
 </body>
 </html>

@@ -1162,89 +1162,105 @@
 
 
 
+
 <!-- RJ_CLEAN_HEADER_START -->
 <style id="rjCleanHeaderStyle">
   header, .hero-header, .home-header, .top-hero {
     background: #06663d !important;
     background-image: none !important;
-    padding: 12px 16px 20px !important;
-    border-bottom-left-radius: 20px !important;
-    border-bottom-right-radius: 20px !important;
+    padding: 14px 16px 22px !important;
+    border-bottom-left-radius: 22px !important;
+    border-bottom-right-radius: 22px !important;
   }
-  .rj-brand-crop-box {
-    width: 195px;
-    height: 46px;
-    overflow: hidden;
+  .rj-brand-logo-wrap {
+    height: 44px;
+    max-width: 215px;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     background: transparent !important;
+    overflow: visible;
     flex-shrink: 0;
   }
-  .rj-brand-crop-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.26);
-    transform-origin: left center;
-    mix-blend-mode: lighten;
+  .rj-brand-logo-wrap img {
+    height: 54px;
+    width: auto;
+    max-width: 215px;
+    object-fit: contain;
     display: block;
+    margin-left: -6px;
+  }
+  #rjCleanGreeting {
+    display: block !important;
+    color: #ffffff !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    margin: 12px 0 14px !important;
+    line-height: 1.25 !important;
   }
 </style>
 <script>
-  (function cleanAndUnifyHeader() {
-    function run() {
+  (function buildMinimalCleanHeader() {
+    function getGreetingByHour() {
+      const h = new Date().getHours();
+      if (h >= 4 && h < 11) return 'Selamat Pagi';
+      if (h >= 11 && h < 15) return 'Selamat Siang';
+      if (h >= 15 && h < 18) return 'Selamat Sore';
+      return 'Selamat Malam';
+    }
+
+    function clean() {
       const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
       if (!header) return;
 
-      // 1. Ganti RJ + ReangJek dengan logo gabungan yang menyatu mulus
-      if (!header.querySelector('.rj-brand-crop-box')) {
+      // 1. Pasang logo ReangJek utuh (tanpa terpotong) di kiri atas
+      if (!header.querySelector('.rj-brand-logo-wrap')) {
         const titleEl = Array.from(header.querySelectorAll('span, div, h1, h2, strong, b')).find(
           el => el.children.length === 0 && /^ReangJek$/i.test((el.textContent || '').trim())
         );
         if (titleEl && titleEl.parentElement) {
-          titleEl.parentElement.innerHTML = '<div class="rj-brand-crop-box"><img src="/assets/brand/brand-logo.png?v=3" alt="ReangJek Andalan Indramayu" /></div>';
+          titleEl.parentElement.innerHTML =
+            '<div class="rj-brand-logo-wrap"><img src="/assets/brand/brand-logo.png?v=4" alt="ReangJek Andalan Indramayu" /></div>';
         }
       }
 
-      // 2. Hapus "Kabupaten Indramayu • 31 Kecamatan" dan "Jelajahi layanan ojek..."
-      Array.from(header.querySelectorAll('div, p, span')).forEach(el => {
+      // 2. Hapus paksa kapsul "Kabupaten Indramayu • 31 Kecamatan" dan subjudul panjang "Jelajahi layanan..."
+      Array.from(header.querySelectorAll('*')).forEach(el => {
+        if (el.children.length > 2) return;
         const txt = (el.textContent || '').trim();
-        if (/Kabupaten Indramayus*•s*31 Kecamatan/i.test(txt) ||
-            /Jelajahi layanan ojek, kuliner, dan kurir/i.test(txt)) {
+        if (/Kabupaten Indramayu/i.test(txt) ||
+            /31 Kecamatan/i.test(txt) ||
+            /Jelajahi layanan ojek/i.test(txt)) {
           el.style.setProperty('display', 'none', 'important');
         }
       });
 
-      // 3. Rapikan kolom pencarian menjadi 1 baris tanpa tag "Indramayu"
-      const searchTextEl = Array.from(header.querySelectorAll('span, div, input')).find(
-        el => /Mau pesan makan, ojek, atau kirim paket/i.test(el.textContent || el.placeholder || '')
-      );
-      if (searchTextEl) {
-        if (searchTextEl.tagName === 'INPUT') {
-          searchTextEl.placeholder = 'Cari makan, ojek, atau kirim paket...';
-        } else {
-          searchTextEl.textContent = 'Cari makan, ojek, atau kirim paket...';
-          searchTextEl.style.whiteSpace = 'nowrap';
-          searchTextEl.style.overflow = 'hidden';
-          searchTextEl.style.textOverflow = 'ellipsis';
-          searchTextEl.style.fontSize = '13.5px';
-        }
-        const searchBox = searchTextEl.closest('div, a, button');
-        if (searchBox) {
-          searchBox.style.padding = '11px 14px';
-          searchBox.style.borderRadius = '14px';
-          Array.from(searchBox.querySelectorAll('span, div')).forEach(tag => {
-            if (tag !== searchTextEl && /^Indramayu$/i.test((tag.textContent || '').trim())) {
-              tag.style.setProperty('display', 'none', 'important');
-            }
-          });
-        }
+      // 3. Pastikan ucapan "Selamat Pagi/Siang/Sore/Malam, [Nama]!" tampil jelas
+      let greetingEl = document.getElementById('rjCleanGreeting') ||
+        Array.from(header.querySelectorAll('h1, h2, div, p')).find(
+          el => /Selamats+(Pagi|Siang|Sore|Malam)/i.test((el.textContent || '').trim())
+        );
+
+      // Ambil nama user dari tombol profil kanan (misal "Kojim") atau "Warga Indramayu"
+      let userName = 'Warga Indramayu';
+      const profileNameEl = Array.from(header.querySelectorAll('span, div, button, a')).find(el => {
+        const t = (el.textContent || '').trim();
+        return el.children.length === 0 && t.length >= 2 && t.length <= 24 &&
+          !/^(RJ|ReangJek|Indramayu|Masuk|Daftar)$/i.test(t) &&
+          !t.includes('•') && !t.includes('?');
+      });
+      if (profileNameEl) userName = profileNameEl.textContent.trim();
+
+      if (greetingEl) {
+        greetingEl.id = 'rjCleanGreeting';
+        greetingEl.style.setProperty('display', 'block', 'important');
+        greetingEl.textContent = getGreetingByHour() + ', ' + userName + '!';
       }
     }
-    run();
-    document.addEventListener('DOMContentLoaded', run);
-    setTimeout(run, 200);
+
+    clean();
+    document.addEventListener('DOMContentLoaded', clean);
+    setTimeout(clean, 200);
+    setTimeout(clean, 700);
   })();
 </script>
 <!-- RJ_CLEAN_HEADER_END -->

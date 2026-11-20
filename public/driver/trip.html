@@ -730,5 +730,80 @@
 </script>
 <!-- RJ_LOCK_COMPLETED_CHAT_END -->
 
+
+<!-- RJ_CHAT_CHECKMARK_START -->
+<style id="rjChatCheckStyle">
+  .rj-msg-check {
+    display: inline-block;
+    margin-left: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .rj-msg-check.is-read {
+    color: #93f5c8;
+  }
+</style>
+<script>
+  (function applyChatCheckmarks() {
+    function renderChecksFromMessages(messages) {
+      if (!Array.isArray(messages) || !messages.length) return;
+      const isDriverPage = /\/driver\//.test(window.location.pathname);
+      const sentMsgs = messages.filter(m =>
+        isDriverPage ? m.senderRole === 'driver' : m.senderRole === 'customer'
+      );
+      if (!sentMsgs.length) return;
+
+      const box = document.getElementById('chatMessages') ||
+        document.getElementById('chatMessagesBox') ||
+        document.querySelector('.chat-body, .chat-box');
+      if (!box) return;
+
+      const selfRows = Array.from(box.querySelectorAll('.rj-chat-bubble-row.self'));
+      const fallbackSelfBubbles = selfRows.length
+        ? selfRows.map(r => r.querySelector('.rj-chat-bubble')).filter(Boolean)
+        : Array.from(box.children).filter(el => {
+            const st = window.getComputedStyle ? window.getComputedStyle(el) : null;
+            return st && (st.marginLeft === 'auto' || st.alignSelf === 'flex-end' || /self|outgoing|right|me/i.test(el.className || ''));
+          });
+
+      fallbackSelfBubbles.forEach((bEl, idx) => {
+        const msgObj = sentMsgs[idx] || sentMsgs[sentMsgs.length - 1];
+        const isRead = Boolean(msgObj && (msgObj.read || msgObj.readByReceiver || msgObj.isRead));
+        let mark = bEl.querySelector('.rj-msg-check');
+        if (!mark) {
+          mark = document.createElement('span');
+          mark.className = 'rj-msg-check';
+          bEl.appendChild(mark);
+        }
+        mark.textContent = isRead ? '✓✓' : '✓';
+        mark.classList.toggle('is-read', isRead);
+      });
+    }
+
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function' && !window.__rjCheckmarkFetchWrapped) {
+      window.__rjCheckmarkFetchWrapped = true;
+      window.fetch = async function () {
+        const resp = await origFetch.apply(this, arguments);
+        const urlStr = typeof arguments[0] === 'string' ? arguments[0] : (arguments[0] && arguments[0].url) || '';
+        if (urlStr.includes('/api/shared/chat')) {
+          try {
+            const clone = resp.clone();
+            const json = await clone.json();
+            const msgs = Array.isArray(json && json.messages)
+              ? json.messages
+              : (json && json.data && Array.isArray(json.data.messages) ? json.data.messages : null);
+            if (msgs) setTimeout(() => renderChecksFromMessages(msgs), 80);
+          } catch (e) {}
+        }
+        return resp;
+      };
+    }
+  })();
+</script>
+<!-- RJ_CHAT_CHECKMARK_END -->
+
 </body>
 </html>

@@ -459,5 +459,155 @@
 </script>
 <!-- INDRAMAYU_GEOFENCE_GUARD_END -->
 
+
+<!-- RJ_BOTTOM_NAV_BADGES_START -->
+<style id="rjBottomNavBadgeStyle">
+  .rj-nav-item-rel {
+    position: relative !important;
+  }
+  .rj-bottom-badge {
+    position: absolute;
+    top: 2px;
+    right: calc(50% - 22px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    z-index: 25;
+    pointer-events: none;
+  }
+</style>
+<script>
+  (function syncCustomerBottomNavBadges() {
+    const ACTIVE_STATUSES = new Set([
+      'searching_driver', 'driver_assigned', 'accepted',
+      'driver_arrived', 'arrived_pickup',
+      'shopping_in_progress', 'shopping',
+      'picked_up', 'on_the_way', 'in_transit'
+    ]);
+
+    function findNavLink(keywordRegex) {
+      const links = Array.from(document.querySelectorAll('nav a, footer a, .bottom-nav a, [class*="nav"] a, a'));
+      return links.find(a => {
+        const rect = a.getBoundingClientRect ? a.getBoundingClientRect() : null;
+        const nearBottom = !rect || rect.top > window.innerHeight - 130 || rect.height <= 75;
+        return nearBottom && keywordRegex.test((a.textContent || '').trim());
+      }) || null;
+    }
+
+    function setBadgeCount(linkEl, badgeId, count) {
+      if (!linkEl) return;
+      linkEl.classList.add('rj-nav-item-rel');
+      let badge = document.getElementById(badgeId) || linkEl.querySelector('.rj-bottom-badge');
+      const num = Number(count || 0);
+      if (num > 0) {
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.id = badgeId;
+          badge.className = 'rj-bottom-badge';
+          linkEl.appendChild(badge);
+        }
+        badge.textContent = num > 99 ? '99+' : String(num);
+        badge.style.display = 'inline-block';
+      } else if (badge) {
+        badge.style.display = 'none';
+      }
+    }
+
+    function updateBadgesFromOrders(orders) {
+      if (!Array.isArray(orders)) return;
+      const activeOrders = orders.filter(o => {
+        const raw = String(o.orderStatus || o.status || 'searching_driver').trim().toLowerCase();
+        return ACTIVE_STATUSES.has(raw);
+      });
+
+      const actLink = findNavLink(/^aktivitas$/i);
+      setBadgeCount(actLink, 'rjBadgeAktivitas', activeOrders.length);
+
+      // Hitung pesan masuk baru (dari lawan bicara / unread) pada pesanan aktif atau notifikasi inbox
+      let incomingCount = 0;
+      activeOrders.forEach(o => {
+        const unread = Number(o.unreadCustomerMessages || o.unreadCount || o.unreadMessages || 0);
+        if (unread > 0) {
+          incomingCount += unread;
+        } else if (o.lastMessageSender && o.lastMessageSender !== 'customer' && o.hasUnreadMessage !== false) {
+          incomingCount += 1;
+        }
+      });
+
+      if (incomingCount > 0) {
+        const inboxLink = findNavLink(/^kotaks*masuk$/i);
+        setBadgeCount(inboxLink, 'rjBadgeKotakMasuk', incomingCount);
+      }
+    }
+
+    function updateBadgesFromMessages(messages, currentUid) {
+      if (!Array.isArray(messages)) return;
+      const incoming = messages.filter(m => {
+        if (currentUid && m.senderId) return m.senderId !== currentUid;
+        return m.senderRole && m.senderRole !== 'customer';
+      });
+      const inboxLink = findNavLink(/^kotaks*masuk$/i);
+      if (incoming.length > 0) {
+        setBadgeCount(inboxLink, 'rjBadgeKotakMasuk', incoming.length);
+      }
+    }
+
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function' && !window.__rjBottomNavFetchWrapped) {
+      window.__rjBottomNavFetchWrapped = true;
+      window.fetch = async function (url, opts) {
+        const resp = await origFetch.apply(this, arguments);
+        const urlStr = typeof url === 'string' ? url : (url && url.url) || '';
+        if (urlStr.includes('/api/customer/order-list') || urlStr.includes('/api/orders')) {
+          try {
+            const clone = resp.clone();
+            const json = await clone.json();
+            const list = Array.isArray(json && json.orders)
+              ? json.orders
+              : (json && json.data && Array.isArray(json.data.orders) ? json.data.orders : null);
+            if (list) updateBadgesFromOrders(list);
+          } catch (e) {}
+        } else if (urlStr.includes('/api/shared/chat')) {
+          try {
+            const clone = resp.clone();
+            const json = await clone.json();
+            const msgs = Array.isArray(json && json.messages)
+              ? json.messages
+              : (json && json.data && Array.isArray(json.data.messages) ? json.data.messages : null);
+            if (msgs) {
+              const uid = (window.firebase && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.uid) || '';
+              updateBadgesFromMessages(msgs, uid);
+            }
+          } catch (e) {}
+        }
+        return resp;
+      };
+    }
+
+    async function pollOrderBadges() {
+      if (!window.ReangApi || typeof window.ReangApi.get !== 'function') return;
+      try {
+        const res = await window.ReangApi.get('/api/customer/order-list');
+        const list = Array.isArray(res && res.orders)
+          ? res.orders
+          : (res && res.data && Array.isArray(res.data.orders) ? res.data.orders : []);
+        updateBadgesFromOrders(list);
+      } catch (e) {}
+    }
+
+    setTimeout(pollOrderBadges, 400);
+    setInterval(pollOrderBadges, 8000);
+  })();
+</script>
+<!-- RJ_BOTTOM_NAV_BADGES_END -->
+
 </body>
 </html>

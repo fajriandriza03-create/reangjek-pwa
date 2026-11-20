@@ -517,22 +517,25 @@
 <!-- RJ_BOTTOM_NAV_BADGES_END -->
 
 
+
 <!-- RJ_HEADER_BELL_NOTIF_START -->
 <style id="rjHeaderBellNotifStyle">
   .rj-header-bell-wrap {
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
     width: 34px;
     height: 34px;
-    margin-left: 8px;
+    margin-left: 8px !important;
+    margin-right: 0 !important;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.22);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     cursor: pointer;
     flex-shrink: 0;
+    vertical-align: middle;
   }
   .rj-header-bell-badge {
     position: absolute;
@@ -623,27 +626,51 @@
       });
     }
 
+    function findKojimAnchor() {
+      const all = Array.from(document.querySelectorAll('a, button, div, span'));
+      for (const el of all) {
+        if (el.id === 'rjHeaderBellBtn' || el.closest('#rjHeaderBellBtn')) continue;
+        const txt = (el.textContent || '').trim();
+        if (/^ks*kojim$/i.test(txt) || /^kojim$/i.test(txt)) {
+          const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+          if (r && r.top < 140 && r.width > 20 && r.width < 220) {
+            return el;
+          }
+        }
+      }
+      return null;
+    }
+
     function ensureBellInHeader() {
-      if (document.getElementById('rjHeaderBellBtn')) return;
-      const allEls = Array.from(document.querySelectorAll('header a, header button, .header a, .header button, [class*="header"] a, [class*="header"] button, a, button'));
-      const profileChip = allEls.find(el => {
-        const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-        return r && r.top < 110 && r.right > window.innerWidth * 0.6 && /kojim|profil|akun/i.test((el.textContent || '').trim());
-      });
-      const anchorParent = (profileChip && profileChip.parentElement) || document.querySelector('header');
-      if (!anchorParent) return;
+      const kojimEl = findKojimAnchor();
+      let btn = document.getElementById('rjHeaderBellBtn');
+      let pop = document.getElementById('rjBellPopover');
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'rjHeaderBellBtn';
-      btn.className = 'rj-header-bell-wrap';
-      btn.setAttribute('aria-label', 'Notifikasi');
-      btn.innerHTML = '<i class="fas fa-bell"></i><span id="rjBellBadgeCount" class="rj-header-bell-badge" style="display:none;">0</span>';
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'rjHeaderBellBtn';
+        btn.className = 'rj-header-bell-wrap';
+        btn.setAttribute('aria-label', 'Notifikasi');
+        btn.innerHTML = '<i class="fas fa-bell"></i><span id="rjBellBadgeCount" class="rj-header-bell-badge" style="display:none;">0</span>';
+      }
 
-      const pop = document.createElement('div');
-      pop.id = 'rjBellPopover';
-      pop.className = 'rj-notif-popover';
-      pop.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Notifikasi</strong><button type="button" id="rjMarkAllBellRead" style="border:none;background:none;color:#06663d;font-size:11px;font-weight:700;cursor:pointer;">Tandai Dibaca</button></div><div id="rjBellPopoverList"></div>';
+      if (!pop) {
+        pop = document.createElement('div');
+        pop.id = 'rjBellPopover';
+        pop.className = 'rj-notif-popover';
+        pop.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Notifikasi</strong><button type="button" id="rjMarkAllBellRead" style="border:none;background:none;color:#06663d;font-size:11px;font-weight:700;cursor:pointer;">Tandai Dibaca</button></div><div id="rjBellPopoverList"></div>';
+        document.body.appendChild(pop);
+      }
+
+      if (kojimEl && kojimEl.parentElement) {
+        const parent = kojimEl.parentElement;
+        parent.style.display = 'flex';
+        parent.style.alignItems = 'center';
+        if (kojimEl.nextSibling !== btn) {
+          parent.insertBefore(btn, kojimEl.nextSibling);
+        }
+      }
 
       btn.onclick = function (e) {
         e.stopPropagation();
@@ -657,15 +684,9 @@
         }
       });
 
-      if (profileChip && profileChip.nextSibling) {
-        anchorParent.insertBefore(btn, profileChip.nextSibling);
-      } else {
-        anchorParent.appendChild(btn);
-      }
-      document.body.appendChild(pop);
-
       const markAllBtn = document.getElementById('rjMarkAllBellRead');
-      if (markAllBtn) {
+      if (markAllBtn && !markAllBtn.__rjBound) {
+        markAllBtn.__rjBound = true;
         markAllBtn.onclick = async function () {
           if (window.ReangApi && typeof window.ReangApi.post === 'function') {
             try { await window.ReangApi.post('/api/customer/notifications', { action: 'mark_all_read' }); } catch (e) {}
@@ -692,7 +713,8 @@
     }
 
     ensureBellInHeader();
-    setTimeout(() => { ensureBellInHeader(); loadUnreadNotifications(); }, 500);
+    setTimeout(() => { ensureBellInHeader(); loadUnreadNotifications(); }, 400);
+    setTimeout(() => { ensureBellInHeader(); loadUnreadNotifications(); }, 1500);
     setInterval(loadUnreadNotifications, 10000);
   })();
 </script>

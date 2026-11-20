@@ -350,5 +350,30 @@
       });
     });
   </script>
+
+<!-- ACCOUNT_NEXT_REDIRECT_START -->
+<script>
+  (function setupAccountNextRedirect() {
+    const params = new URLSearchParams(window.location.search);
+    const nextUrl = params.get('next');
+    if (nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
+      window.__rjAccountNextUrl = nextUrl;
+      // Tampilkan info singkat bahwa pengguna akan otomatis diarahkan ke layanan setelah simpan
+      const headerTitle = document.querySelector('h1, .header-title');
+      if (headerTitle && !document.getElementById('rjOnboardingBanner')) {
+        const note = document.createElement('div');
+        note.id = 'rjOnboardingBanner';
+        note.style.cssText = 'margin:12px 16px 0;padding:10px 14px;border-radius:12px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:12.5px;font-weight:600;';
+        note.textContent = 'Lengkapi Nama, Nomor WhatsApp, dan Alamat Utama sekali saja untuk melanjutkan pemesanan layanan.';
+        const mainContainer = document.querySelector('main, .container, form');
+        if (mainContainer && mainContainer.parentNode) {
+          mainContainer.parentNode.insertBefore(note, mainContainer);
+        }
+      }
+    }
+  })();
+</script>
+<!-- ACCOUNT_NEXT_REDIRECT_END -->
+
 </body>
 </html>

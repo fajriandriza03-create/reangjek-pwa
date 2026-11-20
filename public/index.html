@@ -815,11 +815,14 @@
       } catch (_) {}
 
       function isCustomerProfileComplete(userObj) {
-        const savedLocal = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
-        const hasPhone = Boolean((userObj && userObj.phone) || savedLocal.phone);
-        const hasAddress = Boolean((userObj && userObj.defaultAddress && userObj.defaultAddress.address) || savedLocal.address);
-        return hasPhone && hasAddress;
-      }
+    if (!userObj || typeof userObj !== 'object') return false;
+    const hasName = String(userObj.name || '').trim().length >= 2;
+    const cleanPhone = String(userObj.phone || '').replace(/\D/g, '');
+    const hasPhone = cleanPhone.length >= 9;
+    const addrText = String((userObj.defaultAddress && userObj.defaultAddress.address) || '').trim();
+    const hasAddress = addrText.length >= 5;
+    return hasName && hasPhone && hasAddress;
+  }
 
       if (typeof firebase !== 'undefined' && firebase.auth) {
         firebase.auth().onAuthStateChanged(async (firebaseUser) => {
@@ -865,8 +868,9 @@
               if (modalOpen) {
                 window.closeLoginModal();
                 if (!isCustomerProfileComplete(user)) {
-                  window.location.href = '/customer/account.html';
-                } else {
+              const targetNext = encodeURIComponent(window.rjState.pendingTargetUrl || '/index.html');
+              window.location.href = '/customer/account.html?next=' + targetNext;
+            } else {
                   window.location.href = window.rjState.pendingTargetUrl;
                 }
               }
@@ -1052,6 +1056,33 @@
   })();
 </script>
 <!-- PWA_AUTO_INSTALL_BANNER_END -->
+
+
+<!-- SERVICE_PROFILE_GATE_START -->
+<script>
+  (function setupCustomerServiceProfileGate() {
+    document.addEventListener('click', function (ev) {
+      const link = ev.target && ev.target.closest ? ev.target.closest('a[href], [data-service-url], [onclick]') : null;
+      if (!link) return;
+
+      const href = link.getAttribute('href') || link.getAttribute('data-service-url') || '';
+      const isServicePath = /^\/customer\/(ride|car|food|mart|express|jastip|order)/i.test(href) ||
+                            /order-(ride|car|food|mart|express|jastip)/i.test(href);
+      if (!isServicePath) return;
+
+      const fbUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+      if (!fbUser) return; // Belum login ditangani oleh modal login
+
+      const prof = window.rjState && window.rjState.currentUserProfile;
+      if (prof && typeof window.isCustomerProfileComplete === 'function' && !window.isCustomerProfileComplete(prof)) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        window.location.href = '/customer/account.html?next=' + encodeURIComponent(href);
+      }
+    }, true);
+  })();
+</script>
+<!-- SERVICE_PROFILE_GATE_END -->
 
 </body>
 </html>

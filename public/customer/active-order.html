@@ -1905,9 +1905,10 @@
 
 
 
+
 <!-- RJ_ACTIVE_ORDER_CODE_BADGE_START -->
 <script>
-  (function placePureOrderCodeBesideDriverName() {
+  (function placeOrderCodeRightBesideName() {
     function inferPureCode() {
       const params = new URLSearchParams(window.location.search);
       const oid = params.get('orderId') || params.get('id') || params.get('code') || '';
@@ -1934,48 +1935,38 @@
       return prefix + (cleanId.slice(-8) || 'ORDER01');
     }
 
-    function restoreChatAndCallLayout() {
-      const wrap = document.getElementById('rjChatAboveCodeWrap');
-      if (wrap && wrap.parentElement) {
-        const children = Array.from(wrap.children);
-        children.forEach(ch => {
-          if (ch.id !== 'rjActiveOrderCodePill') {
-            wrap.parentElement.insertBefore(ch, wrap);
-          }
-        });
-        wrap.remove();
-      }
-    }
-
-    function renderCodeBesideDriverName() {
-      restoreChatAndCallLayout();
+    function renderBesideName() {
       const code = inferPureCode();
+      const nameEl = document.getElementById('driverNameText');
+      if (!nameEl || !nameEl.parentElement) return;
+
+      nameEl.style.display = 'inline';
+      nameEl.style.verticalAlign = 'middle';
+
       let badge = document.getElementById('rjActiveOrderCodePill');
       if (!badge) {
         badge = document.createElement('span');
         badge.id = 'rjActiveOrderCodePill';
       }
       badge.textContent = code;
-      badge.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:#f0fdf4;color:#06663d;border:1px solid #bbf7d0;font-family:monospace;font-size:10px;font-weight:800;letter-spacing:0.3px;vertical-align:middle;';
+      badge.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:#f0fdf4;color:#06663d;border:1px solid #bbf7d0;font-family:monospace;font-size:10px;font-weight:800;letter-spacing:0.3px;vertical-align:middle;line-height:1.25;';
 
-      const nameEl = document.getElementById('driverNameText');
-      if (nameEl && nameEl.parentElement) {
-        nameEl.parentElement.style.flexWrap = 'wrap';
-        if (nameEl.nextSibling !== badge) {
-          nameEl.parentElement.insertBefore(badge, nameEl.nextSibling);
-        }
-      }
-
-      const reportInfo = document.getElementById('rjReportOrderCodeInfo');
-      if (reportInfo && !reportInfo.textContent.includes(code)) {
-        const drvName = (nameEl && nameEl.textContent) || '';
-        reportInfo.textContent = 'Kode Pesanan: ' + code + (drvName ? (' • Driver: ' + drvName) : '');
+      let rowWrap = document.getElementById('rjNameCodeInlineRow');
+      if (!rowWrap) {
+        rowWrap = document.createElement('div');
+        rowWrap.id = 'rjNameCodeInlineRow';
+        rowWrap.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:2px;';
+        nameEl.parentElement.insertBefore(rowWrap, nameEl);
+        rowWrap.appendChild(nameEl);
+        rowWrap.appendChild(badge);
+      } else if (badge.parentElement !== rowWrap) {
+        rowWrap.appendChild(badge);
       }
     }
 
-    setTimeout(renderCodeBesideDriverName, 250);
-    setTimeout(renderCodeBesideDriverName, 1000);
-    setInterval(renderCodeBesideDriverName, 2000);
+    setTimeout(renderBesideName, 200);
+    setTimeout(renderBesideName, 900);
+    setInterval(renderBesideName, 1800);
   })();
 </script>
 <!-- RJ_ACTIVE_ORDER_CODE_BADGE_END -->

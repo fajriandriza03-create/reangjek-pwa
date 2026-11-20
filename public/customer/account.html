@@ -1062,21 +1062,15 @@ fillFormFields(merged);
       });
     }
 
-    document.addEventListener('click', function (e) {
-      const btn = e.target.closest('button[type="submit"], button');
-      if (!btn) return;
-      const t = (btn.textContent || '').trim().toLowerCase();
-      if (t.includes('simpan profil') || t.includes('simpan') || btn.type === 'submit') {
-        pendingHomeRedirect = true;
-        setTimeout(function () {
-          if (pendingHomeRedirect) {
-            isEditingMode = false;
-            pendingHomeRedirect = false;
-            goToHomePage();
-          }
-        }, 700);
-      }
-    }, true);
+    document.addEventListener("click", function (e) {
+    if (!e.isTrusted) return;
+    const btn = e.target.closest("button[type=\"submit\"], button");
+    if (!btn) return;
+    const t = (btn.textContent || "").trim().toLowerCase();
+    if (t.includes("simpan profil") || t.includes("simpan") || btn.type === "submit") {
+      pendingHomeRedirect = false;
+    }
+  }, true);
 
     const origAlert = window.rjShowCustomAlert;
     if (typeof origAlert === 'function' && !window.__rjAlertWrappedForRedirect) {

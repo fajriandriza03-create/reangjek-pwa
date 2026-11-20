@@ -582,206 +582,6 @@
 
 
 
-<!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_START -->
-<style id="rjActivityTrackingFixStyle">
-  .rj-track-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: #06663d;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-  }
-  .rj-detail-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border-radius: 10px;
-    background: #ffffff;
-    color: #06663d;
-    border: 1.5px solid #06663d;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .rj-hidden-btn {
-    display: none !important;
-  }
-</style>
-<script>
-  (function enforceActivityActionButtons() {
-    const STATUS_LABEL_MAP = {
-      'searching_driver': 'Mencari Driver',
-      'driver_assigned': 'Driver Menuju Jemput',
-      'accepted': 'Driver Menuju Jemput',
-      'driver_arrived': 'Driver Tiba di Jemputan',
-      'arrived_pickup': 'Driver Tiba di Jemputan',
-      'shopping_in_progress': 'Sedang Belanja',
-      'shopping': 'Sedang Belanja',
-      'picked_up': 'Sudah Dijemput',
-      'on_the_way': 'Dalam Perjalanan',
-      'in_transit': 'Dalam Perjalanan',
-      'completed': 'Selesai',
-      'cancelled': 'Dibatalkan'
-    };
-
-    const ACTIVE_STATUS_KEYS = new Set([
-      'searching_driver',
-      'driver_assigned',
-      'accepted',
-      'driver_arrived',
-      'arrived_pickup',
-      'shopping_in_progress',
-      'shopping',
-      'picked_up',
-      'on_the_way',
-      'in_transit'
-    ]);
-
-    function normalizeRawStatus(raw) {
-      return String(raw || '').trim().toLowerCase().replace(/\s+/g, '_');
-    }
-
-    function formatHumanStatus(raw) {
-      const key = normalizeRawStatus(raw);
-      if (STATUS_LABEL_MAP[key]) return STATUS_LABEL_MAP[key];
-      return key.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
-    }
-
-    function extractOrderIdFromCard(card) {
-      if (!card) return '';
-      const attrId = card.getAttribute('data-order-id') || card.dataset.orderId || '';
-      if (attrId) return attrId;
-      const link = card.querySelector('a[href*="orderId="], a[href*="active-order"]');
-      if (link) {
-        const m = (link.getAttribute('href') || '').match(/[?&]orderId=([^&]+)/);
-        if (m && m[1]) return decodeURIComponent(m[1]);
-      }
-      const clickEl = card.querySelector('[onclick*="orderId"], [onclick*="openOrder"], [onclick*="trackOrder"]');
-      if (clickEl) {
-        const oc = clickEl.getAttribute('onclick') || '';
-        const m = oc.match(/['"]([A-Za-z0-9_\-]{6,})['"]/);
-        if (m && m[1]) return m[1];
-      }
-      return '';
-    }
-
-    function syncCards() {
-      const container = document.getElementById('ordersContainer') || document.querySelector('main');
-      if (!container) return;
-
-      const cards = Array.from(container.children).filter(el =>
-        el.nodeType === 1 && (el.textContent || '').includes('Rp ')
-      );
-
-      cards.forEach(card => {
-        let detectedKey = '';
-        const candidates = Array.from(card.querySelectorAll('span, div, small, b, strong'));
-        candidates.forEach(el => {
-          if (el.children.length > 0) return;
-          const rawTxt = (el.textContent || '').trim();
-          const normKey = normalizeRawStatus(rawTxt);
-          if (STATUS_LABEL_MAP[normKey]) {
-            detectedKey = normKey;
-            el.textContent = formatHumanStatus(normKey);
-          } else if (/^[a-z0-9]+_[a-z0-9_]+$/i.test(rawTxt)) {
-            detectedKey = normKey;
-            el.textContent = formatHumanStatus(normKey);
-          }
-        });
-
-        const cardText = card.textContent || '';
-        const isCompleted = detectedKey === 'completed' || /\bselesai\b/i.test(cardText);
-        const isCancelled = detectedKey === 'cancelled' || /\bdibatalkan\b/i.test(cardText);
-        const isActive = !isCompleted && !isCancelled && (
-          ACTIVE_STATUS_KEYS.has(detectedKey) ||
-          /(mencari driver|driver menuju|tiba di jemputan|sedang belanja|sudah dijemput|dalam perjalanan)/i.test(cardText)
-        );
-
-        const orderId = extractOrderIdFromCard(card);
-        const detailUrl = orderId
-          ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId) + '&mode=detail')
-          : '/customer/active-order.html?mode=detail';
-        const trackUrl = orderId
-          ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId))
-          : '/customer/active-order.html';
-
-        const allBtns = Array.from(card.querySelectorAll('button, a'));
-        const pesanLagiBtn = allBtns.find(b => /pesan lagi/i.test((b.textContent || '').trim()));
-
-        if (isActive) {
-          // Sembunyikan tombol Pesan Lagi selama pesanan belum selesai
-          if (pesanLagiBtn) pesanLagiBtn.classList.add('rj-hidden-btn');
-
-          // Tampilkan hanya tombol Lacak Pesanan
-          let trackBtn = card.querySelector('.rj-track-btn');
-          if (!trackBtn) {
-            trackBtn = document.createElement('a');
-            trackBtn.href = trackUrl;
-            trackBtn.className = 'rj-track-btn';
-            trackBtn.textContent = 'Lacak Pesanan';
-            card.appendChild(trackBtn);
-          } else {
-            trackBtn.href = trackUrl;
-            trackBtn.classList.remove('rj-hidden-btn');
-          }
-
-          const oldDetail = card.querySelector('.rj-detail-btn');
-          if (oldDetail) oldDetail.classList.add('rj-hidden-btn');
-        } else if (isCompleted) {
-          // Jika sudah selesai: tampilkan "Rincian Pesanan" dan "Pesan Lagi"
-          const oldTrack = card.querySelector('.rj-track-btn');
-          if (oldTrack) oldTrack.classList.add('rj-hidden-btn');
-
-          if (pesanLagiBtn) pesanLagiBtn.classList.remove('rj-hidden-btn');
-
-          let detailBtn = card.querySelector('.rj-detail-btn');
-          if (!detailBtn) {
-            detailBtn = document.createElement('a');
-            detailBtn.href = detailUrl;
-            detailBtn.className = 'rj-detail-btn';
-            detailBtn.textContent = 'Rincian Pesanan';
-            if (pesanLagiBtn && pesanLagiBtn.parentElement) {
-              pesanLagiBtn.parentElement.insertBefore(detailBtn, pesanLagiBtn);
-            } else {
-              card.appendChild(detailBtn);
-            }
-          } else {
-            detailBtn.href = detailUrl;
-            detailBtn.classList.remove('rj-hidden-btn');
-          }
-        } else {
-          const oldTrack = card.querySelector('.rj-track-btn');
-          if (oldTrack) oldTrack.classList.add('rj-hidden-btn');
-          const oldDetail = card.querySelector('.rj-detail-btn');
-          if (oldDetail) oldDetail.classList.add('rj-hidden-btn');
-        }
-      });
-    }
-
-    syncCards();
-    document.addEventListener('DOMContentLoaded', syncCards);
-    const mo = new MutationObserver(syncCards);
-    setTimeout(() => {
-      if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-      syncCards();
-    }, 150);
-    setInterval(syncCards, 1200);
-  })();
-</script>
-<!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_END -->
-
-
 <!-- RJ_ACTIVITY_ACTIVE_TAB_FIX_START -->
 <script>
   (function fixActivityBerlangsungTab() {
@@ -859,6 +659,208 @@
   })();
 </script>
 <!-- RJ_ACTIVITY_ACTIVE_TAB_FIX_END -->
+
+
+<!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_START -->
+<style id="rjActivityTrackingFixStyle">
+  .rj-track-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #06663d;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .rj-track-btn:active {
+    opacity: 0.9;
+  }
+  .rj-hidden-btn {
+    display: none !important;
+  }
+</style>
+<script>
+  (function fixActivityOrdersAndButtons() {
+    const STATUS_LABEL_MAP = {
+      'searching_driver': 'Mencari Driver',
+      'driver_assigned': 'Driver Menuju Jemput',
+      'accepted': 'Driver Menuju Jemput',
+      'driver_arrived': 'Driver Tiba di Jemputan',
+      'arrived_pickup': 'Driver Tiba di Jemputan',
+      'shopping_in_progress': 'Sedang Belanja',
+      'shopping': 'Sedang Belanja',
+      'picked_up': 'Sudah Dijemput',
+      'on_the_way': 'Dalam Perjalanan',
+      'in_transit': 'Dalam Perjalanan',
+      'completed': 'Selesai',
+      'cancelled': 'Dibatalkan',
+      'rejected': 'Dibatalkan'
+    };
+
+    const DONE_KEYS = new Set(['completed', 'cancelled', 'rejected', 'selesai', 'dibatalkan']);
+
+    function normalizeRawStatus(raw) {
+      return String(raw || '').trim().toLowerCase().replace(/\s+/g, '_');
+    }
+
+    function formatHumanStatus(raw) {
+      const key = normalizeRawStatus(raw);
+      if (STATUS_LABEL_MAP[key]) return STATUS_LABEL_MAP[key];
+      return key.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function isCardDone(card, detectedKey) {
+      if (DONE_KEYS.has(detectedKey)) return true;
+      const txt = card.textContent || '';
+      return /\b(selesai|dibatalkan|completed|cancelled|rejected)\b/i.test(txt);
+    }
+
+    function extractOrderIdFromCard(card) {
+      if (!card) return '';
+      const attrId = card.getAttribute('data-order-id') || card.dataset.orderId || '';
+      if (attrId) return attrId;
+      const link = card.querySelector('a[href*="orderId="], a[href*="active-order"]');
+      if (link) {
+        const m = (link.getAttribute('href') || '').match(/[?&]orderId=([^&]+)/);
+        if (m && m[1]) return decodeURIComponent(m[1]);
+      }
+      const clickEl = card.querySelector('[onclick*="orderId"], [onclick*="openOrder"], [onclick*="trackOrder"]');
+      if (clickEl) {
+        const oc = clickEl.getAttribute('onclick') || '';
+        const m = oc.match(/['"]([A-Za-z0-9_\-]{6,})['"]/);
+        if (m && m[1]) return m[1];
+      }
+      return '';
+    }
+
+    function syncActivityUi() {
+      const container = document.getElementById('ordersContainer') || document.querySelector('main');
+      if (!container) return;
+
+      // Hapus tombol "Rincian Pesanan" mana pun dan pastikan tidak pernah muncul kembali
+      Array.from(document.querySelectorAll('a, button')).forEach(el => {
+        if (/^rincian pesanan$/i.test((el.textContent || '').trim())) {
+          el.remove();
+        }
+      });
+
+      const cards = Array.from(container.children).filter(el =>
+        el.nodeType === 1 && (el.textContent || '').includes('Rp ')
+      );
+      if (!cards.length) return;
+
+      const ongoingCards = [];
+      const historyCards = [];
+
+      cards.forEach(card => {
+        // Pastikan kartu tidak tersembunyi akibat filter lama
+        card.style.removeProperty('display');
+
+        let detectedKey = '';
+        const candidates = Array.from(card.querySelectorAll('span, div, small, b, strong'));
+        candidates.forEach(el => {
+          if (el.children.length > 0) return;
+          const rawTxt = (el.textContent || '').trim();
+          const normKey = normalizeRawStatus(rawTxt);
+          if (STATUS_LABEL_MAP[normKey]) {
+            detectedKey = normKey;
+            el.textContent = formatHumanStatus(normKey);
+          } else if (/^[a-z0-9]+_[a-z0-9_]+$/i.test(rawTxt)) {
+            detectedKey = normKey;
+            el.textContent = formatHumanStatus(normKey);
+          }
+        });
+
+        const done = isCardDone(card, detectedKey);
+        const orderId = extractOrderIdFromCard(card);
+        const trackUrl = orderId
+          ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId))
+          : '/customer/active-order.html';
+
+        const allBtns = Array.from(card.querySelectorAll('button, a'));
+        const pesanLagiBtn = allBtns.find(b => /pesan lagi/i.test((b.textContent || '').trim()));
+
+        if (!done) {
+          ongoingCards.push(card);
+          if (pesanLagiBtn) pesanLagiBtn.classList.add('rj-hidden-btn');
+
+          let trackBtn = card.querySelector('.rj-track-btn');
+          if (!trackBtn) {
+            trackBtn = document.createElement('a');
+            trackBtn.href = trackUrl;
+            trackBtn.className = 'rj-track-btn';
+            trackBtn.textContent = 'Lacak Pesanan';
+            card.appendChild(trackBtn);
+          } else {
+            trackBtn.href = trackUrl;
+            trackBtn.classList.remove('rj-hidden-btn');
+          }
+        } else {
+          historyCards.push(card);
+          const oldTrack = card.querySelector('.rj-track-btn');
+          if (oldTrack) oldTrack.remove();
+          if (pesanLagiBtn) pesanLagiBtn.classList.remove('rj-hidden-btn');
+        }
+      });
+
+      const tabButtons = Array.from(document.querySelectorAll('button, a, [role="tab"]')).filter(el =>
+        /^(berlangsung|riwayat)$/i.test((el.textContent || '').trim())
+      );
+      const berlangsungBtn = tabButtons.find(b => /^berlangsung$/i.test((b.textContent || '').trim()));
+      const riwayatBtn = tabButtons.find(b => /^riwayat$/i.test((b.textContent || '').trim()));
+
+      if (ongoingCards.length > 0 && berlangsungBtn && !window.__rjUserSwitchedActivityTab) {
+        const isBerlangsungActive = berlangsungBtn.classList.contains('active') ||
+          berlangsungBtn.getAttribute('aria-selected') === 'true' ||
+          /active|selected/i.test(berlangsungBtn.className || '');
+        if (!isBerlangsungActive && !window.__rjAutoSwitchedTab) {
+          window.__rjAutoSwitchedTab = true;
+          berlangsungBtn.click();
+          setTimeout(() => { window.__rjAutoSwitchedTab = false; }, 250);
+          return;
+        }
+      }
+
+      const isRiwayatActive = riwayatBtn && (
+        riwayatBtn.classList.contains('active') ||
+        riwayatBtn.getAttribute('aria-selected') === 'true' ||
+        /active|selected/i.test(riwayatBtn.className || '')
+      );
+
+      if (isRiwayatActive) {
+        ongoingCards.forEach(c => { c.style.setProperty('display', 'none', 'important'); });
+        historyCards.forEach(c => { c.style.removeProperty('display'); });
+      } else if (ongoingCards.length > 0) {
+        ongoingCards.forEach(c => { c.style.removeProperty('display'); });
+        historyCards.forEach(c => { c.style.setProperty('display', 'none', 'important'); });
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      const target = ev.target && ev.target.closest('button, a, [role="tab"]');
+      if (target && /^(berlangsung|riwayat)$/i.test((target.textContent || '').trim()) && !window.__rjAutoSwitchedTab) {
+        window.__rjUserSwitchedActivityTab = true;
+        setTimeout(syncActivityUi, 60);
+      }
+    }, true);
+
+    syncActivityUi();
+    document.addEventListener('DOMContentLoaded', syncActivityUi);
+    const mo = new MutationObserver(syncActivityUi);
+    setTimeout(() => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      syncActivityUi();
+    }, 150);
+    setInterval(syncActivityUi, 1200);
+  })();
+</script>
+<!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_END -->
 
 </body>
 </html>

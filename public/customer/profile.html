@@ -1066,7 +1066,7 @@ fillFormFields(merged);
 
     setTimeout(syncLockAndSwapState, 200);
     setTimeout(syncLockAndSwapState, 800);
-    setInterval(syncLockAndSwapState, 1200);
+    
   })();
 </script>
 <!-- RJ_FULL_LOCK_FIELDS_MAPS_AND_HOME_REDIRECT_END -->
@@ -1253,7 +1253,7 @@ fillFormFields(merged);
       }
     }, true);
 
-    setInterval(applyGpsDistrictLock, 1000);
+    
   })();
 </script>
 <!-- RJ_GPS_LOCK_DISTRICT_AND_CONFIRM_SAVE_END -->
@@ -1311,7 +1311,7 @@ fillFormFields(merged);
 
     setTimeout(wrapSaveFunction, 150);
     setTimeout(wrapSaveFunction, 700);
-    setInterval(wrapSaveFunction, 1500);
+    
   })();
 </script>
 <!-- RJ_STRICT_SAVE_ONLY_WHEN_COMPLETE_END -->
@@ -1382,10 +1382,52 @@ fillFormFields(merged);
       };
     }
 
-    setInterval(enforceStateWhenIncomplete, 350);
+    
   })();
 </script>
 <!-- RJ_STRICT_FOUR_FIELDS_NO_PREMATURE_LOCK_OR_SAVE_END -->
+
+
+<!-- RJ_STABLE_BUTTON_NO_FLICKER_START -->
+<script>
+  (function stabilizeSaveButtonDuringAutofill() {
+    function checkAllFourComplete() {
+      const n = ((document.getElementById("fullNameInput") || {}).value || "").trim();
+      const p = (((document.getElementById("phoneInput") || {}).value || "").replace(/D/g, "")).trim();
+      const k = ((document.getElementById("districtInput") || {}).value || "").trim();
+      const a = ((document.getElementById("detailAddressInput") || {}).value || "").trim();
+      return Boolean(n && p.length >= 8 && k && a);
+    }
+
+    function applyStableButtonState() {
+      const saveBtn = document.getElementById("btnSaveProfile");
+      const editBtn = document.getElementById("rjSwapEditActionBtn");
+      if (!saveBtn) return;
+
+      const complete = checkAllFourComplete();
+      if (!complete) {
+        if (saveBtn.style.display !== "") saveBtn.style.display = "";
+        if (saveBtn.disabled !== false) saveBtn.disabled = false;
+        if (editBtn && editBtn.style.display !== "none") editBtn.style.display = "none";
+      }
+    }
+
+    let rafId = null;
+    function scheduleCheck() {
+      if (rafId) return;
+      rafId = requestAnimationFrame(function () {
+        rafId = null;
+        applyStableButtonState();
+      });
+    }
+
+    document.addEventListener("input", scheduleCheck, true);
+    document.addEventListener("change", scheduleCheck, true);
+    setTimeout(applyStableButtonState, 200);
+    setTimeout(applyStableButtonState, 800);
+  })();
+</script>
+<!-- RJ_STABLE_BUTTON_NO_FLICKER_END -->
 
 </body>
 </html>

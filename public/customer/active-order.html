@@ -133,6 +133,32 @@
     .chat-foot { padding: 10px 12px; border-top: 1px solid #e5e7eb; display: flex; gap: 8px; background: #fff; }
     .chat-input { flex: 1; padding: 10px 12px; border-radius: 999px; border: 1.5px solid #e5e7eb; font-size: 13px; outline: none; }
   </style>
+
+<!-- RJ_BOTTOM_FULLSCREEN_FIX_START -->
+<style id="rjBottomFullscreenFixStyle">
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    background-color: #ffffff !important;
+    overflow-x: hidden !important;
+  }
+  nav, footer, .bottom-nav, [class*="bottom-nav"], [class*="BottomNav"] {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    z-index: 999 !important;
+  }
+</style>
+<!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
+
 </head>
 <body>
 

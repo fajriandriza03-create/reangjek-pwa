@@ -242,6 +242,32 @@
       background: #047857; color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;
     }
   </style>
+
+<!-- RJ_BOTTOM_FULLSCREEN_FIX_START -->
+<style id="rjBottomFullscreenFixStyle">
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    background-color: #ffffff !important;
+    overflow-x: hidden !important;
+  }
+  nav, footer, .bottom-nav, [class*="bottom-nav"], [class*="BottomNav"] {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    z-index: 999 !important;
+  }
+</style>
+<!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
+
 </head>
 <body>
 

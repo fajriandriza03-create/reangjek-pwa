@@ -216,6 +216,32 @@
     .picker-sheet { padding: 14px 16px 20px; background: #fff; border-top-left-radius: 22px; border-top-right-radius: 22px; z-index: 900; }
     .picker-input { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e5e7eb; font-size: 13px; background: #f9fafb; outline: none; margin-bottom: 8px; }
   </style>
+
+<!-- RJ_BOTTOM_FULLSCREEN_FIX_START -->
+<style id="rjBottomFullscreenFixStyle">
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    background-color: #ffffff !important;
+    overflow-x: hidden !important;
+  }
+  nav, footer, .bottom-nav, [class*="bottom-nav"], [class*="BottomNav"] {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    background-color: #ffffff !important;
+    padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+    z-index: 999 !important;
+  }
+</style>
+<!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
+
 </head>
 <body>
 

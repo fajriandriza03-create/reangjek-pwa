@@ -729,5 +729,331 @@
 </script>
 <!-- INDRAMAYU_GEOFENCE_GUARD_END -->
 
+
+<!-- RJ_SECURE_CHAT_UI_START -->
+<style id="rjSecureChatStyle">
+  .rj-quick-replies {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 8px 12px;
+    background: #f3f7f5;
+    border-top: 1px solid #e2ece7;
+    -webkit-overflow-scrolling: touch;
+  }
+  .rj-quick-chip {
+    flex: 0 0 auto;
+    background: #ffffff;
+    color: #06663d;
+    border: 1px solid #16a34a;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .rj-quick-chip:active {
+    background: #06663d;
+    color: #ffffff;
+  }
+  .rj-chat-bubble-row {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;
+    max-width: 82%;
+  }
+  .rj-chat-bubble-row.self {
+    align-self: flex-end;
+    margin-left: auto;
+    align-items: flex-end;
+  }
+  .rj-chat-bubble-row.peer {
+    align-self: flex-start;
+    margin-right: auto;
+    align-items: flex-start;
+  }
+  .rj-chat-bubble {
+    padding: 9px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.4;
+    word-break: break-word;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  }
+  .rj-chat-bubble-row.self .rj-chat-bubble {
+    background: #06663d;
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+  .rj-chat-bubble-row.peer .rj-chat-bubble {
+    background: #ffffff;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+  }
+  .rj-chat-meta {
+    font-size: 10.5px;
+    color: #6b7280;
+    margin-top: 3px;
+    padding: 0 4px;
+  }
+  .rj-chat-security-alert {
+    margin: 6px 12px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 600;
+    display: none;
+  }
+  .rj-chat-notif-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+</style>
+<script>
+  (function initSecureChatAndQuickReplies() {
+    const isDriverPage = /\/driver\//.test(window.location.pathname);
+    const CUSTOMER_QUICK_REPLIES = [
+      'Saya sudah di titik jemput ya',
+      'Tolong hubungi lewat chat ini saja',
+      'Patokan dekat warung / gapura',
+      'Pesanan sesuai catatan ya',
+      'Hati-hati di jalan, terima kasih'
+    ];
+    const DRIVER_QUICK_REPLIES = [
+      'Saya sedang menuju titik jemput',
+      'Saya sudah sampai di titik jemput',
+      'Pesanan sedang saya proses',
+      'Saya dalam perjalanan ke tujuan',
+      'Mohon tunggu sebentar ya'
+    ];
+
+    function getSecurityBlockReason(val) {
+      const s = String(val || '');
+      if (/<\s*\/?\s*(script|iframe|object|embed|svg|math|img|link|style|meta|form|input|button)[^>]*>/i.test(s) ||
+          /on[a-z]+\s*=|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html|&#x?[0-9a-f]+;|\\u003c/i.test(s)) {
+        return 'Karakter atau skrip berbahaya tidak diperbolehkan.';
+      }
+      const digitsOnly = s.replace(/[^0-9+]/g, '');
+      const onlyNums = s.replace(/[^0-9]/g, '');
+      if (/(\+?62|0)8[0-9]{6,13}/.test(digitsOnly) || onlyNums.length >= 8) {
+        return 'Tidak boleh mengirim nomor HP / angka kontak demi keamanan.';
+      }
+      if (/(no\.?\s*hp|nomor\s*hp|nomer\s*hp|wa|whatsapp|tlp|telp|telepon|telegram)\s*[:\-]?\s*[+0-9][0-9\s\-]{4,}/i.test(s)) {
+        return 'Tidak boleh mencantumkan nomor HP atau kontak luar.';
+      }
+      return '';
+    }
+
+    function showSecAlert(inputEl, reason) {
+      let alertEl = document.getElementById('rjChatSecAlert');
+      if (!alertEl && inputEl && inputEl.parentElement) {
+        alertEl = document.createElement('div');
+        alertEl.id = 'rjChatSecAlert';
+        alertEl.className = 'rj-chat-security-alert';
+        inputEl.parentElement.insertBefore(alertEl, inputEl);
+      }
+      if (alertEl) {
+        if (reason) {
+          alertEl.textContent = reason;
+          alertEl.style.display = 'block';
+        } else {
+          alertEl.textContent = '';
+          alertEl.style.display = 'none';
+        }
+      }
+    }
+
+    function findChatInput() {
+      return document.getElementById('chatInput') ||
+        document.getElementById('chatTextInput') ||
+        document.querySelector('input[placeholder*="Ketik pesan"]');
+    }
+
+    function findChatContainer(inputEl) {
+      return document.getElementById('chatMessages') ||
+        document.getElementById('chatMessagesBox') ||
+        (inputEl && inputEl.closest('.chat-modal, .chat-container, .modal, section, div')?.querySelector('[id*="chat"][id*="msg"], [id*="Message"], .chat-body, .chat-box'));
+    }
+
+    function attachQuickRepliesAndGuards() {
+      const inputEl = findChatInput();
+      if (!inputEl) return;
+
+      inputEl.setAttribute('maxlength', '300');
+      inputEl.setAttribute('autocomplete', 'off');
+
+      if (!inputEl.dataset.rjGuarded) {
+        inputEl.dataset.rjGuarded = '1';
+        inputEl.addEventListener('input', function () {
+          const reason = getSecurityBlockReason(this.value);
+          if (reason) {
+            // Hapus deretan angka panjang atau karakter tag saat diketik
+            this.value = this.value.replace(/[<>]/g, '').replace(/(\+?62|0)?8[0-9\s\-]{6,14}/g, '').replace(/[0-9]{8,}/g, '');
+            showSecAlert(this, reason);
+          } else {
+            showSecAlert(this, '');
+          }
+        });
+      }
+
+      if (!document.getElementById('rjQuickReplyBar')) {
+        const chips = isDriverPage ? DRIVER_QUICK_REPLIES : CUSTOMER_QUICK_REPLIES;
+        const bar = document.createElement('div');
+        bar.id = 'rjQuickReplyBar';
+        bar.className = 'rj-quick-replies';
+        chips.forEach(msg => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rj-quick-chip';
+          btn.textContent = msg;
+          btn.addEventListener('click', function () {
+            if (getSecurityBlockReason(msg)) return;
+            inputEl.value = msg;
+            inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+            const sendBtn = inputEl.parentElement && inputEl.parentElement.querySelector('button, [onclick*="sendChat"]');
+            if (sendBtn) sendBtn.click();
+          });
+          bar.appendChild(btn);
+        });
+        const targetParent = inputEl.closest('.chat-input-row, .chat-footer, form') || inputEl.parentElement;
+        if (targetParent && targetParent.parentElement) {
+          targetParent.parentElement.insertBefore(bar, targetParent);
+        }
+      }
+    }
+
+    // Render balon chat aman (textContent) bila ada update pesan baru
+    function renderSafeBallons(box, messages, currentUid) {
+      if (!box || !Array.isArray(messages)) return;
+      const frag = document.createDocumentFragment();
+      let unreadPeerCount = 0;
+
+      messages.forEach(m => {
+        const senderRole = m.senderRole || '';
+        const isSelf = currentUid ? (m.senderId === currentUid) : (isDriverPage ? senderRole === 'driver' : senderRole === 'customer');
+        if (!isSelf) unreadPeerCount += 1;
+
+        const row = document.createElement('div');
+        row.className = 'rj-chat-bubble-row ' + (isSelf ? 'self' : 'peer');
+
+        const bubble = document.createElement('div');
+        bubble.className = 'rj-chat-bubble';
+        const safeText = String(m.text || '').replace(/[<>]/g, '');
+        if (safeText) {
+          bubble.textContent = safeText;
+        }
+        if (typeof m.imageUrl === 'string' && /^https:\/\/|^data:image\/(jpeg|png|webp);base64,/i.test(m.imageUrl)) {
+          const img = document.createElement('img');
+          img.src = m.imageUrl;
+          img.alt = 'Lampiran chat';
+          img.style.maxWidth = '180px';
+          img.style.borderRadius = '8px';
+          img.style.marginTop = safeText ? '6px' : '0';
+          img.style.display = 'block';
+          bubble.appendChild(img);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'rj-chat-meta';
+        meta.textContent = (m.senderName || (isSelf ? 'Anda' : (isDriverPage ? 'Pelanggan' : 'Driver')));
+
+        row.appendChild(bubble);
+        row.appendChild(meta);
+        frag.appendChild(row);
+      });
+
+      box.innerHTML = '';
+      box.appendChild(frag);
+      box.scrollTop = box.scrollHeight;
+
+      // Update ballon notifikasi chat jika ada pesan lawan bicara
+      const chatTrigger = document.querySelector('[onclick*="openChat"], [onclick*="toggleChat"], [id*="chatBtn"], [id*="openChat"]');
+      if (chatTrigger && unreadPeerCount > 0) {
+        let badge = chatTrigger.querySelector('.rj-chat-notif-badge');
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'rj-chat-notif-badge';
+          chatTrigger.appendChild(badge);
+        }
+        badge.textContent = String(unreadPeerCount);
+      }
+    }
+
+    // Intercept fetch untuk /api/shared/chat agar balon pesan dua arah selalu sinkron & aman
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function' && !window.__rjChatFetchWrapped) {
+      window.__rjChatFetchWrapped = true;
+      window.fetch = async function (url, opts) {
+        const urlStr = typeof url === 'string' ? url : (url && url.url) || '';
+        if (urlStr.includes('/api/shared/chat') && opts && opts.method === 'POST' && opts.body) {
+          try {
+            const parsed = JSON.parse(opts.body);
+            const txt = String(parsed.text ?? parsed.message ?? '');
+            const reason = getSecurityBlockReason(txt);
+            if (reason) {
+              const inp = findChatInput();
+              showSecAlert(inp, reason);
+              return new Response(JSON.stringify({ ok: false, message: reason }), {
+                status: 400,
+                headers: { 'Content-Type': 'application/json' }
+              });
+            }
+          } catch (e) {}
+        }
+
+        const resp = await origFetch.apply(this, arguments);
+        if (urlStr.includes('/api/shared/chat')) {
+          try {
+            const clone = resp.clone();
+            const data = await clone.json();
+            const msgs = Array.isArray(data && data.messages)
+              ? data.messages
+              : (data && data.data && Array.isArray(data.data.messages) ? data.data.messages : null);
+            if (msgs) {
+              setTimeout(() => {
+                const inp = findChatInput();
+                const box = findChatContainer(inp);
+                const uid = (window.firebase && firebase.auth && firebase.auth().currentUser && firebase.auth().currentUser.uid) || '';
+                renderSafeBallons(box, msgs, uid);
+              }, 30);
+            }
+          } catch (e) {}
+        }
+        return resp;
+      };
+    }
+
+    function tick() {
+      attachQuickRepliesAndGuards();
+    }
+
+    tick();
+    document.addEventListener('DOMContentLoaded', tick);
+    const mo = new MutationObserver(tick);
+    setTimeout(() => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+      tick();
+    }, 200);
+    setInterval(tick, 1500);
+  })();
+</script>
+<!-- RJ_SECURE_CHAT_UI_END -->
+
 </body>
 </html>

@@ -4,8 +4,6 @@
  */
 (function () {
   const ROLE_HOME = {
-    super_admin: '/super-admin/master-dashboard.html',
-    admin_ops: '/admin-ops/overview.html',
     resto: '/resto/orders.html',
     driver: '/driver/home.html',
     customer: '/customer/home.html'

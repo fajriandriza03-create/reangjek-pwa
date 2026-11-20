@@ -1,7 +1,4 @@
 const loaderMap = {
-  "admin-ops/live-dispatch": () => require("../lib/api-handlers/admin-ops/live-dispatch"),
-  "admin-ops/partner-approval": () => require("../lib/api-handlers/admin-ops/partner-approval"),
-  "admin-ops/payment-validate": () => require("../lib/api-handlers/admin-ops/payment-validate"),
   "auth/session": () => require("../lib/api-handlers/auth/session"),
   "customer/order-create": () => require("../lib/api-handlers/customer/order-create"),
   "orders": () => require("../lib/api-handlers/customer/order-create"),
@@ -20,11 +17,7 @@ const loaderMap = {
   "resto/orders": () => require("../lib/api-handlers/resto/orders"),
   "resto/store-finance": () => require("../lib/api-handlers/resto/store-finance"),
   "shared/chat": () => require("../lib/api-handlers/shared/chat"),
-  "shared/config": () => require("../lib/api-handlers/shared/config"),
-  "super-admin/audit-finance": () => require("../lib/api-handlers/super-admin/audit-finance"),
-  "super-admin/payment-master": () => require("../lib/api-handlers/super-admin/payment-master"),
-  "super-admin/pricing-commission": () => require("../lib/api-handlers/super-admin/pricing-commission"),
-  "super-admin/user-rbac": () => require("../lib/api-handlers/super-admin/user-rbac")
+  "shared/config": () => require("../lib/api-handlers/shared/config")
 };
 
 module.exports = async (req, res) => {

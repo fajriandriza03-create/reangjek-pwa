@@ -1483,5 +1483,40 @@ function renderOrders() {
 </script>
 <!-- RJ_ORDERCODE_RATING_REPORT_END -->
 
+
+<!-- RJ_FORCE_COMPLETED_TO_HISTORY_START -->
+<script>
+  (function forceCompletedOrdersToHistory() {
+    function isOrderReallyCompleted(ord) {
+      if (!ord) return false;
+      const st1 = String(ord.orderStatus || '').trim().toLowerCase();
+      const st2 = String(ord.status || '').trim().toLowerCase();
+      return ['completed', 'selesai', 'cancelled', 'dibatalkan', 'rejected'].includes(st1) ||
+             ['completed', 'selesai', 'cancelled', 'dibatalkan', 'rejected'].includes(st2) ||
+             Boolean(ord.completedAt || ord.finishedAt);
+    }
+
+    const origRender = window.renderOrders;
+    if (typeof origRender === 'function' && !window.__rjForceHistoryWrapped) {
+      window.__rjForceHistoryWrapped = true;
+      window.renderOrders = function () {
+        if (Array.isArray(window.allOrders)) {
+          window.allOrders = window.allOrders.map(o => {
+            if (isOrderReallyCompleted(o)) {
+              return Object.assign({}, o, { status: 'completed', orderStatus: 'COMPLETED' });
+            }
+            return o;
+          });
+        }
+        return origRender.apply(this, arguments);
+      };
+      if (Array.isArray(window.allOrders) && window.allOrders.length) {
+        window.renderOrders();
+      }
+    }
+  })();
+</script>
+<!-- RJ_FORCE_COMPLETED_TO_HISTORY_END -->
+
 </body>
 </html>

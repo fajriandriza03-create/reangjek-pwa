@@ -508,6 +508,39 @@
 </style>
 </head>
 <body>
+
+<!-- RJ_CUSTOM_SPLASH_START -->
+<div id="rjCustomSplash" style="position:fixed;inset:0;z-index:99999;background:#047857;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#ffffff;transition:opacity 0.45s ease, visibility 0.45s ease;">
+  <div style="width:138px;height:138px;border-radius:32px;background:#065f46;border:3px solid rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 36px rgba(0,0,0,0.25);overflow:hidden;margin-bottom:20px;">
+    <img src="/assets/icons/icon-512x512.png" alt="REANG-JEK" style="width:100%;height:100%;object-fit:cover;transform:scale(1.12);" />
+  </div>
+  <div style="font-size:30px;font-weight:900;letter-spacing:1.5px;line-height:1.1;color:#ffffff;">REANG-JEK</div>
+  <div style="margin-top:8px;padding:6px 14px;border-radius:999px;background:#065f46;border:1px solid rgba(255,255,255,0.2);font-size:12.5px;font-weight:700;color:#fde047;letter-spacing:0.3px;">
+    Andalan Warga Indramayu
+  </div>
+  <div style="margin-top:10px;max-width:270px;font-size:13px;line-height:1.45;color:#ecfdf5;">
+    Ojek Motor, Kuliner Lokal &amp; Kirim Paket Cepat • Hemat • Terpercaya
+  </div>
+  <div style="position:absolute;bottom:34px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <div style="width:36px;height:4px;border-radius:999px;background:#facc15;"></div>
+    <div style="font-size:11px;font-weight:600;color:#a7f3d0;letter-spacing:0.5px;">31 KECAMATAN KABUPATEN INDRAMAYU</div>
+  </div>
+</div>
+<script>
+  (function runRjSplash() {
+    const el = document.getElementById('rjCustomSplash');
+    if (!el) return;
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.visibility = 'hidden';
+        setTimeout(() => { if (el && el.parentNode) el.parentNode.removeChild(el); }, 500);
+      }, 1350);
+    });
+  })();
+</script>
+<!-- RJ_CUSTOM_SPLASH_END -->
+
 <script>try { localStorage.removeItem('rj_last_active_order'); localStorage.removeItem('rj_express_resi_history'); } catch(_) {}</script>
 
   </div>
@@ -1099,6 +1132,39 @@
   })();
 </script>
 <!-- PWA_AUTO_INSTALL_BANNER_END -->
+
+
+<!-- RJ_PROMO_SOLID_FIX_START -->
+<script>
+  (function colorizePromoSlidesSolid() {
+    const palette = ['#047857', '#ea580c', '#1d4ed8', '#7c3aed'];
+    function applyColors() {
+      // Cari bagian "Promo & Info Spesial" lalu beri warna solid berbeda pada setiap kartu di dalamnya
+      const headings = Array.from(document.querySelectorAll('h2, h3, div, span'));
+      const promoTitle = headings.find(el => el.children.length === 0 && /Promos*&s*Infos*Spesial/i.test(el.textContent || ''));
+      if (!promoTitle) return;
+      const section = promoTitle.closest('section, div');
+      if (!section) return;
+      const track = section.parentElement ? section.parentElement.querySelector('[style*="overflow"], .promo-track, .promo-list, .carousel') || section.parentElement : section;
+      const cards = Array.from(track.querySelectorAll('div, article, a')).filter(el => {
+        const bg = (el.style && el.style.background) || getComputedStyle(el).backgroundColor || '';
+        const h = el.offsetHeight || 0;
+        return h >= 95 && h <= 220 && (bg.includes('4, 120, 87') || bg.includes('047857') || el.className.toLowerCase().includes('promo') || el.className.toLowerCase().includes('banner'));
+      });
+      cards.forEach((card, idx) => {
+        card.style.setProperty('background', palette[idx % palette.length], 'important');
+        card.style.setProperty('background-image', 'none', 'important');
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', applyColors);
+    } else {
+      applyColors();
+    }
+    setTimeout(applyColors, 400);
+  })();
+</script>
+<!-- RJ_PROMO_SOLID_FIX_END -->
 
 </body>
 </html>

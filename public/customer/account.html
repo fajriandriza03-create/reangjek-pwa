@@ -1896,9 +1896,18 @@
   </div>
 </div>
 
+
+
 <script id="RJ_CS_HELP_AND_LOGOUT_CONFIRM">
 (function () {
-  function ensureTopRightCsButton() {
+  function mountCsButtonNextToAvatar() {
+    const avatar = document.getElementById("avatarInitial");
+    const bannerCard = avatar ? avatar.closest("div") : null;
+    if (!bannerCard) return;
+
+    bannerCard.style.display = "flex";
+    bannerCard.style.alignItems = "center";
+
     let btn = document.getElementById("rjCsHelpBtn");
     if (!btn) {
       btn = document.createElement("button");
@@ -1906,10 +1915,7 @@
       btn.id = "rjCsHelpBtn";
       btn.title = "Pusat Bantuan & CS";
       btn.setAttribute("aria-label", "Pusat Bantuan & CS");
-      btn.innerHTML = "<i class=\"fas fa-headset\" aria-hidden=\"true\"></i><span style=\"font-size:11px;font-weight:800;line-height:1;\">CS</span>";
-      btn.style.gap = "3px";
-      btn.style.width = "auto";
-      btn.style.padding = "0 11px";
+      btn.innerHTML = "<i class=\"fas fa-headset\"></i><span style=\"margin-left:4px;font-size:11px;font-weight:800;\">CS</span>";
       btn.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -1919,44 +1925,24 @@
       }, true);
     }
 
-    const avatarEl = document.getElementById("avatarInitial");
-    const bannerRow =
-      (avatarEl && avatarEl.parentElement) ||
-      document.querySelector(".profile-banner, .user-card, .account-card, .top-header .user-info, .top-header");
+    btn.style.marginLeft = "auto";
+    btn.style.width = "auto";
+    btn.style.height = "38px";
+    btn.style.padding = "0 12px";
+    btn.style.borderRadius = "999px";
+    btn.style.border = "1.5px solid rgba(255, 255, 255, 0.65)";
+    btn.style.background = "rgba(255, 255, 255, 0.22)";
+    btn.style.color = "#ffffff";
+    btn.style.display = "inline-flex";
+    btn.style.alignItems = "center";
+    btn.style.justifyContent = "center";
+    btn.style.flexShrink = "0";
+    btn.style.cursor = "pointer";
+    btn.style.zIndex = "30";
 
-    if (bannerRow) {
-      bannerRow.style.display = "flex";
-      bannerRow.style.alignItems = "center";
-      if (btn.parentElement !== bannerRow) {
-        bannerRow.appendChild(btn);
-      }
-      btn.style.position = "static";
-      btn.style.marginLeft = "auto";
-      btn.style.alignSelf = "center";
-    } else if (btn.parentElement !== document.body) {
-      document.body.appendChild(btn);
+    if (btn.parentElement !== bannerCard) {
+      bannerCard.appendChild(btn);
     }
-  }, true);
-    }
-    if (btn.parentElement !== document.body) {
-      document.body.appendChild(btn);
-    }
-    btn.style.position = "fixed";
-    btn.style.top = "14px";
-    btn.style.right = "16px";
-    btn.style.left = "auto";
-    btn.style.bottom = "auto";
-    btn.style.marginLeft = "0";
-    btn.style.zIndex = "9992";
-  });
-    if (targetParent === document.body) {
-      btn.style.position = "fixed";
-      btn.style.top = "14px";
-      btn.style.right = "14px";
-      btn.style.zIndex = "9990";
-      btn.style.background = "#06663d";
-    }
-    targetParent.appendChild(btn);
   }
 
   function closeHelpModal() {
@@ -1979,13 +1965,17 @@
     window.location.replace("/index.html");
   }
 
-  window.addEventListener("DOMContentLoaded", function () {
-    ensureTopRightCsButton();
+  function bindModalsAndLogout() {
+    mountCsButtonNextToAvatar();
 
     const closeHelp = document.getElementById("rjCloseCsHelpBtn");
     const helpBackdrop = document.getElementById("rjCsHelpBackdrop");
-    if (closeHelp) closeHelp.addEventListener("click", closeHelpModal);
-    if (helpBackdrop) {
+    if (closeHelp && !closeHelp.dataset.rjBound) {
+      closeHelp.dataset.rjBound = "1";
+      closeHelp.addEventListener("click", closeHelpModal);
+    }
+    if (helpBackdrop && !helpBackdrop.dataset.rjBound) {
+      helpBackdrop.dataset.rjBound = "1";
       helpBackdrop.addEventListener("click", function (e) {
         if (e.target === helpBackdrop) closeHelpModal();
       });
@@ -1996,10 +1986,20 @@
     const confirmLogout = document.getElementById("rjConfirmLogoutBtn");
     const logoutBackdrop = document.getElementById("rjLogoutConfirmBackdrop");
 
-    if (closeLogout) closeLogout.addEventListener("click", closeLogoutModal);
-    if (cancelLogout) cancelLogout.addEventListener("click", closeLogoutModal);
-    if (confirmLogout) confirmLogout.addEventListener("click", performConfirmedLogout);
-    if (logoutBackdrop) {
+    if (closeLogout && !closeLogout.dataset.rjBound) {
+      closeLogout.dataset.rjBound = "1";
+      closeLogout.addEventListener("click", closeLogoutModal);
+    }
+    if (cancelLogout && !cancelLogout.dataset.rjBound) {
+      cancelLogout.dataset.rjBound = "1";
+      cancelLogout.addEventListener("click", closeLogoutModal);
+    }
+    if (confirmLogout && !confirmLogout.dataset.rjBound) {
+      confirmLogout.dataset.rjBound = "1";
+      confirmLogout.addEventListener("click", performConfirmedLogout);
+    }
+    if (logoutBackdrop && !logoutBackdrop.dataset.rjBound) {
+      logoutBackdrop.dataset.rjBound = "1";
       logoutBackdrop.addEventListener("click", function (e) {
         if (e.target === logoutBackdrop) closeLogoutModal();
       });
@@ -2009,17 +2009,22 @@
       return (b.textContent || "").toLowerCase().includes("keluar akun") || (b.getAttribute("onclick") || "").includes("handleLogout");
     });
     logoutBtns.forEach(function (b) {
+      if (b.dataset.rjLogoutBound) return;
+      b.dataset.rjLogoutBound = "1";
       b.removeAttribute("onclick");
       b.addEventListener("click", function (e) {
         e.preventDefault();
         e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
         const modal = document.getElementById("rjLogoutConfirmBackdrop");
         if (modal) modal.style.display = "flex";
       }, true);
     });
-  });
+  }
 
-  setInterval(ensureTopRightCsButton, 500);
+  document.addEventListener("DOMContentLoaded", bindModalsAndLogout);
+  window.addEventListener("load", bindModalsAndLogout);
+  setInterval(bindModalsAndLogout, 500);
 })();
 </script>
 </body>

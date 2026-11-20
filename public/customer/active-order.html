@@ -1904,9 +1904,10 @@
 
 
 
+
 <!-- RJ_ACTIVE_ORDER_CODE_BADGE_START -->
 <script>
-  (function placePureOrderCodeAboveChatLogo() {
+  (function placePureOrderCodeBesideDriverName() {
     function inferPureCode() {
       const params = new URLSearchParams(window.location.search);
       const oid = params.get('orderId') || params.get('id') || params.get('code') || '';
@@ -1933,51 +1934,48 @@
       return prefix + (cleanId.slice(-8) || 'ORDER01');
     }
 
-    function findChatLogoEl() {
-      const byId = document.getElementById('openChatBtn') || document.getElementById('chatBtn') || document.getElementById('btnChat');
-      if (byId) return byId;
-      const candidates = Array.from(document.querySelectorAll('button, a, div'));
-      return candidates.find(el => {
-        const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-        if (!r || r.width < 24 || r.width > 72 || r.height < 24 || r.height > 72) return false;
-        const hasChatIcon = el.querySelector('.fa-comment, .fa-comments, .fa-comment-dots, [class*="chat" i], [class*="comment" i]');
-        const aria = ((el.getAttribute('aria-label') || '') + ' ' + (el.title || '') + ' ' + (el.className || '')).toLowerCase();
-        return Boolean(hasChatIcon) || /chat|pesan|comment/.test(aria);
-      }) || null;
+    function restoreChatAndCallLayout() {
+      const wrap = document.getElementById('rjChatAboveCodeWrap');
+      if (wrap && wrap.parentElement) {
+        const children = Array.from(wrap.children);
+        children.forEach(ch => {
+          if (ch.id !== 'rjActiveOrderCodePill') {
+            wrap.parentElement.insertBefore(ch, wrap);
+          }
+        });
+        wrap.remove();
+      }
     }
 
-    function renderPureCodeAboveChat() {
+    function renderCodeBesideDriverName() {
+      restoreChatAndCallLayout();
       const code = inferPureCode();
       let badge = document.getElementById('rjActiveOrderCodePill');
       if (!badge) {
-        badge = document.createElement('div');
+        badge = document.createElement('span');
         badge.id = 'rjActiveOrderCodePill';
       }
       badge.textContent = code;
+      badge.style.cssText = 'display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;background:#f0fdf4;color:#06663d;border:1px solid #bbf7d0;font-family:monospace;font-size:10px;font-weight:800;letter-spacing:0.3px;vertical-align:middle;';
 
-      const chatEl = findChatLogoEl();
-      if (chatEl && chatEl.parentElement) {
-        badge.style.cssText = 'display:block;text-align:center;margin:0 auto 4px;padding:2px 6px;border-radius:6px;background:#f0fdf4;color:#06663d;border:1px solid #bbf7d0;font-family:monospace;font-size:10px;font-weight:800;letter-spacing:0.3px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
-        const colWrap = document.createElement('div');
-        colWrap.id = 'rjChatAboveCodeWrap';
-        colWrap.style.cssText = 'display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;';
-        if (chatEl.parentElement.id !== 'rjChatAboveCodeWrap') {
-          chatEl.parentElement.insertBefore(colWrap, chatEl);
-          colWrap.appendChild(badge);
-          colWrap.appendChild(chatEl);
+      const nameEl = document.getElementById('driverNameText');
+      if (nameEl && nameEl.parentElement) {
+        nameEl.parentElement.style.flexWrap = 'wrap';
+        if (nameEl.nextSibling !== badge) {
+          nameEl.parentElement.insertBefore(badge, nameEl.nextSibling);
         }
       }
 
       const reportInfo = document.getElementById('rjReportOrderCodeInfo');
       if (reportInfo && !reportInfo.textContent.includes(code)) {
-        const drvName = (document.getElementById('driverNameText') && document.getElementById('driverNameText').textContent) || '';
+        const drvName = (nameEl && nameEl.textContent) || '';
         reportInfo.textContent = 'Kode Pesanan: ' + code + (drvName ? (' • Driver: ' + drvName) : '');
       }
     }
 
-    setTimeout(renderPureCodeAboveChat, 250);
-    setTimeout(renderPureCodeAboveChat, 1000);
-    setInterval(renderPureCodeAboveChat, 2000);
+    setTimeout(renderCodeBesideDriverName, 250);
+    setTimeout(renderCodeBesideDriverName, 1000);
+    setInterval(renderCodeBesideDriverName, 2000);
   })();
 </script>
 <!-- RJ_ACTIVE_ORDER_CODE_BADGE_END -->

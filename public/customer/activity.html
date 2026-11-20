@@ -510,7 +510,10 @@ function renderOrders() {
       const ord = allOrders.find(o => o.id === orderId);
       if (!ord) return;
       const meta = SERVICE_META[ord.serviceType] || SERVICE_META.reangbike;
-      const stInfo = STATUS_LABELS[ord.status] || { text: ord.status || '-' };
+      const normCardSt = typeof resolveOrderDisplayStatus === 'function'
+      ? resolveOrderDisplayStatus(ord)
+      : String(ord.orderStatus || ord.status || 'searching_driver').trim().toLowerCase();
+    const stInfo = STATUS_LABELS[normCardSt] || STATUS_LABELS[ord.status] || { text: normCardSt || '-', cls: 'st-active' };
       const deliveryFee = Number(ord.deliveryFee || ord.totalAmount || 0);
       const itemsSub = Number(ord.itemsSubtotal || 0);
       const disc = Number(ord.discountAmount || 0);

@@ -83,7 +83,7 @@
   border-radius: 10px;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--emerald-600), var(--emerald-500));
+  background: #047857;
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
 }

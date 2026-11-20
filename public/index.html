@@ -492,20 +492,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <meta name="theme-color" content="#047857" />
 
-<style id="rjPromoSolidColors">
-  .promo-slide:nth-child(1), .promo-card:nth-child(1), .banner-slide:nth-child(1) {
-    background: #047857 !important;
-    background-image: none !important;
-  }
-  .promo-slide:nth-child(2), .promo-card:nth-child(2), .banner-slide:nth-child(2) {
-    background: #ea580c !important;
-    background-image: none !important;
-  }
-  .promo-slide:nth-child(3), .promo-card:nth-child(3), .banner-slide:nth-child(3) {
-    background: #1d4ed8 !important;
-    background-image: none !important;
-  }
-</style>
 </head>
 <body>
 
@@ -1134,34 +1120,33 @@
 <!-- PWA_AUTO_INSTALL_BANNER_END -->
 
 
+
 <!-- RJ_PROMO_SOLID_FIX_START -->
 <script>
-  (function colorizePromoSlidesSolid() {
-    const palette = ['#047857', '#ea580c', '#1d4ed8', '#7c3aed'];
-    function applyColors() {
-      // Cari bagian "Promo & Info Spesial" lalu beri warna solid berbeda pada setiap kartu di dalamnya
-      const headings = Array.from(document.querySelectorAll('h2, h3, div, span'));
-      const promoTitle = headings.find(el => el.children.length === 0 && /Promos*&s*Infos*Spesial/i.test(el.textContent || ''));
-      if (!promoTitle) return;
-      const section = promoTitle.closest('section, div');
-      if (!section) return;
-      const track = section.parentElement ? section.parentElement.querySelector('[style*="overflow"], .promo-track, .promo-list, .carousel') || section.parentElement : section;
-      const cards = Array.from(track.querySelectorAll('div, article, a')).filter(el => {
-        const bg = (el.style && el.style.background) || getComputedStyle(el).backgroundColor || '';
-        const h = el.offsetHeight || 0;
-        return h >= 95 && h <= 220 && (bg.includes('4, 120, 87') || bg.includes('047857') || el.className.toLowerCase().includes('promo') || el.className.toLowerCase().includes('banner'));
-      });
-      cards.forEach((card, idx) => {
-        card.style.setProperty('background', palette[idx % palette.length], 'important');
-        card.style.setProperty('background-image', 'none', 'important');
-      });
+  (function setPromoCardSolidColors() {
+    function paint() {
+      const badge2 = Array.from(document.querySelectorAll('span, div')).find(
+        el => el.children.length === 0 && /KULINER LOKAL/i.test(el.textContent || '')
+      );
+      if (badge2) {
+        let card2 = badge2.parentElement;
+        while (card2 && card2.parentElement && card2.offsetHeight < 110) {
+          card2 = card2.parentElement;
+        }
+        if (card2) {
+          card2.style.setProperty('background', '#ea580c', 'important');
+          card2.style.setProperty('background-image', 'none', 'important');
+          const card3 = card2.nextElementSibling;
+          if (card3) {
+            card3.style.setProperty('background', '#1d4ed8', 'important');
+            card3.style.setProperty('background-image', 'none', 'important');
+          }
+        }
+      }
     }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', applyColors);
-    } else {
-      applyColors();
-    }
-    setTimeout(applyColors, 400);
+    paint();
+    document.addEventListener('DOMContentLoaded', paint);
+    setTimeout(paint, 300);
   })();
 </script>
 <!-- RJ_PROMO_SOLID_FIX_END -->

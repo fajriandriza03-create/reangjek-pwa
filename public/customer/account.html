@@ -1673,5 +1673,56 @@
   setInterval(applyHardLockState, 400);
 })();
 </script>
+
+<script id="RJ_SAVED_ALERT_SIP_TO_HOME">
+(function () {
+  function syncSipButtonOnSavedAlert() {
+    const backdrop = document.getElementById("rjCustomAlertBackdrop");
+    const modalText = backdrop ? (backdrop.textContent || "").toLowerCase() : "";
+    const isSavedModal = Boolean(backdrop && (modalText.includes("tersimpan") || modalText.includes("profil dan alamat berhasil disimpan")));
+    const buttons = Array.from(document.querySelectorAll("#rjCustomAlertBackdrop button, #rjCustomAlertOkBtn, button"));
+    buttons.forEach(function (btn) {
+      if (!btn || btn.id === "rjSwapEditActionBtn" || btn.id === "btnSaveProfile") return;
+      const inAlert = Boolean(backdrop && backdrop.contains(btn));
+      const txt = (btn.textContent || "").trim().toLowerCase();
+      if (inAlert || txt === "mengerti" || txt === "sip") {
+        if (isSavedModal && (btn.textContent || "").trim() !== "Sip") {
+          btn.textContent = "Sip";
+        }
+        if (isSavedModal && !btn.dataset.rjSipBound) {
+          btn.dataset.rjSipBound = "1";
+          btn.addEventListener("click", function (e) {
+            if (!e.isTrusted) return;
+            e.preventDefault();
+            e.stopPropagation();
+            if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+            window.location.replace("/");
+          }, true);
+        }
+      }
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    if (!e.isTrusted) return;
+    const backdrop = document.getElementById("rjCustomAlertBackdrop");
+    if (!backdrop) return;
+    const modalText = (backdrop.textContent || "").toLowerCase();
+    const isSavedModal = modalText.includes("tersimpan") || modalText.includes("profil dan alamat berhasil disimpan");
+    if (!isSavedModal) return;
+    const btn = e.target.closest("#rjCustomAlertBackdrop button, button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    if (txt === "sip" || txt === "mengerti") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      window.location.replace("/");
+    }
+  }, true);
+
+  setInterval(syncSipButtonOnSavedAlert, 200);
+})();
+</script>
 </body>
 </html>

@@ -1895,5 +1895,64 @@
 </script>
 <!-- RJ_COMPACT_REPORT_LOCK_CALL_CHAT_END -->
 
+
+<!-- RJ_ACTIVE_ORDER_CODE_BADGE_START -->
+<script>
+  (function showOrderCodeInsideActiveOrder() {
+    function inferCodeFromContext() {
+      const params = new URLSearchParams(window.location.search);
+      const oid = params.get('orderId') || params.get('id') || params.get('code') || '';
+      const latest = Array.isArray(window.__rjLatestCustomerOrders)
+        ? window.__rjLatestCustomerOrders.find(o => String(o.id || o.orderId || o.orderCode || '') === String(oid))
+        : null;
+
+      if (latest && latest.orderCode) return String(latest.orderCode).replace(/-/g, '');
+      if (latest && latest.resiNumber) return String(latest.resiNumber).replace(/-/g, '');
+
+      const pageTxt = (document.body.textContent || '');
+      const svcMatch = pageTxt.match(/reang(bike|ride|food|car|jastip|express|belanja|mart)/i);
+      const svc = svcMatch ? ('reang' + svcMatch[1].toLowerCase()) : '';
+      let prefix = 'RO';
+      if (svc === 'reangride' || svc === 'reangbike') prefix = 'RR';
+      else if (svc === 'reangfood') prefix = 'RF';
+      else if (svc === 'reangcar') prefix = 'RC';
+      else if (svc === 'reangjastip') prefix = 'RJ';
+      else if (svc === 'reangexpress') prefix = 'RE';
+      else if (svc === 'reangbelanja' || svc === 'reangmart') prefix = 'RB';
+
+      const cleanId = String(oid || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+      if (/^(RR|RF|RC|RJ|RE|RB)[A-Z0-9]{6,}$/.test(cleanId)) return cleanId;
+      return prefix + (cleanId.slice(-8) || 'ORDER01');
+    }
+
+    function renderOrderCodePill() {
+      const code = inferCodeFromContext();
+      let pill = document.getElementById('rjActiveOrderCodePill');
+      if (!pill) {
+        pill = document.createElement('span');
+        pill.id = 'rjActiveOrderCodePill';
+        pill.style.cssText = 'display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.18);color:#ffffff;border:1px solid rgba(255,255,255,0.32);font-family:monospace;font-size:11px;font-weight:700;letter-spacing:0.4px;';
+      }
+      pill.textContent = 'Kode: ' + code;
+
+      const subText = document.getElementById('orderSubText');
+      if (subText && subText.parentElement && pill.parentElement !== subText.parentElement) {
+        subText.parentElement.insertBefore(pill, subText.nextSibling);
+      }
+
+      const reportInfo = document.getElementById('rjReportOrderCodeInfo');
+      if (reportInfo && !reportInfo.textContent.includes(code)) {
+        const drvName = (document.getElementById('driverNameText') && document.getElementById('driverNameText').textContent) || '';
+        reportInfo.textContent = 'Kode Pesanan: ' + code + (drvName ? (' • Driver: ' + drvName) : '');
+      }
+    }
+
+    setTimeout(renderOrderCodePill, 250);
+    setTimeout(renderOrderCodePill, 1000);
+    setInterval(renderOrderCodePill, 2000);
+  })();
+</script>
+<!-- RJ_ACTIVE_ORDER_CODE_BADGE_END -->
+
 </body>
 </html>

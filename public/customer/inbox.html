@@ -1636,5 +1636,27 @@
 </script>
 <!-- RJ_HEADER_BELL_NOTIF_END -->
 
+
+<!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_START -->
+<script>
+  (function hideIndramayuBesideBell() {
+    function runHide() {
+      const bell = document.getElementById('rjHeaderBellBtn');
+      if (!bell || !bell.parentElement) return;
+      Array.from(bell.parentElement.children).forEach(child => {
+        if (child === bell) return;
+        const txt = (child.textContent || '').trim();
+        if (/^indramayu$/i.test(txt)) {
+          child.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+    runHide();
+    setTimeout(runHide, 300);
+    setTimeout(runHide, 1200);
+  })();
+</script>
+<!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
+
 </body>
 </html>

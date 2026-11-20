@@ -1510,7 +1510,62 @@
 
 <script id="RJ_LOCKED_PROFILE_INTERACTION_GUARD">
 (function () {
+  if (typeof window.isEditingMode === "undefined") {
+    window.isEditingMode = false;
+  }
+
+  function unlockForEdit() {
+    window.isEditingMode = true;
+    if (typeof isEditingMode !== "undefined") {
+      try { isEditingMode = true; } catch (_) {}
+    }
+    const saveBtn = document.getElementById("btnSaveProfile");
+    const editBtn = document.getElementById("rjSwapEditActionBtn");
+    if (saveBtn) {
+      saveBtn.disabled = false;
+      saveBtn.style.display = "";
+      saveBtn.style.pointerEvents = "auto";
+    }
+    if (editBtn) {
+      editBtn.style.display = "none";
+    }
+
+    const fields = document.querySelectorAll("#fullNameInput, #phoneInput, #districtInput, #detailAddressInput, input, textarea, select");
+    fields.forEach(function (el) {
+      if (!el || el.type === "hidden") return;
+      el.readOnly = false;
+      el.removeAttribute("readonly");
+      if (el.tagName === "SELECT") el.disabled = false;
+      el.style.pointerEvents = "auto";
+      el.style.userSelect = "auto";
+      el.style.backgroundColor = "";
+      el.style.opacity = "";
+    });
+
+    const mapEls = document.querySelectorAll("[id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, .btn-gps, .lbl-chip");
+    mapEls.forEach(function (m) {
+      if (!m) return;
+      m.style.pointerEvents = "auto";
+      m.style.touchAction = "auto";
+      m.style.opacity = "";
+    });
+
+    if (typeof syncLockAndSwapState === "function") {
+      try { syncLockAndSwapState(); } catch (_) {}
+    }
+
+    const firstInput = document.getElementById("fullNameInput") || document.querySelector("input:not([type=\"hidden\"])");
+    if (firstInput) {
+      setTimeout(function () {
+        firstInput.focus();
+      }, 30);
+    }
+  }
+
+  window.__rjUnlockProfileForEdit = unlockForEdit;
+
   function isSavedAndLocked() {
+    if (Boolean(window.isEditingMode)) return false;
     if (typeof isEditingMode !== "undefined" && isEditingMode) return false;
     if (typeof hasRequiredProfileFilled === "function") {
       return Boolean(hasRequiredProfileFilled());
@@ -1538,7 +1593,7 @@
         el.readOnly = false;
         el.removeAttribute("readonly");
         if (el.tagName === "SELECT") el.disabled = false;
-        el.style.pointerEvents = "";
+        el.style.pointerEvents = "auto";
         el.style.backgroundColor = "";
       }
     });
@@ -1551,8 +1606,8 @@
         m.style.touchAction = "none";
         m.style.opacity = "0.85";
       } else {
-        m.style.pointerEvents = "";
-        m.style.touchAction = "";
+        m.style.pointerEvents = "auto";
+        m.style.touchAction = "auto";
         m.style.opacity = "";
       }
     });
@@ -1561,7 +1616,26 @@
     const editBtn = document.getElementById("rjSwapEditActionBtn");
     if (locked) {
       if (saveBtn) saveBtn.style.display = "none";
-      if (editBtn) editBtn.style.display = "flex";
+      if (editBtn) {
+        editBtn.style.display = "flex";
+        editBtn.style.pointerEvents = "auto";
+        editBtn.disabled = false;
+        editBtn.onclick = function (ev) {
+          if (ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+          }
+          unlockForEdit();
+        };
+      }
+    } else if (Boolean(window.isEditingMode)) {
+      if (saveBtn) {
+        saveBtn.style.display = "";
+        saveBtn.disabled = false;
+      }
+      if (editBtn) {
+        editBtn.style.display = "none";
+      }
     }
   }
 
@@ -1569,11 +1643,22 @@
 
   ["pointerdown", "mousedown", "touchstart", "click", "focusin"].forEach(function (evtName) {
     document.addEventListener(evtName, function (e) {
-      applyHardLockState();
-      if (!isSavedAndLocked()) return;
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
-      if (target.closest("#rjSwapEditActionBtn, button[onclick*=\"handleLogout\"], #rjConfirmSaveBackdrop, #rjCustomAlertBackdrop")) {
+
+      const editTrigger = target.closest("#rjSwapEditActionBtn");
+      if (editTrigger) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+        if (evtName === "click" || evtName === "pointerdown") {
+          unlockForEdit();
+        }
+        return;
+      }
+
+      if (!isSavedAndLocked()) return;
+      if (target.closest("button[onclick*=\"handleLogout\"], #rjConfirmSaveBackdrop, #rjCustomAlertBackdrop")) {
         return;
       }
       if (target.closest("input, textarea, select, [id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, .btn-gps, .lbl-chip, button")) {

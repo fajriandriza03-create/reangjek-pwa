@@ -1062,28 +1062,60 @@ fillFormFields(merged);
 
       const shouldLockAll = complete && !isEditingMode;
 
-      getAllFormFields().forEach(inp => {
-        if (inp.tagName === 'SELECT') {
-          inp.disabled = shouldLockAll;
-        } else {
-          inp.readOnly = shouldLockAll;
-        }
-        inp.style.backgroundColor = shouldLockAll ? '#f1f5f9' : '';
-        inp.style.opacity = shouldLockAll ? '0.88' : '';
-        inp.style.pointerEvents = shouldLockAll ? 'none' : '';
-      });
-
-      const { mapAreas, locButtons } = getMapAndLocationControls();
-      mapAreas.forEach(area => {
-        area.style.pointerEvents = shouldLockAll ? 'none' : '';
-        area.style.opacity = shouldLockAll ? '0.82' : '';
-      });
-      locButtons.forEach(btn => {
-        btn.disabled = shouldLockAll;
-        btn.style.pointerEvents = shouldLockAll ? 'none' : '';
-        btn.style.opacity = shouldLockAll ? '0.55' : '';
-      });
+  const formContainers = Array.from(document.querySelectorAll("form, .profile-card, .address-card, .form-card, .card"));
+  const allInputs = Array.from(document.querySelectorAll("input, textarea, select"));
+  allInputs.forEach(inp => {
+    if (inp.type === "hidden") return;
+    if (shouldLockAll) {
+      inp.setAttribute("readonly", "readonly");
+      inp.readOnly = true;
+      if (inp.tagName === "SELECT") {
+        inp.disabled = true;
+      }
+      inp.style.backgroundColor = "#f1f5f9";
+      inp.style.opacity = "0.88";
+      inp.style.pointerEvents = "none";
+      inp.style.userSelect = "none";
+      if (document.activeElement === inp) {
+        inp.blur();
+      }
+    } else {
+      inp.removeAttribute("readonly");
+      inp.readOnly = false;
+      if (inp.tagName === "SELECT") {
+        inp.disabled = false;
+      }
+      inp.style.backgroundColor = "";
+      inp.style.opacity = "";
+      inp.style.pointerEvents = "";
+      inp.style.userSelect = "";
     }
+  });
+
+  const { mapAreas, locButtons } = getMapAndLocationControls();
+  const extraMapNodes = Array.from(document.querySelectorAll(
+    "[id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, .btn-gps, [onclick*=\"locate\"], [onclick*=\"gps\"], [onclick*=\"label\"]"
+  ));
+  const combinedMapEls = Array.from(new Set([...(mapAreas || []), ...extraMapNodes])).filter(el => {
+    return el && !el.closest("#rjSwapEditActionBtn") && el.id !== "rjSwapEditActionBtn" && !el.textContent.toLowerCase().includes("keluar akun");
+  });
+
+  combinedMapEls.forEach(area => {
+    area.style.pointerEvents = shouldLockAll ? "none" : "";
+    area.style.opacity = shouldLockAll ? "0.82" : "";
+    area.style.touchAction = shouldLockAll ? "none" : "";
+  });
+
+  (locButtons || []).forEach(btn => {
+    btn.disabled = shouldLockAll;
+    btn.style.pointerEvents = shouldLockAll ? "none" : "";
+    btn.style.opacity = shouldLockAll ? "0.55" : "";
+  });
+
+  if (shouldLockAll && document.activeElement && document.activeElement.tagName !== "BUTTON") {
+    document.activeElement.blur();
+  }
+}
 
     document.addEventListener("click", function (e) {
     if (!e.isTrusted) return;
@@ -1477,5 +1509,40 @@ fillFormFields(merged);
 </script>
 <!-- RJ_STABLE_BUTTON_NO_FLICKER_END -->
 
+<script id="RJ_LOCKED_PROFILE_INTERACTION_GUARD">
+(function () {
+  function isProfileLockedNow() {
+    if (typeof isEditingMode !== "undefined" && isEditingMode) return false;
+    if (typeof hasRequiredProfileFilled === "function") {
+      return Boolean(hasRequiredProfileFilled());
+    }
+    return false;
+  }
+
+  ["pointerdown", "mousedown", "touchstart", "click", "focusin"].forEach(function (evtName) {
+    document.addEventListener(evtName, function (e) {
+      if (!isProfileLockedNow()) return;
+      const target = e.target;
+      if (!target || typeof target.closest !== "function") return;
+      if (target.closest("#rjSwapEditActionBtn, button[onclick*=\"handleLogout\"], #rjConfirmSaveBackdrop, #rjCustomAlertBackdrop")) {
+        return;
+      }
+      const isLockedFieldOrMap = Boolean(
+        target.closest("input, textarea, select, [id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, button")
+      );
+      if (isLockedFieldOrMap) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+        if (typeof target.blur === "function") {
+          target.blur();
+        }
+      }
+    }, true);
+  });
+})();
+</script>
 </body>
 </html>

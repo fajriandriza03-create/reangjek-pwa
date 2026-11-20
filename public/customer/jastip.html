@@ -1432,9 +1432,10 @@
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
 
+
 <!-- RJ_ORDER_SEARCH_GPS_ONLY_AND_DETAIL_SUGGESTIONS_START -->
 <script>
-  (function initOrderSearchGpsOnlyAndDetailedSuggestions() {
+  (function initOrderSearchGpsOnlyAndDropdownBelow() {
     let lockedByGpsClick = false;
     let suggestTimer = null;
 
@@ -1455,30 +1456,54 @@
       findBtn.disabled = shouldLock;
       findBtn.style.opacity = shouldLock ? '0.45' : '';
       findBtn.style.pointerEvents = shouldLock ? 'none' : '';
+      findBtn.style.flexShrink = '0';
       findBtn.setAttribute('aria-disabled', shouldLock ? 'true' : 'false');
 
       if (input) {
         input.readOnly = shouldLock;
         input.style.backgroundColor = shouldLock ? '#f1f5f9' : '';
         input.style.opacity = shouldLock ? '0.85' : '';
+        input.style.minWidth = '0';
+        input.style.flex = '1 1 auto';
       }
     }
 
-    function ensureSuggestionsBox() {
-      const { input } = getPickerElements();
+    function ensureDropdownBox() {
+      const { input, findBtn } = getPickerElements();
       if (!input) return null;
+
+      // Bungkus baris input + tombol Cari dalam container relative agar dropdown turun rapi ke bawah tanpa merusak baris
+      let anchor = document.getElementById('rjSearchRowAnchor');
+      const rowParent = (findBtn && findBtn.parentElement === input.parentElement) ? input.parentElement : input.parentElement;
+
+      if (!anchor && rowParent) {
+        anchor = document.createElement('div');
+        anchor.id = 'rjSearchRowAnchor';
+        anchor.style.cssText = 'position:relative;width:100%;display:block;z-index:20;';
+
+        const rowBox = document.createElement('div');
+        rowBox.style.cssText = 'display:flex;align-items:stretch;gap:8px;width:100%;';
+
+        rowParent.insertBefore(anchor, input);
+        rowBox.appendChild(input);
+        if (findBtn && findBtn.parentElement === rowParent) {
+          rowBox.appendChild(findBtn);
+        }
+        anchor.appendChild(rowBox);
+      }
+
       let box = document.getElementById('rjDetailedAddressSuggestions');
-      if (!box) {
+      if (!box && anchor) {
         box = document.createElement('div');
         box.id = 'rjDetailedAddressSuggestions';
-        box.style.cssText = 'display:none;margin-top:6px;max-height:240px;overflow-y:auto;background:#ffffff;border:1.5px solid #a7f3d0;border-radius:12px;box-shadow:0 12px 28px rgba(6,102,61,0.14);z-index:9999;';
-        input.parentElement.insertBefore(box, input.nextSibling);
+        box.style.cssText = 'display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;max-height:240px;overflow-y:auto;background:#ffffff;border:1.5px solid #a7f3d0;border-radius:12px;box-shadow:0 14px 30px rgba(15,23,42,0.16);z-index:9999;';
+        anchor.appendChild(box);
       }
       return box;
     }
 
-    function renderSuggestionItems(items, rawQuery) {
-      const box = ensureSuggestionsBox();
+    function renderDropdownItems(items, rawQuery) {
+      const box = ensureDropdownBox();
       const { input } = getPickerElements();
       if (!box || !input || lockedByGpsClick) return;
 
@@ -1487,8 +1512,8 @@
 
       const header = document.createElement('div');
       header.textContent = q
-        ? 'Rekomendasi alamat cocok untuk "' + q + '" (Indramayu)'
-        : 'Rekomendasi titik & jalan populer di Indramayu';
+        ? 'Rekomendasi alamat untuk "' + q + '" (Indramayu)'
+        : 'Rekomendasi titik & jalan di Indramayu';
       header.style.cssText = 'padding:8px 12px;font-size:11px;font-weight:800;color:#06663d;background:#ecfdf5;border-bottom:1px solid #d1fae5;';
       box.appendChild(header);
 
@@ -1498,7 +1523,9 @@
         const customRow = document.createElement('button');
         customRow.type = 'button';
         customRow.style.cssText = 'width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;display:block;';
-        customRow.innerHTML = '<div style="font-size:12px;font-weight:800;color:#0f172a;">Gunakan ketikan detail: ' + q.replace(/</g, '&lt;') + '</div><div style="font-size:11px;color:#06663d;margin-top:2px;">Cari & tandai titik di peta Indramayu</div>';
+        customRow.innerHTML =
+          '<div style="font-size:12px;font-weight:800;color:#0f172a;">Gunakan ketikan: ' + q.replace(/</g, '&lt;') + '</div>' +
+          '<div style="font-size:11px;color:#06663d;margin-top:2px;">Cari & tandai titik di peta Indramayu</div>';
         customRow.onclick = function () {
           input.value = q;
           box.style.display = 'none';
@@ -1541,7 +1568,6 @@
       const queryText = (q || '').trim();
       const combined = [];
 
-      // 1. Jika ada API geocode ReangJek, ambil hasilnya
       if (window.ReangApi && typeof window.ReangApi.get === 'function') {
         try {
           const res = await window.ReangApi.get('/api/maps/geocode?q=' + encodeURIComponent(queryText || 'Indramayu'));
@@ -1550,7 +1576,6 @@
         } catch (e) {}
       }
 
-      // 2. Sertakan juga pencarian OpenStreetMap Nominatim detail (termasuk jalan kecil, gang, perumahan, blok di Indramayu)
       const osmQ = queryText ? (queryText + ', Indramayu, Jawa Barat') : 'Indramayu, Jawa Barat';
       try {
         const osmUrl = 'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=15&accept-language=id&countrycodes=id&q=' + encodeURIComponent(osmQ);
@@ -1570,14 +1595,13 @@
         }
       } catch (e) {}
 
-      renderSuggestionItems(combined.slice(0, 18), queryText);
+      renderDropdownItems(combined.slice(0, 18), queryText);
     }
 
     document.addEventListener('click', function (e) {
       const btn = e.target.closest('button, a');
       if (btn) {
         const txt = (btn.textContent || '').trim().toLowerCase();
-        // Hanya kunci tombol Cari jika customer mengklik tombol GPS / lokasi saya sekarang
         if (txt.includes('gps') || txt.includes('lokasi saya') || txt.includes('gps saya')) {
           lockedByGpsClick = true;
           const box = document.getElementById('rjDetailedAddressSuggestions');
@@ -1586,7 +1610,6 @@
           setTimeout(syncSearchLockState, 600);
           return;
         }
-        // Jika customer menekan Ubah Jemput / Terkunci • Ubah / Edit / Buka Kunci, buka kembali tombol Cari
         if (txt.includes('ubah') || txt.includes('edit') || txt.includes('buka kunci')) {
           lockedByGpsClick = false;
           setTimeout(syncSearchLockState, 100);
@@ -1598,6 +1621,7 @@
       const { input } = getPickerElements();
       const box = document.getElementById('rjDetailedAddressSuggestions');
       if (input && e.target === input && !lockedByGpsClick) {
+        ensureDropdownBox();
         fetchDetailedRecommendations(input.value || '');
       } else if (box && !box.contains(e.target) && e.target !== input) {
         box.style.display = 'none';
@@ -1609,12 +1633,16 @@
       if (!input || e.target !== input || lockedByGpsClick) return;
       clearTimeout(suggestTimer);
       suggestTimer = setTimeout(function () {
+        ensureDropdownBox();
         fetchDetailedRecommendations(input.value || '');
       }, 220);
     }, true);
 
-    setTimeout(syncSearchLockState, 200);
-    setInterval(syncSearchLockState, 1000);
+    setTimeout(function () {
+      ensureDropdownBox();
+      syncSearchLockState();
+    }, 250);
+    setInterval(syncSearchLockState, 1200);
   })();
 </script>
 <!-- RJ_ORDER_SEARCH_GPS_ONLY_AND_DETAIL_SUGGESTIONS_END -->

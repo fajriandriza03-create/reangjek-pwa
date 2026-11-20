@@ -1350,5 +1350,187 @@
 </script>
 <!-- RJ_BOTTOM_NAV_BADGES_END -->
 
+
+<!-- RJ_HEADER_BELL_NOTIF_START -->
+<style id="rjHeaderBellNotifStyle">
+  .rj-header-bell-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-left: 8px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .rj-header-bell-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 17px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+  .rj-notif-popover {
+    position: fixed;
+    top: 62px;
+    right: 14px;
+    width: min(320px, calc(100vw - 28px));
+    max-height: 65dvh;
+    overflow-y: auto;
+    background: #ffffff;
+    color: #111827;
+    border-radius: 14px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+    border: 1px solid #e5e7eb;
+    padding: 12px;
+    z-index: 2000;
+    display: none;
+  }
+  .rj-notif-popover.open {
+    display: block;
+  }
+  .rj-notif-item {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid #f3f4f6;
+    margin-bottom: 8px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .rj-notif-item.unread {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    font-weight: 600;
+  }
+</style>
+<script>
+  (function initRightHeaderBellNotif() {
+    let unreadNotifs = [];
+
+    function renderBellBadge() {
+      const badge = document.getElementById('rjBellBadgeCount');
+      if (!badge) return;
+      const count = unreadNotifs.length;
+      if (count > 0) {
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
+    function renderPopoverItems() {
+      const listEl = document.getElementById('rjBellPopoverList');
+      if (!listEl) return;
+      if (!unreadNotifs.length) {
+        listEl.innerHTML = '<div style="font-size:12px;color:#6b7280;text-align:center;padding:12px 4px;">Tidak ada notifikasi belum dibaca.</div>';
+        return;
+      }
+      listEl.innerHTML = '';
+      unreadNotifs.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'rj-notif-item unread';
+        div.textContent = item.title || item.message || item.text || ('Notifikasi #' + (idx + 1));
+        div.onclick = async function () {
+          if (item.id && window.ReangApi && typeof window.ReangApi.post === 'function') {
+            try { await window.ReangApi.post('/api/customer/notifications', { action: 'mark_read', id: item.id }); } catch (e) {}
+          }
+          unreadNotifs = unreadNotifs.filter((_, i) => i !== idx);
+          renderBellBadge();
+          renderPopoverItems();
+        };
+        listEl.appendChild(div);
+      });
+    }
+
+    function ensureBellInHeader() {
+      if (document.getElementById('rjHeaderBellBtn')) return;
+      const allEls = Array.from(document.querySelectorAll('header a, header button, .header a, .header button, [class*="header"] a, [class*="header"] button, a, button'));
+      const profileChip = allEls.find(el => {
+        const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
+        return r && r.top < 110 && r.right > window.innerWidth * 0.6 && /kojim|profil|akun/i.test((el.textContent || '').trim());
+      });
+      const anchorParent = (profileChip && profileChip.parentElement) || document.querySelector('header');
+      if (!anchorParent) return;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'rjHeaderBellBtn';
+      btn.className = 'rj-header-bell-wrap';
+      btn.setAttribute('aria-label', 'Notifikasi');
+      btn.innerHTML = '<i class="fas fa-bell"></i><span id="rjBellBadgeCount" class="rj-header-bell-badge" style="display:none;">0</span>';
+
+      const pop = document.createElement('div');
+      pop.id = 'rjBellPopover';
+      pop.className = 'rj-notif-popover';
+      pop.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="font-size:13px;">Notifikasi</strong><button type="button" id="rjMarkAllBellRead" style="border:none;background:none;color:#06663d;font-size:11px;font-weight:700;cursor:pointer;">Tandai Dibaca</button></div><div id="rjBellPopoverList"></div>';
+
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        renderPopoverItems();
+        pop.classList.toggle('open');
+      };
+
+      document.addEventListener('click', function (e) {
+        if (!pop.contains(e.target) && e.target !== btn && !btn.contains(e.target)) {
+          pop.classList.remove('open');
+        }
+      });
+
+      if (profileChip && profileChip.nextSibling) {
+        anchorParent.insertBefore(btn, profileChip.nextSibling);
+      } else {
+        anchorParent.appendChild(btn);
+      }
+      document.body.appendChild(pop);
+
+      const markAllBtn = document.getElementById('rjMarkAllBellRead');
+      if (markAllBtn) {
+        markAllBtn.onclick = async function () {
+          if (window.ReangApi && typeof window.ReangApi.post === 'function') {
+            try { await window.ReangApi.post('/api/customer/notifications', { action: 'mark_all_read' }); } catch (e) {}
+          }
+          unreadNotifs = [];
+          renderBellBadge();
+          renderPopoverItems();
+        };
+      }
+      renderBellBadge();
+    }
+
+    async function loadUnreadNotifications() {
+      if (!window.ReangApi || typeof window.ReangApi.get !== 'function') return;
+      try {
+        const res = await window.ReangApi.get('/api/customer/notifications');
+        const list = Array.isArray(res && res.notifications)
+          ? res.notifications
+          : (res && res.data && Array.isArray(res.data.notifications) ? res.data.notifications : []);
+        unreadNotifs = list.filter(n => !n.read && !n.isRead);
+        renderBellBadge();
+        renderPopoverItems();
+      } catch (e) {}
+    }
+
+    ensureBellInHeader();
+    setTimeout(() => { ensureBellInHeader(); loadUnreadNotifications(); }, 500);
+    setInterval(loadUnreadNotifications, 10000);
+  })();
+</script>
+<!-- RJ_HEADER_BELL_NOTIF_END -->
+
 </body>
 </html>

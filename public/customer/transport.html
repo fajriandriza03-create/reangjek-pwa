@@ -1403,5 +1403,76 @@
 </script>
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
+
+<!-- RJ_LOCK_SEARCH_ON_LOCATION_LOCK_START -->
+<script>
+  (function syncSearchButtonWithLocationLock() {
+    function isLocationCurrentlyLocked() {
+      const pageTxt = (document.body.textContent || '').toLowerCase();
+      if (/titik gps terkunci|titik jemput (terkunci)|titik tujuan (terkunci)/.test(pageTxt)) {
+        return true;
+      }
+      const lockBtn = Array.from(document.querySelectorAll('button, a, div, span')).find(el => {
+        const t = (el.textContent || '').trim().toLowerCase();
+        return t.includes('terkunci') && !t.includes('terbuka') && !t.includes('buka kunci');
+      });
+      return Boolean(lockBtn);
+    }
+
+    function findSearchControls() {
+      const btns = Array.from(document.querySelectorAll('button')).filter(b => {
+        if (b.id === 'rjInnerCompletedReportBtn' || b.closest('#rjRateModal, #rjReportModal')) return false;
+        const txt = (b.textContent || '').trim().toLowerCase();
+        const aria = (b.getAttribute('aria-label') || '').toLowerCase();
+        return txt === 'cari' || txt.includes('cari') || aria.includes('cari') || aria.includes('search');
+      });
+
+      const searchInputs = Array.from(document.querySelectorAll('input[type="text"], input[type="search"]')).filter(inp => {
+        const ph = (inp.getAttribute('placeholder') || '').toLowerCase();
+        const idCls = ((inp.id || '') + ' ' + (inp.className || '')).toLowerCase();
+        if (idCls.includes('detail') || idCls.includes('catatan') || idCls.includes('patokan') || ph.includes('no. rumah') || ph.includes('patokan')) {
+          return false;
+        }
+        return btns.some(b => b.parentElement && b.parentElement.contains(inp)) || /alamat|lokasi|cari|jalan/i.test(ph + ' ' + idCls);
+      });
+
+      return { btns, searchInputs };
+    }
+
+    function applyLockState() {
+      const locked = isLocationCurrentlyLocked();
+      const { btns, searchInputs } = findSearchControls();
+
+      btns.forEach(btn => {
+        btn.disabled = locked;
+        btn.style.opacity = locked ? '0.45' : '';
+        btn.style.pointerEvents = locked ? 'none' : '';
+        btn.setAttribute('aria-disabled', locked ? 'true' : 'false');
+      });
+
+      searchInputs.forEach(inp => {
+        inp.disabled = locked;
+        inp.style.opacity = locked ? '0.65' : '';
+        inp.style.pointerEvents = locked ? 'none' : '';
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      const clicked = e.target.closest('button, a, div, span');
+      if (!clicked) return;
+      const txt = (clicked.textContent || '').trim().toLowerCase();
+      if (txt.includes('ubah') || txt.includes('edit') || txt.includes('buka kunci')) {
+        setTimeout(applyLockState, 50);
+        setTimeout(applyLockState, 250);
+      }
+    }, true);
+
+    setTimeout(applyLockState, 150);
+    setTimeout(applyLockState, 600);
+    setInterval(applyLockState, 1000);
+  })();
+</script>
+<!-- RJ_LOCK_SEARCH_ON_LOCATION_LOCK_END -->
+
 </body>
 </html>

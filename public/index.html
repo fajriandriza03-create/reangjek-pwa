@@ -1169,12 +1169,13 @@
 
 
 
+
 <!-- RJ_CLEAN_HEADER_START -->
 <style id="rjCleanHeaderStyle">
   header, .hero-header, .home-header, .top-hero {
     background: #06663d !important;
     background-image: none !important;
-    padding: 18px 16px 28px !important;
+    padding: 18px 16px 34px !important;
   }
   .rj-brand-crop-box {
     width: 195px;
@@ -1194,12 +1195,13 @@
     transform-origin: center center;
     display: block;
   }
-  #rjSpacedSearchWrap {
-    margin-top: 32px !important;
+  #rjSpacedSearchWrap,
+  #rjSpacedSearchWrapParent {
+    margin-top: 48px !important;
   }
 </style>
 <script>
-  (function pushSearchBarLower() {
+  (function lowerSearchBarClearly() {
     function clean() {
       const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
       if (!header) return;
@@ -1231,7 +1233,11 @@
         const box = searchInputOrText.closest('form, a, button, div[style*="background"], div[class*="search"]') || searchInputOrText.parentElement;
         if (box) {
           box.id = 'rjSpacedSearchWrap';
-          box.style.setProperty('margin-top', '32px', 'important');
+          box.style.setProperty('margin-top', '48px', 'important');
+          if (box.parentElement && box.parentElement !== header) {
+            box.parentElement.id = 'rjSpacedSearchWrapParent';
+            box.parentElement.style.setProperty('margin-top', '48px', 'important');
+          }
         }
       }
     }

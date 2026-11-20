@@ -1644,26 +1644,27 @@
       };
 
       document.getElementById('rjSubmitReportBtn').onclick = async function () {
-        if (!activeTargetOrder || !window.ReangApi || typeof window.ReangApi.post !== 'function') return;
-        const reason = (document.getElementById('rjReportReasonInput').value || '').trim();
-        if (!reason) {
-          alert('Silakan isi alasan laporan terlebih dahulu.');
-          return;
-        }
-        const oid = activeTargetOrder.id || activeTargetOrder.orderId;
-        try {
-          await window.ReangApi.post('/api/customer/order-list', {
-            action: 'report_order',
-            orderId: oid,
-            reason
-          });
-          document.getElementById('rjReportReasonInput').value = '';
-          reportModal.classList.remove('open');
-          alert('Laporan pesanan telah dicatat dengan kode ' + computeCodeNoDash(activeTargetOrder) + '.');
-        } catch (e) {
-          alert(e.message || 'Gagal mengirim laporan.');
-        }
-      };
+      if (!activeTargetOrder || !window.ReangApi || typeof window.ReangApi.post !== 'function') return;
+      const reason = (document.getElementById('rjReportReasonInput').value || '').trim();
+      if (!reason) {
+        alert('Silakan isi alasan laporan terlebih dahulu.');
+        return;
+      }
+      const oid = activeTargetOrder.id || activeTargetOrder.orderId;
+      try {
+        const resp = await window.ReangApi.post('/api/customer/order-list', {
+          action: 'report_order',
+          orderId: oid,
+          reason
+        });
+        const ticket = (resp && resp.ticketCode) || (resp && resp.data && resp.data.ticketCode) || ('LPR' + Date.now().toString().slice(-8));
+        document.getElementById('rjReportReasonInput').value = '';
+        reportModal.classList.remove('open');
+        alert('Laporan berhasil dikirim! Kode Tiket Laporan: ' + ticket);
+      } catch (e) {
+        alert(e.message || 'Gagal mengirim laporan.');
+      }
+    };
     }
 
     window.rjOpenRateOrder = function (ord) {
@@ -1809,6 +1810,90 @@
   })();
 </script>
 <!-- RJ_INNER_REPORT_ON_COMPLETED_END -->
+
+
+<!-- RJ_COMPACT_REPORT_LOCK_CALL_CHAT_START -->
+<script>
+  (function lockCompletedOrderCommsAndCompactReport() {
+    function isOrderCompletedUi() {
+      const badge = document.getElementById('statusBadgeText');
+      const bTxt = ((badge && badge.textContent) || '').toLowerCase();
+      const pTxt = (document.body.textContent || '').toLowerCase();
+      return /pesanan selesai|selesai|completed/.test(bTxt) || /4.s*tiba di tujuans*&s*selesai/.test(pTxt);
+    }
+
+    function applyLockAndCompactBtn() {
+      const done = isOrderCompletedUi();
+      let btn = document.getElementById('rjInnerCompletedReportBtn');
+
+      if (!done) {
+        if (btn) btn.style.display = 'none';
+        return;
+      }
+
+      // 1. Kunci tombol telepon & cegah panggilan saat pesanan sudah selesai
+      const callBtn = document.getElementById('callDriverBtn');
+      const telLinks = Array.from(document.querySelectorAll('a[href^="tel:"], button[id*="call" i], button[class*="call" i]'));
+      [callBtn, ...telLinks].filter(Boolean).forEach(el => {
+        if (el.tagName === 'A') {
+          el.removeAttribute('href');
+        }
+        el.disabled = true;
+        el.style.opacity = '0.4';
+        el.style.pointerEvents = 'none';
+        el.setAttribute('aria-disabled', 'true');
+      });
+
+      // 2. Kunci input pesan & tombol kirim chat baru saat pesanan sudah selesai
+      const chatInput = document.getElementById('chatInput');
+      if (chatInput) {
+        chatInput.disabled = true;
+        chatInput.setAttribute('readonly', 'readonly');
+        chatInput.placeholder = 'Pesanan selesai — tidak dapat mengirim pesan';
+        chatInput.style.opacity = '0.55';
+        chatInput.style.pointerEvents = 'none';
+      }
+      Array.from(document.querySelectorAll('button')).forEach(b => {
+        const txt = ((b.textContent || '') + ' ' + (b.getAttribute('aria-label') || '')).toLowerCase();
+        if ((txt.includes('kirim') || txt.includes('send')) && b.closest('[id*="chat" i], [class*="chat" i], form')) {
+          b.disabled = true;
+          b.style.opacity = '0.4';
+          b.style.pointerEvents = 'none';
+        }
+      });
+
+      // 3. Buat tombol Lapor kecil & ringkas
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'rjInnerCompletedReportBtn';
+        btn.textContent = 'Lapor';
+      }
+      btn.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;margin:8px 0 0;padding:5px 10px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:700;line-height:1.2;cursor:pointer;';
+      btn.onclick = function () {
+        const params = new URLSearchParams(window.location.search);
+        const oid = params.get('orderId') || params.get('id') || '';
+        const latest = Array.isArray(window.__rjLatestCustomerOrders)
+          ? window.__rjLatestCustomerOrders.find(o => String(o.id || o.orderId || '') === String(oid))
+          : null;
+        if (typeof window.rjOpenReportOrder === 'function') {
+          window.rjOpenReportOrder(latest || { id: oid, orderId: oid, driverName: (document.getElementById('driverNameText') || {}).textContent || '' });
+        }
+      };
+
+      const plateEl = document.getElementById('driverPlateText');
+      if (plateEl && plateEl.parentElement && btn.parentElement !== plateEl.parentElement) {
+        plateEl.parentElement.appendChild(btn);
+      }
+      btn.style.display = 'inline-flex';
+    }
+
+    setTimeout(applyLockAndCompactBtn, 250);
+    setTimeout(applyLockAndCompactBtn, 900);
+    setInterval(applyLockAndCompactBtn, 1600);
+  })();
+</script>
+<!-- RJ_COMPACT_REPORT_LOCK_CALL_CHAT_END -->
 
 </body>
 </html>

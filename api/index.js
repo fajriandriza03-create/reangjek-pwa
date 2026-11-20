@@ -4,6 +4,7 @@ const loaderMap = {
   "admin-ops/payment-validate": () => require("../lib/api-handlers/admin-ops/payment-validate"),
   "auth/session": () => require("../lib/api-handlers/auth/session"),
   "customer/order-create": () => require("../lib/api-handlers/customer/order-create"),
+  "orders": () => require("../lib/api-handlers/customer/order-create"),
   "customer/order-cancel": () => require("../lib/api-handlers/customer/order-cancel"),
   "customer/order-list": () => require("../lib/api-handlers/customer/order-list"),
   "customer/payment-proof": () => require("../lib/api-handlers/customer/payment-proof"),

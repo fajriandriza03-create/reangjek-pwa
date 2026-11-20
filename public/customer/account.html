@@ -388,27 +388,41 @@
           document.getElementById('fullNameInput').value = user.displayName;
         }
 
-        // 2. Sinkronkan dari Firestore (/api/shared/profile) agar data lama selalu terisi otomatis
-        try {
-          const res = await window.ReangApi.get('/api/shared/profile');
-          const srv = res?.data?.profile || res?.data || {};
-          if (srv && (srv.phone || srv.address)) {
-            const merged = {
-              uid: user.uid,
-              email: user.email,
-              role: srv.role || 'customer',
-              name: srv.name || user.displayName || '',
-              phone: srv.phone || '',
-              label: srv.label || 'Rumah',
-              district: srv.district || 'Indramayu',
-              address: srv.address || '',
-              lat: srv.lat || currentLat,
-              lng: srv.lng || currentLng,
-              profileCompleted: true
-            };
-fillFormFields(merged);
-          }
-        } catch (_) {}
+        // 2. Sinkronkan dari server (/api/auth/session) agar data tetap terbaca walau refresh atau hapus data situs
+    try {
+      const res = await window.ReangApi.get('/api/auth/session');
+      const u = (res && res.data && (res.data.user || res.data.profile || res.data)) || {};
+      const addrObj = (u && u.defaultAddress && typeof u.defaultAddress === "object") ? u.defaultAddress : {};
+      const resolvedPhone = (u && (u.phone || addrObj.phone)) || "";
+      const resolvedAddress = (addrObj && addrObj.address) || (u && (u.address || u.detailAddress)) || "";
+      const resolvedDistrict = (addrObj && addrObj.district) || (u && u.district) || "";
+      const resolvedLabel = (addrObj && addrObj.label) || (u && u.label) || "Rumah";
+      const resolvedLat = (addrObj && addrObj.lat != null) ? addrObj.lat : ((u && u.lat) || currentLat);
+      const resolvedLng = (addrObj && addrObj.lng != null) ? addrObj.lng : ((u && u.lng) || currentLng);
+
+      if (u && (u.name || resolvedPhone || resolvedAddress || resolvedDistrict)) {
+        const merged = {
+          uid: user.uid,
+          email: user.email,
+          role: (u && u.role) || 'customer',
+          name: (u && u.name) || user.displayName || '',
+          phone: resolvedPhone,
+          label: resolvedLabel,
+          district: resolvedDistrict,
+          address: resolvedAddress,
+          lat: resolvedLat,
+          lng: resolvedLng,
+          profileCompleted: Boolean((u && u.name) && resolvedPhone && resolvedDistrict && resolvedAddress)
+        };
+        fillFormFields(merged);
+        if (typeof isEditingMode !== "undefined") {
+          isEditingMode = false;
+        }
+        if (typeof syncLockAndSwapState === "function") {
+          syncLockAndSwapState();
+        }
+      }
+    } catch (_) {}
       });
     });
   </script>

@@ -1587,5 +1587,57 @@ function renderOrders() {
 </script>
 <!-- RJ_HARDEN_ACTIVITY_COMPLETED_END -->
 
+
+<!-- RJ_HIDE_RATING_ON_CANCELLED_START -->
+<script>
+  (function hideRatingForCancelledOrders() {
+    function isCancelledCardOrOrder(card, ord) {
+      const cTxt = ((card && card.textContent) || '').toLowerCase();
+      const s1 = String((ord && ord.orderStatus) || '').trim().toLowerCase();
+      const s2 = String((ord && ord.status) || '').trim().toLowerCase();
+      return (
+        ['cancelled', 'dibatalkan', 'canceled', 'rejected', 'ditolak'].includes(s1) ||
+        ['cancelled', 'dibatalkan', 'canceled', 'rejected', 'ditolak'].includes(s2) ||
+        Boolean(ord && (ord.cancelledAt || ord.cancelReason)) ||
+        /alasan batal|dibatalkan|cancelled/.test(cTxt)
+      );
+    }
+
+    function cleanCancelledCards() {
+      const container = document.getElementById('ordersContainer');
+      if (!container) return;
+      const list = Array.isArray(window.__rjLatestCustomerOrders) ? window.__rjLatestCustomerOrders : [];
+      const cards = Array.from(container.children).filter(el => el.nodeType === 1 && (el.textContent || '').includes('Rp '));
+
+      cards.forEach((card, idx) => {
+        const ord = list[idx] || null;
+        if (!isCancelledCardOrOrder(card, ord)) return;
+
+        // Sembunyikan tombol rating jika ada
+        card.querySelectorAll('.rj-btn-rate-mini').forEach(btn => {
+          btn.style.display = 'none';
+        });
+        card.querySelectorAll('button').forEach(btn => {
+          if (/beri rating|rating/i.test(btn.textContent || '')) {
+            btn.style.display = 'none';
+          }
+        });
+
+        // Perbaiki label status kartu jika sempat tertulis Selesai
+        card.querySelectorAll('span, div').forEach(el => {
+          if (el.children.length === 0 && /^selesai$/i.test((el.textContent || '').trim())) {
+            el.textContent = 'Dibatalkan';
+          }
+        });
+      });
+    }
+
+    setTimeout(cleanCancelledCards, 200);
+    setTimeout(cleanCancelledCards, 800);
+    setInterval(cleanCancelledCards, 1200);
+  })();
+</script>
+<!-- RJ_HIDE_RATING_ON_CANCELLED_END -->
+
 </body>
 </html>

@@ -507,7 +507,7 @@
       }
     ];
 
-    const savedAddr = JSON.parse(localStorage.getItem('rj_customer_saved_address') || '{}');
+    const savedAddr = {};
     const state = {
       restos: [...RESTOS_DATA],
       dirCategory: 'all',
@@ -1077,7 +1077,7 @@
           window.location.replace('/index.html');
           return;
         }
-        const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+        const cached = {};
         state.currentUser = {
           uid: user.uid,
           name: savedAddr.name || cached.name || user.displayName || 'Pelanggan',
@@ -1099,6 +1099,19 @@
             }
             if (prof.district) state.pickup.street = 'Indramayu, ' + prof.district;
             if (prof.address) state.pickup.detail = prof.address;
+          if (state && state.dropoff) {
+            const profStreet = prof.district ? ('Indramayu, ' + prof.district) : (prof.street || prof.address || 'Indramayu');
+            state.dropoff.street = profStreet;
+            if (prof.address) state.dropoff.detail = prof.address;
+            if (Number.isFinite(Number(prof.lat))) state.dropoff.lat = Number(prof.lat);
+            if (Number.isFinite(Number(prof.lng))) state.dropoff.lng = Number(prof.lng);
+            const hdrEl = document.getElementById('headerDropoffText');
+            if (hdrEl) {
+              hdrEl.textContent = prof.address
+                ? (profStreet + ' (' + prof.address + ')')
+                : profStreet;
+            }
+          }
             const pDisp = document.getElementById('pickupDisplay');
             if (pDisp && state.pickup.street) {
               pDisp.textContent = state.pickup.detail ? state.pickup.street + ' (' + state.pickup.detail + ')' : state.pickup.street;
@@ -1573,6 +1586,67 @@
   })();
 </script>
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
+
+
+<!-- RJ_FOODSHOP_PROFILE_DROPOFF_AND_MAPS_DETAIL_EDIT_START -->
+<script>
+  (function syncDropoffFromProfileAndRestrictEditToMapsDetail() {
+    try {
+      localStorage.removeItem('rj_customer_saved_address');
+      localStorage.removeItem('rj_user_profile');
+    } catch (e) {}
+
+    async function loadProfileDropoffIntoHeader() {
+      if (!window.ReangApi || typeof window.ReangApi.get !== 'function') return;
+      try {
+        const res = await window.ReangApi.get('/api/shared/profile');
+        const prof = (res && res.data && res.data.profile) || (res && res.profile) || (res && res.data) || {};
+        if (!prof || (!prof.address && !prof.district && !prof.lat)) return;
+
+        const streetLabel = prof.district ? ('Indramayu, ' + prof.district) : (prof.street || prof.address || 'Indramayu');
+        const detailLabel = (prof.address || '').trim();
+        const fullLabel = detailLabel ? (streetLabel + ' (' + detailLabel + ')') : streetLabel;
+
+        const hdr = document.getElementById('headerDropoffText');
+        if (hdr && (!hdr.textContent || hdr.textContent.includes('Pilih alamat') || hdr.textContent.includes('Jl. Jend. Sudirman'))) {
+          hdr.textContent = fullLabel;
+        }
+
+        if (window.state && window.state.dropoff) {
+          window.state.dropoff.street = streetLabel;
+          if (detailLabel) window.state.dropoff.detail = detailLabel;
+          if (Number.isFinite(Number(prof.lat))) window.state.dropoff.lat = Number(prof.lat);
+          if (Number.isFinite(Number(prof.lng))) window.state.dropoff.lng = Number(prof.lng);
+        }
+      } catch (e) {}
+    }
+
+    // Saat modal/form ubah alamat dibuka, pastikan hanya maps & input detail patokan yang bisa diedit (field identitas/profil lain terkunci)
+    function enforceMapsAndDetailOnlyInPicker() {
+      const pickerModal = document.querySelector('[id*="dropoffModal" i], [id*="addressModal" i], [id*="pickerModal" i]');
+      if (!pickerModal) return;
+
+      pickerModal.querySelectorAll('input, textarea').forEach(inp => {
+        const meta = ((inp.id || '') + ' ' + (inp.name || '') + ' ' + (inp.placeholder || '')).toLowerCase();
+        const isAllowedMapsOrDetail = /detail|patokan|rumah|street|cari|lokasi|alamat/.test(meta);
+        if (!isAllowedMapsOrDetail) {
+          inp.readOnly = true;
+          inp.style.backgroundColor = '#f1f5f9';
+          inp.style.pointerEvents = 'none';
+        } else {
+          inp.readOnly = false;
+          inp.disabled = false;
+          inp.style.pointerEvents = '';
+        }
+      });
+    }
+
+    setTimeout(loadProfileDropoffIntoHeader, 250);
+    setTimeout(loadProfileDropoffIntoHeader, 1100);
+    setInterval(enforceMapsAndDetailOnlyInPicker, 900);
+  })();
+</script>
+<!-- RJ_FOODSHOP_PROFILE_DROPOFF_AND_MAPS_DETAIL_EDIT_END -->
 
 </body>
 </html>

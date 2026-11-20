@@ -1164,6 +1164,7 @@
 
 
 
+
 <!-- RJ_CLEAN_HEADER_START -->
 <style id="rjCleanHeaderStyle">
   header, .hero-header, .home-header, .top-hero {
@@ -1199,11 +1200,37 @@
       return 'Selamat Malam';
     }
 
+    function resolveLoggedInUserName(header, locPillEl) {
+      // 1. Cek judul sapaan asli dari Firebase Auth (misal: "Selamat Sore, Kojim!")
+      const origGreeting = Array.from(header.querySelectorAll('h1, h2, p, div, span')).find(el => {
+        if (el === locPillEl || (locPillEl && locPillEl.contains(el))) return false;
+        const t = (el.textContent || '').trim();
+        return /^Selamats+(Pagi|Siang|Sore|Malam)s*,s*([^!]+)!?$/i.test(t) && !/Masuk|Daftar/i.test(t);
+      });
+      if (origGreeting) {
+        const m = origGreeting.textContent.trim().match(/^Selamats+(?:Pagi|Siang|Sore|Malam)s*,s*([^!]+)!?$/i);
+        if (m && m[1] && m[1].trim()) return m[1].trim();
+      }
+
+      // 2. Cek tombol profil di pojok kanan atas (misal: "Kojim", abaikan "Masuk / Daftar" & inisial 1 huruf)
+      const profileCandidate = Array.from(header.querySelectorAll('span, div, button, a')).find(el => {
+        if (el === locPillEl || (locPillEl && locPillEl.contains(el))) return false;
+        if (el.children.length > 0) return false;
+        const t = (el.textContent || '').trim();
+        return t.length >= 2 && t.length <= 28 &&
+          !/Masuk|Daftar|ReangJek|Andalan Indramayu|Indramayu|Kabupaten|Kecamatan|Selamat|Mau pesan/i.test(t) &&
+          !t.includes('•') && !t.includes('?') && !t.includes('/');
+      });
+      if (profileCandidate) return profileCandidate.textContent.trim();
+
+      return '';
+    }
+
     function updateHeader() {
       const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
       if (!header) return;
 
-      // 1. Pasang logo ReangJek Andalan Indramayu persis seperti gambar referensi
+      // 1. Pasang logo ReangJek Andalan Indramayu di kiri atas
       if (!header.querySelector('.rj-brand-crop-box')) {
         const titleEl = Array.from(header.querySelectorAll('span, div, h1, h2, strong, b')).find(
           el => el.children.length === 0 && /^ReangJek$/i.test((el.textContent || '').trim())
@@ -1214,31 +1241,27 @@
         }
       }
 
-      // Ambil nama user dari tombol profil kanan (misal "Kojim") atau "Warga Indramayu"
-      let userName = 'Warga Indramayu';
-      const profileNameEl = Array.from(header.querySelectorAll('span, div, button, a')).find(el => {
+      // 2. Temukan kapsul baris kedua lalu isi dengan sapaan waktu + nama user yang sedang login
+      const locPillEl = Array.from(header.querySelectorAll('div, span, p')).find(el => {
         const t = (el.textContent || '').trim();
-        return el.children.length === 0 && t.length >= 2 && t.length <= 24 &&
-          !/^(RJ|ReangJek|Indramayu|Masuk|Daftar)$/i.test(t) &&
-          !t.includes('•') && !t.includes('?');
+        return /Kabupaten Indramayu|31 Kecamatan|^Selamats+(Pagi|Siang|Sore|Malam)/i.test(t) &&
+          el.offsetHeight > 0 && el.offsetHeight <= 44;
       });
-      if (profileNameEl) userName = profileNameEl.textContent.trim();
-      const greetingText = getGreetingByHour() + ', ' + userName + '!';
 
-      // 2. Ganti area tulisan "Kabupaten Indramayu • 31 Kecamatan" menjadi ucapan + nama
-      const locPillEl = Array.from(header.querySelectorAll('div, span, p')).find(
-        el => /Kabupaten Indramayu|31 Kecamatan/i.test((el.textContent || '').trim())
-      );
+      const userName = resolveLoggedInUserName(header, locPillEl);
+
       if (locPillEl) {
         locPillEl.style.setProperty('display', 'inline-flex', 'important');
         locPillEl.style.alignItems = 'center';
         locPillEl.style.fontWeight = '700';
         locPillEl.style.fontSize = '14px';
         locPillEl.style.color = '#ffffff';
-        locPillEl.textContent = greetingText;
+        locPillEl.textContent = userName
+          ? (getGreetingByHour() + ', ' + userName + '!')
+          : (getGreetingByHour() + ', Warga Indramayu!');
       }
 
-      // 3. Hapus judul besar "Selamat Sore..." yang dobel di bawahnya & hapus "Jelajahi layanan ojek..."
+      // 3. Sembunyikan judul besar sapaan dobel di bawahnya & subjudul "Jelajahi layanan..."
       Array.from(header.querySelectorAll('h1, h2, p, div, span')).forEach(el => {
         if (el === locPillEl || (locPillEl && locPillEl.contains(el))) return;
         const txt = (el.textContent || '').trim();
@@ -1251,8 +1274,15 @@
 
     updateHeader();
     document.addEventListener('DOMContentLoaded', updateHeader);
-    setTimeout(updateHeader, 200);
-    setTimeout(updateHeader, 600);
+    // Pantau perubahan DOM saat Firebase Auth selesai memuat profil akun user
+    const obs = new MutationObserver(() => updateHeader());
+    setTimeout(() => {
+      const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
+      if (header) obs.observe(header, { childList: true, subtree: true, characterData: true });
+      updateHeader();
+    }, 150);
+    setTimeout(updateHeader, 800);
+    setTimeout(updateHeader, 1800);
   })();
 </script>
 <!-- RJ_CLEAN_HEADER_END -->

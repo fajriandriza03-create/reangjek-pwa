@@ -860,5 +860,33 @@
 </script>
 <!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_END -->
 
+
+<!-- RJ_RENAME_LACAK_LIVE_START -->
+<script>
+  (function renameLacakLiveToLacakPesanan() {
+    function applyRename() {
+      document.querySelectorAll('.rj-track-btn').forEach(el => el.remove());
+
+      document.querySelectorAll('button, a, span').forEach(el => {
+        if (el.children.length > 0) return;
+        const txt = (el.textContent || '').trim();
+        if (/^lacaks*live$/i.test(txt)) {
+          el.textContent = 'Lacak Pesanan';
+        }
+      });
+    }
+
+    applyRename();
+    document.addEventListener('DOMContentLoaded', applyRename);
+    const mo = new MutationObserver(applyRename);
+    setTimeout(() => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      applyRename();
+    }, 100);
+    setInterval(applyRename, 1000);
+  })();
+</script>
+<!-- RJ_RENAME_LACAK_LIVE_END -->
+
 </body>
 </html>

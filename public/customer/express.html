@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#047857" />
   <title>ReangJek — ReangExpress & Lacak Resi</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -271,27 +270,48 @@
     }
   </style>
 
+
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_START -->
+<meta name="theme-color" content="#ffffff">
 <style id="rjBottomFullscreenFixStyle">
   html, body {
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
-    min-height: 100vh !important;
     min-height: 100dvh !important;
     background-color: #ffffff !important;
     overflow-x: hidden !important;
   }
-  nav, footer, .bottom-nav, [class*="bottom-nav"], [class*="BottomNav"] {
+  .bottom-nav,
+  nav.bottom-nav,
+  footer.bottom-nav,
+  .rj-bottom-bar {
     position: fixed !important;
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
     width: 100% !important;
-    margin: 0 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-around !important;
+    align-items: center !important;
     background-color: #ffffff !important;
+    border-top: 1px solid #e5e7eb !important;
     padding-bottom: env(safe-area-inset-bottom, 0px) !important;
     z-index: 999 !important;
+    transform: none !important;
+  }
+  .bottom-nav > a,
+  .bottom-nav > button,
+  nav.bottom-nav > a,
+  nav.bottom-nav > button {
+    display: inline-flex !important;
+    flex: 1 1 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    visibility: visible !important;
+    opacity: 1 !important;
   }
 </style>
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->

@@ -301,7 +301,12 @@
         const list = res?.data?.orders || res?.orders || res?.data || [];
         allOrders = Array.isArray(list) ? list : [];
 
-        const ongoingCount = allOrders.filter(o => ONGOING_STATUSES.includes(o.status || 'searching_driver')).length;
+        const ongoingCount = allOrders.filter(o => {
+      const norm = typeof resolveOrderDisplayStatus === 'function'
+        ? resolveOrderDisplayStatus(o)
+        : String(o.orderStatus || o.status || 'searching_driver').trim().toLowerCase();
+      return ONGOING_STATUSES.includes(norm) && !['completed', 'cancelled', 'rejected'].includes(norm);
+    }).length;
         const badge = document.getElementById('ongoingCountBadge');
         if (badge) {
           badge.textContent = String(ongoingCount);
@@ -913,6 +918,31 @@ function renderOrders() {
   })();
 </script>
 <!-- RJ_ACTIVITY_CLEAN_UI_END -->
+
+
+<script>
+  (function syncOngoingTabCount() {
+    function updateTabBadge() {
+      const badge = document.getElementById('ongoingCountBadge');
+      const container = document.getElementById('ordersContainer');
+      if (!badge || !container) return;
+      const cards = Array.from(container.children).filter(el =>
+        el.nodeType === 1 && (el.textContent || '').includes('Rp ')
+      );
+      const activeCount = cards.filter(c => {
+        const t = c.textContent || '';
+        return !/\b(selesai|dibatalkan)\b/i.test(t) &&
+          /(mencari driver|driver menuju|driver di titik jemput|sudah dijemput|dalam perjalanan|driver belanja)/i.test(t);
+      }).length;
+      if (activeCount > 0) {
+        badge.textContent = String(activeCount);
+        badge.style.display = 'inline-block';
+      }
+    }
+    setTimeout(updateTabBadge, 400);
+    setTimeout(updateTabBadge, 1300);
+  })();
+</script>
 
 </body>
 </html>

@@ -1898,15 +1898,33 @@
 
 
 
+
+
 <script id="RJ_CS_HELP_AND_LOGOUT_CONFIRM">
 (function () {
-  function mountCsButtonNextToAvatar() {
-    const avatar = document.getElementById("avatarInitial");
-    const bannerCard = avatar ? avatar.closest("div") : null;
-    if (!bannerCard) return;
+  function findProfileCardContainer(avatar) {
+    let cur = avatar ? avatar.parentElement : null;
+    while (cur && cur !== document.body) {
+      const txt = (cur.textContent || "");
+      if (txt.includes("Kojim") || txt.includes("@") || cur.classList.contains("profile-card") || cur.classList.contains("user-banner") || cur.classList.contains("account-header")) {
+        return cur;
+      }
+      cur = cur.parentElement;
+    }
+    return avatar ? avatar.parentElement : null;
+  }
 
-    bannerCard.style.display = "flex";
-    bannerCard.style.alignItems = "center";
+  function mountCsButtonOnRight() {
+    const avatar = document.getElementById("avatarInitial");
+    if (!avatar) return;
+    const card = findProfileCardContainer(avatar);
+    if (!card) return;
+
+    card.style.display = "flex";
+    card.style.flexDirection = "row";
+    card.style.alignItems = "center";
+    card.style.justifyContent = "space-between";
+    card.style.gap = "10px";
 
     let btn = document.getElementById("rjCsHelpBtn");
     if (!btn) {
@@ -1925,6 +1943,7 @@
       }, true);
     }
 
+    btn.style.order = "99";
     btn.style.marginLeft = "auto";
     btn.style.width = "auto";
     btn.style.height = "38px";
@@ -1940,8 +1959,8 @@
     btn.style.cursor = "pointer";
     btn.style.zIndex = "30";
 
-    if (btn.parentElement !== bannerCard) {
-      bannerCard.appendChild(btn);
+    if (btn.parentElement !== card) {
+      card.appendChild(btn);
     }
   }
 
@@ -1965,8 +1984,8 @@
     window.location.replace("/index.html");
   }
 
-  function bindModalsAndLogout() {
-    mountCsButtonNextToAvatar();
+  function bindAll() {
+    mountCsButtonOnRight();
 
     const closeHelp = document.getElementById("rjCloseCsHelpBtn");
     const helpBackdrop = document.getElementById("rjCsHelpBackdrop");
@@ -2022,9 +2041,9 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", bindModalsAndLogout);
-  window.addEventListener("load", bindModalsAndLogout);
-  setInterval(bindModalsAndLogout, 500);
+  document.addEventListener("DOMContentLoaded", bindAll);
+  window.addEventListener("load", bindAll);
+  setInterval(bindAll, 500);
 })();
 </script>
 </body>

@@ -326,13 +326,35 @@
 
       // Simpan ke localStorage global & khusus per-UID/email agar tidak hilang saat logout/login
 try {
-        await window.ReangApi.post('/api/shared/profile', profilePayload);
-      } catch (_) {
-        // Tetap lanjut redirect walau offline sementara karena sudah tersimpan lokal
-      }
-
-      // Langsung lempar ke halaman awal (/index.html)
-      window.location.replace('/index.html');
+    const saveRes = await window.ReangApi.post('/api/shared/profile', profilePayload);
+    if (saveRes && saveRes.ok === false) {
+      throw new Error(saveRes.message || "Gagal menyimpan profil ke server.");
+    }
+    if (typeof isEditingMode !== "undefined") {
+      isEditingMode = false;
+    }
+    if (typeof syncLockAndSwapState === "function") {
+      syncLockAndSwapState();
+    }
+    const saveBtnEl = document.getElementById("btnSaveProfile");
+    const editBtnEl = document.getElementById("rjSwapEditActionBtn");
+    if (saveBtnEl) saveBtnEl.style.display = "none";
+    if (editBtnEl) editBtnEl.style.display = "flex";
+    if (typeof window.rjShowCustomAlert === "function") {
+      window.rjShowCustomAlert("Profil dan alamat berhasil disimpan.", "Tersimpan");
+    }
+  } catch (err) {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-check-circle"></i> Simpan Profil & Lanjut ke Beranda';
+    }
+    if (typeof window.rjShowCustomAlert === "function") {
+      window.rjShowCustomAlert((err && err.message) || "Gagal menyimpan profil. Silakan coba lagi.", "Gagal Menyimpan");
+    } else {
+      alert((err && err.message) || "Gagal menyimpan profil. Silakan coba lagi.");
+    }
+    return;
+  }
     }
 
     async function handleLogout() {
@@ -1311,8 +1333,12 @@ fillFormFields(merged);
         const origSave = window.saveCustomerProfile;
         window.__rjSaveGuarded = true;
         window.saveCustomerProfile = async function () {
-          const recentUserClick = userExplicitlyClickedSave && (Date.now() - lastUserClickTs < 4000);
-          userExplicitlyClickedSave = false;
+          const confirmModal = document.getElementById("rjConfirmSaveBackdrop");
+  const isConfirmOpen = Boolean(confirmModal && confirmModal.style.display === "flex");
+  const recentUserClick = isConfirmOpen || (userExplicitlyClickedSave && (Date.now() - lastUserClickTs < 8000));
+  if (!isConfirmOpen) {
+    userExplicitlyClickedSave = false;
+  }
 
           if (!recentUserClick) {
             return;

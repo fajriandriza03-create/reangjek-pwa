@@ -798,14 +798,12 @@
           : [road, village, district, regency].filter(Boolean).join(', ');
 
         if (streetInput) streetInput.value = shortStreet;
-        if (detailInput && fullDetail) detailInput.value = fullDetail;
+        // Biarkan detailInput diisi manual oleh pengguna sebagai patokan wajib
       } catch (_) {
         if (streetInput && !streetInput.value.trim()) {
           streetInput.value = 'Koordinat GPS (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ')';
         }
-        if (detailInput && !detailInput.value.trim()) {
-          detailInput.value = 'Titik GPS (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ')';
-        }
+        // Jangan isi default generic pada detailInput
       }
     }
 
@@ -852,6 +850,47 @@
   })();
 </script>
 <!-- GPS_LOCK_AND_AUTO_ADDRESS_END -->
+
+
+<!-- ENFORCE_DETAIL_ADDRESS_START -->
+<script>
+  (function enforceRequiredDetailAddress() {
+    // Tandai label Alamat Lengkap sebagai wajib (*)
+    const lbl = document.querySelector('label[for="pickerDetailInput"]');
+    if (lbl && !lbl.textContent.includes('*')) {
+      lbl.innerHTML = 'Alamat Lengkap (Detail Rumah / Patokan) <span style="color:#dc2626;">*</span>';
+    }
+
+    const origConfirm = window.confirmPickedLocation;
+    window.confirmPickedLocation = function () {
+      const detailInput = document.getElementById('pickerDetailInput');
+      const val = detailInput ? String(detailInput.value || '').trim() : '';
+      const isGenericOnly = /^indramayu(s*,s*jawa barat)?(s*,s*d{5})?(s*,s*indonesia)?$/i.test(val);
+
+      if (val.length < 6 || isGenericOnly) {
+        if (typeof showDialog === 'function') {
+          showDialog(
+            'Alamat Lengkap Wajib Diisi',
+            'Mohon isi detail rumah, gang, RT/RW, atau patokan lokasi agar driver mudah menemukan titik Anda.',
+            true,
+            'Isi Sekarang'
+          );
+        } else {
+          alert('Mohon isi Alamat Lengkap (Detail Rumah / Patokan) terlebih dahulu.');
+        }
+        if (detailInput) {
+          detailInput.style.borderColor = '#dc2626';
+          detailInput.focus();
+        }
+        return;
+      }
+
+      if (detailInput) detailInput.style.borderColor = '';
+      if (typeof origConfirm === 'function') origConfirm();
+    };
+  })();
+</script>
+<!-- ENFORCE_DETAIL_ADDRESS_END -->
 
 </body>
 </html>

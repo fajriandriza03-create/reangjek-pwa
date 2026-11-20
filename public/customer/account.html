@@ -960,48 +960,55 @@
 <!-- RJ_CUSTOM_POPUP_NO_BROWSER_ALERT_END -->
 
 
-<!-- RJ_SWAP_SAVE_EDIT_BTN_START -->
+
+<!-- RJ_FULL_LOCK_FIELDS_MAPS_AND_HOME_REDIRECT_START -->
 <script>
-  (function initCleanSaveEditSwapButton() {
+  (function initFullLockAndHomeRedirect() {
     let isEditingMode = false;
+    let pendingHomeRedirect = false;
 
     function findSaveSubmitBtn() {
       const btns = Array.from(document.querySelectorAll('button[type="submit"], button'));
       return btns.find(b => {
-        if (b.id === 'rjSwapEditActionBtn') return false;
+        if (b.id === 'rjSwapEditActionBtn' || b.id === 'rjCustomAlertOkBtn') return false;
         const t = (b.textContent || '').trim().toLowerCase();
-        return t.includes('simpan profil') || (b.type === 'submit' && !t.includes('keluar') && !t.includes('logout'));
+        return t.includes('simpan profil') || t.includes('simpan') || (b.type === 'submit' && !t.includes('keluar') && !t.includes('logout'));
       }) || null;
     }
 
-    function getFields() {
-      const nameInput =
-        document.getElementById('nameInput') ||
-        document.querySelector('input[name*="name" i], input[id*="name" i]');
-      const phoneInput =
-        document.getElementById('phoneInput') ||
-        document.querySelector('input[type="tel"], input[name*="phone" i], input[name*="wa" i], input[id*="phone" i], input[id*="wa" i]');
-      const addressInput =
-        document.getElementById('addressInput') ||
-        document.getElementById('mainAddressInput') ||
-        document.querySelector('textarea[name*="address" i], textarea[id*="address" i], input[name*="address" i], input[id*="address" i]');
-      const detailInput =
-        document.getElementById('addressDetailInput') ||
-        document.getElementById('detailAddressInput') ||
-        document.querySelector('input[name*="detail" i], input[id*="detail" i], input[name*="patokan" i]');
-      return { nameInput, phoneInput, addressInput, detailInput };
+    function getAllFormFields() {
+      return Array.from(document.querySelectorAll('input, textarea, select')).filter(el => {
+        if (el.type === 'hidden') return false;
+        if (el.closest('#rjCustomAlertBackdrop')) return false;
+        return true;
+      });
     }
 
-    function isProfileComplete() {
-      const { nameInput, phoneInput, addressInput } = getFields();
-      const n = ((nameInput && nameInput.value) || '').trim();
-      const p = ((phoneInput && phoneInput.value) || '').trim();
-      const a = ((addressInput && addressInput.value) || '').trim();
-      return Boolean(n && p.length >= 8 && a);
+    function getMapAndLocationControls() {
+      const mapAreas = Array.from(document.querySelectorAll('[id*="map" i], [class*="map" i], .leaflet-container'));
+      const locButtons = Array.from(document.querySelectorAll('button')).filter(b => {
+        if (b.id === 'rjSwapEditActionBtn' || b.id === 'rjCustomAlertOkBtn') return false;
+        if (b.type === 'submit') return false;
+        const t = (b.textContent || '').trim().toLowerCase();
+        if (/keluar|logout|simpan|edit/.test(t)) return false;
+        return /rumah|kantor|usaha|lainnya|gps|lokasi|peta|cari/.test(t) || Boolean(b.closest('[id*="map" i], [class*="map" i], .leaflet-container'));
+      });
+      return { mapAreas, locButtons };
     }
 
-    function syncButtonAndLockState() {
-      // Hapus tombol lama yang sempat nyasar di luar area simpan
+    function hasRequiredProfileFilled() {
+      const fields = getAllFormFields();
+      if (!fields.length) return false;
+      const nonEmptyCount = fields.filter(f => ((f.value || '').trim().length > 0)).length;
+      return nonEmptyCount >= 2;
+    }
+
+    function goToHomePage() {
+      const candidates = ['/customer/home.html', './home.html', 'home.html', '/public/customer/home.html'];
+      window.location.href = candidates[0];
+    }
+
+    function syncLockAndSwapState() {
       const strayBtn = document.getElementById('rjToggleEditProfileBtn');
       if (strayBtn) strayBtn.remove();
 
@@ -1018,17 +1025,15 @@
 
         editBtn.onclick = function () {
           isEditingMode = true;
-          syncButtonAndLockState();
-          const { nameInput } = getFields();
-          if (nameInput) {
-            nameInput.focus();
-          }
+          syncLockAndSwapState();
+          const firstInput = getAllFormFields()[0];
+          if (firstInput) firstInput.focus();
         };
 
         saveBtn.parentElement.insertBefore(editBtn, saveBtn.nextSibling);
       }
 
-      const complete = isProfileComplete();
+      const complete = hasRequiredProfileFilled();
       const showEditBtn = complete && !isEditingMode;
 
       if (showEditBtn) {
@@ -1039,44 +1044,64 @@
         editBtn.style.display = 'none';
       }
 
-      const { nameInput, phoneInput, addressInput, detailInput } = getFields();
-      const shouldLockFields = complete && !isEditingMode;
+      const shouldLockAll = complete && !isEditingMode;
 
-      [nameInput, phoneInput, addressInput, detailInput].filter(Boolean).forEach(inp => {
-        const hasVal = ((inp.value || '').trim().length > 0);
-        const lock = shouldLockFields && hasVal;
-        inp.readOnly = lock;
-        inp.style.backgroundColor = lock ? '#f8fafc' : '';
-        inp.style.opacity = lock ? '0.88' : '';
+      getAllFormFields().forEach(inp => {
+        if (inp.tagName === 'SELECT') {
+          inp.disabled = shouldLockAll;
+        } else {
+          inp.readOnly = shouldLockAll;
+        }
+        inp.style.backgroundColor = shouldLockAll ? '#f1f5f9' : '';
+        inp.style.opacity = shouldLockAll ? '0.88' : '';
+        inp.style.pointerEvents = shouldLockAll ? 'none' : '';
+      });
+
+      const { mapAreas, locButtons } = getMapAndLocationControls();
+      mapAreas.forEach(area => {
+        area.style.pointerEvents = shouldLockAll ? 'none' : '';
+        area.style.opacity = shouldLockAll ? '0.82' : '';
+      });
+      locButtons.forEach(btn => {
+        btn.disabled = shouldLockAll;
+        btn.style.pointerEvents = shouldLockAll ? 'none' : '';
+        btn.style.opacity = shouldLockAll ? '0.55' : '';
       });
     }
 
-    document.addEventListener('submit', function (e) {
-      const { nameInput, phoneInput, addressInput, detailInput } = getFields();
-      const n = ((nameInput && nameInput.value) || '').trim();
-      const p = ((phoneInput && phoneInput.value) || '').trim();
-      const a = ((addressInput && addressInput.value) || '').trim();
-      const d = detailInput ? (detailInput.value || '').trim() : 'ok';
-
-      if (!n || !p || p.length < 8 || !a || (detailInput && !d)) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (typeof window.rjShowCustomAlert === 'function') {
-          window.rjShowCustomAlert('Mohon lengkapi Nama Lengkap, Nomor WhatsApp aktif, dan Alamat Lengkap terlebih dahulu.', 'Data Belum Lengkap');
-        }
-        return false;
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest('button[type="submit"], button');
+      if (!btn) return;
+      const t = (btn.textContent || '').trim().toLowerCase();
+      if (t.includes('simpan profil') || t.includes('simpan') || btn.type === 'submit') {
+        pendingHomeRedirect = true;
+        setTimeout(function () {
+          if (pendingHomeRedirect) {
+            isEditingMode = false;
+            pendingHomeRedirect = false;
+            goToHomePage();
+          }
+        }, 700);
       }
-
-      isEditingMode = false;
-      setTimeout(syncButtonAndLockState, 250);
     }, true);
 
-    setTimeout(syncButtonAndLockState, 200);
-    setTimeout(syncButtonAndLockState, 800);
-    setInterval(syncButtonAndLockState, 1500);
+    const origAlert = window.rjShowCustomAlert;
+    if (typeof origAlert === 'function' && !window.__rjAlertWrappedForRedirect) {
+      window.__rjAlertWrappedForRedirect = true;
+      window.rjShowCustomAlert = function (msg, title) {
+        if (/belum lengkap|wajib diisi|gagal/i.test(String(msg || ''))) {
+          pendingHomeRedirect = false;
+        }
+        return origAlert.apply(this, arguments);
+      };
+    }
+
+    setTimeout(syncLockAndSwapState, 200);
+    setTimeout(syncLockAndSwapState, 800);
+    setInterval(syncLockAndSwapState, 1200);
   })();
 </script>
-<!-- RJ_SWAP_SAVE_EDIT_BTN_END -->
+<!-- RJ_FULL_LOCK_FIELDS_MAPS_AND_HOME_REDIRECT_END -->
 
 </body>
 </html>

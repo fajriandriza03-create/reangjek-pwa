@@ -1658,5 +1658,182 @@
 </script>
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
+
+<!-- RJ_INBOX_ONGOING_FINISHED_LOCK_START -->
+<style id="rjInboxOngoingFinishedStyle">
+  .rj-chat-subfilter-bar {
+    display: flex;
+    gap: 8px;
+    padding: 10px 14px 4px;
+    background: transparent;
+  }
+  .rj-chat-subfilter-btn {
+    flex: 1 1 0;
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+    color: #374151;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .rj-chat-subfilter-btn.is-active {
+    background: #06663d;
+    color: #ffffff;
+    border-color: #06663d;
+  }
+  .rj-chat-readonly-banner {
+    margin: 8px 12px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: #f3f4f6;
+    color: #4b5563;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid #e5e7eb;
+  }
+</style>
+<script>
+  (function initInboxOngoingFinishedAndLockReply() {
+    let currentChatFilter = 'all';
+
+    function isThreadFinished(el) {
+      const txt = (el.textContent || '').toLowerCase();
+      return /\b(selesai|dibatalkan|completed|cancelled|rejected)\b/.test(txt);
+    }
+
+    function applyChatFilterToList() {
+      const listContainer =
+        document.getElementById('threadsList') ||
+        document.getElementById('conversationsList') ||
+        document.getElementById('inboxList') ||
+        document.querySelector('main');
+      if (!listContainer) return;
+
+      const items = Array.from(listContainer.children).filter(el => {
+        if (el.nodeType !== 1 || el.classList.contains('rj-chat-subfilter-bar')) return false;
+        const t = (el.textContent || '').trim();
+        return t.length > 15 && !/tidak ada obrolan|belum ada percakapan/i.test(t);
+      });
+      if (!items.length) return;
+
+      items.forEach(item => {
+        const finished = isThreadFinished(item);
+        if (currentChatFilter === 'ongoing') {
+          item.style.setProperty('display', finished ? 'none' : '', finished ? 'important' : '');
+        } else if (currentChatFilter === 'finished') {
+          item.style.setProperty('display', finished ? '' : 'none', finished ? '' : 'important');
+        } else {
+          item.style.removeProperty('display');
+        }
+      });
+    }
+
+    function ensureSubfilterBar() {
+      if (document.getElementById('rjChatSubfilterBar')) return;
+      const listContainer =
+        document.getElementById('threadsList') ||
+        document.getElementById('conversationsList') ||
+        document.getElementById('inboxList') ||
+        document.querySelector('main');
+      if (!listContainer || !listContainer.parentElement) return;
+
+      const bar = document.createElement('div');
+      bar.id = 'rjChatSubfilterBar';
+      bar.className = 'rj-chat-subfilter-bar';
+      bar.innerHTML = [
+        '<button type="button" class="rj-chat-subfilter-btn is-active" data-filter="all">Semua</button>',
+        '<button type="button" class="rj-chat-subfilter-btn" data-filter="ongoing">Sedang Berjalan</button>',
+        '<button type="button" class="rj-chat-subfilter-btn" data-filter="finished">Selesai</button>'
+      ].join('');
+
+      bar.addEventListener('click', function (e) {
+        const btn = e.target.closest('.rj-chat-subfilter-btn');
+        if (!btn) return;
+        currentChatFilter = btn.getAttribute('data-filter') || 'all';
+        bar.querySelectorAll('.rj-chat-subfilter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+        applyChatFilterToList();
+      });
+
+      listContainer.parentElement.insertBefore(bar, listContainer);
+    }
+
+    function enforceReadonlyWhenFinished() {
+      const modalOrView =
+        document.getElementById('chatModal') ||
+        document.getElementById('chatDrawer') ||
+        document.getElementById('chatView') ||
+        document.body;
+      const viewText = (modalOrView.textContent || '').toLowerCase();
+      const isFinishedChat =
+        /status\s*:?\s*(selesai|dibatalkan|completed|cancelled)/.test(viewText) ||
+        (/riwayat percakapan pesanan/.test(viewText) && /selesai/.test(viewText));
+
+      const inputs = Array.from(document.querySelectorAll('input[type="text"], textarea, [contenteditable="true"]')).filter(el => {
+        const ph = (el.getAttribute('placeholder') || '').toLowerCase();
+        return /pesan|ketik|balas|chat|kirim/i.test(ph) || el.closest('[id*="chat"], [class*="chat"]');
+      });
+
+      const sendBtns = Array.from(document.querySelectorAll('button')).filter(b => {
+        const txt = (b.textContent || '').trim().toLowerCase();
+        const aria = (b.getAttribute('aria-label') || '').toLowerCase();
+        return /kirim|balas|send/i.test(txt + ' ' + aria) && b.closest('[id*="chat"], [class*="chat"], form');
+      });
+
+      const quickReplyChips = Array.from(document.querySelectorAll('button')).filter(b => {
+        const p = b.parentElement;
+        return p && /quick|pesan cepat|saran/i.test((p.id || '') + ' ' + (p.className || ''));
+      });
+
+      let banner = document.getElementById('rjFinishedChatReadonlyBanner');
+
+      if (isFinishedChat) {
+        inputs.forEach(inp => {
+          inp.disabled = true;
+          inp.setAttribute('readonly', 'readonly');
+          inp.style.opacity = '0.6';
+          inp.style.pointerEvents = 'none';
+        });
+        sendBtns.forEach(btn => {
+          btn.disabled = true;
+          btn.style.opacity = '0.45';
+          btn.style.pointerEvents = 'none';
+        });
+        quickReplyChips.forEach(chip => {
+          chip.disabled = true;
+          chip.style.opacity = '0.45';
+          chip.style.pointerEvents = 'none';
+        });
+
+        if (!banner) {
+          banner = document.createElement('div');
+          banner.id = 'rjFinishedChatReadonlyBanner';
+          banner.className = 'rj-chat-readonly-banner';
+          banner.textContent = 'Pesanan telah selesai. Anda hanya dapat melihat pesan yang sudah dikirim.';
+          const targetAnchor = inputs[0] && inputs[0].parentElement ? inputs[0].parentElement : document.body;
+          targetAnchor.parentElement && targetAnchor.parentElement.insertBefore(banner, targetAnchor);
+        }
+        banner.style.display = 'block';
+      } else if (banner) {
+        banner.style.display = 'none';
+      }
+    }
+
+    function tickInboxUi() {
+      ensureSubfilterBar();
+      applyChatFilterToList();
+      enforceReadonlyWhenFinished();
+    }
+
+    setTimeout(tickInboxUi, 250);
+    setTimeout(tickInboxUi, 900);
+    setInterval(tickInboxUi, 1500);
+  })();
+</script>
+<!-- RJ_INBOX_ONGOING_FINISHED_LOCK_END -->
+
 </body>
 </html>

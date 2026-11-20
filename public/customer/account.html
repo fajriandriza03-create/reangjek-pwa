@@ -429,25 +429,9 @@
 
 <!-- ACCOUNT_NEXT_REDIRECT_START -->
 <script>
-  (function setupAccountNextRedirect() {
-    const params = new URLSearchParams(window.location.search);
-    const nextUrl = params.get('next');
-    if (nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//')) {
-      window.__rjAccountNextUrl = nextUrl;
-      // Tampilkan info singkat bahwa pengguna akan otomatis diarahkan ke layanan setelah simpan
-      const headerTitle = document.querySelector('h1, .header-title');
-      if (headerTitle && !document.getElementById('rjOnboardingBanner')) {
-        const note = document.createElement('div');
-        note.id = 'rjOnboardingBanner';
-        note.style.cssText = 'margin:12px 16px 0;padding:10px 14px;border-radius:12px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;font-size:12.5px;font-weight:600;';
-        note.textContent = 'Lengkapi Nama, Nomor WhatsApp, dan Alamat Utama sekali saja untuk melanjutkan pemesanan layanan.';
-        const mainContainer = document.querySelector('main, .container, form');
-        if (mainContainer && mainContainer.parentNode) {
-          mainContainer.parentNode.insertBefore(note, mainContainer);
-        }
-      }
-    }
-  })();
+(function preventRedirectOnSavedAck() {
+  window.__rjAccountNextUrl = "";
+})();
 </script>
 <!-- ACCOUNT_NEXT_REDIRECT_END -->
 
@@ -1027,11 +1011,12 @@
     }
 
     function hasRequiredProfileFilled() {
-      const fields = getAllFormFields();
-      if (!fields.length) return false;
-      const nonEmptyCount = fields.filter(f => ((f.value || '').trim().length > 0)).length;
-      return nonEmptyCount >= 2;
-    }
+    const n = ((document.getElementById("fullNameInput") || {}).value || "").trim();
+    const pDigits = (((document.getElementById("phoneInput") || {}).value || "").replace(/\D/g, "")).trim();
+    const k = ((document.getElementById("districtInput") || {}).value || "").trim();
+    const a = ((document.getElementById("detailAddressInput") || {}).value || "").trim();
+    return Boolean(n && pDigits.length >= 8 && k && a);
+  }
 
     function goToHomePage() {
       const candidates = ["/", './home.html', 'home.html', '/public/customer/home.html'];
@@ -1525,37 +1510,82 @@
 
 <script id="RJ_LOCKED_PROFILE_INTERACTION_GUARD">
 (function () {
-  function isProfileLockedNow() {
+  function isSavedAndLocked() {
     if (typeof isEditingMode !== "undefined" && isEditingMode) return false;
     if (typeof hasRequiredProfileFilled === "function") {
       return Boolean(hasRequiredProfileFilled());
     }
-    return false;
+    const n = ((document.getElementById("fullNameInput") || {}).value || "").trim();
+    const pDigits = (((document.getElementById("phoneInput") || {}).value || "").replace(/\D/g, "")).trim();
+    const k = ((document.getElementById("districtInput") || {}).value || "").trim();
+    const a = ((document.getElementById("detailAddressInput") || {}).value || "").trim();
+    return Boolean(n && pDigits.length >= 8 && k && a);
   }
+
+  function applyHardLockState() {
+    const locked = isSavedAndLocked();
+    const fields = document.querySelectorAll("#fullNameInput, #phoneInput, #districtInput, #detailAddressInput, input, textarea, select");
+    fields.forEach(function (el) {
+      if (!el || el.type === "hidden") return;
+      if (locked) {
+        el.readOnly = true;
+        el.setAttribute("readonly", "readonly");
+        if (el.tagName === "SELECT") el.disabled = true;
+        el.style.pointerEvents = "none";
+        el.style.backgroundColor = "#f1f5f9";
+        if (document.activeElement === el) el.blur();
+      } else {
+        el.readOnly = false;
+        el.removeAttribute("readonly");
+        if (el.tagName === "SELECT") el.disabled = false;
+        el.style.pointerEvents = "";
+        el.style.backgroundColor = "";
+      }
+    });
+
+    const mapEls = document.querySelectorAll("[id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, .btn-gps, .lbl-chip");
+    mapEls.forEach(function (m) {
+      if (!m) return;
+      if (locked) {
+        m.style.pointerEvents = "none";
+        m.style.touchAction = "none";
+        m.style.opacity = "0.85";
+      } else {
+        m.style.pointerEvents = "";
+        m.style.touchAction = "";
+        m.style.opacity = "";
+      }
+    });
+
+    const saveBtn = document.getElementById("btnSaveProfile");
+    const editBtn = document.getElementById("rjSwapEditActionBtn");
+    if (locked) {
+      if (saveBtn) saveBtn.style.display = "none";
+      if (editBtn) editBtn.style.display = "flex";
+    }
+  }
+
+  window.__rjApplyHardLockState = applyHardLockState;
 
   ["pointerdown", "mousedown", "touchstart", "click", "focusin"].forEach(function (evtName) {
     document.addEventListener(evtName, function (e) {
-      if (!isProfileLockedNow()) return;
+      applyHardLockState();
+      if (!isSavedAndLocked()) return;
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
       if (target.closest("#rjSwapEditActionBtn, button[onclick*=\"handleLogout\"], #rjConfirmSaveBackdrop, #rjCustomAlertBackdrop")) {
         return;
       }
-      const isLockedFieldOrMap = Boolean(
-        target.closest("input, textarea, select, [id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, button")
-      );
-      if (isLockedFieldOrMap) {
+      if (target.closest("input, textarea, select, [id*=\"map\"], [class*=\"map\"], .leaflet-container, .rj-map, .map-box, .map-wrapper, .btn-gps, .lbl-chip, button")) {
         e.preventDefault();
         e.stopPropagation();
-        if (typeof e.stopImmediatePropagation === "function") {
-          e.stopImmediatePropagation();
-        }
-        if (typeof target.blur === "function") {
-          target.blur();
-        }
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+        if (typeof target.blur === "function") target.blur();
       }
     }, true);
   });
+
+  setInterval(applyHardLockState, 400);
 })();
 </script>
 </body>

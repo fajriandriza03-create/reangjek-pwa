@@ -1258,5 +1258,63 @@ fillFormFields(merged);
 </script>
 <!-- RJ_GPS_LOCK_DISTRICT_AND_CONFIRM_SAVE_END -->
 
+
+<!-- RJ_STRICT_SAVE_ONLY_WHEN_COMPLETE_START -->
+<script>
+  (function guardProfileSaveAgainstAutofillAndIncompleteFields() {
+    let userExplicitlyClickedSave = false;
+    let lastUserClickTs = 0;
+
+    document.addEventListener("pointerdown", function (e) {
+      const btn = e.target.closest("#btnSaveProfile, #rjConfirmOkBtn, button");
+      if (!btn) return;
+      const txt = (btn.textContent || "").trim().toLowerCase();
+      if (btn.id === "btnSaveProfile" || btn.id === "rjConfirmOkBtn" || txt.includes("simpan profil")) {
+        userExplicitlyClickedSave = true;
+        lastUserClickTs = Date.now();
+      }
+    }, true);
+
+    function areAllRequiredFieldsFilled() {
+      const nameVal = ((document.getElementById("fullNameInput") || {}).value || "").trim();
+      const phoneRaw = ((document.getElementById("phoneInput") || {}).value || "").trim();
+      const phoneDigits = phoneRaw.replace(/D/g, "");
+      const distVal = ((document.getElementById("districtInput") || {}).value || "").trim();
+      const addrVal = ((document.getElementById("detailAddressInput") || {}).value || "").trim();
+
+      return Boolean(nameVal && phoneDigits.length >= 8 && distVal && addrVal);
+    }
+
+    function wrapSaveFunction() {
+      if (typeof window.saveCustomerProfile === "function" && !window.__rjSaveGuarded) {
+        const origSave = window.saveCustomerProfile;
+        window.__rjSaveGuarded = true;
+        window.saveCustomerProfile = async function () {
+          const recentUserClick = userExplicitlyClickedSave && (Date.now() - lastUserClickTs < 4000);
+          userExplicitlyClickedSave = false;
+
+          if (!recentUserClick) {
+            return;
+          }
+
+          if (!areAllRequiredFieldsFilled()) {
+            if (typeof window.rjShowCustomAlert === "function") {
+              window.rjShowCustomAlert("Mohon lengkapi Nama Lengkap, Nomor WhatsApp aktif, Kecamatan/Desa, dan Alamat Lengkap terlebih dahulu sebelum menyimpan.", "Data Belum Lengkap");
+            }
+            return;
+          }
+
+          return await origSave.apply(this, arguments);
+        };
+      }
+    }
+
+    setTimeout(wrapSaveFunction, 150);
+    setTimeout(wrapSaveFunction, 700);
+    setInterval(wrapSaveFunction, 1500);
+  })();
+</script>
+<!-- RJ_STRICT_SAVE_ONLY_WHEN_COMPLETE_END -->
+
 </body>
 </html>

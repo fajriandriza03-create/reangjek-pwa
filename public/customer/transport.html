@@ -725,5 +725,136 @@
     })();
 
   </script>
+
+<!-- GPS_LOCK_AND_AUTO_ADDRESS_START -->
+<script>
+  (function setupPickerGpsLockAndAutoFill() {
+    window.__rjPickerLocked = false;
+
+    function applyPickerLockUI(locked) {
+      window.__rjPickerLocked = Boolean(locked);
+      const gpsBtn = document.querySelector('#pickerOverlay .btn-gps-top');
+      const pinBadge = document.getElementById('centerPinLabel');
+      const hintEl = document.querySelector('#pickerOverlay .picker-hint');
+
+      if (typeof pickerMap !== 'undefined' && pickerMap) {
+        if (locked) {
+          if (pickerMap.dragging) pickerMap.dragging.disable();
+          if (pickerMap.touchZoom) pickerMap.touchZoom.disable();
+          if (pickerMap.doubleClickZoom) pickerMap.doubleClickZoom.disable();
+          if (pickerMap.scrollWheelZoom) pickerMap.scrollWheelZoom.disable();
+        } else {
+          if (pickerMap.dragging) pickerMap.dragging.enable();
+          if (pickerMap.touchZoom) pickerMap.touchZoom.enable();
+          if (pickerMap.doubleClickZoom) pickerMap.doubleClickZoom.enable();
+          if (pickerMap.scrollWheelZoom) pickerMap.scrollWheelZoom.enable();
+        }
+      }
+
+      if (gpsBtn) {
+        if (locked) {
+          gpsBtn.style.background = '#fef3c7';
+          gpsBtn.style.color = '#92400e';
+          gpsBtn.style.borderColor = '#f59e0b';
+          gpsBtn.innerHTML = '<i class="fas fa-lock"></i> Terkunci • Ubah';
+        } else {
+          gpsBtn.style.background = '';
+          gpsBtn.style.color = '';
+          gpsBtn.style.borderColor = '';
+          gpsBtn.innerHTML = '<i class="fas fa-location-crosshairs"></i> Gunakan GPS';
+        }
+      }
+
+      if (pinBadge) {
+        const baseText = pinBadge.textContent.replace(/\s*\(Terkunci\)$/i, '');
+        pinBadge.textContent = locked ? (baseText + ' (Terkunci)') : baseText;
+      }
+
+      if (hintEl) {
+        hintEl.textContent = locked
+          ? 'Titik GPS terkunci agar tidak bergeser. Ketuk "Terkunci • Ubah" di kanan atas jika ingin menggeser peta.'
+          : 'Ketuk/geser pin merah di peta untuk menentukan titik penjemputan/pengantaran.';
+      }
+    }
+
+    async function fillFullAddressFromCoords(lat, lng) {
+      const streetInput = document.getElementById('pickerStreetInput');
+      const detailInput = document.getElementById('pickerDetailInput');
+      try {
+        const resp = await fetch(
+          'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' +
+            encodeURIComponent(lat) +
+            '&lon=' +
+            encodeURIComponent(lng) +
+            '&accept-language=id'
+        );
+        const data = await resp.json();
+        const addr = (data && data.address) || {};
+        const road = addr.road || addr.pedestrian || addr.neighbourhood || addr.hamlet || '';
+        const village = addr.village || addr.suburb || addr.quarter || '';
+        const district = addr.city_district || addr.district || addr.county || '';
+        const regency = addr.city || addr.town || addr.regency || 'Indramayu';
+
+        const shortStreet = [road, district || village, regency].filter(Boolean).join(', ') || (data && data.display_name) || 'Titik GPS Terpilih';
+        const fullDetail = (data && data.display_name)
+          ? data.display_name.split(',').slice(0, 4).map(s => s.trim()).join(', ')
+          : [road, village, district, regency].filter(Boolean).join(', ');
+
+        if (streetInput) streetInput.value = shortStreet;
+        if (detailInput && fullDetail) detailInput.value = fullDetail;
+      } catch (_) {
+        if (streetInput && !streetInput.value.trim()) {
+          streetInput.value = 'Koordinat GPS (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ')';
+        }
+        if (detailInput && !detailInput.value.trim()) {
+          detailInput.value = 'Titik GPS (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ')';
+        }
+      }
+    }
+
+    // Override tombol Gunakan GPS menjadi toggle: Aktifkan & Kunci GPS <-> Buka Kunci untuk Ubah
+    const origCenterGps = window.centerPickerToGps;
+    window.centerPickerToGps = function () {
+      if (window.__rjPickerLocked) {
+        applyPickerLockUI(false);
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        if (typeof origCenterGps === 'function') origCenterGps();
+        return;
+      }
+
+      const gpsBtn = document.querySelector('#pickerOverlay .btn-gps-top');
+      if (gpsBtn) gpsBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mencari GPS...';
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lng = pos.coords.longitude;
+          if (typeof pickerMap !== 'undefined' && pickerMap) {
+            pickerMap.setView([lat, lng], 18);
+          }
+          await fillFullAddressFromCoords(lat, lng);
+          applyPickerLockUI(true);
+        },
+        () => {
+          applyPickerLockUI(false);
+          if (typeof origCenterGps === 'function') origCenterGps();
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    };
+
+    // Reset status kunci setiap kali picker ditutup
+    const origClosePicker = window.closeLocationPicker;
+    window.closeLocationPicker = function () {
+      applyPickerLockUI(false);
+      if (typeof origClosePicker === 'function') origClosePicker();
+    };
+  })();
+</script>
+<!-- GPS_LOCK_AND_AUTO_ADDRESS_END -->
+
 </body>
 </html>

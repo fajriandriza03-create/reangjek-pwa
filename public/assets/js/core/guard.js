@@ -6,7 +6,7 @@
   const ROLE_HOME = {
     resto: '/resto/orders.html',
     driver: '/driver/home.html',
-    customer: '/customer/home.html'
+    customer: "/"
   };
 
   window.ReangGuard = {

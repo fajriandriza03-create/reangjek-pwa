@@ -1659,8 +1659,12 @@
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
 
+
 <!-- RJ_INBOX_ONGOING_FINISHED_LOCK_START -->
 <style id="rjInboxOngoingFinishedStyle">
+  .rj-hidden-obrolan-tab {
+    display: none !important;
+  }
   .rj-chat-subfilter-bar {
     display: flex;
     gap: 8px;
@@ -1697,8 +1701,24 @@
   }
 </style>
 <script>
-  (function initInboxOngoingFinishedAndLockReply() {
+  (function initInboxSemuaBerjalanSelesai() {
     let currentChatFilter = 'all';
+
+    function removeObrolanHeaderTab() {
+      document.querySelectorAll('button, a, [role="tab"], span, div').forEach(el => {
+        if (el.id === 'rjChatSubfilterBar' || el.closest('#rjChatSubfilterBar')) return;
+        const txt = (el.textContent || '').trim();
+        if (/^obrolan$/i.test(txt)) {
+          const target = el.closest('button, a, [role="tab"]') || el;
+          const wrap = target.parentElement;
+          if (wrap && wrap.children.length <= 2 && wrap.getBoundingClientRect && wrap.getBoundingClientRect().top < 240) {
+            wrap.classList.add('rj-hidden-obrolan-tab');
+          } else {
+            target.classList.add('rj-hidden-obrolan-tab');
+          }
+        }
+      });
+    }
 
     function isThreadFinished(el) {
       const txt = (el.textContent || '').toLowerCase();
@@ -1733,32 +1753,39 @@
     }
 
     function ensureSubfilterBar() {
-      if (document.getElementById('rjChatSubfilterBar')) return;
-      const listContainer =
-        document.getElementById('threadsList') ||
-        document.getElementById('conversationsList') ||
-        document.getElementById('inboxList') ||
-        document.querySelector('main');
-      if (!listContainer || !listContainer.parentElement) return;
+      let bar = document.getElementById('rjChatSubfilterBar');
+      if (!bar) {
+        const listContainer =
+          document.getElementById('threadsList') ||
+          document.getElementById('conversationsList') ||
+          document.getElementById('inboxList') ||
+          document.querySelector('main');
+        if (!listContainer || !listContainer.parentElement) return;
 
-      const bar = document.createElement('div');
-      bar.id = 'rjChatSubfilterBar';
-      bar.className = 'rj-chat-subfilter-bar';
-      bar.innerHTML = [
-        '<button type="button" class="rj-chat-subfilter-btn is-active" data-filter="all">Semua</button>',
-        '<button type="button" class="rj-chat-subfilter-btn" data-filter="ongoing">Sedang Berjalan</button>',
-        '<button type="button" class="rj-chat-subfilter-btn" data-filter="finished">Selesai</button>'
-      ].join('');
+        bar = document.createElement('div');
+        bar.id = 'rjChatSubfilterBar';
+        bar.className = 'rj-chat-subfilter-bar';
+        bar.innerHTML = [
+          '<button type="button" class="rj-chat-subfilter-btn is-active" data-filter="all">Semua</button>',
+          '<button type="button" class="rj-chat-subfilter-btn" data-filter="ongoing">Berjalan</button>',
+          '<button type="button" class="rj-chat-subfilter-btn" data-filter="finished">Selesai</button>'
+        ].join('');
 
-      bar.addEventListener('click', function (e) {
-        const btn = e.target.closest('.rj-chat-subfilter-btn');
-        if (!btn) return;
-        currentChatFilter = btn.getAttribute('data-filter') || 'all';
-        bar.querySelectorAll('.rj-chat-subfilter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
-        applyChatFilterToList();
-      });
+        bar.addEventListener('click', function (e) {
+          const btn = e.target.closest('.rj-chat-subfilter-btn');
+          if (!btn) return;
+          currentChatFilter = btn.getAttribute('data-filter') || 'all';
+          bar.querySelectorAll('.rj-chat-subfilter-btn').forEach(b => b.classList.toggle('is-active', b === btn));
+          applyChatFilterToList();
+        });
 
-      listContainer.parentElement.insertBefore(bar, listContainer);
+        listContainer.parentElement.insertBefore(bar, listContainer);
+      } else {
+        const ongoingBtn = bar.querySelector('[data-filter="ongoing"]');
+        if (ongoingBtn && ongoingBtn.textContent.trim() !== 'Berjalan') {
+          ongoingBtn.textContent = 'Berjalan';
+        }
+      }
     }
 
     function enforceReadonlyWhenFinished() {
@@ -1823,13 +1850,14 @@
     }
 
     function tickInboxUi() {
+      removeObrolanHeaderTab();
       ensureSubfilterBar();
       applyChatFilterToList();
       enforceReadonlyWhenFinished();
     }
 
-    setTimeout(tickInboxUi, 250);
-    setTimeout(tickInboxUi, 900);
+    setTimeout(tickInboxUi, 200);
+    setTimeout(tickInboxUi, 800);
     setInterval(tickInboxUi, 1500);
   })();
 </script>

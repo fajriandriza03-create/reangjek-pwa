@@ -1518,5 +1518,72 @@ function renderOrders() {
 </script>
 <!-- RJ_FORCE_COMPLETED_TO_HISTORY_END -->
 
+
+<!-- RJ_HARDEN_ACTIVITY_COMPLETED_START -->
+<script>
+  (function hardenCompletedOrdersInActivity() {
+    function normalizeOrderRow(o) {
+      if (!o || typeof o !== 'object') return o;
+      const stA = String(o.orderStatus || '').trim().toLowerCase();
+      const stB = String(o.status || '').trim().toLowerCase();
+      const isDone =
+        ['completed', 'selesai', 'cancelled', 'dibatalkan', 'rejected'].includes(stA) ||
+        ['completed', 'selesai', 'cancelled', 'dibatalkan', 'rejected'].includes(stB) ||
+        Boolean(o.completedAt || o.finishedAt);
+
+      if (isDone) {
+        return Object.assign({}, o, {
+          status: 'completed',
+          orderStatus: 'COMPLETED'
+        });
+      }
+      return o;
+    }
+
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function' && !window.__rjActivityFetchNormalized) {
+      window.__rjActivityFetchNormalized = true;
+      window.fetch = async function () {
+        const resp = await origFetch.apply(this, arguments);
+        const urlStr = typeof arguments[0] === 'string' ? arguments[0] : (arguments[0] && arguments[0].url) || '';
+        if (urlStr.includes('/api/customer/order-list')) {
+          try {
+            const rawJson = await resp.clone().json();
+            if (Array.isArray(rawJson.orders)) {
+              rawJson.orders = rawJson.orders.map(normalizeOrderRow);
+            }
+            if (rawJson.data && Array.isArray(rawJson.data.orders)) {
+              rawJson.data.orders = rawJson.data.orders.map(normalizeOrderRow);
+            }
+            if (Array.isArray(window.allOrders)) {
+              window.allOrders = window.allOrders.map(normalizeOrderRow);
+            }
+            return new Response(JSON.stringify(rawJson), {
+              status: resp.status,
+              statusText: resp.statusText,
+              headers: resp.headers
+            });
+          } catch (e) {}
+        }
+        return resp;
+      };
+    }
+
+    setInterval(function () {
+      if (Array.isArray(window.allOrders)) {
+        const nextList = window.allOrders.map(normalizeOrderRow);
+        const changed = nextList.some((item, i) => item !== window.allOrders[i]);
+        if (changed) {
+          window.allOrders = nextList;
+          if (typeof window.renderOrders === 'function') {
+            window.renderOrders();
+          }
+        }
+      }
+    }, 1200);
+  })();
+</script>
+<!-- RJ_HARDEN_ACTIVITY_COMPLETED_END -->
+
 </body>
 </html>

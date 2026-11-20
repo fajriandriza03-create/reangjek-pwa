@@ -120,14 +120,7 @@
         <div id="activeOrderCard"></div>
       </div>
 
-      <!-- Rekomendasi Kuliner & Toko Indramayu -->
-      <div class="section-title">
-        <span>🔥 Kuliner & Toko Buka di Indramayu</span>
-        <a href="/customer/food-shop.html?mode=FOOD" style="font-size:12px; color:var(--emerald-400);">Lihat Semua</a>
-      </div>
-      <div id="featuredRestos">
-        <div class="empty-state">Memuat mitra kuliner Indramayu...</div>
-      </div>
+      
     </main>
 
     <nav class="bottom-nav">
@@ -189,25 +182,7 @@
           `;
         }
 
-        // Tampilkan mitra resto buka
-        const restos = catalogRes.data.restos || [];
-        const restoContainer = document.getElementById('featuredRestos');
-        if (!restos.length) {
-          restoContainer.innerHTML = '<div class="card empty-state">Belum ada mitra resto yang sedang buka saat ini.</div>';
-        } else {
-          restoContainer.innerHTML = restos.slice(0, 6).map((r) => `
-            <a href="/customer/food-shop.html?mode=FOOD&restoId=${r.restoId}" class="card" style="display:block;">
-              <div class="flex-between">
-                <div>
-                  <div style="font-weight:800; font-size:14px;">${window.ReangUtil.escapeHtml(r.name)}</div>
-                  <div style="font-size:11px; color:var(--text-muted);">${window.ReangUtil.escapeHtml(r.category || 'Kuliner Indramayu')} • ${window.ReangUtil.escapeHtml(r.address || 'Indramayu')}</div>
-                </div>
-                <span class="badge badge-emerald">⭐ ${Number(r.rating || 5).toFixed(1)}</span>
-              </div>
-            </a>
-          `).join('');
-        }
-      } catch (err) {
+              } catch (err) {
         window.ReangUtil.toast(err.message, 'error');
       }
     });

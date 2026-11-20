@@ -518,6 +518,7 @@
 
 
 
+
 <!-- RJ_HEADER_BELL_NOTIF_START -->
 <style id="rjHeaderBellNotifStyle">
   .rj-header-bell-wrap {
@@ -525,14 +526,14 @@
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     margin-left: 8px !important;
     margin-right: 0 !important;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: #ecfdf5;
+    color: #06663d;
+    border: 1px solid #a7f3d0;
     cursor: pointer;
     flex-shrink: 0;
     vertical-align: middle;
@@ -551,11 +552,11 @@
     font-weight: 800;
     line-height: 17px;
     text-align: center;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   }
   .rj-notif-popover {
     position: fixed;
-    top: 62px;
+    top: 112px;
     right: 14px;
     width: min(320px, calc(100vw - 28px));
     max-height: 65dvh;
@@ -587,7 +588,7 @@
   }
 </style>
 <script>
-  (function initRightHeaderBellNotif() {
+  (function initBellBesideIndramayu() {
     let unreadNotifs = [];
 
     function renderBellBadge() {
@@ -626,23 +627,22 @@
       });
     }
 
-    function findKojimAnchor() {
-      const all = Array.from(document.querySelectorAll('a, button, div, span'));
-      for (const el of all) {
+    function findIndramayuElement() {
+      const candidates = Array.from(document.querySelectorAll('span, div, button, a, small, strong'));
+      for (const el of candidates) {
         if (el.id === 'rjHeaderBellBtn' || el.closest('#rjHeaderBellBtn')) continue;
         const txt = (el.textContent || '').trim();
-        if (/^ks*kojim$/i.test(txt) || /^kojim$/i.test(txt)) {
-          const r = el.getBoundingClientRect ? el.getBoundingClientRect() : null;
-          if (r && r.top < 140 && r.width > 20 && r.width < 220) {
-            return el;
-          }
+        if (/^indramayu$/i.test(txt)) {
+          return el;
         }
       }
       return null;
     }
 
-    function ensureBellInHeader() {
-      const kojimEl = findKojimAnchor();
+    function ensureBellBesideIndramayu() {
+      const indEl = findIndramayuElement();
+      if (!indEl || !indEl.parentElement) return;
+
       let btn = document.getElementById('rjHeaderBellBtn');
       let pop = document.getElementById('rjBellPopover');
 
@@ -663,13 +663,11 @@
         document.body.appendChild(pop);
       }
 
-      if (kojimEl && kojimEl.parentElement) {
-        const parent = kojimEl.parentElement;
-        parent.style.display = 'flex';
-        parent.style.alignItems = 'center';
-        if (kojimEl.nextSibling !== btn) {
-          parent.insertBefore(btn, kojimEl.nextSibling);
-        }
+      const parent = indEl.parentElement;
+      parent.style.display = 'flex';
+      parent.style.alignItems = 'center';
+      if (indEl.nextSibling !== btn) {
+        parent.insertBefore(btn, indEl.nextSibling);
       }
 
       btn.onclick = function (e) {
@@ -712,9 +710,9 @@
       } catch (e) {}
     }
 
-    ensureBellInHeader();
-    setTimeout(() => { ensureBellInHeader(); loadUnreadNotifications(); }, 400);
-    setTimeout(() => { ensureBellInHeader(); loadUnreadNotifications(); }, 1500);
+    ensureBellBesideIndramayu();
+    setTimeout(() => { ensureBellBesideIndramayu(); loadUnreadNotifications(); }, 350);
+    setTimeout(() => { ensureBellBesideIndramayu(); loadUnreadNotifications(); }, 1400);
     setInterval(loadUnreadNotifications, 10000);
   })();
 </script>

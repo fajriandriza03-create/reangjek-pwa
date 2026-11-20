@@ -1625,5 +1625,50 @@
 </script>
 <!-- RJ_CHAT_CHECKMARK_END -->
 
+
+<!-- RJ_AUTOFILL_PICKUP_UNLOCKED_START -->
+<script>
+  (function autoFillPickupFromProfileUnlocked() {
+    function findPickupInput() {
+      return (
+        document.getElementById('pickupInput') ||
+        document.getElementById('pickupAddress') ||
+        document.getElementById('originInput') ||
+        Array.from(document.querySelectorAll('input[type="text"]')).find(inp => {
+          const ph = ((inp.placeholder || '') + ' ' + (inp.id || '') + ' ' + (inp.name || '')).toLowerCase();
+          return /jemput|pickup|asal|penjemputan/.test(ph);
+        }) ||
+        null
+      );
+    }
+
+    async function hydratePickupFromServer() {
+      const inp = findPickupInput();
+      if (!inp) return;
+      // Pastikan isian penjemputan tidak dikunci mati agar tetap bisa diubah kapan saja
+      inp.readOnly = false;
+      inp.disabled = false;
+      inp.style.pointerEvents = '';
+
+      if ((inp.value || '').trim()) return;
+      if (!window.ReangApi || typeof window.ReangApi.get !== 'function') return;
+      try {
+        const res = await window.ReangApi.get('/api/customer/profile');
+        const u = (res && (res.user || res.profile || (res.data && (res.data.user || res.data.profile)))) || {};
+        const mainAddr = u.mainAddress || u.defaultAddress || u.address || u.homeAddress || '';
+        if (mainAddr && !(inp.value || '').trim()) {
+          inp.value = String(mainAddr);
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
+          inp.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      } catch (e) {}
+    }
+
+    setTimeout(hydratePickupFromServer, 300);
+    setTimeout(hydratePickupFromServer, 1200);
+  })();
+</script>
+<!-- RJ_AUTOFILL_PICKUP_UNLOCKED_END -->
+
 </body>
 </html>

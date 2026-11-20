@@ -740,5 +740,218 @@
 </script>
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
+
+<!-- RJ_SMART_INDRAMAYU_SEARCH_JASTIP_FALLBACK_START -->
+<script>
+  (function initSmartIndramayuSearchWithJastipFallback() {
+    const INDRAMAYU_BOX = { minLat: -6.6500, maxLat: -6.2000, minLng: 107.8500, maxLng: 108.5500 };
+    let searchTimer = null;
+
+    function findHomeSearchInput() {
+      return (
+        document.querySelector('input[placeholder*="Mau pesan makan" i]') ||
+        document.querySelector('input[type="search"]') ||
+        Array.from(document.querySelectorAll('input[type="text"]')).find(inp => {
+          const ph = ((inp.placeholder || '') + ' ' + (inp.id || '') + ' ' + (inp.name || '')).toLowerCase();
+          return /pesan|cari|makan|ojek|paket|search/.test(ph);
+        }) ||
+        null
+      );
+    }
+
+    function ensureSmartSearchDropdown() {
+      const inp = findHomeSearchInput();
+      if (!inp) return null;
+
+      let wrap = document.getElementById('rjSmartSearchWrap');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'rjSmartSearchWrap';
+        wrap.style.cssText = 'position:relative;width:100%;display:block;z-index:50;';
+        const parent = inp.parentElement;
+        if (parent) {
+          parent.insertBefore(wrap, inp);
+          wrap.appendChild(inp);
+        }
+      }
+
+      let drop = document.getElementById('rjSmartSearchDropdown');
+      if (!drop) {
+        drop = document.createElement('div');
+        drop.id = 'rjSmartSearchDropdown';
+        drop.style.cssText = 'display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;max-height:280px;overflow-y:auto;background:#ffffff;border:1.5px solid #a7f3d0;border-radius:14px;box-shadow:0 16px 34px rgba(15,23,42,0.18);z-index:9999;';
+        wrap.appendChild(drop);
+      }
+      return drop;
+    }
+
+    function collectRealCatalogMatches(queryLower) {
+      // Cek data resto/menu/produk real jika sudah dimuat di window; data dummy diabaikan agar fallback ke Jastip
+      const candidates = [];
+      const pools = [window.__RJ_REAL_RESTOS__, window.__RJ_REAL_MENUS__, window.__RJ_REAL_PRODUCTS__];
+      pools.forEach(arr => {
+        if (!Array.isArray(arr)) return;
+        arr.forEach(item => {
+          if (!item || item.isDummy || item.dummy) return;
+          const label = String(item.name || item.title || item.restoName || '').trim();
+          const desc = String(item.category || item.description || item.address || '').trim();
+          const hay = (label + ' ' + desc).toLowerCase();
+          if (label && (!queryLower || hay.includes(queryLower))) {
+            candidates.push({
+              title: label,
+              subtitle: desc || 'Resto / Toko Indramayu',
+              url: item.url || ('/customer/food-shop.html?mode=FOOD&q=' + encodeURIComponent(queryLower))
+            });
+          }
+        });
+      });
+      return candidates.slice(0, 6);
+    }
+
+    function buildSmartRecommendations(rawQuery) {
+      const q = (rawQuery || '').trim();
+      const ql = q.toLowerCase();
+      const recs = [];
+
+      const isJalanJalanOrTransport =
+        /jalan[s-]*jalan|ojek|ride|car|mobil|motor|antar|jemput|pergi|keluar|wisata|sewa|rent/.test(ql);
+
+      const isFoodOrDrink =
+        /makan|minum|cimol|batagor|kopi|es|teh|nasi|mie|bakso|seblak|sate|ayam|kuliner|resto|warung|jajanan/.test(ql);
+
+      const isShoppingOrMart =
+        /belanja|mart|toko|sembako|beras|minyak|gula|sabun|obat|apotek|kebutuhan|barang/.test(ql);
+
+      if (isJalanJalanOrTransport) {
+        recs.push({
+          badge: 'REKOMENDASI JALAN & ANTAR',
+          title: 'Pesan ReangRide (Motor)',
+          subtitle: 'Cepat & lincah untuk jalan-jalan atau antar jemput di area Indramayu',
+          url: '/customer/transport.html?service=REANG_BIKE'
+        });
+        recs.push({
+          badge: 'REKOMENDASI JALAN & ANTAR',
+          title: 'Pesan ReangCar (Mobil)',
+          subtitle: 'Nyaman ber-AC untuk jalan-jalan santai atau rombongan di Indramayu',
+          url: '/customer/transport.html?service=REANG_CAR'
+        });
+        return recs;
+      }
+
+      if (isFoodOrDrink || isShoppingOrMart) {
+        const realMatches = collectRealCatalogMatches(ql);
+        if (realMatches.length > 0) {
+          realMatches.forEach(m => {
+            recs.push({
+              badge: isShoppingOrMart ? 'TOKO / BELANJA DITEMUKAN' : 'RESTO DITEMUKAN',
+              title: m.title,
+              subtitle: m.subtitle,
+              url: m.url
+            });
+          });
+          return recs;
+        }
+
+        // Data masih dummy atau produk/belanja tidak ditemukan -> alihkan ke Jastip
+        recs.push({
+          badge: 'ALIHKAN KE JASTIP',
+          title: 'Jastip "' + (q || (isShoppingOrMart ? 'Belanja' : 'Makanan / Minuman')) + '" di Indramayu',
+          subtitle: 'Data resto/produk belum tersedia atau masih dummy — belanjakan langsung lewat Jastip',
+          url: '/customer/food-shop.html?mode=JASTIP&q=' + encodeURIComponent(q)
+        });
+        return recs;
+      }
+
+      // Jika kata kunci umum atau baru diklik
+      if (ql.length >= 2) {
+        const realMatches = collectRealCatalogMatches(ql);
+        realMatches.forEach(m => {
+          recs.push({
+            badge: 'COCOK DI INDRAMAYU',
+            title: m.title,
+            subtitle: m.subtitle,
+            url: m.url
+          });
+        });
+        recs.push({
+          badge: 'ALIHKAN KE JASTIP',
+          title: 'Tidak ketemu? Pesan lewat Jastip "' + q + '"',
+          subtitle: 'Bantu carikan & belanjakan langsung di wilayah Kabupaten Indramayu',
+          url: '/customer/food-shop.html?mode=JASTIP&q=' + encodeURIComponent(q)
+        });
+      } else {
+        recs.push({
+          badge: 'JALAN-JALAN / ANTAR',
+          title: 'ReangRide & ReangCar',
+          subtitle: 'Ketik "jalan-jalan" untuk ojek motor atau mobil di Indramayu',
+          url: '/customer/transport.html?service=REANG_BIKE'
+        });
+        recs.push({
+          badge: 'KULINER & BELANJA (JASTIP)',
+          title: 'Cari Cimol, Batagor, Minuman atau Belanja',
+          subtitle: 'Jika data belum ada/dummy, otomatis dialihkan ke Jastip Indramayu',
+          url: '/customer/food-shop.html?mode=JASTIP'
+        });
+      }
+
+      return recs;
+    }
+
+    function renderSmartDropdown(rawQuery) {
+      const drop = ensureSmartSearchDropdown();
+      if (!drop) return;
+
+      const items = buildSmartRecommendations(rawQuery);
+      drop.innerHTML = '';
+
+      const head = document.createElement('div');
+      head.textContent = 'Pencarian Cerdas • Area Kabupaten Indramayu';
+      head.style.cssText = 'padding:8px 12px;font-size:11px;font-weight:800;color:#06663d;background:#ecfdf5;border-bottom:1px solid #d1fae5;';
+      drop.appendChild(head);
+
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.cssText = 'width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;display:block;';
+        btn.innerHTML =
+          '<div style="font-size:10px;font-weight:800;color:#059669;letter-spacing:0.4px;">' + String(item.badge).replace(/</g, '&lt;') + '</div>' +
+          '<div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-top:2px;">' + String(item.title).replace(/</g, '&lt;') + '</div>' +
+          '<div style="font-size:11px;color:#475569;margin-top:2px;line-height:1.35;">' + String(item.subtitle).replace(/</g, '&lt;') + '</div>';
+
+        btn.onclick = function () {
+          drop.style.display = 'none';
+          window.location.href = item.url;
+        };
+        drop.appendChild(btn);
+      });
+
+      drop.style.display = 'block';
+    }
+
+    document.addEventListener('click', function (e) {
+      const inp = findHomeSearchInput();
+      const drop = document.getElementById('rjSmartSearchDropdown');
+      if (inp && e.target === inp) {
+        ensureSmartSearchDropdown();
+        renderSmartDropdown(inp.value || '');
+      } else if (drop && !drop.contains(e.target) && e.target !== inp) {
+        drop.style.display = 'none';
+      }
+    }, true);
+
+    document.addEventListener('input', function (e) {
+      const inp = findHomeSearchInput();
+      if (!inp || e.target !== inp) return;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        renderSmartDropdown(inp.value || '');
+      }, 150);
+    }, true);
+
+    setTimeout(ensureSmartSearchDropdown, 250);
+  })();
+</script>
+<!-- RJ_SMART_INDRAMAYU_SEARCH_JASTIP_FALLBACK_END -->
+
 </body>
 </html>

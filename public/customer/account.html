@@ -1727,19 +1727,22 @@
 
 <style id="RJ_CS_HELP_AND_LOGOUT_STYLE">
   #rjCsHelpBtn {
-    margin-left: auto;
+    position: fixed;
+    top: 14px;
+    right: 16px;
     width: 38px;
     height: 38px;
     border-radius: 999px;
-    border: 1.5px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.16);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    background: rgba(15, 23, 42, 0.28);
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
     cursor: pointer;
-    flex-shrink: 0;
+    z-index: 9992;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
   }
   .rj-modal-backdrop {
     display: none;
@@ -1897,21 +1900,33 @@
 <script id="RJ_CS_HELP_AND_LOGOUT_CONFIRM">
 (function () {
   function ensureTopRightCsButton() {
-    if (document.getElementById("rjCsHelpBtn")) return;
-    const headerRow = document.querySelector(".top-header .header-top, .top-header, header .header-row, header");
-    const targetParent = (headerRow && (headerRow.querySelector(".header-top") || headerRow)) || document.body;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = "rjCsHelpBtn";
-    btn.title = "Pusat Bantuan & CS";
-    btn.setAttribute("aria-label", "Pusat Bantuan & CS");
-    btn.innerHTML = "<i class=\"fas fa-headset\"></i>";
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      const modal = document.getElementById("rjCsHelpBackdrop");
-      if (modal) modal.style.display = "flex";
-    });
+    let btn = document.getElementById("rjCsHelpBtn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "rjCsHelpBtn";
+      btn.title = "Pusat Bantuan & CS";
+      btn.setAttribute("aria-label", "Pusat Bantuan & CS");
+      btn.innerHTML = "<i class=\"fas fa-headset\"></i>";
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+        const modal = document.getElementById("rjCsHelpBackdrop");
+        if (modal) modal.style.display = "flex";
+      }, true);
+    }
+    if (btn.parentElement !== document.body) {
+      document.body.appendChild(btn);
+    }
+    btn.style.position = "fixed";
+    btn.style.top = "14px";
+    btn.style.right = "16px";
+    btn.style.left = "auto";
+    btn.style.bottom = "auto";
+    btn.style.marginLeft = "0";
+    btn.style.zIndex = "9992";
+  });
     if (targetParent === document.body) {
       btn.style.position = "fixed";
       btn.style.top = "14px";

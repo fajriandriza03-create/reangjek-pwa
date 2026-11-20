@@ -350,5 +350,114 @@
       });
     });
   </script>
+
+<!-- INDRAMAYU_GEOFENCE_GUARD_START -->
+<script>
+  (function enforceIndramayuOnlyServiceArea() {
+    // Batas geografis Kabupaten Indramayu (31 Kecamatan: Sukra - Krangkeng, Pasekan - Gantar/Terisi)
+    const INDRAMAYU_BOUNDS = {
+      minLat: -6.68,
+      maxLat: -6.14,
+      minLng: 107.82,
+      maxLng: 108.56
+    };
+
+    const INDRAMAYU_KEYWORDS = [
+      'indramayu', 'sindang', 'lohbener', 'jatibarang', 'karangampel', 'balongan',
+      'losarang', 'kandanghaur', 'patrol', 'haurgeulis', 'krangkeng', 'sliyeg',
+      'widasari', 'bangodua', 'tukdana', 'kertasemaya', 'sukagumiwang',
+      'kedokan bunder', 'juntinyuat', 'pasekan', 'cantigi', 'arahan', 'lelea',
+      'cikedung', 'terisi', 'kroya', 'gabuswetan', 'bongas', 'anjatan', 'sukra', 'gantar'
+    ];
+
+    window.isInsideIndramayuArea = function (lat, lng, textHint) {
+      const nLat = Number(lat);
+      const nLng = Number(lng);
+      const inBox =
+        Number.isFinite(nLat) &&
+        Number.isFinite(nLng) &&
+        nLat >= INDRAMAYU_BOUNDS.minLat &&
+        nLat <= INDRAMAYU_BOUNDS.maxLat &&
+        nLng >= INDRAMAYU_BOUNDS.minLng &&
+        nLng <= INDRAMAYU_BOUNDS.maxLng;
+
+      const lowerText = String(textHint || '').toLowerCase();
+      const hasExcludedCity = /(cirebon|subang|majalengka|sumedang|karawang|bekasi|jakarta|bandung|kuningan|brebes|tegal)/i.test(lowerText) && !lowerText.includes('indramayu');
+      if (hasExcludedCity) return false;
+
+      if (inBox) return true;
+      return INDRAMAYU_KEYWORDS.some(k => lowerText.includes(k));
+    };
+
+    function showOutOfAreaAlert() {
+      const title = 'Di Luar Wilayah Indramayu';
+      const msg = 'Maaf, layanan REANG-JEK saat ini hanya melayani penjemputan dan pengantaran di wilayah Kabupaten Indramayu.';
+      if (typeof showDialog === 'function') {
+        showDialog(title, msg, true, 'Pilih Titik Indramayu');
+      } else {
+        alert(title + ': ' + msg);
+      }
+    }
+
+    // 1. Kunci validasi pada pemilih peta (confirmPickedLocation)
+    const prevConfirm = window.confirmPickedLocation;
+    window.confirmPickedLocation = function () {
+      let lat = null, lng = null;
+      if (typeof pickerMap !== 'undefined' && pickerMap && pickerMap.getCenter) {
+        const c = pickerMap.getCenter();
+        lat = c.lat;
+        lng = c.lng;
+      }
+      const streetVal = (document.getElementById('pickerStreetInput') || {}).value || '';
+      const detailVal = (document.getElementById('pickerDetailInput') || {}).value || '';
+
+      if (!window.isInsideIndramayuArea(lat, lng, streetVal + ' ' + detailVal)) {
+        showOutOfAreaAlert();
+        return;
+      }
+      if (typeof prevConfirm === 'function') prevConfirm();
+    };
+
+    // 2. Batasi pencarian lokasi (searchPlaceOnMap) agar fokus di Indramayu
+    const prevSearch = window.searchPlaceOnMap;
+    if (typeof prevSearch === 'function') {
+      window.searchPlaceOnMap = function () {
+        const inp = document.getElementById('pickerStreetInput');
+        if (inp && inp.value && !/indramayu/i.test(inp.value)) {
+          inp.value = inp.value.trim() + ', Indramayu';
+        }
+        return prevSearch.apply(this, arguments);
+      };
+    }
+
+    // 3. Cek juga saat tombol submit order ditekan pada halaman layanan
+    document.addEventListener('click', function (ev) {
+      const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+      if (!btn) return;
+      const label = (btn.textContent || '').trim();
+      if (!/(pesan|order|kirim|lanjut bayar|konfirmasi pesanan)/i.test(label)) return;
+      if (btn.id === 'btnConfirmLocation') return;
+
+      if (typeof state !== 'undefined' && state) {
+        const p = state.pickup;
+        const d = state.dropoff;
+        if (p && p.lat && p.lng && !window.isInsideIndramayuArea(p.lat, p.lng, p.street || p.address || '')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          showOutOfAreaAlert();
+          return;
+        }
+        if (d && d.lat && d.lng && !window.isInsideIndramayuArea(d.lat, d.lng, d.street || d.address || '')) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          showOutOfAreaAlert();
+          return;
+        }
+      }
+    }, true);
+  })();
+</script>
+<!-- INDRAMAYU_GEOFENCE_GUARD_END -->
+
 </body>
 </html>

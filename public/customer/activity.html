@@ -781,5 +781,84 @@
 </script>
 <!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_END -->
 
+
+<!-- RJ_ACTIVITY_ACTIVE_TAB_FIX_START -->
+<script>
+  (function fixActivityBerlangsungTab() {
+    const DONE_SET = new Set(['completed', 'cancelled', 'rejected', 'selesai', 'dibatalkan']);
+
+    function isOrderStillOngoing(card) {
+      const txt = (card.textContent || '').trim();
+      if (/\b(selesai|dibatalkan|completed|cancelled|rejected)\b/i.test(txt)) return false;
+      return /(mencari driver|driver menuju|tiba di jemputan|sedang belanja|sudah dijemput|dalam perjalanan|searching_driver|driver_assigned|accepted|picked_up|on_the_way|in_transit)/i.test(txt);
+    }
+
+    function routeCardsToCurrentTab() {
+      const container = document.getElementById('ordersContainer') || document.querySelector('main');
+      if (!container) return;
+
+      const cards = Array.from(container.children).filter(el =>
+        el.nodeType === 1 && (el.textContent || '').includes('Rp ')
+      );
+      if (!cards.length) return;
+
+      const ongoingCards = cards.filter(isOrderStillOngoing);
+      const historyCards = cards.filter(c => !isOrderStillOngoing(c));
+
+      const tabButtons = Array.from(document.querySelectorAll('button, a, [role="tab"]')).filter(el =>
+        /^(berlangsung|riwayat)$/i.test((el.textContent || '').trim())
+      );
+      const berlangsungBtn = tabButtons.find(b => /^berlangsung$/i.test((b.textContent || '').trim()));
+      const riwayatBtn = tabButtons.find(b => /^riwayat$/i.test((b.textContent || '').trim()));
+
+      const isRiwayatActive = riwayatBtn && (
+        riwayatBtn.classList.contains('active') ||
+        riwayatBtn.getAttribute('aria-selected') === 'true' ||
+        /active|selected/i.test(riwayatBtn.className || '')
+      );
+
+      // Jika ada pesanan yang masih berlangsung dan halaman baru dimuat, pastikan tab Berlangsung aktif
+      if (ongoingCards.length > 0 && berlangsungBtn && !window.__rjUserSwitchedActivityTab) {
+        const isBerlangsungActive = berlangsungBtn.classList.contains('active') ||
+          berlangsungBtn.getAttribute('aria-selected') === 'true' ||
+          /active|selected/i.test(berlangsungBtn.className || '');
+        if (!isBerlangsungActive) {
+          window.__rjAutoSwitchedTab = true;
+          berlangsungBtn.click();
+          setTimeout(() => { window.__rjAutoSwitchedTab = false; }, 250);
+          return;
+        }
+      }
+
+      // Sembunyikan kartu riwayat saat di tab Berlangsung, dan sembunyikan kartu berlangsung saat di tab Riwayat
+      if (isRiwayatActive) {
+        ongoingCards.forEach(c => { c.style.display = 'none'; });
+        historyCards.forEach(c => { c.style.display = ''; });
+      } else {
+        ongoingCards.forEach(c => { c.style.display = ''; });
+        historyCards.forEach(c => { c.style.display = 'none'; });
+      }
+    }
+
+    document.addEventListener('click', function (ev) {
+      const target = ev.target && ev.target.closest('button, a, [role="tab"]');
+      if (target && /^(berlangsung|riwayat)$/i.test((target.textContent || '').trim()) && !window.__rjAutoSwitchedTab) {
+        window.__rjUserSwitchedActivityTab = true;
+        setTimeout(routeCardsToCurrentTab, 60);
+      }
+    }, true);
+
+    routeCardsToCurrentTab();
+    document.addEventListener('DOMContentLoaded', routeCardsToCurrentTab);
+    const mo = new MutationObserver(routeCardsToCurrentTab);
+    setTimeout(() => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+      routeCardsToCurrentTab();
+    }, 150);
+    setInterval(routeCardsToCurrentTab, 1200);
+  })();
+</script>
+<!-- RJ_ACTIVITY_ACTIVE_TAB_FIX_END -->
+
 </body>
 </html>

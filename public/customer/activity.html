@@ -581,6 +581,7 @@
 <!-- INDRAMAYU_GEOFENCE_GUARD_END -->
 
 
+
 <!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_START -->
 <style id="rjActivityTrackingFixStyle">
   .rj-track-btn {
@@ -598,12 +599,27 @@
     border: none;
     cursor: pointer;
   }
-  .rj-track-btn:active {
-    opacity: 0.9;
+  .rj-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #06663d;
+    border: 1.5px solid #06663d;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .rj-hidden-btn {
+    display: none !important;
   }
 </style>
 <script>
-  (function fixActivityStatusAndTracking() {
+  (function enforceActivityActionButtons() {
     const STATUS_LABEL_MAP = {
       'searching_driver': 'Mencari Driver',
       'driver_assigned': 'Driver Menuju Jemput',
@@ -633,10 +649,7 @@
     ]);
 
     function normalizeRawStatus(raw) {
-      return String(raw || 'searching_driver')
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, '_');
+      return String(raw || '').trim().toLowerCase().replace(/\s+/g, '_');
     }
 
     function formatHumanStatus(raw) {
@@ -663,69 +676,107 @@
       return '';
     }
 
-    function enhanceCards() {
+    function syncCards() {
       const container = document.getElementById('ordersContainer') || document.querySelector('main');
       if (!container) return;
 
       const cards = Array.from(container.children).filter(el =>
-        el.nodeType === 1 &&
-        (el.textContent || '').includes('Rp ')
+        el.nodeType === 1 && (el.textContent || '').includes('Rp ')
       );
 
       cards.forEach(card => {
-        // Rapikan semua teks status yang mengandung garis bawah (seperti on_the_way / ON_THE_WAY)
+        let detectedKey = '';
         const candidates = Array.from(card.querySelectorAll('span, div, small, b, strong'));
-        let statusKey = '';
         candidates.forEach(el => {
           if (el.children.length > 0) return;
           const rawTxt = (el.textContent || '').trim();
           const normKey = normalizeRawStatus(rawTxt);
-          if (STATUS_LABEL_MAP[normKey] || /^[a-z0-9]+_[a-z0-9_]+$/i.test(rawTxt)) {
-            statusKey = normKey;
+          if (STATUS_LABEL_MAP[normKey]) {
+            detectedKey = normKey;
+            el.textContent = formatHumanStatus(normKey);
+          } else if (/^[a-z0-9]+_[a-z0-9_]+$/i.test(rawTxt)) {
+            detectedKey = normKey;
             el.textContent = formatHumanStatus(normKey);
           }
         });
 
+        const cardText = card.textContent || '';
+        const isCompleted = detectedKey === 'completed' || /\bselesai\b/i.test(cardText);
+        const isCancelled = detectedKey === 'cancelled' || /\bdibatalkan\b/i.test(cardText);
+        const isActive = !isCompleted && !isCancelled && (
+          ACTIVE_STATUS_KEYS.has(detectedKey) ||
+          /(mencari driver|driver menuju|tiba di jemputan|sedang belanja|sudah dijemput|dalam perjalanan)/i.test(cardText)
+        );
+
         const orderId = extractOrderIdFromCard(card);
-        const isActiveOrder = ACTIVE_STATUS_KEYS.has(statusKey) ||
-          /(mencari driver|driver menuju|tiba di jemputan|sedang belanja|sudah dijemput|dalam perjalanan)/i.test(card.textContent || '');
+        const detailUrl = orderId
+          ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId) + '&mode=detail')
+          : '/customer/active-order.html?mode=detail';
+        const trackUrl = orderId
+          ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId))
+          : '/customer/active-order.html';
 
-        if (isActiveOrder && !card.querySelector('.rj-track-btn')) {
-          const trackUrl = orderId
-            ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId))
-            : '/customer/active-order.html';
+        const allBtns = Array.from(card.querySelectorAll('button, a'));
+        const pesanLagiBtn = allBtns.find(b => /pesan lagi/i.test((b.textContent || '').trim()));
 
-          const trackBtn = document.createElement('a');
-          trackBtn.href = trackUrl;
-          trackBtn.className = 'rj-track-btn';
-          trackBtn.textContent = 'Lacak Pesanan';
+        if (isActive) {
+          // Sembunyikan tombol Pesan Lagi selama pesanan belum selesai
+          if (pesanLagiBtn) pesanLagiBtn.classList.add('rj-hidden-btn');
 
-          const actionRow = Array.from(card.querySelectorAll('div')).find(d =>
-            d.querySelector('button, a') && /struk|pesan lagi|batal|lacak/i.test(d.textContent || '')
-          );
-
-          if (actionRow) {
-            actionRow.insertBefore(trackBtn, actionRow.firstChild);
+          // Tampilkan hanya tombol Lacak Pesanan
+          let trackBtn = card.querySelector('.rj-track-btn');
+          if (!trackBtn) {
+            trackBtn = document.createElement('a');
+            trackBtn.href = trackUrl;
+            trackBtn.className = 'rj-track-btn';
+            trackBtn.textContent = 'Lacak Pesanan';
+            card.appendChild(trackBtn);
           } else {
-            const wrap = document.createElement('div');
-            wrap.style.marginTop = '10px';
-            wrap.style.display = 'flex';
-            wrap.style.justifyContent = 'flex-end';
-            wrap.appendChild(trackBtn);
-            card.appendChild(wrap);
+            trackBtn.href = trackUrl;
+            trackBtn.classList.remove('rj-hidden-btn');
           }
+
+          const oldDetail = card.querySelector('.rj-detail-btn');
+          if (oldDetail) oldDetail.classList.add('rj-hidden-btn');
+        } else if (isCompleted) {
+          // Jika sudah selesai: tampilkan "Rincian Pesanan" dan "Pesan Lagi"
+          const oldTrack = card.querySelector('.rj-track-btn');
+          if (oldTrack) oldTrack.classList.add('rj-hidden-btn');
+
+          if (pesanLagiBtn) pesanLagiBtn.classList.remove('rj-hidden-btn');
+
+          let detailBtn = card.querySelector('.rj-detail-btn');
+          if (!detailBtn) {
+            detailBtn = document.createElement('a');
+            detailBtn.href = detailUrl;
+            detailBtn.className = 'rj-detail-btn';
+            detailBtn.textContent = 'Rincian Pesanan';
+            if (pesanLagiBtn && pesanLagiBtn.parentElement) {
+              pesanLagiBtn.parentElement.insertBefore(detailBtn, pesanLagiBtn);
+            } else {
+              card.appendChild(detailBtn);
+            }
+          } else {
+            detailBtn.href = detailUrl;
+            detailBtn.classList.remove('rj-hidden-btn');
+          }
+        } else {
+          const oldTrack = card.querySelector('.rj-track-btn');
+          if (oldTrack) oldTrack.classList.add('rj-hidden-btn');
+          const oldDetail = card.querySelector('.rj-detail-btn');
+          if (oldDetail) oldDetail.classList.add('rj-hidden-btn');
         }
       });
     }
 
-    enhanceCards();
-    document.addEventListener('DOMContentLoaded', enhanceCards);
-    const mo = new MutationObserver(enhanceCards);
+    syncCards();
+    document.addEventListener('DOMContentLoaded', syncCards);
+    const mo = new MutationObserver(syncCards);
     setTimeout(() => {
       if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
-      enhanceCards();
+      syncCards();
     }, 150);
-    setInterval(enhanceCards, 1200);
+    setInterval(syncCards, 1200);
   })();
 </script>
 <!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_END -->

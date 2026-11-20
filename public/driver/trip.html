@@ -632,5 +632,103 @@
 </script>
 <!-- RJ_SECURE_CHAT_UI_END -->
 
+
+<!-- RJ_LOCK_COMPLETED_CHAT_START -->
+<script>
+  (function lockChatWhenOrderCompleted() {
+    function isOrderCompletedStatus(val) {
+      const s = String(val || '').trim().toLowerCase();
+      return s === 'completed' || s === 'selesai';
+    }
+
+    function applyChatLockState(locked) {
+      window.__rjChatIsCompletedLocked = Boolean(locked);
+      const inputEl = document.getElementById('chatInput') ||
+        document.getElementById('chatTextInput') ||
+        document.querySelector('input[placeholder*="Ketik pesan"]');
+      const quickBar = document.getElementById('rjQuickReplyBar');
+      let noticeEl = document.getElementById('rjChatCompletedNotice');
+
+      if (inputEl) {
+        const sendBtn = inputEl.parentElement && inputEl.parentElement.querySelector('button, [onclick*="sendChat"]');
+        if (locked) {
+          inputEl.disabled = true;
+          inputEl.setAttribute('readonly', 'readonly');
+          inputEl.placeholder = 'Pesanan telah selesai — chat terkunci (hanya bisa dilihat)';
+          inputEl.style.opacity = '0.65';
+          inputEl.style.cursor = 'not-allowed';
+          if (sendBtn) {
+            sendBtn.disabled = true;
+            sendBtn.style.opacity = '0.5';
+            sendBtn.style.pointerEvents = 'none';
+          }
+          if (quickBar) quickBar.style.display = 'none';
+
+          if (!noticeEl && inputEl.parentElement) {
+            noticeEl = document.createElement('div');
+            noticeEl.id = 'rjChatCompletedNotice';
+            noticeEl.style.cssText = 'margin:6px 12px;padding:8px 12px;border-radius:10px;background:#f3f4f6;color:#374151;font-size:12px;font-weight:600;border:1px solid #d1d5db;text-align:center;';
+            noticeEl.textContent = 'Pesanan telah selesai. Riwayat chat hanya dapat dilihat dan tidak dapat mengirim pesan baru.';
+            const anchor = (inputEl.closest('.chat-input-row, .chat-footer, form') || inputEl.parentElement);
+            if (anchor && anchor.parentElement) {
+              anchor.parentElement.insertBefore(noticeEl, anchor);
+            }
+          }
+        } else {
+          inputEl.disabled = false;
+          inputEl.removeAttribute('readonly');
+          inputEl.style.opacity = '';
+          inputEl.style.cursor = '';
+          if (sendBtn) {
+            sendBtn.disabled = false;
+            sendBtn.style.opacity = '';
+            sendBtn.style.pointerEvents = '';
+          }
+          if (quickBar) quickBar.style.display = 'flex';
+          if (noticeEl) noticeEl.remove();
+        }
+      }
+    }
+
+    const origFetch = window.fetch;
+    if (typeof origFetch === 'function' && !window.__rjCompletedChatFetchWrapped) {
+      window.__rjCompletedChatFetchWrapped = true;
+      window.fetch = async function (url, opts) {
+        const urlStr = typeof url === 'string' ? url : (url && url.url) || '';
+        if (urlStr.includes('/api/shared/chat') && opts && opts.method === 'POST' && window.__rjChatIsCompletedLocked) {
+          applyChatLockState(true);
+          return new Response(JSON.stringify({
+            ok: false,
+            message: 'Pesanan telah selesai, chat terkunci dan tidak dapat mengirim pesan baru.'
+          }), { status: 403, headers: { 'Content-Type': 'application/json' } });
+        }
+
+        const resp = await origFetch.apply(this, arguments);
+        if (urlStr.includes('/api/shared/chat')) {
+          try {
+            const clone = resp.clone();
+            const data = await clone.json();
+            const st = data.orderStatus || data.status || (data.order && (data.order.orderStatus || data.order.status)) || (data.data && (data.data.orderStatus || data.data.status));
+            if (isOrderCompletedStatus(st)) {
+              setTimeout(() => applyChatLockState(true), 40);
+            }
+          } catch (e) {}
+        }
+        return resp;
+      };
+    }
+
+    setInterval(() => {
+      const pageText = (document.body && document.body.textContent) || '';
+      const urlParams = new URLSearchParams(window.location.search);
+      const qStatus = urlParams.get('status') || '';
+      if (isOrderCompletedStatus(qStatus) || /statuss*:s*selesai/i.test(pageText)) {
+        applyChatLockState(true);
+      }
+    }, 1000);
+  })();
+</script>
+<!-- RJ_LOCK_COMPLETED_CHAT_END -->
+
 </body>
 </html>

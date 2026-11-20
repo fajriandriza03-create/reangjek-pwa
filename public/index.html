@@ -1121,32 +1121,36 @@
 
 
 
+
 <!-- RJ_PROMO_SOLID_FIX_START -->
 <script>
-  (function setPromoCardSolidColors() {
-    function paint() {
-      const badge2 = Array.from(document.querySelectorAll('span, div')).find(
-        el => el.children.length === 0 && /KULINER LOKAL/i.test(el.textContent || '')
-      );
-      if (badge2) {
-        let card2 = badge2.parentElement;
-        while (card2 && card2.parentElement && card2.offsetHeight < 110) {
-          card2 = card2.parentElement;
-        }
-        if (card2) {
-          card2.style.setProperty('background', '#ea580c', 'important');
-          card2.style.setProperty('background-image', 'none', 'important');
-          const card3 = card2.nextElementSibling;
-          if (card3) {
-            card3.style.setProperty('background', '#1d4ed8', 'important');
-            card3.style.setProperty('background-image', 'none', 'important');
+  (function paintExactPromoCards() {
+    const colors = ['#047857', '#ea580c', '#1d4ed8'];
+    function apply() {
+      const targetTexts = [/TARIF HEMAT WARGA/i, /KULINER LOKAL/i, /KIRIM/i];
+      targetTexts.forEach((regex, idx) => {
+        const badge = Array.from(document.querySelectorAll('span, div, p')).find(
+          el => el.children.length === 0 && regex.test((el.textContent || '').trim())
+        );
+        if (!badge) return;
+        // Naik ke parent pembungkus kartu slide (tinggi > 110px, lebar > 200px, tapi bukan seluruh layar)
+        let card = badge.parentElement;
+        while (card && card !== document.body) {
+          const rect = card.getBoundingClientRect();
+          if (rect.height >= 115 && rect.height <= 240 && rect.width >= 200 && rect.width <= 380) {
+            card.style.setProperty('background', colors[idx], 'important');
+            card.style.setProperty('background-color', colors[idx], 'important');
+            card.style.setProperty('background-image', 'none', 'important');
+            break;
           }
+          card = card.parentElement;
         }
-      }
+      });
     }
-    paint();
-    document.addEventListener('DOMContentLoaded', paint);
-    setTimeout(paint, 300);
+    apply();
+    document.addEventListener('DOMContentLoaded', apply);
+    setTimeout(apply, 250);
+    setTimeout(apply, 900);
   })();
 </script>
 <!-- RJ_PROMO_SOLID_FIX_END -->

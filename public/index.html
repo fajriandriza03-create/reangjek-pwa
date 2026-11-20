@@ -1168,12 +1168,13 @@
 
 
 
+
 <!-- RJ_CLEAN_HEADER_START -->
 <style id="rjCleanHeaderStyle">
   header, .hero-header, .home-header, .top-hero {
     background: #06663d !important;
     background-image: none !important;
-    padding: 16px 16px 24px !important;
+    padding: 18px 16px 28px !important;
   }
   .rj-brand-crop-box {
     width: 195px;
@@ -1194,16 +1195,15 @@
     display: block;
   }
   #rjSpacedSearchWrap {
-    margin-top: 18px !important;
+    margin-top: 32px !important;
   }
 </style>
 <script>
-  (function addSpacingAboveSearch() {
+  (function pushSearchBarLower() {
     function clean() {
       const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
       if (!header) return;
 
-      // 1. Pasang logo gabungan ReangJek Andalan Indramayu di kiri atas
       if (!header.querySelector('.rj-brand-crop-box')) {
         const titleEl = Array.from(header.querySelectorAll('span, div, h1, h2, strong, b')).find(
           el => el.children.length === 0 && /^ReangJek$/i.test((el.textContent || '').trim())
@@ -1214,7 +1214,6 @@
         }
       }
 
-      // 2. Hapus ucapan / kapsul wilayah / subjudul lama
       Array.from(header.querySelectorAll('h1, h2, p, div, span')).forEach(el => {
         if (el.querySelector('input, img, .rj-brand-crop-box')) return;
         const txt = (el.textContent || '').trim();
@@ -1225,7 +1224,6 @@
         }
       });
 
-      // 3. Beri jarak (margin-top: 18px) pada kotak pencarian agar tidak mepet dengan baris logo & profil
       const searchInputOrText = Array.from(header.querySelectorAll('input, span, div')).find(
         el => /Mau pesan makan, ojek, atau kirim paket|Cari makan, ojek/i.test(el.placeholder || el.textContent || '')
       );
@@ -1233,7 +1231,7 @@
         const box = searchInputOrText.closest('form, a, button, div[style*="background"], div[class*="search"]') || searchInputOrText.parentElement;
         if (box) {
           box.id = 'rjSpacedSearchWrap';
-          box.style.setProperty('margin-top', '18px', 'important');
+          box.style.setProperty('margin-top', '32px', 'important');
         }
       }
     }

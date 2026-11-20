@@ -243,7 +243,11 @@
       preparing: { text: 'Pesanan Disiapkan', cls: 'st-active' },
       shopping: { text: 'Driver Belanja Jastip', cls: 'st-active' },
       picked_up: { text: 'Dalam Perjalanan', cls: 'st-active' },
-      in_transit: { text: 'Dalam Pengantaran', cls: 'st-active' },
+      in_transit: { text: 'Dalam Perjalanan', cls: 'st-active' },
+      driver_arrived: { text: 'Driver di Titik Jemput', cls: 'st-active' },
+      picked_up: { text: 'Sudah Dijemput', cls: 'st-active' },
+      on_the_way: { text: 'Dalam Perjalanan', cls: 'st-active' },
+      shopping_in_progress: { text: 'Driver Belanja Jastip', cls: 'st-active' },
       completed: { text: 'Selesai', cls: 'st-done' },
       cancelled: { text: 'Dibatalkan', cls: 'st-cancel' }
     };
@@ -324,11 +328,33 @@
       }
     }
 
-    function renderOrders() {
+    
+    function resolveOrderDisplayStatus(ord) {
+      const raw = String((ord && (ord.orderStatus || ord.status)) || 'searching_driver').trim().toLowerCase();
+      let st = raw;
+      if (st === 'accepted') st = 'driver_assigned';
+      else if (st === 'arrived_pickup') st = 'driver_arrived';
+      else if (st === 'in_transit') st = 'on_the_way';
+      else if (st === 'shopping') st = 'shopping_in_progress';
+
+      const hasDriver = Boolean(
+        ord && (
+          ord.driverId ||
+          ord.driverUid ||
+          (ord.driverSnapshot && (ord.driverSnapshot.name || ord.driverSnapshot.driverId))
+        )
+      );
+
+      if (hasDriver && st === 'searching_driver') {
+        st = 'driver_assigned';
+      }
+      return st;
+    }
+  
+function renderOrders() {
       const container = document.getElementById('ordersContainer');
       const filtered = allOrders.filter(ord => {
-        const rawSt = String(ord.orderStatus || ord.status || 'searching_driver').trim().toLowerCase();
-     const st = rawSt === 'accepted' ? 'driver_assigned' : (rawSt === 'in_transit' ? 'on_the_way' : rawSt);
+        const st = resolveOrderDisplayStatus(ord);
         const isOngoing = ONGOING_STATUSES.includes(st);
         if (currentTab === 'ongoing' && !isOngoing) return false;
         if (currentTab === 'history' && isOngoing) return false;
@@ -360,8 +386,7 @@
 
       container.innerHTML = filtered.map((ord, idx) => {
         const meta = SERVICE_META[ord.serviceType] || SERVICE_META.reangbike;
-        const rawSt = String(ord.orderStatus || ord.status || 'searching_driver').trim().toLowerCase();
-     const st = rawSt === 'accepted' ? 'driver_assigned' : (rawSt === 'in_transit' ? 'on_the_way' : rawSt);
+        const st = resolveOrderDisplayStatus(ord);
         const stInfo = STATUS_LABELS[st] || { text: st, cls: 'st-active' };
         const isOngoing = ONGOING_STATUSES.includes(st);
         const pAddr = ord.pickup?.address || ord.pickupAddress || 'Titik Jemput Indramayu';

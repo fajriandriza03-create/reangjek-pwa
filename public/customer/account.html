@@ -1242,7 +1242,8 @@ fillFormFields(merged);
     }
 
     document.addEventListener("click", function (e) {
-      const btn = e.target.closest("button[type=\"submit\"], button");
+    if (!e.isTrusted) return;
+    const btn = e.target.closest("button[type=\"submit\"], button");
       if (!btn || btn.id === "rjConfirmOkBtn" || btn.id === "rjConfirmFixBtn") return;
       const t = (btn.textContent || "").trim().toLowerCase();
       const isSaveAction = btn.id === "btnSaveProfile" || t.includes("simpan profil") || (btn.type === "submit" && !t.includes("keluar") && !t.includes("logout"));
@@ -1291,14 +1292,15 @@ fillFormFields(merged);
     let lastUserClickTs = 0;
 
     document.addEventListener("pointerdown", function (e) {
-      const btn = e.target.closest("#btnSaveProfile, #rjConfirmOkBtn, button");
-      if (!btn) return;
-      const txt = (btn.textContent || "").trim().toLowerCase();
-      if (btn.id === "btnSaveProfile" || btn.id === "rjConfirmOkBtn" || txt.includes("simpan profil")) {
-        userExplicitlyClickedSave = true;
-        lastUserClickTs = Date.now();
-      }
-    }, true);
+    if (!e.isTrusted) return;
+    const btn = e.target.closest("#btnSaveProfile, #rjConfirmOkBtn, button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    if (btn.id === "btnSaveProfile" || btn.id === "rjConfirmOkBtn" || txt.includes("simpan profil") || txt.includes("benar, simpan")) {
+      userExplicitlyClickedSave = true;
+      lastUserClickTs = Date.now();
+    }
+  }, true);
 
     function areAllRequiredFieldsFilled() {
       const nameVal = ((document.getElementById("fullNameInput") || {}).value || "").trim();

@@ -1163,43 +1163,34 @@
 
 
 
+
 <!-- RJ_CLEAN_HEADER_START -->
 <style id="rjCleanHeaderStyle">
   header, .hero-header, .home-header, .top-hero {
     background: #06663d !important;
     background-image: none !important;
-    padding: 14px 16px 22px !important;
-    border-bottom-left-radius: 22px !important;
-    border-bottom-right-radius: 22px !important;
   }
-  .rj-brand-logo-wrap {
-    height: 44px;
-    max-width: 215px;
+  .rj-brand-crop-box {
+    width: 195px;
+    height: 46px;
+    overflow: hidden;
     display: flex;
     align-items: center;
-    background: transparent !important;
-    overflow: visible;
+    justify-content: flex-start;
+    border-radius: 10px;
     flex-shrink: 0;
   }
-  .rj-brand-logo-wrap img {
-    height: 54px;
-    width: auto;
-    max-width: 215px;
-    object-fit: contain;
+  .rj-brand-crop-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.28);
+    transform-origin: center center;
     display: block;
-    margin-left: -6px;
-  }
-  #rjCleanGreeting {
-    display: block !important;
-    color: #ffffff !important;
-    font-size: 20px !important;
-    font-weight: 800 !important;
-    margin: 12px 0 14px !important;
-    line-height: 1.25 !important;
   }
 </style>
 <script>
-  (function buildMinimalCleanHeader() {
+  (function applyReferenceHeaderLayout() {
     function getGreetingByHour() {
       const h = new Date().getHours();
       if (h >= 4 && h < 11) return 'Selamat Pagi';
@@ -1208,37 +1199,20 @@
       return 'Selamat Malam';
     }
 
-    function clean() {
+    function updateHeader() {
       const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
       if (!header) return;
 
-      // 1. Pasang logo ReangJek utuh (tanpa terpotong) di kiri atas
-      if (!header.querySelector('.rj-brand-logo-wrap')) {
+      // 1. Pasang logo ReangJek Andalan Indramayu persis seperti gambar referensi
+      if (!header.querySelector('.rj-brand-crop-box')) {
         const titleEl = Array.from(header.querySelectorAll('span, div, h1, h2, strong, b')).find(
           el => el.children.length === 0 && /^ReangJek$/i.test((el.textContent || '').trim())
         );
         if (titleEl && titleEl.parentElement) {
           titleEl.parentElement.innerHTML =
-            '<div class="rj-brand-logo-wrap"><img src="/assets/brand/brand-logo.png?v=4" alt="ReangJek Andalan Indramayu" /></div>';
+            '<div class="rj-brand-crop-box"><img src="/assets/brand/brand-logo.png?v=5" alt="ReangJek Andalan Indramayu" /></div>';
         }
       }
-
-      // 2. Hapus paksa kapsul "Kabupaten Indramayu • 31 Kecamatan" dan subjudul panjang "Jelajahi layanan..."
-      Array.from(header.querySelectorAll('*')).forEach(el => {
-        if (el.children.length > 2) return;
-        const txt = (el.textContent || '').trim();
-        if (/Kabupaten Indramayu/i.test(txt) ||
-            /31 Kecamatan/i.test(txt) ||
-            /Jelajahi layanan ojek/i.test(txt)) {
-          el.style.setProperty('display', 'none', 'important');
-        }
-      });
-
-      // 3. Pastikan ucapan "Selamat Pagi/Siang/Sore/Malam, [Nama]!" tampil jelas
-      let greetingEl = document.getElementById('rjCleanGreeting') ||
-        Array.from(header.querySelectorAll('h1, h2, div, p')).find(
-          el => /Selamats+(Pagi|Siang|Sore|Malam)/i.test((el.textContent || '').trim())
-        );
 
       // Ambil nama user dari tombol profil kanan (misal "Kojim") atau "Warga Indramayu"
       let userName = 'Warga Indramayu';
@@ -1249,18 +1223,36 @@
           !t.includes('•') && !t.includes('?');
       });
       if (profileNameEl) userName = profileNameEl.textContent.trim();
+      const greetingText = getGreetingByHour() + ', ' + userName + '!';
 
-      if (greetingEl) {
-        greetingEl.id = 'rjCleanGreeting';
-        greetingEl.style.setProperty('display', 'block', 'important');
-        greetingEl.textContent = getGreetingByHour() + ', ' + userName + '!';
+      // 2. Ganti area tulisan "Kabupaten Indramayu • 31 Kecamatan" menjadi ucapan + nama
+      const locPillEl = Array.from(header.querySelectorAll('div, span, p')).find(
+        el => /Kabupaten Indramayu|31 Kecamatan/i.test((el.textContent || '').trim())
+      );
+      if (locPillEl) {
+        locPillEl.style.setProperty('display', 'inline-flex', 'important');
+        locPillEl.style.alignItems = 'center';
+        locPillEl.style.fontWeight = '700';
+        locPillEl.style.fontSize = '14px';
+        locPillEl.style.color = '#ffffff';
+        locPillEl.textContent = greetingText;
       }
+
+      // 3. Hapus judul besar "Selamat Sore..." yang dobel di bawahnya & hapus "Jelajahi layanan ojek..."
+      Array.from(header.querySelectorAll('h1, h2, p, div, span')).forEach(el => {
+        if (el === locPillEl || (locPillEl && locPillEl.contains(el))) return;
+        const txt = (el.textContent || '').trim();
+        if (/^Selamats+(Pagi|Siang|Sore|Malam)/i.test(txt) ||
+            /Jelajahi layanan ojek/i.test(txt)) {
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
     }
 
-    clean();
-    document.addEventListener('DOMContentLoaded', clean);
-    setTimeout(clean, 200);
-    setTimeout(clean, 700);
+    updateHeader();
+    document.addEventListener('DOMContentLoaded', updateHeader);
+    setTimeout(updateHeader, 200);
+    setTimeout(updateHeader, 600);
   })();
 </script>
 <!-- RJ_CLEAN_HEADER_END -->

@@ -325,9 +325,9 @@
       };
 
       // Simpan ke localStorage global & khusus per-UID/email agar tidak hilang saat logout/login
-      localStorage.setItem('rj_customer_saved_address', JSON.stringify(profilePayload));
-      localStorage.setItem('rj_user_profile', JSON.stringify(profilePayload));
-      localStorage.setItem('rj_profile_' + currentUser.uid, JSON.stringify(profilePayload));
+      );
+      );
+      );
 
       try {
         await window.ReangApi.post('/api/shared/profile', profilePayload);
@@ -344,8 +344,8 @@
         await firebase.auth().signOut();
       } catch (_) {}
       // Jangan hapus rj_profile_<uid> agar cache perangkat tetap ingat, cukup bersihkan sesi aktif
-      localStorage.removeItem('rj_user_profile');
-      localStorage.removeItem('rj_customer_saved_address');
+      
+      
       window.location.replace('/index.html');
     }
 
@@ -362,7 +362,7 @@
         document.getElementById('bannerEmail').textContent = user.email || '-';
 
         // 1. Cek cache per-UID dulu
-        const uidCache = JSON.parse(localStorage.getItem('rj_profile_' + user.uid) || 'null');
+        const uidCache = JSON.parse(|| 'null');
         if (uidCache) {
           fillFormFields(uidCache);
         } else if (user.displayName) {
@@ -387,9 +387,9 @@
               lng: srv.lng || currentLng,
               profileCompleted: true
             };
-            localStorage.setItem('rj_customer_saved_address', JSON.stringify(merged));
-            localStorage.setItem('rj_user_profile', JSON.stringify(merged));
-            localStorage.setItem('rj_profile_' + user.uid, JSON.stringify(merged));
+            );
+            );
+            );
             fillFormFields(merged);
           }
         } catch (_) {}
@@ -1295,6 +1295,60 @@
   })();
 </script>
 <!-- RJ_GPS_LOCK_DISTRICT_AND_CONFIRM_SAVE_END -->
+
+
+<!-- RJ_PROFILE_SERVER_PERSIST_NO_LOCALSTORAGE_START -->
+<script>
+  (function hydrateProfileFromServerWithoutLocalStorage() {
+    try {
+      Object.keys(localStorage).forEach(k => {
+        if (/rj_profile_|rj_user_profile|rj_customer_saved_address|profile|profil|alamat|address/i.test(k)) {
+          localStorage.removeItem(k);
+        }
+      });
+    } catch (e) {}
+
+    async function pullSavedProfileFromServer() {
+      if (!window.ReangApi || typeof window.ReangApi.get !== 'function') return;
+      try {
+        const res = await window.ReangApi.get('/api/shared/profile');
+        const p = (res && res.data && res.data.profile) || (res && res.profile) || (res && res.data) || {};
+        if (!p || typeof p !== 'object') return;
+
+        const nameEl = document.getElementById('nameInput');
+        const phoneEl = document.getElementById('phoneInput');
+        const distEl = document.getElementById('districtInput') || document.getElementById('kecamatanInput');
+        const addrEl = document.getElementById('addressInput') || document.getElementById('addressDetailInput') || document.getElementById('detailAddressInput');
+
+        const fullName = p.name || p.fullName || p.displayName || '';
+        const waPhone = p.phone || p.whatsapp || p.wa || '';
+        const district = p.district || p.kecamatan || '';
+        const detailAddr = p.address || p.detailAddress || p.mainAddress || '';
+
+        if (nameEl && fullName && !(nameEl.value || '').trim()) {
+          nameEl.value = String(fullName);
+          nameEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (phoneEl && waPhone && !(phoneEl.value || '').trim()) {
+          phoneEl.value = String(waPhone);
+          phoneEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (distEl && district && !(distEl.value || '').trim()) {
+          distEl.value = String(district);
+          distEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (addrEl && detailAddr && !(addrEl.value || '').trim()) {
+          addrEl.value = String(detailAddr);
+          addrEl.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+      } catch (e) {}
+    }
+
+    setTimeout(pullSavedProfileFromServer, 200);
+    setTimeout(pullSavedProfileFromServer, 900);
+  })();
+</script>
+<!-- RJ_PROFILE_SERVER_PERSIST_NO_LOCALSTORAGE_END -->
 
 </body>
 </html>

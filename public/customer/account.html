@@ -309,24 +309,19 @@
       btn.disabled = true;
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan Profil...';
 
-      const profilePayload = {
-        uid: currentUser.uid,
-        email: currentUser.email,
-        role: 'customer',
-        name,
-        phone,
-        label: selectedLabel,
-        district: district || 'Indramayu',
-        address,
-        lat: currentLat,
-        lng: currentLng,
-        profileCompleted: true,
-        updatedAt: new Date().toISOString()
-      };
-
-      // Simpan ke localStorage global & khusus per-UID/email agar tidak hilang saat logout/login
-try {
-    const saveRes = await window.ReangApi.post('/api/shared/profile', profilePayload);
+      const sessionPayload = {
+    name,
+    phone,
+    defaultAddress: {
+      label: typeof selectedLabel !== "undefined" && selectedLabel ? selectedLabel : "Rumah",
+      district: district || "Indramayu",
+      address,
+      lat: typeof currentLat !== "undefined" && Number.isFinite(Number(currentLat)) ? Number(currentLat) : -6.3275,
+      lng: typeof currentLng !== "undefined" && Number.isFinite(Number(currentLng)) ? Number(currentLng) : 108.3249
+    }
+  };
+  try {
+    const saveRes = await window.ReangApi.post('/api/auth/session', sessionPayload);
     if (saveRes && saveRes.ok === false) {
       throw new Error(saveRes.message || "Gagal menyimpan profil ke server.");
     }
@@ -338,8 +333,14 @@ try {
     }
     const saveBtnEl = document.getElementById("btnSaveProfile");
     const editBtnEl = document.getElementById("rjSwapEditActionBtn");
-    if (saveBtnEl) saveBtnEl.style.display = "none";
-    if (editBtnEl) editBtnEl.style.display = "flex";
+    if (saveBtnEl) {
+      saveBtnEl.disabled = false;
+      saveBtnEl.innerHTML = '<i class="fas fa-check-circle"></i> Simpan Profil & Lanjut ke Beranda';
+      saveBtnEl.style.display = "none";
+    }
+    if (editBtnEl) {
+      editBtnEl.style.display = "flex";
+    }
     if (typeof window.rjShowCustomAlert === "function") {
       window.rjShowCustomAlert("Profil dan alamat berhasil disimpan.", "Tersimpan");
     }

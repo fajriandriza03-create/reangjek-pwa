@@ -1159,37 +1159,49 @@
 
 
 
+
 <!-- RJ_CLEAN_HEADER_START -->
 <style id="rjCleanHeaderStyle">
   header, .hero-header, .home-header, .top-hero {
     background: #047857 !important;
     background-image: none !important;
-    padding: 14px 16px 26px !important;
-    border-bottom-left-radius: 22px !important;
-    border-bottom-right-radius: 22px !important;
+    padding: 12px 16px 20px !important;
+    border-bottom-left-radius: 20px !important;
+    border-bottom-right-radius: 20px !important;
   }
-  /* Sembunyikan badge wilayah & subjudul panjang agar header tidak penuh sesak */
   .hero-badge, .location-pill, .hero-subtitle, .header-sub {
     display: none !important;
   }
-  .hero-greeting, .greeting-title, header h1 {
-    font-size: 19px !important;
-    font-weight: 800 !important;
-    margin: 10px 0 12px !important;
-    line-height: 1.25 !important;
+  
+  /* Area brand baru horizontal */
+  .rj-brand-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 8px;
   }
-  /* Rampingkan kolom pencarian menjadi 1 baris bersih */
+  
+  .rj-logo-horizontal {
+    height: 40px; /* Ramping dan muat banyak */
+    object-fit: contain;
+  }
+
+  .hero-greeting, .greeting-title, header h1 {
+    font-size: 17px !important;
+    font-weight: 800 !important;
+    margin: 8px 0 10px !important;
+    color: #ffffff !important;
+  }
+
   .search-pill, .hero-search, .search-bar-box {
-    height: 46px !important;
-    padding: 0 14px !important;
-    border-radius: 14px !important;
+    height: 44px !important;
+    padding: 0 12px !important;
+    border-radius: 12px !important;
     display: flex !important;
     align-items: center !important;
-    gap: 10px !important;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08) !important;
-  }
-  .search-pill .city-tag, .hero-search .city-tag, .search-city-badge {
-    display: none !important;
+    gap: 8px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
   }
 </style>
 <script>
@@ -1198,45 +1210,34 @@
       const header = document.querySelector('header, .hero-header, .home-header, .top-hero');
       if (!header) return;
 
-      // 1. Hapus kapsul "Kabupaten Indramayu • 31 Kecamatan" dan subjudul panjang
+      // Cari elemen branding lama (yang mengandung RJ atau ReangJek)
+      // Kita gantikan secara total dengan wrapper flex baru yang bersih
+      const brandArea = header.querySelector('.flex.justify-between, .brand-bar, .header-top');
+      if (brandArea && !header.querySelector('.rj-logo-horizontal')) {
+        // Simpan tombol profile Kojim yang ada di kanan
+        const profileBtn = brandArea.querySelector('a[href*="account"], .profile-btn, button, .user-avatar, div[style*="background"]');
+        const profileHtml = profileBtn ? profileBtn.outerHTML : '<div style="background:#ffffff; color:#047857; font-weight:700; padding:6px 12px; border-radius:20px; font-size:12.5px;">Kojim</div>';
+        
+        brandArea.innerHTML = `
+          <div class="rj-brand-wrapper">
+            <img class="rj-logo-horizontal" src="/assets/brand/brand-logo.png" alt="REANG-JEK Andalan Indramayu" onerror="this.outerHTML='<div style="font-size:20px;font-weight:900;color:#fff">REANG<span style="color:#facc15">JEK</span></div>'" />
+            <div class="profile-area">${profileHtml}</div>
+          </div>
+        `;
+      }
+      
+      // Hapus teks sapaan kecil yang membuat padat jika ada
       Array.from(header.querySelectorAll('div, p, span')).forEach(el => {
-        if (el.children.length > 1) return;
         const txt = (el.textContent || '').trim();
-        if (/Kabupaten Indramayus*•s*31 Kecamatan/i.test(txt) ||
+        if (/Kabupaten Indramayu\s*•\s*31 Kecamatan/i.test(txt) ||
             /Jelajahi layanan ojek, kuliner, dan kurir/i.test(txt)) {
           el.style.display = 'none';
         }
       });
-
-      // 2. Rampingkan teks kolom pencarian jadi 1 baris & sembunyikan tag "Indramayu" di ujung kanan search bar
-      const searchTextEl = Array.from(header.querySelectorAll('span, div, input')).find(
-        el => /Mau pesan makan, ojek, atau kirim paket/i.test(el.textContent || el.placeholder || '')
-      );
-      if (searchTextEl) {
-        if (searchTextEl.tagName === 'INPUT') {
-          searchTextEl.placeholder = 'Cari makan, ojek, atau kirim paket...';
-        } else {
-          searchTextEl.textContent = 'Cari makan, ojek, atau kirim paket...';
-          searchTextEl.style.whiteSpace = 'nowrap';
-          searchTextEl.style.overflow = 'hidden';
-          searchTextEl.style.textOverflow = 'ellipsis';
-          searchTextEl.style.fontSize = '13.5px';
-        }
-        const searchBox = searchTextEl.closest('div, a, button');
-        if (searchBox) {
-          searchBox.style.padding = '11px 14px';
-          searchBox.style.borderRadius = '14px';
-          Array.from(searchBox.querySelectorAll('span, div')).forEach(tag => {
-            if (tag !== searchTextEl && /^Indramayu$/i.test((tag.textContent || '').trim())) {
-              tag.style.display = 'none';
-            }
-          });
-        }
-      }
     }
     clean();
     document.addEventListener('DOMContentLoaded', clean);
-    setTimeout(clean, 250);
+    setTimeout(clean, 200);
   })();
 </script>
 <!-- RJ_CLEAN_HEADER_END -->

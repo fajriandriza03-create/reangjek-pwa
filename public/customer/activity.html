@@ -220,14 +220,10 @@
   <script src="/assets/js/core/safe-guard.js"></script>
   <script>
     const ONGOING_STATUSES = [
-      'searching_driver',
-      'driver_assigned',
-      'arrived_pickup',
-      'cooking',
-      'preparing',
-      'shopping',
-      'picked_up',
-      'in_transit'
+      'searching_driver', 'driver_assigned', 'accepted',
+      'driver_arrived', 'arrived_pickup',
+      'shopping_in_progress', 'shopping',
+      'picked_up', 'on_the_way', 'in_transit'
     ];
 
     const SERVICE_META = {
@@ -331,7 +327,8 @@
     function renderOrders() {
       const container = document.getElementById('ordersContainer');
       const filtered = allOrders.filter(ord => {
-        const st = ord.status || 'searching_driver';
+        const rawSt = String(ord.orderStatus || ord.status || 'searching_driver').trim().toLowerCase();
+     const st = rawSt === 'accepted' ? 'driver_assigned' : (rawSt === 'in_transit' ? 'on_the_way' : rawSt);
         const isOngoing = ONGOING_STATUSES.includes(st);
         if (currentTab === 'ongoing' && !isOngoing) return false;
         if (currentTab === 'history' && isOngoing) return false;
@@ -363,7 +360,8 @@
 
       container.innerHTML = filtered.map((ord, idx) => {
         const meta = SERVICE_META[ord.serviceType] || SERVICE_META.reangbike;
-        const st = ord.status || 'searching_driver';
+        const rawSt = String(ord.orderStatus || ord.status || 'searching_driver').trim().toLowerCase();
+     const st = rawSt === 'accepted' ? 'driver_assigned' : (rawSt === 'in_transit' ? 'on_the_way' : rawSt);
         const stInfo = STATUS_LABELS[st] || { text: st, cls: 'st-active' };
         const isOngoing = ONGOING_STATUSES.includes(st);
         const pAddr = ord.pickup?.address || ord.pickupAddress || 'Titik Jemput Indramayu';

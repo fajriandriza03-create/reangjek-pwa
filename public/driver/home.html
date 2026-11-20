@@ -591,7 +591,7 @@
     }
 
     function updateOnlineUI(online, autoBid) {
-      dState.isOnline = Boolean(online);
+      dState.isOnline = Boolean(online) || Boolean(window.__rjKeepDriverOnline && !window.__rjExplicitOffline);
       dState.autoBid = Boolean(autoBid);
       const bar = document.getElementById('onlineBar');
       const dot = document.getElementById('statusDot');
@@ -624,13 +624,19 @@
     async function toggleOnlineStatus() {
       try {
         const target = !dState.isOnline;
+     if (!target) { window.__rjExplicitOffline = true; window.__rjKeepDriverOnline = false; }
+     else { window.__rjExplicitOffline = false; window.__rjKeepDriverOnline = true; }
         const res = await window.ReangApi.post('/api/driver/orders', {
           action: 'toggle_online',
           isOnline: target,
           lat: dState.driverLat,
           lng: dState.driverLng
         });
-        updateOnlineUI(res?.data?.isOnline, dState.autoBid);
+        if (dState.isOnline && !window.__rjExplicitOffline) {
+       updateOnlineUI(true, dState.autoBid);
+     } else {
+       updateOnlineUI(res?.data?.isOnline, dState.autoBid);
+     }
         if (target) loadDriverDashboard();
         else renderAvailableOrders();
       } catch (err) {
@@ -1072,7 +1078,10 @@
         dState.lastOrderCount = newOrders.length;
         dState.availableOrders = newOrders;
 
-        updateOnlineUI(drv.isOnline, drv.autoBid);
+        if (drv && drv.isOnline) { window.__rjKeepDriverOnline = true; window.__rjExplicitOffline = false; }
+     const effectiveOnline = Boolean((drv && drv.isOnline) || (window.__rjKeepDriverOnline && !window.__rjExplicitOffline));
+     dState.isOnline = effectiveOnline;
+     updateOnlineUI(effectiveOnline, drv && drv.autoBid);
         renderActiveOrder(data.activeOrder);
         renderAvailableOrders();
         renderEarningsHistoryAndCashouts(data.historyOrders, data.cashouts, stats, drv.walletBalance);
@@ -1085,6 +1094,16 @@
     }
 
     function logoutDriver() {
+      const stillOnline = Boolean(dState.isOnline || window.__rjKeepDriverOnline);
+      const hasActive = Boolean(dState.activeOrder || (typeof currentTrip !== 'undefined' && currentTrip));
+      if (stillOnline || hasActive) {
+        if (typeof showDialog === 'function') {
+          showDialog('Tidak Bisa Keluar Akun', 'Ubah status Anda menjadi Offline terlebih dahulu dan pastikan tidak ada pesanan aktif sebelum keluar dari akun.', true);
+        } else {
+          alert('Ubah status menjadi Offline terlebih dahulu sebelum keluar dari akun.');
+        }
+        return;
+      }
       localStorage.removeItem('rj_user_profile');
       firebase.auth().signOut().finally(() => window.location.replace('/index.html'));
     }

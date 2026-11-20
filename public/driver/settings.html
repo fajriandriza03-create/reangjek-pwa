@@ -17,7 +17,7 @@
         <div class="topbar-title">⚙️ Setelan Mitra Driver</div>
         <span class="topbar-subtitle">Filter Layanan, Uang Modal & Tujuan Searah</span>
       </div>
-      <button type="button" class="btn btn-sm btn-danger" onclick="window.ReangAuth.signOut()">Keluar</button>
+      <button type="button" class="btn btn-sm btn-danger" onclick="(async function(){ try { const st = await window.ReangApi.get('/api/driver/status-location'); const isOn = Boolean(st && (st.isOnline || (st.data && st.data.isOnline))); if (isOn) { alert('Matikan status Online terlebih dahulu sebelum keluar dari akun driver.'); return; } } catch(e){} window.ReangAuth.signOut(); })()">Keluar</button>
     </header>
 
     <main class="page-content">

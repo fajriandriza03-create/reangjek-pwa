@@ -580,5 +580,155 @@
 </script>
 <!-- INDRAMAYU_GEOFENCE_GUARD_END -->
 
+
+<!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_START -->
+<style id="rjActivityTrackingFixStyle">
+  .rj-track-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    background: #06663d;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .rj-track-btn:active {
+    opacity: 0.9;
+  }
+</style>
+<script>
+  (function fixActivityStatusAndTracking() {
+    const STATUS_LABEL_MAP = {
+      'searching_driver': 'Mencari Driver',
+      'driver_assigned': 'Driver Menuju Jemput',
+      'accepted': 'Driver Menuju Jemput',
+      'driver_arrived': 'Driver Tiba di Jemputan',
+      'arrived_pickup': 'Driver Tiba di Jemputan',
+      'shopping_in_progress': 'Sedang Belanja',
+      'shopping': 'Sedang Belanja',
+      'picked_up': 'Sudah Dijemput',
+      'on_the_way': 'Dalam Perjalanan',
+      'in_transit': 'Dalam Perjalanan',
+      'completed': 'Selesai',
+      'cancelled': 'Dibatalkan'
+    };
+
+    const ACTIVE_STATUS_KEYS = new Set([
+      'searching_driver',
+      'driver_assigned',
+      'accepted',
+      'driver_arrived',
+      'arrived_pickup',
+      'shopping_in_progress',
+      'shopping',
+      'picked_up',
+      'on_the_way',
+      'in_transit'
+    ]);
+
+    function normalizeRawStatus(raw) {
+      return String(raw || 'searching_driver')
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, '_');
+    }
+
+    function formatHumanStatus(raw) {
+      const key = normalizeRawStatus(raw);
+      if (STATUS_LABEL_MAP[key]) return STATUS_LABEL_MAP[key];
+      return key.replace(/_/g, ' ').replace(/\b\w/g, ch => ch.toUpperCase());
+    }
+
+    function extractOrderIdFromCard(card) {
+      if (!card) return '';
+      const attrId = card.getAttribute('data-order-id') || card.dataset.orderId || '';
+      if (attrId) return attrId;
+      const link = card.querySelector('a[href*="orderId="], a[href*="active-order"]');
+      if (link) {
+        const m = (link.getAttribute('href') || '').match(/[?&]orderId=([^&]+)/);
+        if (m && m[1]) return decodeURIComponent(m[1]);
+      }
+      const clickEl = card.querySelector('[onclick*="orderId"], [onclick*="openOrder"], [onclick*="trackOrder"]');
+      if (clickEl) {
+        const oc = clickEl.getAttribute('onclick') || '';
+        const m = oc.match(/['"]([A-Za-z0-9_\-]{6,})['"]/);
+        if (m && m[1]) return m[1];
+      }
+      return '';
+    }
+
+    function enhanceCards() {
+      const container = document.getElementById('ordersContainer') || document.querySelector('main');
+      if (!container) return;
+
+      const cards = Array.from(container.children).filter(el =>
+        el.nodeType === 1 &&
+        (el.textContent || '').includes('Rp ')
+      );
+
+      cards.forEach(card => {
+        // Rapikan semua teks status yang mengandung garis bawah (seperti on_the_way / ON_THE_WAY)
+        const candidates = Array.from(card.querySelectorAll('span, div, small, b, strong'));
+        let statusKey = '';
+        candidates.forEach(el => {
+          if (el.children.length > 0) return;
+          const rawTxt = (el.textContent || '').trim();
+          const normKey = normalizeRawStatus(rawTxt);
+          if (STATUS_LABEL_MAP[normKey] || /^[a-z0-9]+_[a-z0-9_]+$/i.test(rawTxt)) {
+            statusKey = normKey;
+            el.textContent = formatHumanStatus(normKey);
+          }
+        });
+
+        const orderId = extractOrderIdFromCard(card);
+        const isActiveOrder = ACTIVE_STATUS_KEYS.has(statusKey) ||
+          /(mencari driver|driver menuju|tiba di jemputan|sedang belanja|sudah dijemput|dalam perjalanan)/i.test(card.textContent || '');
+
+        if (isActiveOrder && !card.querySelector('.rj-track-btn')) {
+          const trackUrl = orderId
+            ? ('/customer/active-order.html?orderId=' + encodeURIComponent(orderId))
+            : '/customer/active-order.html';
+
+          const trackBtn = document.createElement('a');
+          trackBtn.href = trackUrl;
+          trackBtn.className = 'rj-track-btn';
+          trackBtn.textContent = 'Lacak Pesanan';
+
+          const actionRow = Array.from(card.querySelectorAll('div')).find(d =>
+            d.querySelector('button, a') && /struk|pesan lagi|batal|lacak/i.test(d.textContent || '')
+          );
+
+          if (actionRow) {
+            actionRow.insertBefore(trackBtn, actionRow.firstChild);
+          } else {
+            const wrap = document.createElement('div');
+            wrap.style.marginTop = '10px';
+            wrap.style.display = 'flex';
+            wrap.style.justifyContent = 'flex-end';
+            wrap.appendChild(trackBtn);
+            card.appendChild(wrap);
+          }
+        }
+      });
+    }
+
+    enhanceCards();
+    document.addEventListener('DOMContentLoaded', enhanceCards);
+    const mo = new MutationObserver(enhanceCards);
+    setTimeout(() => {
+      if (document.body) mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+      enhanceCards();
+    }, 150);
+    setInterval(enhanceCards, 1200);
+  })();
+</script>
+<!-- RJ_ACTIVITY_STATUS_AND_TRACKING_FIX_END -->
+
 </body>
 </html>

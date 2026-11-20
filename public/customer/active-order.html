@@ -359,7 +359,11 @@
 
       if (ord.driverName) {
         document.getElementById('driverNameText').textContent = ord.driverName;
-        document.getElementById('driverPlateText').textContent = ord.driverVehicle || 'Mitra Driver Terverifikasi';
+        const plateVal = (ord.driverPlate || ord.vehiclePlate || ord.platNomor || (ord.driverSnapshot && (ord.driverSnapshot.plate || ord.driverSnapshot.vehiclePlate || ord.driverSnapshot.platNomor)) || '').toString().trim() || '-';
+    const bikeVal = (ord.driverVehicle || ord.vehicleModel || ord.motor || (ord.driverSnapshot && (ord.driverSnapshot.vehicle || ord.driverSnapshot.vehicleModel || ord.driverSnapshot.motor)) || '').toString().trim() || '-';
+    const ratingRaw = ord.driverRating || (ord.driverSnapshot && (ord.driverSnapshot.rating || ord.driverSnapshot.avgRating));
+    const ratingVal = (ratingRaw !== undefined && ratingRaw !== null && Number(ratingRaw) > 0) ? ('★ ' + Number(ratingRaw).toFixed(1)) : '-';
+    document.getElementById('driverPlateText').textContent = 'Rating: ' + ratingVal + ' • Plat: ' + plateVal + ' • Motor: ' + bikeVal;
         if (ord.driverPhone) {
           document.getElementById('callDriverBtn').href = 'tel:' + ord.driverPhone;
         }
@@ -1751,6 +1755,59 @@
   })();
 </script>
 <!-- RJ_ORDERCODE_RATING_REPORT_END -->
+
+
+<!-- RJ_INNER_REPORT_ON_COMPLETED_START -->
+<script>
+  (function initInnerCompletedReportBtn() {
+    function checkCompletedAndShowReport() {
+      const stBadge = document.getElementById('statusBadgeText');
+      const badgeTxt = ((stBadge && stBadge.textContent) || '').toLowerCase();
+      const pageTxt = (document.body.textContent || '').toLowerCase();
+      const isDone =
+        /pesanan selesai|selesai|completed/.test(badgeTxt) ||
+        /4.s*tiba di tujuans*&s*selesai/.test(pageTxt) ||
+        /statuss*:?s*selesai/.test(pageTxt);
+
+      let btn = document.getElementById('rjInnerCompletedReportBtn');
+      if (!isDone) {
+        if (btn) btn.style.display = 'none';
+        return;
+      }
+
+      if (!btn) {
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'rjInnerCompletedReportBtn';
+        btn.textContent = 'Laporkan Pesanan / Driver';
+        btn.style.cssText = 'display:block;width:100%;margin:12px 0;padding:11px 14px;border-radius:12px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:13px;font-weight:800;cursor:pointer;';
+        btn.onclick = function () {
+          const params = new URLSearchParams(window.location.search);
+          const oid = params.get('orderId') || params.get('id') || '';
+          const latest = Array.isArray(window.__rjLatestCustomerOrders)
+            ? window.__rjLatestCustomerOrders.find(o => String(o.id || o.orderId || '') === String(oid))
+            : null;
+          if (typeof window.rjOpenReportOrder === 'function') {
+            window.rjOpenReportOrder(latest || { id: oid, orderId: oid, driverName: (document.getElementById('driverNameText') || {}).textContent || '' });
+          }
+        };
+
+        const driverCard = document.getElementById('driverNameText') ? document.getElementById('driverNameText').closest('[class*="card"], [class*="box"], section, div') : null;
+        if (driverCard && driverCard.parentElement) {
+          driverCard.parentElement.insertBefore(btn, driverCard.nextSibling);
+        } else {
+          document.body.appendChild(btn);
+        }
+      }
+      btn.style.display = 'block';
+    }
+
+    setTimeout(checkCompletedAndShowReport, 300);
+    setTimeout(checkCompletedAndShowReport, 1000);
+    setInterval(checkCompletedAndShowReport, 1800);
+  })();
+</script>
+<!-- RJ_INNER_REPORT_ON_COMPLETED_END -->
 
 </body>
 </html>

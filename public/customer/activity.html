@@ -1451,8 +1451,10 @@ function renderOrders() {
           const row = document.createElement('div');
           row.className = 'rj-action-row-extra';
 
-          const st = String(ord.orderStatus || ord.status || '').toLowerCase();
-          if (st === 'completed' || st === 'selesai') {
+          const cardTextLower = (card.textContent || '').toLowerCase();
+    const st = String(ord.orderStatus || ord.status || '').toLowerCase();
+    const isCompletedCard = st === 'completed' || st === 'selesai' || /\bselesai\b/.test(cardTextLower);
+    if (isCompletedCard) {
             const rateBtn = document.createElement('button');
             rateBtn.type = 'button';
             rateBtn.className = 'rj-btn-rate-mini';
@@ -1461,12 +1463,7 @@ function renderOrders() {
             row.appendChild(rateBtn);
           }
 
-          const repBtn = document.createElement('button');
-          repBtn.type = 'button';
-          repBtn.className = 'rj-btn-report-mini';
-          repBtn.textContent = ord.hasReport ? 'Sudah Dilaporkan' : 'Laporkan';
-          repBtn.onclick = () => window.rjOpenReportOrder(ord);
-          row.appendChild(repBtn);
+          
 
           card.appendChild(row);
         }

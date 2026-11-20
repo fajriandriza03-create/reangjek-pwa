@@ -1341,5 +1341,76 @@ fillFormFields(merged);
 </script>
 <!-- RJ_STRICT_SAVE_ONLY_WHEN_COMPLETE_END -->
 
+
+<!-- RJ_STRICT_FOUR_FIELDS_NO_PREMATURE_LOCK_OR_SAVE_START -->
+<script>
+  (function enforceAllFourFieldsBeforeLockOrSave() {
+    function getFourRequiredValues() {
+      const nameVal = ((document.getElementById("fullNameInput") || {}).value || "").trim();
+      const phoneRaw = ((document.getElementById("phoneInput") || {}).value || "").trim();
+      const phoneDigits = phoneRaw.replace(/D/g, "");
+      const distVal = ((document.getElementById("districtInput") || {}).value || "").trim();
+      const addrVal = ((document.getElementById("detailAddressInput") || {}).value || "").trim();
+
+      return {
+        nameVal,
+        phoneRaw,
+        phoneDigits,
+        distVal,
+        addrVal,
+        allComplete: Boolean(nameVal && phoneDigits.length >= 8 && distVal && addrVal)
+      };
+    }
+
+    function enforceStateWhenIncomplete() {
+      const { allComplete } = getFourRequiredValues();
+      if (allComplete) return;
+
+      const saveBtn = document.getElementById("btnSaveProfile");
+      const editBtn = document.getElementById("rjSwapEditActionBtn");
+
+      // Jika belum lengkap semua (misal baru terisi 2 kolom dari autofill keyboard), pastikan tombol Simpan tampil & field tidak terkunci
+      if (saveBtn) {
+        saveBtn.style.display = "";
+        saveBtn.disabled = false;
+      }
+      if (editBtn) {
+        editBtn.style.display = "none";
+      }
+
+      ["fullNameInput", "phoneInput", "districtInput", "detailAddressInput"].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.readOnly = false;
+        el.disabled = false;
+        el.style.pointerEvents = "";
+        el.style.backgroundColor = "";
+        el.style.opacity = "";
+      });
+    }
+
+    // Cegah /api/shared/profile POST terkirim jika salah satu dari 4 kolom wajib masih kosong
+    if (window.ReangApi && typeof window.ReangApi.post === "function" && !window.__rjPostGuardInstalled) {
+      const origPost = window.ReangApi.post.bind(window.ReangApi);
+      window.__rjPostGuardInstalled = true;
+      window.ReangApi.post = async function (url, payload) {
+        if (String(url || "").includes("/api/shared/profile")) {
+          const { allComplete } = getFourRequiredValues();
+          if (!allComplete) {
+            if (typeof window.rjShowCustomAlert === "function") {
+              window.rjShowCustomAlert("Nama Lengkap, Nomor WhatsApp aktif, Kecamatan/Desa, dan Alamat Lengkap wajib terisi semua sebelum menyimpan.", "Data Belum Lengkap");
+            }
+            return { ok: false, blocked: true, message: "Incomplete profile fields" };
+          }
+        }
+        return await origPost(url, payload);
+      };
+    }
+
+    setInterval(enforceStateWhenIncomplete, 350);
+  })();
+</script>
+<!-- RJ_STRICT_FOUR_FIELDS_NO_PREMATURE_LOCK_OR_SAVE_END -->
+
 </body>
 </html>

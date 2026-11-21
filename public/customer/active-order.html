@@ -370,8 +370,26 @@
     setTimeout(() => {
       try {
         orderMap.invalidateSize();
-        if (isFull && circle && typeof circle.getBounds === "function") {
-          orderMap.fitBounds(circle.getBounds(), { padding: [28, 28] });
+        // RJ_FORCE_FIT_15KM_ON_FULL
+        if (isFull) {
+          const fLat = Number(window.__rjPickupLat || pLat || -6.3275);
+          const fLng = Number(window.__rjPickupLng || pLng || 108.3249);
+          if (!circle && typeof L !== "undefined") {
+            circle = L.circle([fLat, fLng], {
+              radius: R_KM * 1000,
+              color: "#0d9488",
+              weight: 3,
+              opacity: 0.9,
+              fillColor: "#14b8a6",
+              fillOpacity: 0.14
+            }).addTo(orderMap);
+            window.__rjRadiusCircle = circle;
+          }
+          if (circle && typeof circle.getBounds === "function") {
+            orderMap.fitBounds(circle.getBounds(), { padding: [24, 24] });
+          }
+          lastCall = 0;
+          pull();
         }
       } catch (_) {}
     }, 150);
@@ -444,7 +462,7 @@
     const badge = document.getElementById("rjNearbyMotorBadge");
     const sumEl = document.getElementById("rjFullscreenDriverSummary");
 
-    if (!searching) {
+    if (!searching && !isFull) {
       if (badge) badge.style.display = "none";
       if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
       if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }

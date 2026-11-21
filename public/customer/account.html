@@ -377,14 +377,14 @@
         if (!user) {
           if (!__rjNoUserRedirectTimer) {
             __rjNoUserRedirectTimer = setTimeout(function () {
-              const cur = firebase.auth().currentUser;
+              const cur = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null;
               if (!cur) {
                 const banner = document.getElementById("bannerName");
                 if (banner) {
                   banner.innerHTML = "Belum masuk akun &middot; <a href="/index.html" style="color:#ffffff;text-decoration:underline;font-weight:700;">Masuk / Beranda</a>";
                 }
               }
-            }, 4000);
+            }, 2500);
           }
           return;
         }

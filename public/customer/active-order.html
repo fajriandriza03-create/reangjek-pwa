@@ -310,11 +310,14 @@
 
     // Inisialisasi Peta ReangjekMaps
     const pLat = activeOrder?.pickup?.lat || -6.3275;
-    const pLng = activeOrder?.pickup?.lng || 108.3249;
+      const pLng = activeOrder?.pickup?.lng || 108.3249;
+      window.__rjPickupLat = pLat;
+      window.__rjPickupLng = pLng;
     const dLat = activeOrder?.dropoff?.lat || -6.3320;
     const dLng = activeOrder?.dropoff?.lng || 108.3310;
 
     const orderMap = L.map('orderMap', { zoomControl: false, attributionControl: false }).setView([pLat, pLng], 15);
+      window.__rjOrderMap = orderMap;
     L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(orderMap);
 
     const pickupIcon = L.divIcon({
@@ -2021,6 +2024,9 @@
 <!-- RJ_AUTOFILL_PICKUP_UNLOCKED_END -->
 
 
+
+
+
 <style id="RJ_SEARCH_RADAR_MOTOR_STYLE">
   .rj-radar-motor-pin {
     width: 30px;
@@ -2033,14 +2039,14 @@
     align-items: center;
     justify-content: center;
     font-size: 13px;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.24);
   }
   #rjNearbyMotorBadge {
     position: absolute;
     top: 10px;
     left: 10px;
-    z-index: 450;
-    background: rgba(15, 23, 42, 0.84);
+    z-index: 650;
+    background: rgba(15, 23, 42, 0.86);
     color: #ffffff;
     font-size: 11.5px;
     font-weight: 700;
@@ -2057,6 +2063,17 @@
   let radarCircle = null;
   let motorMarkers = [];
 
+  function resolveLeafletMap() {
+    if (window.__rjOrderMap && typeof window.__rjOrderMap.addLayer === "function") {
+      return window.__rjOrderMap;
+    }
+    if (typeof orderMap !== "undefined" && orderMap && typeof orderMap.addLayer === "function") {
+      window.__rjOrderMap = orderMap;
+      return orderMap;
+    }
+    return null;
+  }
+
   function ensureBadge(mapEl) {
     if (!mapEl) return null;
     const pos = window.getComputedStyle(mapEl).position;
@@ -2072,7 +2089,7 @@
     return badge;
   }
 
-  function clearSearchRadar() {
+  function clearRadar() {
     if (radarCircle && typeof radarCircle.remove === "function") {
       radarCircle.remove();
     }
@@ -2085,60 +2102,57 @@
     if (badge) badge.style.display = "none";
   }
 
-  function isSearchingDriverState() {
-    const bodyText = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
-    const matched = bodyText.includes("driver menuju titik jemput") || bodyText.includes("dalam perjalanan ke tujuan");
-    if (matched) return false;
-    return bodyText.includes("mencari driver") || bodyText.includes("menghubungkan driver");
+  function isSearchingNow() {
+    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
+    if (txt.includes("driver menuju titik jemput") || txt.includes("dalam perjalanan ke tujuan") || txt.includes("tiba di tujuan")) {
+      return false;
+    }
+    return txt.includes("mencari driver") || txt.includes("menghubungkan driver");
   }
 
-  function renderSearchRadar() {
+  function tickRadar() {
     const mapEl = document.getElementById("orderMap");
-    if (!mapEl || typeof L === "undefined" || typeof orderMap === "undefined" || !orderMap) return;
+    const mapInst = resolveLeafletMap();
+    if (!mapEl || !mapInst || typeof L === "undefined") return;
 
     const badge = ensureBadge(mapEl);
-    if (!isSearchingDriverState()) {
-      clearSearchRadar();
+    if (!isSearchingNow()) {
+      clearRadar();
       return;
     }
 
-    const centerLat = (typeof pLat !== "undefined" && !isNaN(Number(pLat))) ? Number(pLat) : -6.3276;
-    const centerLng = (typeof pLng !== "undefined" && !isNaN(Number(pLng))) ? Number(pLng) : 108.3249;
-    const radiusMeters = 1200;
+    const lat = Number(window.__rjPickupLat || (typeof pLat !== "undefined" ? pLat : -6.3275)) || -6.3275;
+    const lng = Number(window.__rjPickupLng || (typeof pLng !== "undefined" ? pLng : 108.3249)) || 108.3249;
 
     if (!radarCircle) {
-      radarCircle = L.circle([centerLat, centerLng], {
-        radius: radiusMeters,
+      radarCircle = L.circle([lat, lng], {
+        radius: 1100,
         color: "#0d9488",
         weight: 2,
-        opacity: 0.85,
+        opacity: 0.9,
         fillColor: "#14b8a6",
-        fillOpacity: 0.14
-      }).addTo(orderMap);
+        fillOpacity: 0.16
+      }).addTo(mapInst);
     } else {
-      radarCircle.setLatLng([centerLat, centerLng]);
-      radarCircle.setRadius(radiusMeters);
+      radarCircle.setLatLng([lat, lng]);
     }
 
     if (motorMarkers.length === 0) {
-      const offsets = [
-        [0.0042, 0.0035],
-        [-0.0038, 0.0044],
-        [0.0029, -0.0048],
-        [-0.0046, -0.0026]
+      const pts = [
+        [lat + 0.0036, lng + 0.0031],
+        [lat - 0.0032, lng + 0.0038],
+        [lat + 0.0025, lng - 0.0041],
+        [lat - 0.0039, lng - 0.0022]
       ];
-      offsets.forEach(function (off) {
+      pts.forEach(function (pt) {
         const icon = L.divIcon({
           className: "",
           html: "<div class=\"rj-radar-motor-pin\"><i class=\"fas fa-motorcycle\"></i></div>",
           iconSize: [30, 30],
           iconAnchor: [15, 15]
         });
-        const marker = L.marker([centerLat + off[0], centerLng + off[1]], {
-          icon: icon,
-          interactive: false
-        }).addTo(orderMap);
-        motorMarkers.push(marker);
+        const mk = L.marker(pt, { icon: icon, interactive: false }).addTo(mapInst);
+        motorMarkers.push(mk);
       });
     }
 
@@ -2148,9 +2162,9 @@
     }
   }
 
+  setInterval(tickRadar, 500);
   window.addEventListener("load", function () {
-    setTimeout(renderSearchRadar, 400);
-    setInterval(renderSearchRadar, 1200);
+    setTimeout(tickRadar, 300);
   });
 })();
 </script>

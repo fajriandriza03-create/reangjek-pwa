@@ -2667,5 +2667,113 @@
   setTimeout(syncGrabExperience, 300);
 })();
 </script>
+<script id="RJ_SERVICE_SYNC_CONTROLLER">
+(function () {
+  function detectServiceCategory(ord) {
+    const raw = String((ord && (ord.serviceType || ord.service || ord.type || ord.category || ord.serviceName)) || "").toLowerCase();
+    if (/(food|kuliner|makan|resto)/.test(raw)) return "food";
+    if (/(express|courier|paket|barang|kirim|parcel)/.test(raw)) return "express";
+    if (/(mart|belanja|grocer|supermarket)/.test(raw)) return "mart";
+    if (/(jastip|titip)/.test(raw)) return "jastip";
+    return "ride";
+  }
+
+  function getServiceCopy(cat, st) {
+    const map = {
+      ride: {
+        searching: { badge: "Mencari Driver", sub: "Mohon tunggu, kami sedang mencocokkan Anda dengan driver terdekat.", s2: "Driver menuju titik jemput Anda. Harap bersiap di lokasi penjemputan.", s3: "Perjalanan berlangsung menuju tujuan Anda.", s4: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        assigned:  { badge: "Driver Menuju Jemput", sub: "Driver sedang menuju titik jemput Anda. Harap bersiap di lokasi penjemputan.", s2: "Driver sedang menuju titik jemput Anda.", s3: "Perjalanan berlangsung menuju tujuan Anda.", s4: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        transit:   { badge: "Dalam Perjalanan", sub: "Anda sedang dalam perjalanan menuju tujuan.", s2: "Driver telah menjemput Anda.", s3: "Anda sedang dalam perjalanan menuju tujuan.", s4: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        done:      { badge: "Perjalanan Selesai", sub: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!", s2: "Driver telah menjemput Anda.", s3: "Perjalanan menuju tujuan selesai.", s4: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        cancel:    { badge: "Dibatalkan", sub: "Pesanan perjalanan dibatalkan.", s2: "Driver menuju titik jemput.", s3: "Perjalanan menuju tujuan.", s4: "Perjalanan selesai." }
+      },
+      food: {
+        searching: { badge: "Mencari Driver Food", sub: "Mohon tunggu, kami sedang mencocokkan driver terdekat untuk pesanan makanan Anda.", s2: "Driver menuju lokasi resto/penjual makanan.", s3: "Makanan sedang diantar ke lokasi Anda.", s4: "Pesanan makanan telah tiba. Selamat menikmati!" },
+        assigned:  { badge: "Driver Menuju Resto", sub: "Driver sedang menuju resto/penjual untuk mengambil pesanan makanan Anda.", s2: "Driver menuju resto/penjual makanan.", s3: "Makanan sedang diantar ke lokasi Anda.", s4: "Pesanan makanan telah tiba. Selamat menikmati!" },
+        transit:   { badge: "Makanan Sedang Diantar", sub: "Pesanan makanan Anda sedang diantar menuju lokasi tujuan.", s2: "Makanan sudah diambil dari resto.", s3: "Pesanan makanan sedang diantar ke lokasi Anda.", s4: "Pesanan makanan telah tiba. Selamat menikmati!" },
+        done:      { badge: "Pesanan Diterima", sub: "Pesanan makanan telah tiba. Selamat menikmati!", s2: "Makanan sudah diambil dari resto.", s3: "Pesanan makanan telah diantar.", s4: "Pesanan makanan telah tiba. Selamat menikmati!" },
+        cancel:    { badge: "Dibatalkan", sub: "Pesanan makanan dibatalkan.", s2: "Driver menuju resto.", s3: "Pengantaran makanan.", s4: "Pesanan selesai." }
+      },
+      express: {
+        searching: { badge: "Mencari Kurir", sub: "Mohon tunggu, kami sedang mencocokkan kurir terdekat untuk mengambil paket Anda.", s2: "Kurir menuju lokasi pengambilan paket. Pastikan paket siap diserahkan.", s3: "Paket sedang dikirim menuju alamat penerima.", s4: "Paket telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        assigned:  { badge: "Kurir Menuju Jemput Paket", sub: "Kurir sedang menuju lokasi pengambilan paket. Pastikan paket siap diserahkan.", s2: "Kurir menuju lokasi pengambilan paket.", s3: "Paket sedang dikirim menuju alamat penerima.", s4: "Paket telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        transit:   { badge: "Paket Sedang Dikirim", sub: "Paket Anda sedang dalam perjalanan menuju alamat penerima.", s2: "Paket sudah diterima oleh kurir.", s3: "Paket sedang dikirim menuju alamat penerima.", s4: "Paket telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        done:      { badge: "Paket Terkirim", sub: "Paket telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!", s2: "Paket sudah diterima oleh kurir.", s3: "Paket telah dikirim ke alamat tujuan.", s4: "Paket telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        cancel:    { badge: "Dibatalkan", sub: "Pengiriman paket dibatalkan.", s2: "Kurir menuju lokasi ambil.", s3: "Pengiriman paket.", s4: "Pengiriman selesai." }
+      },
+      mart: {
+        searching: { badge: "Mencari Driver Mart", sub: "Mohon tunggu, kami sedang mencocokkan driver untuk daftar belanjaan Anda.", s2: "Driver menuju toko untuk menyiapkan belanjaan Anda.", s3: "Belanjaan sedang diantar ke lokasi Anda.", s4: "Belanjaan telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        assigned:  { badge: "Sedang Dibelanjakan", sub: "Driver sedang memproses dan menyiapkan daftar belanjaan Anda.", s2: "Driver sedang menyiapkan belanjaan Anda.", s3: "Belanjaan sedang diantar ke lokasi Anda.", s4: "Belanjaan telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        transit:   { badge: "Belanjaan Sedang Diantar", sub: "Belanjaan Anda sedang diantar menuju lokasi tujuan.", s2: "Belanjaan selesai disiapkan.", s3: "Belanjaan sedang diantar ke lokasi Anda.", s4: "Belanjaan telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        done:      { badge: "Belanjaan Tiba", sub: "Belanjaan telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!", s2: "Belanjaan selesai disiapkan.", s3: "Belanjaan telah diantar.", s4: "Belanjaan telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        cancel:    { badge: "Dibatalkan", sub: "Pesanan belanja dibatalkan.", s2: "Penyiapan belanjaan.", s3: "Pengantaran belanjaan.", s4: "Pesanan selesai." }
+      },
+      jastip: {
+        searching: { badge: "Mencari Mitra Jastip", sub: "Mohon tunggu, kami sedang mencocokkan mitra jastip terdekat untuk titipan Anda.", s2: "Mitra jastip menuju lokasi titipan Anda.", s3: "Titipan sedang diantar menuju tujuan.", s4: "Titipan telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        assigned:  { badge: "Titipan Sedang Diproses", sub: "Mitra jastip sedang mengambil/memproses titipan Anda.", s2: "Mitra jastip memproses titipan Anda.", s3: "Titipan sedang diantar menuju tujuan.", s4: "Titipan telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        transit:   { badge: "Titipan Sedang Diantar", sub: "Titipan Anda sedang diantar menuju tujuan.", s2: "Titipan sudah diproses.", s3: "Titipan sedang diantar menuju tujuan.", s4: "Titipan telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        done:      { badge: "Titipan Selesai", sub: "Titipan telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!", s2: "Titipan sudah diproses.", s3: "Titipan telah diantar.", s4: "Titipan telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!" },
+        cancel:    { badge: "Dibatalkan", sub: "Pesanan jastip dibatalkan.", s2: "Proses titipan.", s3: "Pengantaran titipan.", s4: "Pesanan selesai." }
+      }
+    };
+
+    const g = map[cat] || map.ride;
+    if (st === "completed") return g.done;
+    if (st === "cancelled") return g.cancel;
+    if (st === "picked_up" || st === "in_transit") return g.transit;
+    if (st === "driver_assigned" || st === "arrived_pickup" || st === "cooking" || st === "preparing" || st === "shopping") return g.assigned;
+    return g.searching;
+  }
+
+  function syncOrderView() {
+    const ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+    if (!ord) return;
+
+    let st = String(ord.status || "searching_driver");
+    const hasDriver = !!(ord.driverName && String(ord.driverName).trim());
+    if (st === "searching_driver" && hasDriver) {
+      st = "driver_assigned";
+    }
+
+    const cat = detectServiceCategory(ord);
+    const copy = getServiceCopy(cat, st);
+
+    const badgeEl = document.getElementById("statusBadgeText");
+    if (badgeEl) badgeEl.textContent = copy.badge;
+
+    const subEl = document.getElementById("orderSubText");
+    if (subEl) subEl.textContent = copy.sub;
+
+    const s1 = document.getElementById("step1");
+    const s2 = document.getElementById("step2");
+    const s3 = document.getElementById("step3");
+    const s4 = document.getElementById("step4");
+
+    const isStep2 = ["driver_assigned", "arrived_pickup", "cooking", "preparing", "shopping"].includes(st);
+    const isStep3 = ["picked_up", "in_transit"].includes(st);
+    const isStep4 = st === "completed";
+
+    if (s1) s1.classList.toggle("active", st === "searching_driver");
+    if (s2) {
+      s2.classList.toggle("active", isStep2);
+      const p2 = s2.querySelector("p, small, div:last-child");
+      if (p2) p2.textContent = copy.s2;
+    }
+    if (s3) {
+      s3.classList.toggle("active", isStep3);
+      const p3 = s3.querySelector("p, small, div:last-child");
+      if (p3) p3.textContent = copy.s3;
+    }
+    if (s4) {
+      s4.classList.toggle("active", isStep4);
+      const p4 = s4.querySelector("p, small, div:last-child");
+      if (p4) p4.textContent = copy.s4;
+    }
+  }
+
+  setInterval(syncOrderView, 800);
+  setTimeout(syncOrderView, 250);
+})();
+</script>
 </body>
 </html>

@@ -320,6 +320,117 @@
 
     const orderMap = L.map('orderMap', { zoomControl: false, attributionControl: false }).setView([pLat, pLng], 15);
       window.__rjOrderMap = orderMap;
+// RJ_MAIN_RADAR_SYNC
+(function(){
+  const R_KM = 15;
+  let circle = null;
+  let group = null;
+  let drivers = [];
+  let note = "aktif";
+  let lastCall = 0;
+  let busy = false;
+
+  async function pull() {
+    if (busy) return;
+    busy = true;
+    try {
+      const lat = Number(window.__rjPickupLat || pLat || -6.3275);
+      const lng = Number(window.__rjPickupLng || pLng || 108.3249);
+      const url = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(lat) + "&lng=" + encodeURIComponent(lng) + "&radiusKm=" + R_KM;
+      let data = null;
+      if (window.ReangApi && typeof window.ReangApi.get === "function") {
+        data = await window.ReangApi.get(url);
+      }
+      if (!data || (!data.drivers && !(data.data && data.data.drivers))) {
+        const headers = {};
+        try {
+          const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+          if (u && typeof u.getIdToken === "function") {
+            const t = await u.getIdToken();
+            if (t) headers["Authorization"] = "Bearer " + t;
+          }
+        } catch (_) {}
+        const r = await fetch(url, { headers, cache: "no-store" });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) {
+          note = "HTTP " + r.status;
+          drivers = [];
+        } else {
+          data = j;
+        }
+      }
+      const payload = data && data.data ? data.data : data;
+      if (payload && Array.isArray(payload.drivers)) {
+        drivers = payload.drivers;
+        note = drivers.length + " driver";
+      } else if (!note.startsWith("HTTP")) {
+        drivers = [];
+        note = "0 driver";
+      }
+    } catch (_) {
+      drivers = [];
+      note = "cek";
+    } finally {
+      busy = false;
+    }
+  }
+
+  function refreshRadar() {
+    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
+    const searching = !txt.includes("driver menuju titik jemput") && !txt.includes("dalam perjalanan ke tujuan") && !txt.includes("tiba di tujuan") && !txt.includes("dibatalkan") && (txt.includes("mencari driver") || txt.includes("menghubungkan driver"));
+    const badge = document.getElementById("rjNearbyMotorBadge");
+    const sumEl = document.getElementById("rjFullscreenDriverSummary");
+
+    if (!searching) {
+      if (badge) badge.style.display = "none";
+      if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; }
+      if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastCall >= 5000) {
+      lastCall = now;
+      pull();
+    }
+
+    const lat = Number(window.__rjPickupLat || pLat || -6.3275);
+    const lng = Number(window.__rjPickupLng || pLng || 108.3249);
+    if (typeof L !== "undefined") {
+      if (!circle) {
+        circle = L.circle([lat, lng], { radius: R_KM * 1000, color: "#0d9488", weight: 2, opacity: 0.75, fillColor: "#14b8a6", fillOpacity: 0.1 }).addTo(orderMap);
+      } else {
+        circle.setLatLng([lat, lng]);
+      }
+      if (!group) group = L.layerGroup().addTo(orderMap);
+      else group.clearLayers();
+      drivers.forEach((d) => {
+        const dLat = Number(d.lat), dLng = Number(d.lng);
+        if (!Number.isFinite(dLat) || !Number.isFinite(dLng)) return;
+        const icon = L.divIcon({
+          html: "<div style=\"background:#fff;border:2px solid #0f766e;color:#0f766e;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 3px 8px rgba(15,23,42,0.25);\"><i class=\"fas fa-motorcycle\"></i></div>",
+          className: "",
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const m = L.marker([dLat, dLng], { icon });
+        m.bindTooltip((d.distanceKm || 0) + " km · ~" + (d.etaMinutes || 1) + " mnt", { direction: "top" });
+        group.addLayer(m);
+      });
+    }
+
+    if (badge) {
+      badge.style.display = "inline-flex";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + drivers.length + " driver (15km) · " + note + "</span>";
+    }
+    if (sumEl) {
+      sumEl.textContent = drivers.length + " driver aktif dalam radius 15 km (" + note + ")";
+    }
+  }
+
+  setInterval(refreshRadar, 1000);
+  setTimeout(refreshRadar, 400);
+})();
     L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(orderMap);
 
     const pickupIcon = L.divIcon({
@@ -2504,5 +2615,13 @@
   document.addEventListener("DOMContentLoaded", tick);
 })();
 </script>
+
+              <div id="rjFullscreenInfoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:10000;background:rgba(15,23,42,0.92);color:#fff;padding:10px 14px;border-radius:14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
+                <div style="font-size:12px;line-height:1.35;">
+                  <div style="font-weight:700;"><i class="fas fa-satellite-dish"></i> Radar Radius 15 km</div>
+                  <div id="rjFullscreenDriverSummary" style="opacity:0.9;font-size:11px;">Memuat driver aktif...</div>
+                </div>
+                <button type="button" id="btnExitMapFullscreen" style="border:none;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;flex-shrink:0;">Kecilkan Peta</button>
+              </div>
 </body>
 </html>

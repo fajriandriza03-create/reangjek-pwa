@@ -2027,26 +2027,54 @@
 
 
 
+
+
+
 <style id="RJ_SEARCH_RADAR_MOTOR_STYLE">
-  .rj-radar-motor-pin {
+  #rjOrderRadarOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 640;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+  }
+  .rj-radar-ring-outer {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 176px;
+    height: 176px;
+    transform: translate(-50%, -50%);
+    border-radius: 999px;
+    border: 2px solid #0d9488;
+    background: rgba(20, 184, 166, 0.16);
+    box-shadow: 0 0 0 8px rgba(20, 184, 166, 0.08);
+  }
+  .rj-radar-motor-item {
+    position: absolute;
     width: 30px;
     height: 30px;
     border-radius: 999px;
     background: #ffffff;
-    border: 2px solid #0d9488;
+    border: 2px solid #0f766e;
     color: #0f766e;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 13px;
-    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.24);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
   }
+  .rj-radar-m1 { left: calc(50% + 44px); top: calc(46% - 42px); }
+  .rj-radar-m2 { left: calc(50% - 68px); top: calc(46% - 28px); }
+  .rj-radar-m3 { left: calc(50% + 36px); top: calc(46% + 46px); }
+  .rj-radar-m4 { left: calc(50% - 54px); top: calc(46% + 44px); }
   #rjNearbyMotorBadge {
     position: absolute;
     top: 10px;
     left: 10px;
-    z-index: 650;
-    background: rgba(15, 23, 42, 0.86);
+    z-index: 660;
+    background: rgba(15, 23, 42, 0.88);
     color: #ffffff;
     font-size: 11.5px;
     font-weight: 700;
@@ -2060,25 +2088,36 @@
 </style>
 <script id="RJ_SEARCH_RADAR_MOTOR_OVERLAY">
 (function () {
-  let radarCircle = null;
-  let motorMarkers = [];
-
-  function resolveLeafletMap() {
-    if (window.__rjOrderMap && typeof window.__rjOrderMap.addLayer === "function") {
-      return window.__rjOrderMap;
+  function isSearchingDriverState() {
+    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
+    if (
+      txt.includes("driver menuju titik jemput") ||
+      txt.includes("dalam perjalanan ke tujuan") ||
+      txt.includes("tiba di tujuan") ||
+      txt.includes("dibatalkan")
+    ) {
+      return false;
     }
-    if (typeof orderMap !== "undefined" && orderMap && typeof orderMap.addLayer === "function") {
-      window.__rjOrderMap = orderMap;
-      return orderMap;
-    }
-    return null;
+    return txt.includes("mencari driver") || txt.includes("menghubungkan driver");
   }
 
-  function ensureBadge(mapEl) {
+  function ensureRadarDom(mapEl) {
     if (!mapEl) return null;
-    const pos = window.getComputedStyle(mapEl).position;
-    if (pos === "static" || !pos) {
+    const cs = window.getComputedStyle(mapEl);
+    if (!cs || cs.position === "static") {
       mapEl.style.position = "relative";
+    }
+    let overlay = document.getElementById("rjOrderRadarOverlay");
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.id = "rjOrderRadarOverlay";
+      overlay.innerHTML =
+        "<div class=\"rj-radar-ring-outer\"></div>" +
+        "<div class=\"rj-radar-motor-item rj-radar-m1\"><i class=\"fas fa-motorcycle\"></i></div>" +
+        "<div class=\"rj-radar-motor-item rj-radar-m2\"><i class=\"fas fa-motorcycle\"></i></div>" +
+        "<div class=\"rj-radar-motor-item rj-radar-m3\"><i class=\"fas fa-motorcycle\"></i></div>" +
+        "<div class=\"rj-radar-motor-item rj-radar-m4\"><i class=\"fas fa-motorcycle\"></i></div>";
+      mapEl.appendChild(overlay);
     }
     let badge = document.getElementById("rjNearbyMotorBadge");
     if (!badge) {
@@ -2086,86 +2125,30 @@
       badge.id = "rjNearbyMotorBadge";
       mapEl.appendChild(badge);
     }
-    return badge;
+    return { overlay: overlay, badge: badge };
   }
 
-  function clearRadar() {
-    if (radarCircle && typeof radarCircle.remove === "function") {
-      radarCircle.remove();
-    }
-    radarCircle = null;
-    motorMarkers.forEach(function (m) {
-      if (m && typeof m.remove === "function") m.remove();
-    });
-    motorMarkers = [];
-    const badge = document.getElementById("rjNearbyMotorBadge");
-    if (badge) badge.style.display = "none";
-  }
-
-  function isSearchingNow() {
-    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
-    if (txt.includes("driver menuju titik jemput") || txt.includes("dalam perjalanan ke tujuan") || txt.includes("tiba di tujuan")) {
-      return false;
-    }
-    return txt.includes("mencari driver") || txt.includes("menghubungkan driver");
-  }
-
-  function tickRadar() {
+  function updateRadarOverlay() {
     const mapEl = document.getElementById("orderMap");
-    const mapInst = resolveLeafletMap();
-    if (!mapEl || !mapInst || typeof L === "undefined") return;
+    if (!mapEl) return;
+    const dom = ensureRadarDom(mapEl);
+    if (!dom) return;
 
-    const badge = ensureBadge(mapEl);
-    if (!isSearchingNow()) {
-      clearRadar();
+    if (!isSearchingDriverState()) {
+      dom.overlay.style.display = "none";
+      dom.badge.style.display = "none";
       return;
     }
 
-    const lat = Number(window.__rjPickupLat || (typeof pLat !== "undefined" ? pLat : -6.3275)) || -6.3275;
-    const lng = Number(window.__rjPickupLng || (typeof pLng !== "undefined" ? pLng : 108.3249)) || 108.3249;
-
-    if (!radarCircle) {
-      radarCircle = L.circle([lat, lng], {
-        radius: 1100,
-        color: "#0d9488",
-        weight: 2,
-        opacity: 0.9,
-        fillColor: "#14b8a6",
-        fillOpacity: 0.16
-      }).addTo(mapInst);
-    } else {
-      radarCircle.setLatLng([lat, lng]);
-    }
-
-    if (motorMarkers.length === 0) {
-      const pts = [
-        [lat + 0.0036, lng + 0.0031],
-        [lat - 0.0032, lng + 0.0038],
-        [lat + 0.0025, lng - 0.0041],
-        [lat - 0.0039, lng - 0.0022]
-      ];
-      pts.forEach(function (pt) {
-        const icon = L.divIcon({
-          className: "",
-          html: "<div class=\"rj-radar-motor-pin\"><i class=\"fas fa-motorcycle\"></i></div>",
-          iconSize: [30, 30],
-          iconAnchor: [15, 15]
-        });
-        const mk = L.marker(pt, { icon: icon, interactive: false }).addTo(mapInst);
-        motorMarkers.push(mk);
-      });
-    }
-
-    if (badge) {
-      badge.style.display = "inline-flex";
-      badge.innerHTML = "<i class=\"fas fa-motorcycle\"></i><span>" + motorMarkers.length + " motor online di area radius</span>";
-    }
+    const motorCount = dom.overlay.querySelectorAll(".rj-radar-motor-item").length;
+    dom.overlay.style.display = "block";
+    dom.badge.style.display = "inline-flex";
+    dom.badge.innerHTML = "<i class=\"fas fa-motorcycle\"></i><span>" + motorCount + " motor online di area radius</span>";
   }
 
-  setInterval(tickRadar, 500);
-  window.addEventListener("load", function () {
-    setTimeout(tickRadar, 300);
-  });
+  document.addEventListener("DOMContentLoaded", updateRadarOverlay);
+  window.addEventListener("load", updateRadarOverlay);
+  setInterval(updateRadarOverlay, 500);
 })();
 </script>
 </body>

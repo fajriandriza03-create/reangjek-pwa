@@ -227,7 +227,7 @@
       <div class="map-frame">
         <div id="orderMap"></div>
         <div class="rj-watermark">ReangjekMaps</div>
-              <div id="rjNearbyMotorBadge" style="display:inline-flex;position:absolute;top:10px;left:10px;z-index:850;background:rgba(15,23,42,0.88);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;align-items:center;gap:6px;pointer-events:none;max-width:72%;"><i class="fas fa-satellite-dish"></i><span>0 driver (15km)</span></div>
+              <div id="rjNearbyMotorBadge" style="display:inline-flex;position:absolute;top:10px;left:10px;z-index:850;background:rgba(15,23,42,0.88);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;align-items:center;gap:6px;pointer-events:none;max-width:72%;"><i class="fas fa-satellite-dish"></i><span>0 driver (5km)</span></div>
               <button type="button" id="btnToggleMapFullscreen" aria-label="Fullscreen Peta" style="position:absolute;top:10px;right:10px;z-index:860;width:34px;height:34px;border-radius:10px;border:none;background:rgba(15,23,42,0.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.22);"><i class="fas fa-expand"></i></button>
             </div>
     </div>
@@ -341,7 +341,7 @@
       window.__rjOrderMap = orderMap;
 // RJ_MAIN_RADAR_SYNC
 (function(){
-  const R_KM = 15;
+  const R_KM = 5;
   let circle = null;
   let group = null;
   let drivers = [];
@@ -462,12 +462,34 @@
     const badge = document.getElementById("rjNearbyMotorBadge");
     const sumEl = document.getElementById("rjFullscreenDriverSummary");
 
+    if (!searching) {
+      try {
+        if (Array.isArray(window.__rjHiddenRouteLayers)) {
+          window.__rjHiddenRouteLayers.forEach(function(lyr) {
+            try { orderMap.addLayer(lyr); } catch (_) {}
+          });
+          window.__rjHiddenRouteLayers = [];
+        }
+      } catch (_) {}
+    }
+
     if (!searching && !isFull) {
       if (badge) badge.style.display = "none";
       if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
       if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }
       return;
     }
+
+    // RJ_HIDE_ROUTE_WHILE_SEARCHING: sembunyikan polyline/route layer saat mencari driver agar mirip Grab
+    try {
+      orderMap.eachLayer(function(lyr) {
+        if (lyr !== circle && (!group || lyr !== group) && typeof lyr.getLatLngs === "function") {
+          if (!window.__rjHiddenRouteLayers) window.__rjHiddenRouteLayers = [];
+          if (!window.__rjHiddenRouteLayers.includes(lyr)) window.__rjHiddenRouteLayers.push(lyr);
+          orderMap.removeLayer(lyr);
+        }
+      });
+    } catch (_) {}
 
     const now = Date.now();
     if (now - lastCall >= 5000) {
@@ -510,10 +532,10 @@
 
     if (badge) {
       badge.style.display = "inline-flex";
-      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + drivers.length + " driver (15km) · " + note + "</span>";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + drivers.length + " driver (5km) · " + note + "</span>";
     }
     if (sumEl) {
-      sumEl.textContent = drivers.length + " driver aktif dalam radius 15 km (" + note + ")";
+      sumEl.textContent = drivers.length + " driver aktif dalam radius 5 km (" + note + ")";
     }
   }
 
@@ -2294,7 +2316,7 @@
 
               <div id="rjFullscreenInfoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:10000;background:rgba(15,23,42,0.92);color:#fff;padding:10px 14px;border-radius:14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
                 <div style="font-size:12px;line-height:1.35;">
-                  <div style="font-weight:700;"><i class="fas fa-satellite-dish"></i> Radar Radius 15 km</div>
+                  <div style="font-weight:700;"><i class="fas fa-satellite-dish"></i> Radar Radius 5 km</div>
                   <div id="rjFullscreenDriverSummary" style="opacity:0.9;font-size:11px;">Memuat driver aktif...</div>
                 </div>
                 <button type="button" id="btnExitMapFullscreen" style="border:none;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;flex-shrink:0;">Kecilkan Peta</button>

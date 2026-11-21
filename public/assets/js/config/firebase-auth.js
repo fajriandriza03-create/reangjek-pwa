@@ -29,8 +29,31 @@
     auth: authInstance,
 
     async signInWithGoogle() {
-      const result = await authInstance.signInWithPopup(googleProvider);
-      return result.user;
+      try {
+        const result = await authInstance.signInWithPopup(googleProvider);
+        return result.user;
+      } catch (err) {
+        const code = (err && err.code) || "";
+        if (
+          code === "auth/popup-blocked" ||
+          code === "auth/popup-closed-by-user" ||
+          code === "auth/cancelled-popup-request" ||
+          code === "auth/operation-not-supported-in-this-environment" ||
+          code === "auth/network-request-failed"
+        ) {
+          await authInstance.signInWithRedirect(googleProvider);
+          return null;
+        }
+        throw err;
+      }
+    },
+    async consumeRedirectResult() {
+      try {
+        const res = await authInstance.getRedirectResult();
+        return (res && res.user) || authInstance.currentUser || null;
+      } catch (_) {
+        return authInstance.currentUser || null;
+      }
     },
 
     async getIdToken(forceRefresh = false) {
@@ -47,4 +70,7 @@
       window.location.replace('/index.html');
     }
   };
+  if (typeof authInstance.getRedirectResult === "function") {
+    authInstance.getRedirectResult().catch(function () {});
+  }
 })();

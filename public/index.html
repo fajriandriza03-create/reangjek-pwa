@@ -1646,5 +1646,33 @@
 </script>
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
+
+<script id="RJ_AUTH_REDIRECT_SYNC">
+(function () {
+  window.addEventListener("load", async function () {
+    const btn = document.getElementById("btnGoogleModalLogin");
+    try {
+      if (window.ReangAuth && typeof window.ReangAuth.consumeRedirectResult === "function") {
+        const u = await window.ReangAuth.consumeRedirectResult();
+        if (u && btn) {
+          btn.disabled = true;
+          if (typeof window.showModalAlert === "function") {
+            window.showModalAlert("Menyelesaikan masuk akun Google...", "info");
+          }
+        }
+      }
+    } catch (_) {}
+    setTimeout(function () {
+      const hasUser = Boolean(
+        (window.ReangAuth && window.ReangAuth.auth && window.ReangAuth.auth.currentUser) ||
+        (window.rjState && window.rjState.currentUserProfile)
+      );
+      if (!hasUser && btn) {
+        btn.disabled = false;
+      }
+    }, 2500);
+  });
+})();
+</script>
 </body>
 </html>

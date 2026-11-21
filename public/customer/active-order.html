@@ -131,6 +131,25 @@
     .msg-other { align-self: flex-start; background: #fff; color: #111827; border-bottom-left-radius: 4px; }
     .chat-foot { padding: 10px 12px; border-top: 1px solid #e5e7eb; display: flex; gap: 8px; background: #fff; }
     .chat-input { flex: 1; padding: 10px 12px; border-radius: 999px; border: 1.5px solid #e5e7eb; font-size: 13px; outline: none; }
+  
+    .map-frame.rj-map-fullscreen {
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      z-index: 9998 !important;
+    }
+    .map-frame.rj-map-fullscreen #orderMap {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  
   </style>
 
 
@@ -326,9 +345,53 @@
   let circle = null;
   let group = null;
   let drivers = [];
-  let note = "aktif";
+  let note = "cek...";
   let lastCall = 0;
   let busy = false;
+  let isFull = false;
+
+  function setMapFull(expand) {
+    isFull = !!expand;
+    const frame = document.querySelector(".map-frame");
+    const btn = document.getElementById("btnToggleMapFullscreen");
+    const bar = document.getElementById("rjFullscreenInfoBar");
+    if (!frame) return;
+
+    if (isFull) {
+      frame.classList.add("rj-map-fullscreen");
+      if (btn) btn.innerHTML = "<i class=\"fas fa-compress\"></i>";
+      if (bar) bar.style.display = "flex";
+    } else {
+      frame.classList.remove("rj-map-fullscreen");
+      if (btn) btn.innerHTML = "<i class=\"fas fa-expand\"></i>";
+      if (bar) bar.style.display = "none";
+    }
+
+    setTimeout(() => {
+      try {
+        orderMap.invalidateSize();
+        if (isFull && circle && typeof circle.getBounds === "function") {
+          orderMap.fitBounds(circle.getBounds(), { padding: [28, 28] });
+        }
+      } catch (_) {}
+    }, 150);
+  }
+
+  document.addEventListener("click", function(ev) {
+    const t = ev.target && ev.target.closest ? ev.target.closest("#btnToggleMapFullscreen") : null;
+    if (t) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      setMapFull(!isFull);
+      return;
+    }
+    const ex = ev.target && ev.target.closest ? ev.target.closest("#btnExitMapFullscreen") : null;
+    if (ex) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      setMapFull(false);
+    }
+  }, true);
 
   async function pull() {
     if (busy) return;
@@ -362,10 +425,10 @@
       const payload = data && data.data ? data.data : data;
       if (payload && Array.isArray(payload.drivers)) {
         drivers = payload.drivers;
-        note = drivers.length + " driver";
+        note = drivers.length + " aktif";
       } else if (!note.startsWith("HTTP")) {
         drivers = [];
-        note = "0 driver";
+        note = "0 aktif";
       }
     } catch (_) {
       drivers = [];
@@ -383,7 +446,8 @@
 
     if (!searching) {
       if (badge) badge.style.display = "none";
-      if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; }
+      if (isFull) setMapFull(false);
+      if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
       if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }
       return;
     }
@@ -398,7 +462,14 @@
     const lng = Number(window.__rjPickupLng || pLng || 108.3249);
     if (typeof L !== "undefined") {
       if (!circle) {
-        circle = L.circle([lat, lng], { radius: R_KM * 1000, color: "#0d9488", weight: 2, opacity: 0.75, fillColor: "#14b8a6", fillOpacity: 0.1 }).addTo(orderMap);
+        circle = L.circle([lat, lng], {
+          radius: R_KM * 1000,
+          color: "#0d9488",
+          weight: 2.5,
+          opacity: 0.85,
+          fillColor: "#14b8a6",
+          fillOpacity: 0.12
+        }).addTo(orderMap);
         window.__rjRadiusCircle = circle;
       } else {
         circle.setLatLng([lat, lng]);
@@ -409,10 +480,10 @@
         const dLat = Number(d.lat), dLng = Number(d.lng);
         if (!Number.isFinite(dLat) || !Number.isFinite(dLng)) return;
         const icon = L.divIcon({
-          html: "<div style=\"background:#fff;border:2px solid #0f766e;color:#0f766e;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 3px 8px rgba(15,23,42,0.25);\"><i class=\"fas fa-motorcycle\"></i></div>",
+          html: "<div style=\"background:#fff;border:2px solid #0f766e;color:#0f766e;width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 3px 8px rgba(15,23,42,0.28);\"><i class=\"fas fa-motorcycle\"></i></div>",
           className: "",
-          iconSize: [28, 28],
-          iconAnchor: [14, 14]
+          iconSize: [30, 30],
+          iconAnchor: [15, 15]
         });
         const m = L.marker([dLat, dLng], { icon });
         m.bindTooltip((d.distanceKm || 0) + " km · ~" + (d.etaMinutes || 1) + " mnt", { direction: "top" });
@@ -2200,299 +2271,9 @@
     pointer-events: none;
   }
 </style>
-<script id="RJ_SEARCH_RADAR_MOTOR_OVERLAY">
-(function () {
-  const RADIUS_KM = 15;
-  let nearbyDrivers = [];
-  let lastFetchMs = 0;
-  let isFetching = false;
-  let lastApiNote = "menunggu...";
-  let radiusCircleLayer = null;
-  let driverMarkersLayer = null;
 
-  function isSearchingDriverState() {
-    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
-    if (
-      txt.includes("driver menuju titik jemput") ||
-      txt.includes("dalam perjalanan ke tujuan") ||
-      txt.includes("tiba di tujuan") ||
-      txt.includes("dibatalkan")
-    ) {
-      return false;
-    }
-    return txt.includes("mencari driver") || txt.includes("menghubungkan driver");
-  }
 
-  function getPickupCoords() {
-    const lat = Number(window.__rjPickupLat || (typeof pLat !== "undefined" ? pLat : -6.3275));
-    const lng = Number(window.__rjPickupLng || (typeof pLng !== "undefined" ? pLng : 108.3249));
-    return {
-      lat: Number.isFinite(lat) ? lat : -6.3275,
-      lng: Number.isFinite(lng) ? lng : 108.3249
-    };
-  }
 
-  function clearMapLayers() {
-    const map = window.__rjOrderMap;
-    if (!map) return;
-    if (radiusCircleLayer) {
-      try { map.removeLayer(radiusCircleLayer); } catch (_) {}
-      radiusCircleLayer = null;
-    }
-    if (driverMarkersLayer) {
-      try { map.removeLayer(driverMarkersLayer); } catch (_) {}
-      driverMarkersLayer = null;
-    }
-  }
-
-  function syncMapRadiusAndDrivers(searching) {
-    const map = window.__rjOrderMap;
-    if (!map || typeof L === "undefined") return;
-
-    if (!searching) {
-      clearMapLayers();
-      return;
-    }
-
-    const pt = getPickupCoords();
-
-    if (!radiusCircleLayer) {
-      radiusCircleLayer = L.circle([pt.lat, pt.lng], {
-        radius: RADIUS_KM * 1000,
-        color: "#0d9488",
-        weight: 2,
-        opacity: 0.75,
-        fillColor: "#14b8a6",
-        fillOpacity: 0.1
-      }).addTo(map);
-    } else {
-      radiusCircleLayer.setLatLng([pt.lat, pt.lng]);
-      radiusCircleLayer.setRadius(RADIUS_KM * 1000);
-    }
-
-    if (!driverMarkersLayer) {
-      driverMarkersLayer = L.layerGroup().addTo(map);
-    } else {
-      driverMarkersLayer.clearLayers();
-    }
-
-    nearbyDrivers.forEach((drv) => {
-      if (!Number.isFinite(Number(drv.lat)) || !Number.isFinite(Number(drv.lng))) return;
-      const isCar = String(drv.vehicleType || "").toUpperCase().includes("CAR") || String(drv.vehicleType || "").toLowerCase().includes("mobil");
-      const iconHtml = "<div style=\"background:#ffffff;border:2px solid #0f766e;color:#0f766e;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 3px 8px rgba(15,23,42,0.25);\"><i class=\"fas " + (isCar ? "fa-car" : "fa-motorcycle") + "\"></i></div>";
-      const icon = L.divIcon({
-        html: iconHtml,
-        className: "",
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
-      });
-      const marker = L.marker([Number(drv.lat), Number(drv.lng)], { icon: icon });
-      marker.bindTooltip((drv.distanceKm || 0) + " km · ~" + (drv.etaMinutes || 1) + " mnt", { direction: "top" });
-      driverMarkersLayer.addLayer(marker);
-    });
-  }
-
-  async function getAuthHeaders() {
-    const headers = {};
-    try {
-      const u = window.firebase && firebase.auth && firebase.auth().currentUser;
-      if (u && typeof u.getIdToken === "function") {
-        const tok = await u.getIdToken();
-        if (tok) headers["Authorization"] = "Bearer " + tok;
-      }
-    } catch (_) {}
-    return headers;
-  }
-
-  async function fetchRealNearbyDrivers() {
-    if (isFetching) return;
-    const pt = getPickupCoords();
-    const qs = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(pt.lat) + "&lng=" + encodeURIComponent(pt.lng) + "&radiusKm=" + RADIUS_KM;
-    isFetching = true;
-    try {
-      let resp = null;
-      if (window.ReangApi && typeof window.ReangApi.get === "function") {
-        resp = await window.ReangApi.get(qs);
-      }
-      if (!resp || (resp.ok === false && !resp.data)) {
-        const headers = await getAuthHeaders();
-        const r = await fetch(qs, { headers: headers, cache: "no-store" });
-        const json = await r.json().catch(() => null);
-        if (!r.ok) {
-          lastApiNote = "HTTP " + r.status + (json && json.message ? ": " + json.message : "");
-          nearbyDrivers = [];
-          return;
-        }
-        resp = json;
-      }
-      const payload = resp && resp.data ? resp.data : resp;
-      if (payload && Array.isArray(payload.drivers)) {
-        nearbyDrivers = payload.drivers;
-        lastApiNote = "ok (" + nearbyDrivers.length + ")";
-      } else {
-        nearbyDrivers = [];
-        lastApiNote = resp && resp.message ? resp.message : "no drivers";
-      }
-    } catch (e) {
-      nearbyDrivers = [];
-      lastApiNote = "err: " + (e && e.message ? e.message : "fetch");
-    } finally {
-      isFetching = false;
-    }
-  }
-
-  function ensureRadarDom(mapEl) {
-    if (!mapEl) return null;
-    const cs = window.getComputedStyle(mapEl);
-    if (!cs || cs.position === "static") {
-      mapEl.style.position = "relative";
-    }
-    let overlay = document.getElementById("rjOrderRadarOverlay");
-    if (!overlay) {
-      overlay = document.createElement("div");
-      overlay.id = "rjOrderRadarOverlay";
-      overlay.innerHTML = "<div class=\"rj-radar-ring-outer\"></div><div id=\"rjRealDriverIcons\"></div>";
-      mapEl.appendChild(overlay);
-    }
-    let badge = document.getElementById("rjNearbyMotorBadge");
-    if (!badge) {
-      badge = document.createElement("div");
-      badge.id = "rjNearbyMotorBadge";
-      mapEl.appendChild(badge);
-    }
-    badge.style.zIndex = "999";
-    badge.style.maxWidth = "92%";
-    return { overlay: overlay, badge: badge };
-  }
-
-  function renderRealIconsContainer(overlay) {
-    const container = overlay.querySelector("#rjRealDriverIcons");
-    if (!container) return;
-    const presets = [
-      "rj-radar-m1",
-      "rj-radar-m2",
-      "rj-radar-m3",
-      "rj-radar-m4"
-    ];
-    container.innerHTML = nearbyDrivers.slice(0, 4).map((drv, idx) => {
-      const cls = presets[idx] || "";
-      const isCar = String(drv.vehicleType || "").toUpperCase().includes("CAR") || String(drv.vehicleType || "").toLowerCase().includes("mobil");
-      return "<div class=\"rj-radar-motor-item " + cls + "\"><i class=\"fas " + (isCar ? "fa-car" : "fa-motorcycle") + "\"></i></div>";
-    }).join("");
-  }
-
-  function updateRadarOverlay() {
-    const mapEl = document.getElementById("orderMap");
-    if (!mapEl) return;
-    const dom = ensureRadarDom(mapEl);
-    if (!dom) return;
-
-    const searching = isSearchingDriverState();
-    if (!searching) {
-      dom.overlay.style.display = "none";
-      dom.badge.style.display = "none";
-      nearbyDrivers = [];
-      syncMapRadiusAndDrivers(false);
-      return;
-    }
-
-    const now = Date.now();
-    if (now - lastFetchMs >= 5000) {
-      lastFetchMs = now;
-      fetchRealNearbyDrivers();
-    }
-
-    renderRealIconsContainer(dom.overlay);
-    syncMapRadiusAndDrivers(true);
-
-    const realCount = nearbyDrivers.length;
-    dom.overlay.style.display = realCount > 0 ? "block" : "none";
-    dom.badge.style.display = "inline-flex";
-    dom.badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + realCount + " driver (15km) · " + lastApiNote + "</span>";
-  }
-
-  document.addEventListener("DOMContentLoaded", updateRadarOverlay);
-  window.addEventListener("load", updateRadarOverlay);
-  setInterval(updateRadarOverlay, 1000);
-})();
-</script>
-
-<script id="RJ_MAP_FULLSCREEN_AND_RADAR">
-(function () {
-  let isFullscreen = false;
-
-  function applyFullscreenState(expand) {
-    isFullscreen = !!expand;
-    const frame = document.querySelector(".map-frame");
-    const mapEl = document.getElementById("orderMap");
-    const btn = document.getElementById("btnToggleMapFullscreen");
-    const infoBar = document.getElementById("rjFullscreenInfoBar");
-    if (!frame || !mapEl) return;
-
-    if (isFullscreen) {
-      frame.style.position = "fixed";
-      frame.style.inset = "0";
-      frame.style.width = "100vw";
-      frame.style.height = "100vh";
-      frame.style.maxHeight = "100vh";
-      frame.style.zIndex = "9999";
-      frame.style.borderRadius = "0";
-      mapEl.style.width = "100%";
-      mapEl.style.height = "100%";
-      if (btn) btn.innerHTML = "<i class=\"fas fa-compress\"></i>";
-      if (infoBar) infoBar.style.display = "flex";
-    } else {
-      frame.style.position = "relative";
-      frame.style.inset = "";
-      frame.style.width = "";
-      frame.style.height = "230px";
-      frame.style.maxHeight = "";
-      frame.style.zIndex = "";
-      frame.style.borderRadius = "18px";
-      mapEl.style.width = "";
-      mapEl.style.height = "";
-      if (btn) btn.innerHTML = "<i class=\"fas fa-expand\"></i>";
-      if (infoBar) infoBar.style.display = "none";
-    }
-
-    setTimeout(() => {
-      try {
-        const m = window.__rjOrderMap;
-        if (m && typeof m.invalidateSize === "function") {
-          m.invalidateSize();
-          if (isFullscreen && window.__rjRadiusCircle && typeof window.__rjRadiusCircle.getBounds === "function") {
-            m.fitBounds(window.__rjRadiusCircle.getBounds(), { padding: [24, 24] });
-          }
-        }
-      } catch (_) {}
-    }, 150);
-  }
-
-  document.addEventListener("click", (ev) => {
-    const toggleBtn = ev.target && ev.target.closest ? ev.target.closest("#btnToggleMapFullscreen") : null;
-    if (toggleBtn) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      applyFullscreenState(!isFullscreen);
-      return;
-    }
-    const exitBtn = ev.target && ev.target.closest ? ev.target.closest("#btnExitMapFullscreen") : null;
-    if (exitBtn) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      applyFullscreenState(false);
-    }
-  }, true);
-
-  setInterval(() => {
-    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
-    const searching = !txt.includes("driver menuju titik jemput") && !txt.includes("dalam perjalanan ke tujuan") && !txt.includes("tiba di tujuan") && !txt.includes("dibatalkan");
-    if (!searching && isFullscreen) {
-      applyFullscreenState(false);
-    }
-  }, 1000);
-})();
-</script>
 
               <div id="rjFullscreenInfoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:10000;background:rgba(15,23,42,0.92);color:#fff;padding:10px 14px;border-radius:14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
                 <div style="font-size:12px;line-height:1.35;">

@@ -2384,5 +2384,222 @@
   setInterval(showDiag, 1200);
 })();
 </script>
+<script id="RJ_GRAB_FLOW_CONTROLLER">
+(function () {
+  const R_KM = 5;
+  let circle = null;
+  let group = null;
+  let drivers = [];
+  let statusNote = "memeriksa radar...";
+  let lastFetchAt = 0;
+  let fetching = false;
+
+  function getOrder() {
+    return window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+  }
+
+  function getPickupCoords() {
+    const ord = getOrder();
+    const lat = Number(window.__rjPickupLat || (ord && ord.pickup && ord.pickup.lat) || (typeof pLat !== "undefined" ? pLat : -6.3275));
+    const lng = Number(window.__rjPickupLng || (ord && ord.pickup && ord.pickup.lng) || (typeof pLng !== "undefined" ? pLng : 108.3249));
+    return {
+      lat: Number.isFinite(lat) ? lat : -6.3275,
+      lng: Number.isFinite(lng) ? lng : 108.3249
+    };
+  }
+
+  function getMatchedDriver() {
+    const ord = getOrder();
+    if (!ord) return null;
+    const st = String(ord.status || "");
+    const dName = ord.driverName ? String(ord.driverName).trim() : "";
+    const isMatched = (st && st !== "searching_driver" && st !== "cancelled") || !!dName;
+    if (!isMatched) return null;
+
+    const snap = ord.driverSnapshot || {};
+    const plate = ord.driverPlate || ord.vehiclePlate || ord.platNomor || snap.plate || snap.vehiclePlate || snap.platNomor || "-";
+    const bike = ord.driverVehicle || ord.vehicleModel || ord.motor || snap.vehicle || snap.vehicleModel || snap.motor || "Motor";
+    const ratingRaw = ord.driverRating || snap.rating || snap.avgRating;
+    const rating = (ratingRaw !== undefined && ratingRaw !== null && Number(ratingRaw) > 0) ? ("★ " + Number(ratingRaw).toFixed(1)) : "";
+
+    return {
+      name: dName || "Driver ReangJek",
+      plate: String(plate).trim() || "-",
+      bike: String(bike).trim() || "Motor",
+      rating: rating
+    };
+  }
+
+  async function fetchNearbyDrivers() {
+    if (fetching) return;
+    fetching = true;
+    try {
+      const { lat, lng } = getPickupCoords();
+      const url = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(lat) + "&lng=" + encodeURIComponent(lng) + "&radiusKm=" + R_KM;
+      let data = null;
+
+      if (window.ReangApi && typeof window.ReangApi.get === "function") {
+        data = await window.ReangApi.get(url).catch(() => null);
+      }
+
+      if (!data || (!data.drivers && !(data.data && data.data.drivers))) {
+        const headers = {};
+        try {
+          const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+          if (u && typeof u.getIdToken === "function") {
+            const tok = await u.getIdToken();
+            if (tok) headers["Authorization"] = "Bearer " + tok;
+          }
+        } catch (_) {}
+        const res = await fetch(url, { headers, cache: "no-store" });
+        const json = await res.json().catch(() => null);
+        if (!res.ok) {
+          statusNote = "API " + res.status;
+          drivers = [];
+          return;
+        }
+        data = json;
+      }
+
+      const payload = data && data.data ? data.data : data;
+      if (payload && Array.isArray(payload.drivers)) {
+        drivers = payload.drivers;
+        statusNote = drivers.length > 0 ? (drivers.length + " driver online di sekitar") : "0 driver online dalam 5 km";
+      } else {
+        drivers = [];
+        statusNote = "0 driver online dalam 5 km";
+      }
+    } catch (_) {
+      drivers = [];
+      statusNote = "menghubungkan radar...";
+    } finally {
+      fetching = false;
+    }
+  }
+
+  function syncGrabExperience() {
+    const map = window.__rjOrderMap || (typeof orderMap !== "undefined" ? orderMap : null);
+    if (!map || typeof L === "undefined") return;
+
+    const matched = getMatchedDriver();
+    const ord = getOrder();
+    const st = ord && ord.status ? String(ord.status) : "";
+    const isCancelled = st === "cancelled";
+
+    const barTitleEl = document.querySelector("#rjFullscreenInfoBar > div:first-child > div:first-child");
+    const sumEl = document.getElementById("rjFullscreenDriverSummary");
+    const badge = document.getElementById("rjNearbyMotorBadge");
+
+    if (matched) {
+      if (circle) { try { map.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
+      if (group) { try { map.removeLayer(group); } catch (_) {} group = null; }
+      if (badge) badge.style.display = "none";
+
+      if (Array.isArray(window.__rjHiddenRouteLayers)) {
+        window.__rjHiddenRouteLayers.forEach(function (lyr) {
+          try { map.addLayer(lyr); } catch (_) {}
+        });
+        window.__rjHiddenRouteLayers = [];
+      }
+
+      if (barTitleEl) {
+        barTitleEl.innerHTML = "<i class=\"fas fa-id-card\"></i> Driver Ditemukan";
+      }
+      if (sumEl) {
+        sumEl.textContent = matched.name + " · Plat " + matched.plate + " · " + matched.bike + (matched.rating ? (" · " + matched.rating) : "");
+      }
+      return;
+    }
+
+    if (isCancelled) {
+      if (circle) { try { map.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
+      if (group) { try { map.removeLayer(group); } catch (_) {} group = null; }
+      if (badge) badge.style.display = "none";
+      if (barTitleEl) barTitleEl.innerHTML = "<i class=\"fas fa-times-circle\"></i> Pesanan Dibatalkan";
+      if (sumEl) sumEl.textContent = "Pencarian driver dihentikan.";
+      return;
+    }
+
+    // Fase Mencari Driver ala Grab: sembunyikan garis rute, tampilkan zona radius 5 km + ikon motor driver online
+    map.eachLayer(function (lyr) {
+      if (lyr !== circle && (!group || lyr !== group) && typeof lyr.getLatLngs === "function") {
+        if (!window.__rjHiddenRouteLayers) window.__rjHiddenRouteLayers = [];
+        if (!window.__rjHiddenRouteLayers.includes(lyr)) window.__rjHiddenRouteLayers.push(lyr);
+        try { map.removeLayer(lyr); } catch (_) {}
+      }
+    });
+
+    const { lat, lng } = getPickupCoords();
+    if (!circle) {
+      circle = L.circle([lat, lng], {
+        radius: R_KM * 1000,
+        color: "#0d9488",
+        weight: 2.5,
+        opacity: 0.9,
+        fillColor: "#14b8a6",
+        fillOpacity: 0.14
+      }).addTo(map);
+      window.__rjRadiusCircle = circle;
+      const frame = document.querySelector(".map-frame");
+      if (frame && frame.classList.contains("rj-map-fullscreen")) {
+        try { map.fitBounds(circle.getBounds(), { padding: [24, 24] }); } catch (_) {}
+      }
+    } else {
+      circle.setLatLng([lat, lng]);
+    }
+
+    if (!group) group = L.layerGroup().addTo(map);
+    else group.clearLayers();
+
+    drivers.forEach(function (d) {
+      const dLat = Number(d.lat);
+      const dLng = Number(d.lng);
+      if (!Number.isFinite(dLat) || !Number.isFinite(dLng)) return;
+      const icon = L.divIcon({
+        html: "<div style=\"background:#0f766e;border:2px solid #ffffff;color:#ffffff;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 3px 10px rgba(15,23,42,0.35);\"><i class=\"fas fa-motorcycle\"></i></div>",
+        className: "",
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+      const marker = L.marker([dLat, dLng], { icon });
+      marker.bindTooltip((d.vehicleModel || "Driver") + " · " + (d.distanceKm || 0) + " km (~" + (d.etaMinutes || 1) + " mnt)", { direction: "top" });
+      group.addLayer(marker);
+    });
+
+    if (Date.now() - lastFetchAt >= 4000) {
+      lastFetchAt = Date.now();
+      fetchNearbyDrivers();
+    }
+
+    if (badge) {
+      badge.style.display = "inline-flex";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>Mencari driver (5km) · " + statusNote + "</span>";
+    }
+    if (barTitleEl) {
+      barTitleEl.innerHTML = "<i class=\"fas fa-satellite-dish\"></i> Sedang Mencari Driver (Radius 5 km)";
+    }
+    if (sumEl) {
+      sumEl.textContent = "Mencari driver di sekitar Anda · " + statusNote;
+    }
+  }
+
+  document.addEventListener("click", function (ev) {
+    const t = ev.target && ev.target.closest ? ev.target.closest("#btnToggleMapFullscreen") : null;
+    if (t) {
+      setTimeout(function () {
+        lastFetchAt = 0;
+        syncGrabExperience();
+        const map = window.__rjOrderMap || (typeof orderMap !== "undefined" ? orderMap : null);
+        if (map && circle && document.querySelector(".map-frame.rj-map-fullscreen")) {
+          try { map.fitBounds(circle.getBounds(), { padding: [24, 24] }); } catch (_) {}
+        }
+      }, 180);
+    }
+  }, true);
+
+  setInterval(syncGrabExperience, 1000);
+  setTimeout(syncGrabExperience, 300);
+})();
+</script>
 </body>
 </html>

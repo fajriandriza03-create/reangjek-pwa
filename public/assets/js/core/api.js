@@ -3,7 +3,7 @@
  * Menyisipkan Firebase ID Token otomatis ke setiap request /api/*
  */
 (function () {
-  async function waitForCurrentUser(timeoutMs = 4000) {
+  async function waitForCurrentUser(timeoutMs = 12000) {
     if (typeof firebase === 'undefined' || !firebase.auth) return null;
     if (firebase.auth().currentUser) {
       return firebase.auth().currentUser;
@@ -34,11 +34,8 @@
     if (!options.public) {
       const user = await waitForCurrentUser();
       if (!user) {
-        if (!isOnLandingPage()) {
-          window.location.replace('/index.html');
+          throw new Error("Sesi login belum aktif.");
         }
-        throw new Error('Sesi login belum aktif.');
-      }
       const token = await user.getIdToken(Boolean(options.forceRefreshToken));
       headers.Authorization = `Bearer ${token}`;
     }

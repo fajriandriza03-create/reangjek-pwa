@@ -370,6 +370,9 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       let __rjNoUserRedirectTimer = null;
+      if (typeof firebase.auth().getRedirectResult === "function") {
+        firebase.auth().getRedirectResult().catch(function () {});
+      }
       firebase.auth().onAuthStateChanged(async (user) => {
         if (!user) {
           if (!__rjNoUserRedirectTimer) {
@@ -377,11 +380,11 @@
               const cur = firebase.auth().currentUser;
               if (!cur) {
                 const banner = document.getElementById("bannerName");
-                if (banner && (!banner.textContent || banner.textContent.includes("Memuat"))) {
-                  banner.textContent = "Memulihkan sesi akun...";
+                if (banner) {
+                  banner.innerHTML = "Belum masuk akun &middot; <a href="/index.html" style="color:#ffffff;text-decoration:underline;font-weight:700;">Masuk / Beranda</a>";
                 }
               }
-            }, 3000);
+            }, 4000);
           }
           return;
         }

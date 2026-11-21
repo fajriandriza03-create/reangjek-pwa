@@ -2092,6 +2092,7 @@
   let nearbyDrivers = [];
   let lastFetchMs = 0;
   let isFetching = false;
+  let lastApiNote = "menunggu...";
   let radiusCircleLayer = null;
   let driverMarkersLayer = null;
 
@@ -2198,19 +2199,29 @@
       let resp = null;
       if (window.ReangApi && typeof window.ReangApi.get === "function") {
         resp = await window.ReangApi.get(qs);
-      } else {
+      }
+      if (!resp || (resp.ok === false && !resp.data)) {
         const headers = await getAuthHeaders();
         const r = await fetch(qs, { headers: headers, cache: "no-store" });
-        if (r.ok) resp = await r.json();
+        const json = await r.json().catch(() => null);
+        if (!r.ok) {
+          lastApiNote = "HTTP " + r.status + (json && json.message ? ": " + json.message : "");
+          nearbyDrivers = [];
+          return;
+        }
+        resp = json;
       }
       const payload = resp && resp.data ? resp.data : resp;
       if (payload && Array.isArray(payload.drivers)) {
         nearbyDrivers = payload.drivers;
+        lastApiNote = "ok (" + nearbyDrivers.length + ")";
       } else {
         nearbyDrivers = [];
+        lastApiNote = resp && resp.message ? resp.message : "no drivers";
       }
-    } catch (_) {
+    } catch (e) {
       nearbyDrivers = [];
+      lastApiNote = "err: " + (e && e.message ? e.message : "fetch");
     } finally {
       isFetching = false;
     }
@@ -2235,6 +2246,8 @@
       badge.id = "rjNearbyMotorBadge";
       mapEl.appendChild(badge);
     }
+    badge.style.zIndex = "999";
+    badge.style.maxWidth = "92%";
     return { overlay: overlay, badge: badge };
   }
 
@@ -2270,7 +2283,7 @@
     }
 
     const now = Date.now();
-    if (now - lastFetchMs >= 7000) {
+    if (now - lastFetchMs >= 5000) {
       lastFetchMs = now;
       fetchRealNearbyDrivers();
     }
@@ -2281,7 +2294,7 @@
     const realCount = nearbyDrivers.length;
     dom.overlay.style.display = realCount > 0 ? "block" : "none";
     dom.badge.style.display = "inline-flex";
-    dom.badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + realCount + " driver aktif (radius " + RADIUS_KM + " km)</span>";
+    dom.badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + realCount + " driver (15km) · " + lastApiNote + "</span>";
   }
 
   document.addEventListener("DOMContentLoaded", updateRadarOverlay);

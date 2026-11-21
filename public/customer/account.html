@@ -368,13 +368,33 @@
       window.location.replace('/index.html');
     }
 
-    function initAccountAuthWatcher() {
+    
+        function setAccountGuestLock(isGuest) {
+          const ids = ["fullNameInput", "phoneInput", "districtInput", "addressInput", "landmarkInput", "btnSaveProfile"];
+          ids.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.disabled = Boolean(isGuest);
+            el.style.opacity = isGuest ? "0.55" : "";
+            el.style.pointerEvents = isGuest ? "none" : "";
+          });
+          if (typeof findSaveSubmitBtn === "function") {
+            const sb = findSaveSubmitBtn();
+            if (sb) {
+              sb.disabled = Boolean(isGuest);
+              sb.style.opacity = isGuest ? "0.55" : "";
+              sb.style.pointerEvents = isGuest ? "none" : "";
+            }
+          }
+        }
+
+        function initAccountAuthWatcher() {
           if (window.__rjAccountAuthWatcherBound) return;
           window.__rjAccountAuthWatcherBound = true;
 
           let __rjNoUserRedirectTimer = null;
+          setAccountGuestLock(true);
           const banner = document.getElementById("bannerName");
-
           if (banner && (!banner.textContent || banner.textContent.includes("Memuat"))) {
             __rjNoUserRedirectTimer = setTimeout(function () {
               const cur = (typeof firebase !== "undefined" && typeof firebase.auth === "function")
@@ -417,6 +437,7 @@
               clearTimeout(__rjNoUserRedirectTimer);
               __rjNoUserRedirectTimer = null;
             }
+            setAccountGuestLock(false);
             currentUser = user;
         const initial = (user.displayName || user.email || 'U').charAt(0).toUpperCase();
         document.getElementById('avatarInitial').textContent = initial;

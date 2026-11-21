@@ -2088,6 +2088,13 @@
 </style>
 <script id="RJ_SEARCH_RADAR_MOTOR_OVERLAY">
 (function () {
+  const RADIUS_KM = 15;
+  let nearbyDrivers = [];
+  let lastFetchMs = 0;
+  let isFetching = false;
+  let radiusCircleLayer = null;
+  let driverMarkersLayer = null;
+
   function isSearchingDriverState() {
     const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
     if (
@@ -2101,6 +2108,96 @@
     return txt.includes("mencari driver") || txt.includes("menghubungkan driver");
   }
 
+  function getPickupCoords() {
+    const lat = Number(window.__rjPickupLat || (typeof pLat !== "undefined" ? pLat : -6.3275));
+    const lng = Number(window.__rjPickupLng || (typeof pLng !== "undefined" ? pLng : 108.3249));
+    return {
+      lat: Number.isFinite(lat) ? lat : -6.3275,
+      lng: Number.isFinite(lng) ? lng : 108.3249
+    };
+  }
+
+  function clearMapLayers() {
+    const map = window.__rjOrderMap;
+    if (!map) return;
+    if (radiusCircleLayer) {
+      try { map.removeLayer(radiusCircleLayer); } catch (_) {}
+      radiusCircleLayer = null;
+    }
+    if (driverMarkersLayer) {
+      try { map.removeLayer(driverMarkersLayer); } catch (_) {}
+      driverMarkersLayer = null;
+    }
+  }
+
+  function syncMapRadiusAndDrivers(searching) {
+    const map = window.__rjOrderMap;
+    if (!map || typeof L === "undefined") return;
+
+    if (!searching) {
+      clearMapLayers();
+      return;
+    }
+
+    const pt = getPickupCoords();
+
+    if (!radiusCircleLayer) {
+      radiusCircleLayer = L.circle([pt.lat, pt.lng], {
+        radius: RADIUS_KM * 1000,
+        color: "#0d9488",
+        weight: 2,
+        opacity: 0.75,
+        fillColor: "#14b8a6",
+        fillOpacity: 0.1
+      }).addTo(map);
+    } else {
+      radiusCircleLayer.setLatLng([pt.lat, pt.lng]);
+      radiusCircleLayer.setRadius(RADIUS_KM * 1000);
+    }
+
+    if (!driverMarkersLayer) {
+      driverMarkersLayer = L.layerGroup().addTo(map);
+    } else {
+      driverMarkersLayer.clearLayers();
+    }
+
+    nearbyDrivers.forEach((drv) => {
+      if (!Number.isFinite(Number(drv.lat)) || !Number.isFinite(Number(drv.lng))) return;
+      const isCar = String(drv.vehicleType || "").toUpperCase().includes("CAR") || String(drv.vehicleType || "").toLowerCase().includes("mobil");
+      const iconHtml = "<div style=\"background:#ffffff;border:2px solid #0f766e;color:#0f766e;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 3px 8px rgba(15,23,42,0.25);\"><i class=\"fas " + (isCar ? "fa-car" : "fa-motorcycle") + "\"></i></div>";
+      const icon = L.divIcon({
+        html: iconHtml,
+        className: "",
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      const marker = L.marker([Number(drv.lat), Number(drv.lng)], { icon: icon });
+      marker.bindTooltip((drv.distanceKm || 0) + " km · ~" + (drv.etaMinutes || 1) + " mnt", { direction: "top" });
+      driverMarkersLayer.addLayer(marker);
+    });
+  }
+
+  async function fetchRealNearbyDrivers() {
+    if (isFetching) return;
+    if (!window.ReangApi || typeof window.ReangApi.get !== "function") return;
+    const pt = getPickupCoords();
+    isFetching = true;
+    try {
+      const qs = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(pt.lat) + "&lng=" + encodeURIComponent(pt.lng) + "&radiusKm=" + RADIUS_KM;
+      const resp = await window.ReangApi.get(qs);
+      const payload = resp && resp.data ? resp.data : resp;
+      if (payload && Array.isArray(payload.drivers)) {
+        nearbyDrivers = payload.drivers;
+      } else {
+        nearbyDrivers = [];
+      }
+    } catch (_) {
+      nearbyDrivers = [];
+    } finally {
+      isFetching = false;
+    }
+  }
+
   function ensureRadarDom(mapEl) {
     if (!mapEl) return null;
     const cs = window.getComputedStyle(mapEl);
@@ -2111,12 +2208,7 @@
     if (!overlay) {
       overlay = document.createElement("div");
       overlay.id = "rjOrderRadarOverlay";
-      overlay.innerHTML =
-        "<div class=\"rj-radar-ring-outer\"></div>" +
-        "<div class=\"rj-radar-motor-item rj-radar-m1\"><i class=\"fas fa-motorcycle\"></i></div>" +
-        "<div class=\"rj-radar-motor-item rj-radar-m2\"><i class=\"fas fa-motorcycle\"></i></div>" +
-        "<div class=\"rj-radar-motor-item rj-radar-m3\"><i class=\"fas fa-motorcycle\"></i></div>" +
-        "<div class=\"rj-radar-motor-item rj-radar-m4\"><i class=\"fas fa-motorcycle\"></i></div>";
+      overlay.innerHTML = "<div class=\"rj-radar-ring-outer\"></div><div id=\"rjRealDriverIcons\"></div>";
       mapEl.appendChild(overlay);
     }
     let badge = document.getElementById("rjNearbyMotorBadge");
@@ -2128,27 +2220,55 @@
     return { overlay: overlay, badge: badge };
   }
 
+  function renderRealIconsContainer(overlay) {
+    const container = overlay.querySelector("#rjRealDriverIcons");
+    if (!container) return;
+    const presets = [
+      "rj-radar-m1",
+      "rj-radar-m2",
+      "rj-radar-m3",
+      "rj-radar-m4"
+    ];
+    container.innerHTML = nearbyDrivers.slice(0, 4).map((drv, idx) => {
+      const cls = presets[idx] || "";
+      const isCar = String(drv.vehicleType || "").toUpperCase().includes("CAR") || String(drv.vehicleType || "").toLowerCase().includes("mobil");
+      return "<div class=\"rj-radar-motor-item " + cls + "\"><i class=\"fas " + (isCar ? "fa-car" : "fa-motorcycle") + "\"></i></div>";
+    }).join("");
+  }
+
   function updateRadarOverlay() {
     const mapEl = document.getElementById("orderMap");
     if (!mapEl) return;
     const dom = ensureRadarDom(mapEl);
     if (!dom) return;
 
-    if (!isSearchingDriverState()) {
+    const searching = isSearchingDriverState();
+    if (!searching) {
       dom.overlay.style.display = "none";
       dom.badge.style.display = "none";
+      nearbyDrivers = [];
+      syncMapRadiusAndDrivers(false);
       return;
     }
 
-    const motorCount = dom.overlay.querySelectorAll(".rj-radar-motor-item").length;
-    dom.overlay.style.display = "block";
+    const now = Date.now();
+    if (now - lastFetchMs >= 7000) {
+      lastFetchMs = now;
+      fetchRealNearbyDrivers();
+    }
+
+    renderRealIconsContainer(dom.overlay);
+    syncMapRadiusAndDrivers(true);
+
+    const realCount = nearbyDrivers.length;
+    dom.overlay.style.display = realCount > 0 ? "block" : "none";
     dom.badge.style.display = "inline-flex";
-    dom.badge.innerHTML = "<i class=\"fas fa-motorcycle\"></i><span>" + motorCount + " motor online di area radius</span>";
+    dom.badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + realCount + " driver aktif (radius " + RADIUS_KM + " km)</span>";
   }
 
   document.addEventListener("DOMContentLoaded", updateRadarOverlay);
   window.addEventListener("load", updateRadarOverlay);
-  setInterval(updateRadarOverlay, 500);
+  setInterval(updateRadarOverlay, 1000);
 })();
 </script>
 </body>

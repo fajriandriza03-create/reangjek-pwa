@@ -4,6 +4,7 @@ const loaderMap = {
   "orders": () => require("../lib/api-handlers/customer/order-create"),
   "customer/order-cancel": () => require("../lib/api-handlers/customer/order-cancel"),
   "customer/order-list": () => require("../lib/api-handlers/customer/order-list"),
+  "customer/nearby-drivers": () => require("../lib/api-handlers/customer/nearby-drivers"),
   "customer/payment-proof": () => require("../lib/api-handlers/customer/payment-proof"),
   "customer/support-sos": () => require("../lib/api-handlers/customer/support-sos"),
   "driver/extra-fee": () => require("../lib/api-handlers/driver/extra-fee"),

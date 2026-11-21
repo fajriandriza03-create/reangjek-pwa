@@ -208,7 +208,9 @@
       <div class="map-frame">
         <div id="orderMap"></div>
         <div class="rj-watermark">ReangjekMaps</div>
-      </div>
+              <div id="rjNearbyMotorBadge" style="display:inline-flex;position:absolute;top:10px;left:10px;z-index:850;background:rgba(15,23,42,0.88);color:#fff;font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:999px;align-items:center;gap:6px;pointer-events:none;max-width:72%;"><i class="fas fa-satellite-dish"></i><span>0 driver (15km)</span></div>
+              <button type="button" id="btnToggleMapFullscreen" aria-label="Fullscreen Peta" style="position:absolute;top:10px;right:10px;z-index:860;width:34px;height:34px;border-radius:10px;border:none;background:rgba(15,23,42,0.85);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.22);"><i class="fas fa-expand"></i></button>
+            </div>
     </div>
 
     <!-- Kartu Driver -->
@@ -2300,6 +2302,206 @@
   document.addEventListener("DOMContentLoaded", updateRadarOverlay);
   window.addEventListener("load", updateRadarOverlay);
   setInterval(updateRadarOverlay, 1000);
+})();
+</script>
+
+<script id="RJ_MAP_FULLSCREEN_AND_RADAR">
+(function () {
+  const RADIUS_KM = 15;
+  let isFullscreen = false;
+  let nearbyDrivers = [];
+  let lastFetchMs = 0;
+  let isFetching = false;
+  let lastNote = "cek...";
+  let radiusLayer = null;
+  let markersLayer = null;
+
+  function setFullscreen(expand) {
+    isFullscreen = !!expand;
+    const frame = document.querySelector(".map-frame");
+    const mapEl = document.getElementById("orderMap");
+    const btn = document.getElementById("btnToggleMapFullscreen");
+    if (!frame || !mapEl) return;
+
+    if (isFullscreen) {
+      frame.style.position = "fixed";
+      frame.style.inset = "0";
+      frame.style.width = "100vw";
+      frame.style.height = "100vh";
+      frame.style.maxHeight = "100vh";
+      frame.style.zIndex = "9999";
+      frame.style.borderRadius = "0";
+      mapEl.style.width = "100%";
+      mapEl.style.height = "100%";
+      if (btn) btn.innerHTML = "<i class=\"fas fa-compress\"></i>";
+    } else {
+      frame.style.position = "relative";
+      frame.style.inset = "";
+      frame.style.width = "";
+      frame.style.height = "230px";
+      frame.style.maxHeight = "";
+      frame.style.zIndex = "";
+      frame.style.borderRadius = "18px";
+      mapEl.style.width = "";
+      mapEl.style.height = "";
+      if (btn) btn.innerHTML = "<i class=\"fas fa-expand\"></i>";
+    }
+
+    setTimeout(() => {
+      try {
+        if (window.__rjOrderMap && typeof window.__rjOrderMap.invalidateSize === "function") {
+          window.__rjOrderMap.invalidateSize();
+        }
+      } catch (_) {}
+    }, 120);
+  }
+
+  document.addEventListener("click", (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest("#btnToggleMapFullscreen") : null;
+    if (t) {
+      ev.preventDefault();
+      setFullscreen(!isFullscreen);
+    }
+  });
+
+  function isSearching() {
+    const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
+    if (
+      txt.includes("driver menuju titik jemput") ||
+      txt.includes("dalam perjalanan ke tujuan") ||
+      txt.includes("tiba di tujuan") ||
+      txt.includes("dibatalkan")
+    ) return false;
+    return txt.includes("mencari driver") || txt.includes("menghubungkan driver");
+  }
+
+  function getCoords() {
+    const lat = Number(window.__rjPickupLat || (typeof pLat !== "undefined" ? pLat : -6.3275));
+    const lng = Number(window.__rjPickupLng || (typeof pLng !== "undefined" ? pLng : 108.3249));
+    return {
+      lat: Number.isFinite(lat) ? lat : -6.3275,
+      lng: Number.isFinite(lng) ? lng : 108.3249
+    };
+  }
+
+  function clearLayers() {
+    const map = window.__rjOrderMap;
+    if (!map) return;
+    if (radiusLayer) { try { map.removeLayer(radiusLayer); } catch (_) {} radiusLayer = null; }
+    if (markersLayer) { try { map.removeLayer(markersLayer); } catch (_) {} markersLayer = null; }
+  }
+
+  function syncLayers(searching) {
+    const map = window.__rjOrderMap;
+    if (!map || typeof L === "undefined") return;
+    if (!searching) { clearLayers(); return; }
+
+    const pt = getCoords();
+    if (!radiusLayer) {
+      radiusLayer = L.circle([pt.lat, pt.lng], {
+        radius: RADIUS_KM * 1000,
+        color: "#0d9488",
+        weight: 2,
+        opacity: 0.75,
+        fillColor: "#14b8a6",
+        fillOpacity: 0.1
+      }).addTo(map);
+    } else {
+      radiusLayer.setLatLng([pt.lat, pt.lng]);
+      radiusLayer.setRadius(RADIUS_KM * 1000);
+    }
+
+    if (!markersLayer) {
+      markersLayer = L.layerGroup().addTo(map);
+    } else {
+      markersLayer.clearLayers();
+    }
+
+    nearbyDrivers.forEach((drv) => {
+      const dLat = Number(drv.lat);
+      const dLng = Number(drv.lng);
+      if (!Number.isFinite(dLat) || !Number.isFinite(dLng)) return;
+      const isCar = String(drv.vehicleType || "").toUpperCase().includes("CAR");
+      const icon = L.divIcon({
+        html: "<div style=\"background:#fff;border:2px solid #0f766e;color:#0f766e;width:28px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 3px 8px rgba(15,23,42,0.25);\"><i class=\"fas " + (isCar ? "fa-car" : "fa-motorcycle") + "\"></i></div>",
+        className: "",
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
+      });
+      const m = L.marker([dLat, dLng], { icon: icon });
+      m.bindTooltip((drv.distanceKm || 0) + " km · ~" + (drv.etaMinutes || 1) + " mnt", { direction: "top" });
+      markersLayer.addLayer(m);
+    });
+  }
+
+  async function loadDrivers() {
+    if (isFetching) return;
+    isFetching = true;
+    try {
+      const pt = getCoords();
+      const qs = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(pt.lat) + "&lng=" + encodeURIComponent(pt.lng) + "&radiusKm=" + RADIUS_KM;
+      let resp = null;
+      if (window.ReangApi && typeof window.ReangApi.get === "function") {
+        resp = await window.ReangApi.get(qs);
+      }
+      if (!resp || (resp.ok === false && !resp.data)) {
+        const headers = {};
+        try {
+          const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+          if (u && typeof u.getIdToken === "function") {
+            const tok = await u.getIdToken();
+            if (tok) headers["Authorization"] = "Bearer " + tok;
+          }
+        } catch (_) {}
+        const r = await fetch(qs, { headers: headers, cache: "no-store" });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) {
+          lastNote = "HTTP " + r.status;
+          nearbyDrivers = [];
+          return;
+        }
+        resp = j;
+      }
+      const data = resp && resp.data ? resp.data : resp;
+      if (data && Array.isArray(data.drivers)) {
+        nearbyDrivers = data.drivers;
+        lastNote = nearbyDrivers.length + " aktif";
+      } else {
+        nearbyDrivers = [];
+        lastNote = "0 aktif";
+      }
+    } catch (_) {
+      nearbyDrivers = [];
+      lastNote = "err";
+    } finally {
+      isFetching = false;
+    }
+  }
+
+  function tick() {
+    const badge = document.getElementById("rjNearbyMotorBadge");
+    const searching = isSearching();
+    if (!searching) {
+      if (badge) badge.style.display = "none";
+      if (isFullscreen) setFullscreen(false);
+      nearbyDrivers = [];
+      syncLayers(false);
+      return;
+    }
+    const now = Date.now();
+    if (now - lastFetchMs >= 5000) {
+      lastFetchMs = now;
+      loadDrivers();
+    }
+    syncLayers(true);
+    if (badge) {
+      badge.style.display = "inline-flex";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + nearbyDrivers.length + " driver (15km) · " + lastNote + "</span>";
+    }
+  }
+
+  setInterval(tick, 1000);
+  document.addEventListener("DOMContentLoaded", tick);
 })();
 </script>
 </body>

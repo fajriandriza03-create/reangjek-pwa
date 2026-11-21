@@ -620,22 +620,81 @@
       }
 
       window.__rjActiveOrder = ord;
-      const st = ord.status || 'searching_driver';
+      const rawSvc = String((ord && (ord.serviceType || ord.service || ord.type)) || "").toLowerCase();
+      const isGoodsOrder = /(express|courier|food|makan|mart|belanja|jastip|titip|paket|barang|kirim|parcel)/.test(rawSvc);
+      const actorLabel = isGoodsOrder ? "Kurir / Driver" : "Driver";
+      const actorLower = isGoodsOrder ? "kurir / driver" : "driver";
+      const targetLocLabel = isGoodsOrder ? "lokasi pengambilan" : "titik jemput Anda";
+      const destLocLabel = isGoodsOrder ? "alamat penerima / tujuan" : "tujuan Anda";
+
+      let st = (ord && ord.status) || "searching_driver";
+      if (st === "searching_driver" && ord && ord.driverName && String(ord.driverName).trim()) {
+        st = "driver_assigned";
+      }
+
       const statusLabels = {
-        searching_driver: 'Mencari Driver',
-        driver_assigned: 'Driver Menuju Jemput',
-        picked_up: 'Dalam Perjalanan',
-        in_transit: 'Dalam Perjalanan',
-        completed: 'Pesanan Selesai',
-        cancelled: 'Dibatalkan'
+        searching_driver: isGoodsOrder ? "Mencari Kurir" : "Mencari Driver",
+        driver_assigned: actorLabel + " Menuju " + (isGoodsOrder ? "Lokasi Jemput" : "Jemput"),
+        arrived_pickup: actorLabel + " Tiba di Lokasi",
+        cooking: "Sedang Disiapkan",
+        preparing: "Sedang Disiapkan",
+        shopping: "Sedang Dibelanjakan",
+        picked_up: isGoodsOrder ? "Sedang Diantar" : "Dalam Perjalanan",
+        in_transit: isGoodsOrder ? "Sedang Diantar" : "Dalam Perjalanan",
+        completed: isGoodsOrder ? "Kiriman Selesai" : "Pesanan Selesai",
+        cancelled: "Dibatalkan"
       };
-      document.getElementById('statusBadgeText').textContent = statusLabels[st] || 'Aktif';
-      const subEl = document.getElementById('orderSubText');
+      document.getElementById("statusBadgeText").textContent = statusLabels[st] || "Aktif";
+
+      const subEl = document.getElementById("orderSubText");
       if (subEl) {
-        if (st === 'completed') subEl.textContent = 'Pesanan telah selesai.';
-        else if (st === 'cancelled') subEl.textContent = 'Pesanan dibatalkan.';
-        else if (st === 'driver_assigned') subEl.textContent = 'Driver sedang menuju titik jemput Anda.';
-        else if (st === 'picked_up' || st === 'in_transit') subEl.textContent = 'Dalam perjalanan menuju tujuan.';
+        if (st === "completed") {
+          subEl.textContent = isGoodsOrder
+            ? "Kiriman/pesanan telah sampai di tujuan. Terima kasih telah menggunakan ReangJek!"
+            : "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!";
+        } else if (st === "cancelled") {
+          subEl.textContent = isGoodsOrder ? "Pengiriman/pesanan dibatalkan." : "Pesanan dibatalkan.";
+        } else if (st === "searching_driver") {
+          subEl.textContent = isGoodsOrder
+            ? "Mohon tunggu, kami sedang mencocokkan " + actorLower + " terdekat untuk mengambil kiriman Anda."
+            : "Mohon tunggu, sistem sedang menghubungkan " + actorLower + " terdekat...";
+        } else if (st === "driver_assigned" || st === "arrived_pickup" || st === "cooking" || st === "preparing" || st === "shopping") {
+          subEl.textContent = isGoodsOrder
+            ? actorLabel + " sedang menuju " + targetLocLabel + ". Pastikan barang/pesanan siap diserahkan."
+            : actorLabel + " sedang menuju " + targetLocLabel + ". Harap bersiap di lokasi penjemputan.";
+        } else if (st === "picked_up" || st === "in_transit") {
+          subEl.textContent = isGoodsOrder
+            ? "Barang/pesanan sedang diantar menuju " + destLocLabel + "."
+            : "Dalam perjalanan menuju " + destLocLabel + ".";
+        }
+      }
+
+      const step2El = document.getElementById("step2");
+      if (step2El) {
+        const p2 = step2El.querySelector("p, small, div:last-child");
+        if (p2) {
+          p2.textContent = isGoodsOrder
+            ? "Kurir/driver menuju " + targetLocLabel + " untuk mengambil barang/pesanan."
+            : "Driver menuju titik jemput Anda. Harap bersiap di lokasi penjemputan.";
+        }
+      }
+      const step3El = document.getElementById("step3");
+      if (step3El) {
+        const p3 = step3El.querySelector("p, small, div:last-child");
+        if (p3) {
+          p3.textContent = isGoodsOrder
+            ? "Barang/pesanan sedang diantar menuju " + destLocLabel + "."
+            : "Perjalanan dipantau melalui rute ReangJekMaps.";
+        }
+      }
+      const step4El = document.getElementById("step4");
+      if (step4El) {
+        const p4 = step4El.querySelector("p, small, div:last-child");
+        if (p4) {
+          p4.textContent = isGoodsOrder
+            ? "Kiriman telah diterima di tujuan. Terima kasih telah menggunakan ReangJek!"
+            : "Tiba di tujuan dan perjalanan selesai. Terima kasih telah menggunakan ReangJek!";
+        }
       }
 
       document.getElementById('step2').classList.toggle('active', ['driver_assigned', 'picked_up', 'in_transit', 'completed'].includes(st));

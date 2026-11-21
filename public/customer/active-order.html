@@ -2285,20 +2285,40 @@
 <script id="RJ_RUNTIME_GUARD">
 (function () {
   const inIframe = window.self !== window.top;
-  if (inIframe) {
-    window.__rjInIframe = true;
-    const frame = document.querySelector(".map-frame");
-    if (frame) {
-      frame.setAttribute("data-in-iframe", "1");
+  window.__rjInIframe = inIframe;
+  const frame = document.querySelector(".map-frame");
+  if (frame && inIframe) {
+    frame.setAttribute("data-in-iframe", "1");
+  }
+
+  function showDiag() {
+    const badge = document.getElementById("rjNearbyMotorBadge");
+    const sumEl = document.getElementById("rjFullscreenDriverSummary");
+    const parts = [];
+    if (window.__rjInIframe) parts.push("iframe=1");
+    if (window.__rjLastErr) parts.push("err:" + String(window.__rjLastErr).slice(0, 40));
+    if (!parts.length) return;
+    const info = parts.join(" · ");
+    if (badge) {
+      badge.style.display = "inline-flex";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + info + "</span>";
+    }
+    if (sumEl) {
+      sumEl.textContent = info;
     }
   }
+
   window.addEventListener("error", function (ev) {
     window.__rjLastErr = ev && ev.message ? String(ev.message) : "script error";
+    showDiag();
   });
   window.addEventListener("unhandledrejection", function (ev) {
     const r = ev && ev.reason;
     window.__rjLastErr = r && r.message ? String(r.message) : String(r || "promise error");
+    showDiag();
   });
+
+  setInterval(showDiag, 1200);
 })();
 </script>
 </body>

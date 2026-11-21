@@ -345,10 +345,31 @@
   let circle = null;
   let group = null;
   let drivers = [];
-  let note = "cek...";
+  let note = "memeriksa...";
   let lastCall = 0;
   let busy = false;
   let isFull = false;
+
+  function getMatchedDriverInfo() {
+    const ord = window.__rjActiveOrder || null;
+    const st = (ord && ord.status) ? String(ord.status) : "";
+    const matchedByStatus = st && st !== "searching_driver" && st !== "cancelled";
+    const dName = ord && ord.driverName ? String(ord.driverName).trim() : "";
+    if (!matchedByStatus && !dName) return null;
+
+    const snap = (ord && ord.driverSnapshot) || {};
+    const plate = (ord && (ord.driverPlate || ord.vehiclePlate || ord.platNomor)) || snap.plate || snap.vehiclePlate || snap.platNomor || "-";
+    const bike = (ord && (ord.driverVehicle || ord.vehicleModel || ord.motor)) || snap.vehicle || snap.vehicleModel || snap.motor || "Motor";
+    const ratingRaw = (ord && ord.driverRating) || snap.rating || snap.avgRating;
+    const rating = (ratingRaw !== undefined && ratingRaw !== null && Number(ratingRaw) > 0) ? ("★ " + Number(ratingRaw).toFixed(1)) : "";
+
+    return {
+      name: dName || "Driver ReangJek",
+      plate: String(plate || "-").trim(),
+      bike: String(bike || "Motor").trim(),
+      rating: rating
+    };
+  }
 
   function setMapFull(expand) {
     isFull = !!expand;
@@ -370,27 +391,13 @@
     setTimeout(() => {
       try {
         orderMap.invalidateSize();
-        // RJ_FORCE_FIT_15KM_ON_FULL
-        if (isFull) {
-          const fLat = Number(window.__rjPickupLat || pLat || -6.3275);
-          const fLng = Number(window.__rjPickupLng || pLng || 108.3249);
-          if (!circle && typeof L !== "undefined") {
-            circle = L.circle([fLat, fLng], {
-              radius: R_KM * 1000,
-              color: "#0d9488",
-              weight: 3,
-              opacity: 0.9,
-              fillColor: "#14b8a6",
-              fillOpacity: 0.14
-            }).addTo(orderMap);
-            window.__rjRadiusCircle = circle;
-          }
-          if (circle && typeof circle.getBounds === "function") {
-            orderMap.fitBounds(circle.getBounds(), { padding: [24, 24] });
-          }
-          lastCall = 0;
-          pull();
+        const matched = getMatchedDriverInfo();
+        if (isFull && !matched && circle && typeof circle.getBounds === "function") {
+          orderMap.fitBounds(circle.getBounds(), { padding: [24, 24] });
         }
+        lastCall = 0;
+        pull();
+        refreshRadar();
       } catch (_) {}
     }, 150);
   }
@@ -443,26 +450,31 @@
       const payload = data && data.data ? data.data : data;
       if (payload && Array.isArray(payload.drivers)) {
         drivers = payload.drivers;
-        note = drivers.length + " aktif";
+        note = drivers.length > 0 ? (drivers.length + " driver aktif") : "belum ada driver online dalam 5 km";
       } else if (!note.startsWith("HTTP")) {
         drivers = [];
-        note = "0 aktif";
+        note = "belum ada driver online dalam 5 km";
       }
     } catch (_) {
       drivers = [];
-      note = "cek";
+      note = "memeriksa jaringan...";
     } finally {
       busy = false;
     }
   }
 
   function refreshRadar() {
+    const matched = getMatchedDriverInfo();
     const txt = (document.body && document.body.innerText ? document.body.innerText : "").toLowerCase();
-    const searching = !txt.includes("driver menuju titik jemput") && !txt.includes("dalam perjalanan ke tujuan") && !txt.includes("tiba di tujuan") && !txt.includes("dibatalkan") && (txt.includes("mencari driver") || txt.includes("menghubungkan driver"));
+    const searching = !matched && !txt.includes("driver menuju titik jemput") && !txt.includes("dalam perjalanan ke tujuan") && !txt.includes("tiba di tujuan") && !txt.includes("dibatalkan");
     const badge = document.getElementById("rjNearbyMotorBadge");
     const sumEl = document.getElementById("rjFullscreenDriverSummary");
+    const barTitleEl = document.querySelector("#rjFullscreenInfoBar > div:first-child > div:first-child");
 
-    if (!searching) {
+    if (matched) {
+      if (badge) badge.style.display = "none";
+      if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
+      if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }
       try {
         if (Array.isArray(window.__rjHiddenRouteLayers)) {
           window.__rjHiddenRouteLayers.forEach(function(lyr) {
@@ -471,16 +483,22 @@
           window.__rjHiddenRouteLayers = [];
         }
       } catch (_) {}
+      if (barTitleEl) {
+        barTitleEl.innerHTML = "<i class=\"fas fa-id-card\"></i> Driver Ditemukan";
+      }
+      if (sumEl) {
+        sumEl.textContent = matched.name + " · Plat " + matched.plate + " · " + matched.bike + (matched.rating ? (" · " + matched.rating) : "");
+      }
+      return;
     }
 
-    if (!searching && !isFull) {
+    if (!searching) {
       if (badge) badge.style.display = "none";
       if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
       if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }
       return;
     }
 
-    // RJ_HIDE_ROUTE_WHILE_SEARCHING: sembunyikan polyline/route layer saat mencari driver agar mirip Grab
     try {
       orderMap.eachLayer(function(lyr) {
         if (lyr !== circle && (!group || lyr !== group) && typeof lyr.getLatLngs === "function") {
@@ -492,7 +510,7 @@
     } catch (_) {}
 
     const now = Date.now();
-    if (now - lastCall >= 5000) {
+    if (now - lastCall >= 4000) {
       lastCall = now;
       pull();
     }
@@ -505,7 +523,7 @@
           radius: R_KM * 1000,
           color: "#0d9488",
           weight: 2.5,
-          opacity: 0.85,
+          opacity: 0.9,
           fillColor: "#14b8a6",
           fillOpacity: 0.12
         }).addTo(orderMap);
@@ -515,32 +533,37 @@
       }
       if (!group) group = L.layerGroup().addTo(orderMap);
       else group.clearLayers();
+
       drivers.forEach((d) => {
         const dLat = Number(d.lat), dLng = Number(d.lng);
         if (!Number.isFinite(dLat) || !Number.isFinite(dLng)) return;
         const icon = L.divIcon({
-          html: "<div style=\"background:#fff;border:2px solid #0f766e;color:#0f766e;width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 3px 8px rgba(15,23,42,0.28);\"><i class=\"fas fa-motorcycle\"></i></div>",
+          html: "<div style=\"background:#0f766e;border:2px solid #ffffff;color:#ffffff;width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:0 3px 10px rgba(15,23,42,0.35);\"><i class=\"fas fa-motorcycle\"></i></div>",
           className: "",
-          iconSize: [30, 30],
-          iconAnchor: [15, 15]
+          iconSize: [32, 32],
+          iconAnchor: [16, 16]
         });
         const m = L.marker([dLat, dLng], { icon });
-        m.bindTooltip((d.distanceKm || 0) + " km · ~" + (d.etaMinutes || 1) + " mnt", { direction: "top" });
+        const label = (d.vehicleModel || d.vehicleType || "Driver") + " · " + (d.distanceKm || 0) + " km (~" + (d.etaMinutes || 1) + " mnt)";
+        m.bindTooltip(label, { direction: "top" });
         group.addLayer(m);
       });
     }
 
     if (badge) {
       badge.style.display = "inline-flex";
-      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>" + drivers.length + " driver (5km) · " + note + "</span>";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>Mencari driver (5km) · " + note + "</span>";
+    }
+    if (barTitleEl) {
+      barTitleEl.innerHTML = "<i class=\"fas fa-satellite-dish\"></i> Sedang Mencari Driver (Radius 5 km)";
     }
     if (sumEl) {
-      sumEl.textContent = drivers.length + " driver aktif dalam radius 5 km (" + note + ")";
+      sumEl.textContent = "Mencari driver di sekitar Anda · " + note;
     }
   }
 
   setInterval(refreshRadar, 1000);
-  setTimeout(refreshRadar, 400);
+  setTimeout(refreshRadar, 300);
 })();
     L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '' }).addTo(orderMap);
 
@@ -596,6 +619,7 @@
         }
       }
 
+      window.__rjActiveOrder = ord;
       const st = ord.status || 'searching_driver';
       const statusLabels = {
         searching_driver: 'Mencari Driver',

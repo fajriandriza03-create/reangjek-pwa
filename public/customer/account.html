@@ -2046,5 +2046,54 @@
   setInterval(bindAll, 500);
 })();
 </script>
+
+<script id="RJ_ALWAYS_ENABLE_LOGOUT_BTN">
+(function () {
+  function isLogoutButton(el) {
+    if (!el || el.tagName !== "BUTTON") return false;
+    const txt = (el.textContent || "").toLowerCase();
+    const oc = (el.getAttribute("onclick") || "").toLowerCase();
+    return txt.includes("keluar akun") || txt.includes("logout") || oc.includes("handlelogout");
+  }
+
+  function keepLogoutButtonsUnlocked() {
+    document.querySelectorAll("button").forEach(function (btn) {
+      if (!isLogoutButton(btn)) return;
+      btn.disabled = false;
+      btn.removeAttribute("disabled");
+      btn.removeAttribute("readonly");
+      btn.style.pointerEvents = "auto";
+      btn.style.opacity = "1";
+
+      if (!btn.dataset.rjLogoutModalBound) {
+        btn.dataset.rjLogoutModalBound = "1";
+        btn.removeAttribute("onclick");
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+          const modal = document.getElementById("rjLogoutConfirmBackdrop");
+          if (modal) modal.style.display = "flex";
+        }, true);
+      }
+    });
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest("button") : null;
+    if (isLogoutButton(btn)) {
+      btn.disabled = false;
+      btn.removeAttribute("disabled");
+      btn.style.pointerEvents = "auto";
+      e.stopPropagation();
+      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+    }
+  }, true);
+
+  document.addEventListener("DOMContentLoaded", keepLogoutButtonsUnlocked);
+  window.addEventListener("load", keepLogoutButtonsUnlocked);
+  setInterval(keepLogoutButtonsUnlocked, 300);
+})();
+</script>
 </body>
 </html>

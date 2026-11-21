@@ -2177,14 +2177,32 @@
     });
   }
 
+  async function getAuthHeaders() {
+    const headers = {};
+    try {
+      const u = window.firebase && firebase.auth && firebase.auth().currentUser;
+      if (u && typeof u.getIdToken === "function") {
+        const tok = await u.getIdToken();
+        if (tok) headers["Authorization"] = "Bearer " + tok;
+      }
+    } catch (_) {}
+    return headers;
+  }
+
   async function fetchRealNearbyDrivers() {
     if (isFetching) return;
-    if (!window.ReangApi || typeof window.ReangApi.get !== "function") return;
     const pt = getPickupCoords();
+    const qs = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(pt.lat) + "&lng=" + encodeURIComponent(pt.lng) + "&radiusKm=" + RADIUS_KM;
     isFetching = true;
     try {
-      const qs = "/api/customer/nearby-drivers?lat=" + encodeURIComponent(pt.lat) + "&lng=" + encodeURIComponent(pt.lng) + "&radiusKm=" + RADIUS_KM;
-      const resp = await window.ReangApi.get(qs);
+      let resp = null;
+      if (window.ReangApi && typeof window.ReangApi.get === "function") {
+        resp = await window.ReangApi.get(qs);
+      } else {
+        const headers = await getAuthHeaders();
+        const r = await fetch(qs, { headers: headers, cache: "no-store" });
+        if (r.ok) resp = await r.json();
+      }
       const payload = resp && resp.data ? resp.data : resp;
       if (payload && Array.isArray(payload.drivers)) {
         nearbyDrivers = payload.drivers;

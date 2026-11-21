@@ -446,7 +446,6 @@
 
     if (!searching) {
       if (badge) badge.style.display = "none";
-      if (isFull) setMapFull(false);
       if (circle) { try { orderMap.removeLayer(circle); } catch (_) {} circle = null; window.__rjRadiusCircle = null; }
       if (group) { try { orderMap.removeLayer(group); } catch (_) {} group = null; }
       return;

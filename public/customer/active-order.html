@@ -697,6 +697,13 @@
         }
       }
 
+            const s1 = document.getElementById("step1");
+      if (s1) s1.classList.toggle("active", st === "searching_driver");
+      if (subEl && st === "driver_assigned") {
+        subEl.textContent = isGoodsOrder
+          ? actorLabel + " sedang menuju " + targetLocLabel + ". Pastikan barang/pesanan siap diserahkan."
+          : actorLabel + " sedang menuju " + targetLocLabel + ". Harap bersiap di lokasi penjemputan.";
+      }
       document.getElementById('step2').classList.toggle('active', ['driver_assigned', 'picked_up', 'in_transit', 'completed'].includes(st));
       document.getElementById('step3').classList.toggle('active', ['picked_up', 'in_transit', 'completed'].includes(st));
       document.getElementById('step4').classList.toggle('active', st === 'completed');

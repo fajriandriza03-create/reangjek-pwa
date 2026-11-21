@@ -2049,52 +2049,69 @@
 
 
 
+
+
 <script id="RJ_ALWAYS_ENABLE_LOGOUT_BTN">
 (function () {
-  function isLogoutButton(el) {
-    if (!el || el.tagName !== "BUTTON") return false;
-    const txt = (el.textContent || "").toLowerCase();
-    const oc = (el.getAttribute("onclick") || "").toLowerCase();
-    return txt.includes("keluar akun") || txt.includes("logout") || oc.includes("handlelogout");
+  function findLogoutBtnFromTarget(target) {
+    if (!target || !target.closest) return null;
+    const btn = target.closest("button");
+    if (!btn) return null;
+    const txt = (btn.textContent || "").toLowerCase();
+    const oc = (btn.getAttribute("onclick") || "").toLowerCase();
+    if (txt.includes("keluar akun") || txt.includes("logout") || oc.includes("handlelogout")) {
+      return btn;
+    }
+    return null;
   }
 
-  function keepLogoutButtonsUnlocked() {
-    document.querySelectorAll("button").forEach(function (btn) {
-      if (!isLogoutButton(btn)) return;
-      btn.disabled = false;
-      btn.removeAttribute("disabled");
-      btn.removeAttribute("readonly");
-      btn.style.pointerEvents = "auto";
-      btn.style.opacity = "1";
+  function showLogoutConfirmDialog() {
+    const modal = document.getElementById("rjLogoutConfirmBackdrop");
+    if (!modal) return;
+    modal.style.setProperty("display", "flex", "important");
+    modal.style.setProperty("z-index", "2147483647", "important");
+    modal.style.setProperty("pointer-events", "auto", "important");
+  }
 
-      if (!btn.dataset.rjLogoutModalBound) {
-        btn.dataset.rjLogoutModalBound = "1";
-        btn.removeAttribute("onclick");
-        btn.addEventListener("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
-          const modal = document.getElementById("rjLogoutConfirmBackdrop");
-          if (modal) modal.style.display = "flex";
-        }, true);
+  function unlockAllLogoutBtns() {
+    document.querySelectorAll("button").forEach(function (btn) {
+      const txt = (btn.textContent || "").toLowerCase();
+      const oc = (btn.getAttribute("onclick") || "").toLowerCase();
+      if (txt.includes("keluar akun") || txt.includes("logout") || oc.includes("handlelogout")) {
+        btn.disabled = false;
+        btn.removeAttribute("disabled");
+        btn.removeAttribute("readonly");
+        btn.style.setProperty("pointer-events", "auto", "important");
+        btn.style.setProperty("opacity", "1", "important");
+        btn.style.setProperty("z-index", "50", "important");
       }
     });
   }
 
-  document.addEventListener("pointerdown", function (e) {
-    const btn = e.target && e.target.closest ? e.target.closest("button") : null;
-    if (isLogoutButton(btn)) {
-      btn.disabled = false;
-      btn.removeAttribute("disabled");
-      btn.style.pointerEvents = "auto";
-      e.stopPropagation();
-      if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+  function interceptLogoutInteraction(e) {
+    const btn = findLogoutBtnFromTarget(e.target);
+    if (!btn) return;
+    btn.disabled = false;
+    btn.removeAttribute("disabled");
+    btn.style.setProperty("pointer-events", "auto", "important");
+    e.preventDefault();
+    e.stopPropagation();
+    if (typeof e.stopImmediatePropagation === "function") {
+      e.stopImmediatePropagation();
     }
-  }, true);
+    if (e.type === "click" || e.type === "pointerup" || e.type === "touchend") {
+      showLogoutConfirmDialog();
+    }
+  }
 
-  document.addEventListener("DOMContentLoaded", keepLogoutButtonsUnlocked);
-  window.addEventListener("load", keepLogoutButtonsUnlocked);
-  setInterval(keepLogoutButtonsUnlocked, 300);
+  ["pointerdown", "touchstart", "mousedown", "pointerup", "touchend", "click"].forEach(function (evtName) {
+    window.addEventListener(evtName, interceptLogoutInteraction, true);
+    document.addEventListener(evtName, interceptLogoutInteraction, true);
+  });
+
+  document.addEventListener("DOMContentLoaded", unlockAllLogoutBtns);
+  window.addEventListener("load", unlockAllLogoutBtns);
+  setInterval(unlockAllLogoutBtns, 300);
 })();
 </script>
 </body>

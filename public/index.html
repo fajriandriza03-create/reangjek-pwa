@@ -948,9 +948,13 @@
                 if (!isCustomerProfileComplete(user)) {
               const targetNext = encodeURIComponent(window.rjState.pendingTargetUrl || '/index.html');
               window.location.href = '/customer/account.html?next=' + targetNext;
-            } else {
-                  window.location.href = window.rjState.pendingTargetUrl;
-                }
+            } else if (window.rjState && window.rjState.pendingTargetUrl && window.rjState.pendingTargetUrl !== "/index.html" && window.rjState.pendingTargetUrl !== "/") {
+    const nextUrl = window.rjState.pendingTargetUrl;
+    window.rjState.pendingTargetUrl = null;
+    window.location.href = nextUrl;
+  } else if (window.rjState) {
+    window.rjState.pendingTargetUrl = null;
+  }
               }
             }
           } catch (err) {
@@ -1647,30 +1651,27 @@
 <!-- RJ_REMOVE_INDRAMAYU_BESIDE_BELL_END -->
 
 
-<script id="RJ_AUTH_REDIRECT_SYNC">
+
+
+<script id="RJ_CLEAN_SPLASH_ON_RELOGIN">
 (function () {
-  window.addEventListener("load", async function () {
+  function hideSplashNow() {
+    const splash = document.getElementById("splashScreen");
+    if (splash) {
+      splash.classList.add("hide");
+      splash.style.opacity = "0";
+      splash.style.visibility = "hidden";
+      splash.style.pointerEvents = "none";
+      splash.style.display = "none";
+    }
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(hideSplashNow, 150);
+  });
+  window.addEventListener("load", function () {
+    setTimeout(hideSplashNow, 150);
     const btn = document.getElementById("btnGoogleModalLogin");
-    try {
-      if (window.ReangAuth && typeof window.ReangAuth.consumeRedirectResult === "function") {
-        const u = await window.ReangAuth.consumeRedirectResult();
-        if (u && btn) {
-          btn.disabled = true;
-          if (typeof window.showModalAlert === "function") {
-            window.showModalAlert("Menyelesaikan masuk akun Google...", "info");
-          }
-        }
-      }
-    } catch (_) {}
-    setTimeout(function () {
-      const hasUser = Boolean(
-        (window.ReangAuth && window.ReangAuth.auth && window.ReangAuth.auth.currentUser) ||
-        (window.rjState && window.rjState.currentUserProfile)
-      );
-      if (!hasUser && btn) {
-        btn.disabled = false;
-      }
-    }, 2500);
+    if (btn) btn.disabled = false;
   });
 })();
 </script>

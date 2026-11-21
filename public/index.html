@@ -783,7 +783,7 @@
     };
 
     window.openLoginModal = function(targetUrl, label) {
-    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || (() => { try { const u = JSON.parse(localStorage.getItem("rj_user_profile") || "null"); return u && (u.uid || u.email); } catch (_) { return false; } })())) {
+    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || false)) {
       const m = document.getElementById("loginModal");
       if (m) m.remove();
       window.location.href = targetUrl || "/customer/account.html";
@@ -804,7 +804,7 @@
     };
 
     window.handleServiceClick = function(targetUrl, label) {
-    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || (() => { try { const u = JSON.parse(localStorage.getItem("rj_user_profile") || "null"); return u && (u.uid || u.email); } catch (_) { return false; } })())) {
+    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || false)) {
       window.location.href = targetUrl || "/index.html";
     } else {
       window.openLoginModal(targetUrl, label);
@@ -812,7 +812,7 @@
   };
 
     window.handleHeaderAuthClick = function() {
-    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || (() => { try { const u = JSON.parse(localStorage.getItem("rj_user_profile") || "null"); return u && (u.uid || u.email); } catch (_) { return false; } })())) {
+    if (Boolean((window.rjState && window.rjState.currentUserProfile) || (window.firebase && firebase.auth && firebase.auth().currentUser) || false)) {
       window.location.href = "/customer/account.html";
     } else {
       window.openLoginModal("/customer/account.html", "Masuk / Daftar Akun");

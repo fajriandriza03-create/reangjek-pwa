@@ -2282,5 +2282,24 @@
                 </div>
                 <button type="button" id="btnExitMapFullscreen" style="border:none;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;flex-shrink:0;">Kecilkan Peta</button>
               </div>
+<script id="RJ_RUNTIME_GUARD">
+(function () {
+  const inIframe = window.self !== window.top;
+  if (inIframe) {
+    window.__rjInIframe = true;
+    const frame = document.querySelector(".map-frame");
+    if (frame) {
+      frame.setAttribute("data-in-iframe", "1");
+    }
+  }
+  window.addEventListener("error", function (ev) {
+    window.__rjLastErr = ev && ev.message ? String(ev.message) : "script error";
+  });
+  window.addEventListener("unhandledrejection", function (ev) {
+    const r = ev && ev.reason;
+    window.__rjLastErr = r && r.message ? String(r.message) : String(r || "promise error");
+  });
+})();
+</script>
 </body>
 </html>

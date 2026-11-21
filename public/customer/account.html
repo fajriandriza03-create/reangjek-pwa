@@ -368,31 +368,56 @@
       window.location.replace('/index.html');
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      let __rjNoUserRedirectTimer = null;
-      if (typeof firebase.auth().getRedirectResult === "function") {
-        firebase.auth().getRedirectResult().catch(function () {});
-      }
-      firebase.auth().onAuthStateChanged(async (user) => {
-        if (!user) {
-          if (!__rjNoUserRedirectTimer) {
+    function initAccountAuthWatcher() {
+          if (window.__rjAccountAuthWatcherBound) return;
+          window.__rjAccountAuthWatcherBound = true;
+
+          let __rjNoUserRedirectTimer = null;
+          const banner = document.getElementById("bannerName");
+
+          if (banner && (!banner.textContent || banner.textContent.includes("Memuat"))) {
             __rjNoUserRedirectTimer = setTimeout(function () {
-              const cur = (typeof firebase !== "undefined" && firebase.auth) ? firebase.auth().currentUser : null;
+              const cur = (typeof firebase !== "undefined" && typeof firebase.auth === "function")
+                ? firebase.auth().currentUser
+                : null;
               if (!cur) {
-                const banner = document.getElementById("bannerName");
-                if (banner) {
-                  banner.innerHTML = "Belum masuk akun &middot; <a href="/index.html" style="color:#ffffff;text-decoration:underline;font-weight:700;">Masuk / Beranda</a>";
+                const el = document.getElementById("bannerName");
+                if (el && (!el.textContent || el.textContent.includes("Memuat") || el.textContent.includes("Memulihkan"))) {
+                  el.innerHTML = "Belum masuk akun &middot; <a href=\"/index.html\" style=\"color:#ffffff;text-decoration:underline;font-weight:700;\">Masuk / Beranda</a>";
                 }
               }
             }, 2500);
           }
-          return;
-        }
-        if (__rjNoUserRedirectTimer) {
-          clearTimeout(__rjNoUserRedirectTimer);
-          __rjNoUserRedirectTimer = null;
-        }
-        currentUser = user;
+
+          if (typeof firebase === "undefined" || typeof firebase.auth !== "function") {
+            return;
+          }
+
+          const authObj = firebase.auth();
+          if (typeof authObj.getRedirectResult === "function") {
+            authObj.getRedirectResult().catch(function () {});
+          }
+
+          authObj.onAuthStateChanged(async (user) => {
+            if (!user) {
+              if (!__rjNoUserRedirectTimer) {
+                __rjNoUserRedirectTimer = setTimeout(function () {
+                  const cur = firebase.auth().currentUser;
+                  if (!cur) {
+                    const el = document.getElementById("bannerName");
+                    if (el) {
+                      el.innerHTML = "Belum masuk akun &middot; <a href=\"/index.html\" style=\"color:#ffffff;text-decoration:underline;font-weight:700;\">Masuk / Beranda</a>";
+                    }
+                  }
+                }, 2500);
+              }
+              return;
+            }
+            if (__rjNoUserRedirectTimer) {
+              clearTimeout(__rjNoUserRedirectTimer);
+              __rjNoUserRedirectTimer = null;
+            }
+            currentUser = user;
         const initial = (user.displayName || user.email || 'U').charAt(0).toUpperCase();
         document.getElementById('avatarInitial').textContent = initial;
         document.getElementById('bannerName').textContent = user.displayName || 'Pelanggan ReangJek';
@@ -448,6 +473,12 @@
     } catch (_) {}
       });
     });
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initAccountAuthWatcher);
+        } else {
+          initAccountAuthWatcher();
+        }
   </script>
 
 <!-- ACCOUNT_NEXT_REDIRECT_START -->

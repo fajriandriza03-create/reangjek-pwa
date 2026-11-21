@@ -376,7 +376,10 @@
             __rjNoUserRedirectTimer = setTimeout(function () {
               const cur = firebase.auth().currentUser;
               if (!cur) {
-                window.location.replace("/index.html");
+                const banner = document.getElementById("bannerName");
+                if (banner && (!banner.textContent || banner.textContent.includes("Memuat"))) {
+                  banner.textContent = "Memulihkan sesi akun...";
+                }
               }
             }, 3000);
           }
@@ -402,7 +405,12 @@
 
         // 2. Sinkronkan dari server (/api/auth/session) agar data tetap terbaca walau refresh atau hapus data situs
     try {
-      const res = await window.ReangApi.get('/api/auth/session');
+      let res = null;
+            try {
+              res = await window.ReangApi.get("/api/auth/session");
+            } catch (_) {
+              res = null;
+            }
       const u = (res && res.data && (res.data.user || res.data.profile || res.data)) || {};
       const addrObj = (u && u.defaultAddress && typeof u.defaultAddress === "object") ? u.defaultAddress : {};
       const resolvedPhone = (u && (u.phone || addrObj.phone)) || "";

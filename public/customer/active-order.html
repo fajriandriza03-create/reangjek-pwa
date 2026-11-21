@@ -90,7 +90,7 @@
       position: absolute; left: -21px; top: 2px; width: 12px; height: 12px;
       border-radius: 50%; background: #d1d5db; border: 2px solid #fff;
     }
-    .tl-step.active .tl-dot { background: #059669; box-shadow: 0 0 0 3px #d1fae5; }
+    .tl-step.active .tl-dot { background: #059669 !important; border-color: #059669 !important; box-shadow: 0 0 0 3px #d1fae5 !important; }
     .tl-title { font-size: 13px; font-weight: 800; color: #111827; }
     .tl-step:not(.active) .tl-title { color: #9ca3af; }
     .tl-desc { font-size: 11.5px; color: #6b7280; margin-top: 2px; }
@@ -2667,9 +2667,10 @@
   setTimeout(syncGrabExperience, 300);
 })();
 </script>
+
 <script id="RJ_SERVICE_SYNC_CONTROLLER">
 (function () {
-  function detectServiceCategory(ord) {
+  function detectCategory(ord) {
     const raw = String((ord && (ord.serviceType || ord.service || ord.type || ord.category || ord.serviceName)) || "").toLowerCase();
     if (/(food|kuliner|makan|resto)/.test(raw)) return "food";
     if (/(express|courier|paket|barang|kirim|parcel)/.test(raw)) return "express";
@@ -2678,8 +2679,8 @@
     return "ride";
   }
 
-  function getServiceCopy(cat, st) {
-    const map = {
+  function buildCopy(cat, st) {
+    const table = {
       ride: {
         searching: { badge: "Mencari Driver", sub: "Mohon tunggu, kami sedang mencocokkan Anda dengan driver terdekat.", s2: "Driver menuju titik jemput Anda. Harap bersiap di lokasi penjemputan.", s3: "Perjalanan berlangsung menuju tujuan Anda.", s4: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
         assigned:  { badge: "Driver Menuju Jemput", sub: "Driver sedang menuju titik jemput Anda. Harap bersiap di lokasi penjemputan.", s2: "Driver sedang menuju titik jemput Anda.", s3: "Perjalanan berlangsung menuju tujuan Anda.", s4: "Anda telah tiba di tujuan. Terima kasih telah menggunakan ReangJek!" },
@@ -2716,8 +2717,7 @@
         cancel:    { badge: "Dibatalkan", sub: "Pesanan jastip dibatalkan.", s2: "Proses titipan.", s3: "Pengantaran titipan.", s4: "Pesanan selesai." }
       }
     };
-
-    const g = map[cat] || map.ride;
+    const g = table[cat] || table.ride;
     if (st === "completed") return g.done;
     if (st === "cancelled") return g.cancel;
     if (st === "picked_up" || st === "in_transit") return g.transit;
@@ -2725,7 +2725,7 @@
     return g.searching;
   }
 
-  function syncOrderView() {
+  function applySync() {
     const ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
     if (!ord) return;
 
@@ -2735,8 +2735,8 @@
       st = "driver_assigned";
     }
 
-    const cat = detectServiceCategory(ord);
-    const copy = getServiceCopy(cat, st);
+    const cat = detectCategory(ord);
+    const copy = buildCopy(cat, st);
 
     const badgeEl = document.getElementById("statusBadgeText");
     if (badgeEl) badgeEl.textContent = copy.badge;
@@ -2749,30 +2749,30 @@
     const s3 = document.getElementById("step3");
     const s4 = document.getElementById("step4");
 
-    const isStep2 = ["driver_assigned", "arrived_pickup", "cooking", "preparing", "shopping"].includes(st);
-    const isStep3 = ["picked_up", "in_transit"].includes(st);
-    const isStep4 = st === "completed";
+    const step2Reached = ["driver_assigned", "arrived_pickup", "cooking", "preparing", "shopping", "picked_up", "in_transit", "completed"].includes(st);
+    const step3Reached = ["picked_up", "in_transit", "completed"].includes(st);
+    const step4Reached = st === "completed";
 
-    if (s1) s1.classList.toggle("active", st === "searching_driver");
+    if (s1) s1.classList.toggle("active", true);
     if (s2) {
-      s2.classList.toggle("active", isStep2);
+      s2.classList.toggle("active", step2Reached);
       const p2 = s2.querySelector("p, small, div:last-child");
       if (p2) p2.textContent = copy.s2;
     }
     if (s3) {
-      s3.classList.toggle("active", isStep3);
+      s3.classList.toggle("active", step3Reached);
       const p3 = s3.querySelector("p, small, div:last-child");
       if (p3) p3.textContent = copy.s3;
     }
     if (s4) {
-      s4.classList.toggle("active", isStep4);
+      s4.classList.toggle("active", step4Reached);
       const p4 = s4.querySelector("p, small, div:last-child");
       if (p4) p4.textContent = copy.s4;
     }
   }
 
-  setInterval(syncOrderView, 800);
-  setTimeout(syncOrderView, 250);
+  setInterval(applySync, 600);
+  setTimeout(applySync, 200);
 })();
 </script>
 </body>

@@ -947,7 +947,8 @@
                 window.closeLoginModal();
                 if (!isCustomerProfileComplete(user)) {
               const targetNext = encodeURIComponent(window.rjState.pendingTargetUrl || '/index.html');
-              window.location.href = '/customer/account.html?next=' + targetNext;
+              try { sessionStorage.setItem("rj_auth_transition", String(Date.now())); } catch (_) {}
+    window.location.href = '/customer/account.html?next=' + targetNext;
             } else if (window.rjState && window.rjState.pendingTargetUrl && window.rjState.pendingTargetUrl !== "/index.html" && window.rjState.pendingTargetUrl !== "/") {
     const nextUrl = window.rjState.pendingTargetUrl;
     window.rjState.pendingTargetUrl = null;

@@ -3143,5 +3143,42 @@
   setTimeout(syncRadiusView, 250);
 })();
 </script>
+<script id="RJ_CLEAN_NOTIF_CODE">
+(function(){
+  function findCleanOrderCode(ord){
+    var cand = [
+      ord && ord.orderCode,
+      ord && ord.order_code,
+      ord && ord.trackingCode,
+      ord && ord.code
+    ];
+    for (var i = 0; i < cand.length; i++) {
+      var v = String(cand[i] || "").trim();
+      if (v && v.length <= 14) return v;
+    }
+    var allText = document.body ? String(document.body.innerText || "") : "";
+    var m = allText.match(/\b(RR[A-Z0-9]{4,10})\b/);
+    if (m && m[1]) return m[1];
+    return "";
+  }
+  function fixTopToast(){
+    var box = document.getElementById("rjLiveNotifToast");
+    var ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+    if (!box || !ord) return;
+    var divs = box.querySelectorAll("div");
+    if (!divs || !divs.length) return;
+    var titleDiv = divs[1] || divs[0];
+    if (!titleDiv) return;
+    var txt = String(titleDiv.textContent || "");
+    if (txt.indexOf("Orderan Baru Dibuat") !== -1 || txt.indexOf("Orderan Selesai") !== -1) {
+      var cleanCode = findCleanOrderCode(ord);
+      var baseTitle = (txt.indexOf("Orderan Selesai") !== -1) ? "Orderan Selesai" : "Orderan Baru Dibuat";
+      titleDiv.textContent = cleanCode ? (baseTitle + " (" + cleanCode + ")") : baseTitle;
+    }
+  }
+  setInterval(fixTopToast, 400);
+  setTimeout(fixTopToast, 150);
+})();
+</script>
 </body>
 </html>

@@ -2073,5 +2073,76 @@
 </script>
 <!-- RJ_ORDER_SEARCH_GPS_ONLY_AND_DETAIL_SUGGESTIONS_END -->
 
+<script id="RJ_HISTORY_BADGE_SYNC">
+(function(){
+  if (!window.__rjSeenHistoryIds) window.__rjSeenHistoryIds = [];
+  function markIds(ids){
+    for (var i = 0; i < ids.length; i++) {
+      var id = String(ids[i] || "").trim();
+      if (id && window.__rjSeenHistoryIds.indexOf(id) === -1) {
+        window.__rjSeenHistoryIds.push(id);
+      }
+    }
+  }
+  function syncBadges(){
+    var isActivityPage = (window.location.pathname.indexOf("activity") !== -1) || (window.location.pathname.indexOf("history") !== -1) || (document.body && document.body.textContent && document.body.textContent.indexOf("Pantau perjalanan aktif & riwayat transaksi") !== -1);
+    var riwayatTab = null;
+    var btns = document.querySelectorAll("button, a, .tab-btn, [role=tab]");
+    for (var i = 0; i < btns.length; i++) {
+      var t = String(btns[i].textContent || "").trim();
+      if (t === "Riwayat") riwayatTab = btns[i];
+    }
+    var riwayatActive = riwayatTab && (riwayatTab.classList.contains("active") || riwayatTab.getAttribute("aria-selected") === "true");
+    var cards = document.querySelectorAll("[data-order-id], .history-card, .order-card");
+    var totalCards = 0;
+    for (var j = 0; j < cards.length; j++) {
+      var oid = cards[j].getAttribute("data-order-id") || "";
+      var txt = String(cards[j].textContent || "");
+      var m = txt.match(/Kode\s*:\s*([A-Z0-9_-]+)/i);
+      var codeId = oid || (m ? m[1] : ("item-" + j));
+      if (txt.indexOf("Kode") !== -1 || oid) totalCards++;
+      if (isActivityPage || riwayatActive) {
+        markIds([codeId]);
+      }
+      var itemBadges = cards[j].querySelectorAll(".badge, .unread-badge, [data-badge]");
+      for (var b = 0; b < itemBadges.length; b++) {
+        if (window.__rjSeenHistoryIds.indexOf(codeId) !== -1 || isActivityPage || riwayatActive) {
+          itemBadges[b].style.display = "none";
+        }
+      }
+    }
+    var navItems = document.querySelectorAll("nav a, nav button, .bottom-nav a, .bottom-nav button, .tabbar a, .tabbar button");
+    for (var n = 0; n < navItems.length; n++) {
+      var nTxt = String(navItems[n].textContent || "");
+      if (nTxt.indexOf("Aktivitas") !== -1 || nTxt.indexOf("Riwayat") !== -1) {
+        var bEls = navItems[n].querySelectorAll("span");
+        for (var k = 0; k < bEls.length; k++) {
+          var bText = String(bEls[k].textContent || "").trim();
+          if (/^\d+$/.test(bText)) {
+            var num = parseInt(bText, 10);
+            if (isActivityPage || riwayatActive) {
+              bEls[k].style.display = "none";
+            } else if (window.__rjSeenHistoryIds.length > 0) {
+              var rem = Math.max(0, num - window.__rjSeenHistoryIds.length);
+              if (rem <= 0) bEls[k].style.display = "none";
+              else bEls[k].textContent = String(rem);
+            }
+          }
+        }
+      }
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var target = ev.target.closest("button, a, [data-order-id], .history-card, .order-card");
+    if (!target) return;
+    var oid = target.getAttribute("data-order-id");
+    var m = String(target.textContent || "").match(/Kode\s*:\s*([A-Z0-9_-]+)/i);
+    if (oid || m) markIds([oid || m[1]]);
+    setTimeout(syncBadges, 100);
+  });
+  setInterval(syncBadges, 600);
+  setTimeout(syncBadges, 150);
+})();
+</script>
 </body>
 </html>

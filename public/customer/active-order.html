@@ -2667,5 +2667,65 @@
   setTimeout(applyGrabFlow, 200);
 })();
 </script>
+<script id="RJ_REALTIME_ROUTE_SYNC">
+(function(){
+  var lastRouteKey = "";
+  function drawOsrmRoute(mapObj, fromLat, fromLng, toLat, toLng){
+    if (!mapObj || typeof L === "undefined" || !L.polyline) return;
+    var key = [fromLat.toFixed(4), fromLng.toFixed(4), toLat.toFixed(4), toLng.toFixed(4)].join("|");
+    if (key === lastRouteKey && window.__rjActiveRouteLine) return;
+    lastRouteKey = key;
+    var url = "https://router.project-osrm.org/route/v1/driving/" + fromLng + "," + fromLat + ";" + toLng + "," + toLat + "?overview=full&geometries=geojson";
+    fetch(url).then(function(r){ return r.json(); }).then(function(data){
+      var coords = data && data.routes && data.routes[0] && data.routes[0].geometry && data.routes[0].geometry.coordinates;
+      if (!coords || !coords.length) return;
+      var latLngs = coords.map(function(pt){ return [pt[1], pt[0]]; });
+      if (window.__rjActiveRouteLine && mapObj.removeLayer) {
+        mapObj.removeLayer(window.__rjActiveRouteLine);
+      }
+      window.__rjActiveRouteLine = L.polyline(latLngs, { color: "#059669", weight: 5, opacity: 0.85 }).addTo(mapObj);
+    }).catch(function(){});
+  }
+  function syncCustomerLiveMap(){
+    var ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+    var mapObj = window.orderMap || window.map || window.rjMap || null;
+    if (!ord || !mapObj) return;
+    var st = String(ord.status || "searching_driver");
+    var isWay = (st === "on_the_way" || st === "picked_up" || st === "in_transit");
+    var pLat = Number(ord.pickup && (ord.pickup.lat !== undefined ? ord.pickup.lat : ord.pickup.latitude));
+    var pLng = Number(ord.pickup && (ord.pickup.lng !== undefined ? ord.pickup.lng : ord.pickup.longitude));
+    var dLat = Number(ord.dropoff && (ord.dropoff.lat !== undefined ? ord.dropoff.lat : ord.dropoff.latitude));
+    var dLng = Number(ord.dropoff && (ord.dropoff.lng !== undefined ? ord.dropoff.lng : ord.dropoff.longitude));
+    var drvLoc = ord.driverLocation || {};
+    var drvLat = Number(ord.driverLat !== undefined ? ord.driverLat : (ord.currentLat !== undefined ? ord.currentLat : drvLoc.lat));
+    var drvLng = Number(ord.driverLng !== undefined ? ord.driverLng : (ord.currentLng !== undefined ? ord.currentLng : drvLoc.lng));
+    if (isFinite(drvLat) && isFinite(drvLng) && typeof L !== "undefined" && L.marker && L.divIcon) {
+      if (!window.__rjLiveDriverMarker) {
+        window.__rjLiveDriverMarker = L.marker([drvLat, drvLng], {
+          icon: L.divIcon({
+            className: "",
+            html: "<div style=\"width:30px;height:30px;border-radius:999px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);font-size:13px;\"><i class=\"fas fa-motorcycle\"></i></div>",
+            iconSize: [30, 30],
+            iconAnchor: [15, 15]
+          })
+        }).addTo(mapObj);
+      } else {
+        window.__rjLiveDriverMarker.setLatLng([drvLat, drvLng]);
+      }
+    }
+    if (isWay) {
+      var startLat = isFinite(drvLat) ? drvLat : pLat;
+      var startLng = isFinite(drvLng) ? drvLng : pLng;
+      if (isFinite(startLat) && isFinite(startLng) && isFinite(dLat) && isFinite(dLng)) {
+        drawOsrmRoute(mapObj, startLat, startLng, dLat, dLng);
+      }
+    } else if (isFinite(drvLat) && isFinite(drvLng) && isFinite(pLat) && isFinite(pLng)) {
+      drawOsrmRoute(mapObj, drvLat, drvLng, pLat, pLng);
+    }
+  }
+  setInterval(syncCustomerLiveMap, 1500);
+  setTimeout(syncCustomerLiveMap, 300);
+})();
+</script>
 </body>
 </html>

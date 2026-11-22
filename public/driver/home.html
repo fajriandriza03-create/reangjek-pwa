@@ -1746,5 +1746,84 @@
   setTimeout(syncCard, 150);
 })();
 </script>
+<script id="RJ_LIVE_GPS_ROUTE">
+(function(){
+  var lastSent = 0;
+  function getTargetCoord(ord){
+    var st = String((ord && ord.status) || "driver_assigned");
+    var isWay = (st === "on_the_way" || st === "picked_up" || st === "in_transit");
+    var pt = isWay ? (ord && ord.dropoff) : (ord && ord.pickup);
+    var lat = Number(pt && (pt.lat !== undefined ? pt.lat : pt.latitude));
+    var lng = Number(pt && (pt.lng !== undefined ? pt.lng : pt.longitude));
+    if (!isFinite(lat) || !isFinite(lng)) return null;
+    return { lat: lat, lng: lng, isWay: isWay };
+  }
+  function pushDriverLocation(ord, coords){
+    var now = Date.now();
+    if (now - lastSent < 4000) return;
+    lastSent = now;
+    var payload = {
+      orderId: ord && ord.id ? String(ord.id) : "",
+      lat: coords.lat,
+      lng: coords.lng,
+      driverLat: coords.lat,
+      driverLng: coords.lng,
+      heading: coords.heading || 0,
+      updatedAt: now
+    };
+    var endpoints = ["/api/driver/location", "/api/orders/location", "/api/driver/update-location"];
+    for (var i = 0; i < endpoints.length; i++) {
+      fetch(endpoints[i], {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    }
+  }
+  function syncMapsAndGps(){
+    var ord = window.activeOrder || window.__rjActiveOrder || null;
+    var pnl = document.getElementById("activeOrderPanel") || document.querySelector(".active-order-panel,#orderActionPanel");
+    if (ord && pnl) {
+      var tgt = getTargetCoord(ord);
+      if (tgt) {
+        var gUrl = "https://www.google.com/maps/dir/?api=1&destination=" + tgt.lat + "," + tgt.lng + "&travelmode=driving";
+        var links = pnl.querySelectorAll("a");
+        for (var i = 0; i < links.length; i++) {
+          var txt = String(links[i].textContent || "").toLowerCase();
+          var href = String(links[i].getAttribute("href") || "");
+          if (txt.indexOf("maps") !== -1 || txt.indexOf("rute") !== -1 || href.indexOf("google.com/maps") !== -1) {
+            links[i].setAttribute("href", gUrl);
+            links[i].setAttribute("target", "_blank");
+            links[i].setAttribute("rel", "noopener noreferrer");
+          }
+        }
+      }
+      if (window.__rjLastDriverCoords && ord.id) {
+        ord.driverLat = window.__rjLastDriverCoords.lat;
+        ord.driverLng = window.__rjLastDriverCoords.lng;
+        pushDriverLocation(ord, window.__rjLastDriverCoords);
+      }
+    }
+  }
+  if (navigator.geolocation && navigator.geolocation.watchPosition) {
+    navigator.geolocation.watchPosition(function(pos){
+      if (!pos || !pos.coords) return;
+      window.__rjLastDriverCoords = {
+        lat: Number(pos.coords.latitude),
+        lng: Number(pos.coords.longitude),
+        heading: Number(pos.coords.heading || 0)
+      };
+      var ord = window.activeOrder || window.__rjActiveOrder || null;
+      if (ord) {
+        ord.driverLat = window.__rjLastDriverCoords.lat;
+        ord.driverLng = window.__rjLastDriverCoords.lng;
+        pushDriverLocation(ord, window.__rjLastDriverCoords);
+      }
+    }, function(){}, { enableHighAccuracy: true, maximumAge: 3000, timeout: 10000 });
+  }
+  setInterval(syncMapsAndGps, 1500);
+  setTimeout(syncMapsAndGps, 300);
+})();
+</script>
 </body>
 </html>

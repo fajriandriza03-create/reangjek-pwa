@@ -1670,5 +1670,81 @@
 </script>
 <!-- RJ_AUTOFILL_PICKUP_UNLOCKED_END -->
 
+<script id="RJ_DRIVER_GRAB_SYNC">
+(function(){
+  function hasWord(str, list){
+    for (var i = 0; i < list.length; i++) {
+      if (str.indexOf(list[i]) !== -1) return true;
+    }
+    return false;
+  }
+  function cleanId(val){
+    var out = "";
+    var s = String(val || "");
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      var ok = (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95 || c === 45;
+      if (ok) out += s.charAt(i);
+    }
+    return out;
+  }
+  function syncCard(){
+    var o = window.activeOrder || window.__rjActiveOrder || null;
+    var pnl = document.getElementById("activeOrderPanel") || document.querySelector(".active-order-panel,#orderActionPanel");
+    if (!o || !pnl) return;
+    var r = String((o.serviceType || o.service || o.serviceName || o.type) || "").toLowerCase();
+    var isFood = hasWord(r, ["food", "kuliner", "makan", "resto"]);
+    var isExp = hasWord(r, ["express", "courier", "paket", "barang", "kirim", "parcel"]);
+    var isMart = hasWord(r, ["mart", "belanja", "grocer", "supermarket"]);
+    var isJas = hasWord(r, ["jastip", "titip"]);
+    var st = String(o.status || "driver_assigned");
+    var ph = "Menuju Titik Jemput Pelanggan";
+    var bg = "#d1fae5";
+    var fg = "#047857";
+    var cta = "Saya Sudah Tiba";
+    var nxt = "driver_arrived";
+    if (st === "driver_assigned") {
+      ph = isFood ? "Menuju Resto / Penjual" : (isExp ? "Menuju Lokasi Ambil Paket" : (isMart ? "Menuju Lokasi Belanja" : (isJas ? "Menuju Lokasi Titipan" : "Menuju Titik Jemput Pelanggan")));
+      cta = isFood ? "Saya Sudah Tiba di Resto" : (isExp ? "Saya Sudah Tiba di Lokasi Ambil" : "Saya Sudah Tiba");
+      nxt = "driver_arrived";
+    } else if (st === "driver_arrived" || st === "arrived_pickup") {
+      ph = isFood ? "Tiba di Resto - Siap Diambil" : (isExp ? "Tiba di Lokasi Ambil" : (isMart ? "Tiba di Toko" : (isJas ? "Tiba di Lokasi Titip" : "Sudah Tiba di Titik Jemput")));
+      bg = "#fef3c7";
+      fg = "#b45309";
+      cta = isFood ? "Pesanan Diambil - Mulai Antar" : (isExp ? "Paket Diambil - Mulai Kirim" : (isMart ? "Belanjaan Siap - Mulai Antar" : (isJas ? "Titipan Diambil - Mulai Antar" : "Jemput & Mulai Perjalanan")));
+      nxt = "on_the_way";
+    } else if (st === "on_the_way" || st === "picked_up" || st === "in_transit") {
+      ph = isExp ? "Mengantar Paket ke Penerima" : (isFood ? "Mengantar Makanan" : (isMart ? "Mengantar Belanjaan" : (isJas ? "Mengantar Titipan" : "Mengantar Penumpang ke Tujuan")));
+      bg = "#dbeafe";
+      fg = "#1d4ed8";
+      cta = isExp ? "Paket Diterima & Selesaikan" : (isFood ? "Makanan Diterima & Selesaikan" : (isMart ? "Belanjaan Diterima & Selesaikan" : (isJas ? "Titipan Selesai & Terima Bayaran" : "Turunkan Penumpang & Selesaikan")));
+      nxt = "completed";
+    }
+    var pill = pnl.querySelector("[data-rj-driver-phase]");
+    if (!pill) {
+      var fare = pnl.querySelector(".go-fare");
+      if (fare && fare.parentNode) {
+        pill = document.createElement("div");
+        pill.setAttribute("data-rj-driver-phase", "1");
+        fare.parentNode.insertBefore(pill, fare);
+      }
+    }
+    if (pill) {
+      pill.style.cssText = "font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;margin-bottom:6px;background:" + bg + ";color:" + fg + ";";
+      pill.textContent = ph;
+    }
+    var btn = pnl.querySelector(".btn-accept-grab");
+    var activeStatuses = ["driver_assigned", "driver_arrived", "arrived_pickup", "on_the_way", "picked_up", "in_transit"];
+    if (btn && o.id && activeStatuses.indexOf(st) !== -1) {
+      btn.textContent = cta;
+      var safeId = cleanId(o.id);
+      var expFlag = (isExp || Boolean(o.isExpress)) ? "true" : "false";
+      btn.setAttribute("onclick", "advanceOrderStatus('" + safeId + "', '" + nxt + "', " + expFlag + ")");
+    }
+  }
+  setInterval(syncCard, 500);
+  setTimeout(syncCard, 150);
+})();
+</script>
 </body>
 </html>

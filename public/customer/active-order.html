@@ -2798,5 +2798,281 @@
   setTimeout(syncBadges, 150);
 })();
 </script>
+<script id="RJ_RATING_TICKET_NOTIF">
+(function(){
+  if (!window.__rjTickets) window.__rjTickets = [];
+  if (!window.__rjNotifiedOrders) window.__rjNotifiedOrders = {};
+  var selectedStars = 5;
+  var selectedTags = [];
+  var currentOrderCtx = { id: "", code: "", driver: "Mitra ReangJek" };
+  var starLabels = ["", "Sangat Kurang", "Kurang", "Cukup", "Bagus", "Sangat Memuaskan"];
+  var quickTags = ["Ramah & Sopan", "Berkendara Aman", "Tepat Waktu", "Rute Pas", "Barang Aman"];
+  function showToastBanner(title, msg, actionLabel, onAction){
+    var box = document.getElementById("rjLiveNotifToast");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "rjLiveNotifToast";
+      box.style.cssText = "position:fixed;top:14px;left:14px;right:14px;z-index:99990;background:#064e3b;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 10px 25px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:inherit;";
+      document.body.appendChild(box);
+    }
+    box.innerHTML = "";
+    var left = document.createElement("div");
+    left.style.cssText = "flex:1;min-width:0;";
+    var tEl = document.createElement("div");
+    tEl.style.cssText = "font-size:13px;font-weight:800;line-height:1.25;";
+    tEl.textContent = title;
+    var mEl = document.createElement("div");
+    mEl.style.cssText = "font-size:11.5px;opacity:.92;margin-top:2px;line-height:1.3;";
+    mEl.textContent = msg;
+    left.appendChild(tEl); left.appendChild(mEl);
+    box.appendChild(left);
+    if (actionLabel && typeof onAction === "function") {
+      var actBtn = document.createElement("button");
+      actBtn.type = "button";
+      actBtn.textContent = actionLabel;
+      actBtn.style.cssText = "background:#fbbf24;color:#111827;border:none;border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;";
+      actBtn.onclick = function(){ box.style.display = "none"; onAction(); };
+      box.appendChild(actBtn);
+    }
+    var xBtn = document.createElement("button");
+    xBtn.type = "button";
+    xBtn.textContent = "x";
+    xBtn.style.cssText = "background:rgba(255,255,255,.16);color:#fff;border:none;border-radius:999px;width:24px;height:24px;font-size:12px;font-weight:700;cursor:pointer;";
+    xBtn.onclick = function(){ box.style.display = "none"; };
+    box.appendChild(xBtn);
+    box.style.display = "flex";
+    clearTimeout(window.__rjNotifTimer);
+    window.__rjNotifTimer = setTimeout(function(){ if (box) box.style.display = "none"; }, 7000);
+  }
+  function renderStarsUI(){
+    var row = document.getElementById("rjGrabStarRow");
+    var lbl = document.getElementById("rjGrabStarLabel");
+    if (!row) return;
+    var btns = row.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var v = i + 1;
+      var active = v <= selectedStars;
+      btns[i].style.background = active ? "#fef3c7" : "#f3f4f6";
+      btns[i].style.borderColor = active ? "#f59e0b" : "#e5e7eb";
+      btns[i].style.color = active ? "#d97706" : "#9ca3af";
+      btns[i].style.transform = active ? "scale(1.05)" : "scale(1)";
+    }
+    if (lbl) lbl.textContent = selectedStars + "/5 - " + (starLabels[selectedStars] || "");
+  }
+  function renderTagsUI(){
+    var wrap = document.getElementById("rjGrabTagsWrap");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    for (var i = 0; i < quickTags.length; i++) {
+      (function(tag){
+        var on = selectedTags.indexOf(tag) !== -1;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = tag;
+        b.style.cssText = "padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;border:1px solid " + (on ? "#059669" : "#d1d5db") + ";background:" + (on ? "#d1fae5" : "#fff") + ";color:" + (on ? "#065f46" : "#374151") + ";";
+        b.onclick = function(){
+          var idx = selectedTags.indexOf(tag);
+          if (idx === -1) selectedTags.push(tag); else selectedTags.splice(idx, 1);
+          renderTagsUI();
+        };
+        wrap.appendChild(b);
+      })(quickTags[i]);
+    }
+  }
+  function openGrabRatingModal(ctx){
+    currentOrderCtx = {
+      id: (ctx && ctx.id) || "",
+      code: (ctx && ctx.code) || "ORDER",
+      driver: (ctx && ctx.driver) || "Mitra ReangJek"
+    };
+    selectedStars = 5;
+    selectedTags = ["Ramah & Sopan", "Tepat Waktu"];
+    var modal = document.getElementById("rjGrabRatingModal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "rjGrabRatingModal";
+      modal.style.cssText = "position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;";
+      var sheet = document.createElement("div");
+      sheet.style.cssText = "width:100%;max-width:460px;background:#fff;border-radius:22px 22px 16px 16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);";
+      sheet.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;\"><div style=\"font-size:17px;font-weight:800;color:#111827;\">Beri Rating Mitra</div><button type=\"button\" id=\"rjCloseRatingBtn\" style=\"border:none;background:#f3f4f6;width:30px;height:30px;border-radius:999px;font-weight:700;cursor:pointer;\">x</button></div>" +
+        "<div id=\"rjRatingSubMeta\" style=\"font-size:12px;color:#6b7280;margin-bottom:14px;\"></div>" +
+        "<div id=\"rjGrabStarRow\" style=\"display:flex;justify-content:center;gap:8px;margin-bottom:6px;\"></div>" +
+        "<div id=\"rjGrabStarLabel\" style=\"text-align:center;font-size:12.5px;font-weight:800;color:#b45309;margin-bottom:12px;\"></div>" +
+        "<div id=\"rjGrabTagsWrap\" style=\"display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:12px;\"></div>" +
+        "<textarea id=\"rjRatingNoteInput\" rows=\"2\" placeholder=\"Tulis catatan atau ulasan untuk mitra (opsional)...\" style=\"width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:12px;padding:10px;font-size:12.5px;margin-bottom:12px;\"></textarea>" +
+        "<div style=\"display:flex;gap:8px;margin-bottom:10px;\"><button type=\"button\" id=\"rjSubmitRatingBtn\" style=\"flex:1;background:#059669;color:#fff;border:none;border-radius:12px;padding:12px;font-size:13px;font-weight:800;cursor:pointer;\">Kirim Rating</button><button type=\"button\" id=\"rjOpenReportFromRatingBtn\" style=\"background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:12px;padding:12px 13px;font-size:12.5px;font-weight:800;cursor:pointer;\">Laporkan</button></div>";
+      modal.appendChild(sheet);
+      document.body.appendChild(modal);
+      var sRow = document.getElementById("rjGrabStarRow");
+      for (var s = 1; s <= 5; s++) {
+        (function(val){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = "\u2605";
+          b.style.cssText = "width:44px;height:44px;border-radius:14px;border:1.5px solid #e5e7eb;font-size:22px;cursor:pointer;transition:all .15s;";
+          b.onclick = function(){ selectedStars = val; renderStarsUI(); };
+          sRow.appendChild(b);
+        })(s);
+      }
+      document.getElementById("rjCloseRatingBtn").onclick = function(){ modal.style.display = "none"; };
+      document.getElementById("rjOpenReportFromRatingBtn").onclick = function(){
+        modal.style.display = "none";
+        openTicketModal(currentOrderCtx);
+      };
+      document.getElementById("rjSubmitRatingBtn").onclick = function(){
+        var noteEl = document.getElementById("rjRatingNoteInput");
+        var note = noteEl ? noteEl.value.trim() : "";
+        var payload = { orderId: currentOrderCtx.id, orderCode: currentOrderCtx.code, rating: selectedStars, tags: selectedTags.slice(), note: note };
+        fetch("/api/orders/rating", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(function(){});
+        modal.style.display = "none";
+        showToastBanner("Rating Terkirim (" + selectedStars + "/5)", "Terima kasih atas penilaian Anda untuk " + currentOrderCtx.driver + ".");
+      };
+    }
+    var meta = document.getElementById("rjRatingSubMeta");
+    if (meta) meta.textContent = "Kode: " + currentOrderCtx.code + " - Mitra: " + currentOrderCtx.driver;
+    var nEl = document.getElementById("rjRatingNoteInput");
+    if (nEl) nEl.value = "";
+    renderStarsUI();
+    renderTagsUI();
+    modal.style.display = "flex";
+  }
+  function renderTicketListUI(){
+    var listEl = document.getElementById("rjTicketHistoryList");
+    if (!listEl) return;
+    if (!window.__rjTickets.length) {
+      listEl.innerHTML = "<div style=\"font-size:12px;color:#6b7280;padding:8px 0;\">Belum ada tiket laporan pada sesi ini.</div>";
+      return;
+    }
+    listEl.innerHTML = "";
+    for (var i = 0; i < window.__rjTickets.length; i++) {
+      (function(tk){
+        var card = document.createElement("div");
+        var done = tk.status === "Selesai";
+        card.style.cssText = "border:1px solid " + (done ? "#bbf7d0" : "#fed7aa") + ";background:" + (done ? "#f0fdf4" : "#fff7ed") + ";border-radius:12px;padding:10px;margin-bottom:8px;";
+        var top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;";
+        var idSpan = document.createElement("span");
+        idSpan.style.cssText = "font-size:12px;font-weight:800;color:#111827;";
+        idSpan.textContent = tk.ticketNo + " - " + tk.orderCode;
+        var stBadge = document.createElement("span");
+        stBadge.style.cssText = "font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:" + (done ? "#16a34a" : "#ea580c") + ";color:#fff;";
+        stBadge.textContent = tk.status;
+        top.appendChild(idSpan); top.appendChild(stBadge);
+        var desc = document.createElement("div");
+        desc.style.cssText = "font-size:12px;color:#374151;margin-bottom:6px;";
+        desc.textContent = tk.category + ": " + tk.detail;
+        card.appendChild(top); card.appendChild(desc);
+        if (!done) {
+          var tBtn = document.createElement("button");
+          tBtn.type = "button";
+          tBtn.textContent = "Tandai Selesai";
+          tBtn.style.cssText = "background:#fff;color:#065f46;border:1px solid #a7f3d0;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;";
+          tBtn.onclick = function(){ tk.status = "Selesai"; renderTicketListUI(); };
+          card.appendChild(tBtn);
+        }
+        listEl.appendChild(card);
+      })(window.__rjTickets[i]);
+    }
+  }
+  function openTicketModal(ctx){
+    currentOrderCtx = {
+      id: (ctx && ctx.id) || "",
+      code: (ctx && ctx.code) || "ORDER",
+      driver: (ctx && ctx.driver) || "Mitra ReangJek"
+    };
+    var tModal = document.getElementById("rjTicketModal");
+    if (!tModal) {
+      tModal = document.createElement("div");
+      tModal.id = "rjTicketModal";
+      tModal.style.cssText = "position:fixed;inset:0;z-index:99985;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;";
+      var box = document.createElement("div");
+      box.style.cssText = "width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:22px 22px 16px 16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);";
+      box.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;\"><div style=\"font-size:16px;font-weight:800;color:#111827;\">Pusat Bantuan &amp; Tiket Laporan</div><button type=\"button\" id=\"rjCloseTicketBtn\" style=\"border:none;background:#f3f4f6;width:30px;height:30px;border-radius:999px;font-weight:700;cursor:pointer;\">x</button></div>" +
+        "<div id=\"rjTicketOrderMeta\" style=\"font-size:12px;color:#6b7280;margin-bottom:10px;\"></div>" +
+        "<label style=\"display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;\">Jenis Kendala</label>" +
+        "<select id=\"rjTicketCategory\" style=\"width:100%;border:1px solid #d1d5db;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:10px;\"><option>Tarif / Pembayaran Tidak Sesuai</option><option>Kendala Rute atau Penjemputan</option><option>Kondisi Makanan / Paket / Barang</option><option>Pelayanan Mitra</option></select>" +
+        "<textarea id=\"rjTicketDetail\" rows=\"2\" placeholder=\"Jelaskan detail kendala agar tim dapat menindaklanjuti...\" style=\"width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:10px;\"></textarea>" +
+        "<button type=\"button\" id=\"rjCreateTicketBtn\" style=\"width:100%;background:#059669;color:#fff;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:14px;\">Buat Tiket Laporan</button>" +
+        "<div style=\"font-size:12.5px;font-weight:800;color:#111827;margin-bottom:6px;\">Daftar Tiket Laporan Anda</div>" +
+        "<div id=\"rjTicketHistoryList\"></div>";
+      tModal.appendChild(box);
+      document.body.appendChild(tModal);
+      document.getElementById("rjCloseTicketBtn").onclick = function(){ tModal.style.display = "none"; };
+      document.getElementById("rjCreateTicketBtn").onclick = function(){
+        var catEl = document.getElementById("rjTicketCategory");
+        var detEl = document.getElementById("rjTicketDetail");
+        var detailText = detEl && detEl.value.trim() ? detEl.value.trim() : "Perlu tindak lanjut terkait pesanan.";
+        var tNo = "TKT-" + String(Date.now()).slice(-6);
+        var newTicket = { ticketNo: tNo, orderId: currentOrderCtx.id, orderCode: currentOrderCtx.code, category: catEl ? catEl.value : "Kendala Pesanan", detail: detailText, status: "Belum Selesai" };
+        window.__rjTickets.unshift(newTicket);
+        if (detEl) detEl.value = "";
+        renderTicketListUI();
+        showToastBanner("Tiket " + tNo + " Dibuat", "Status laporan: Belum Selesai. Anda dapat memantau statusnya di tiket laporan.");
+      };
+    }
+    var tMeta = document.getElementById("rjTicketOrderMeta");
+    if (tMeta) tMeta.textContent = "Pesanan: " + currentOrderCtx.code + " - Mitra: " + currentOrderCtx.driver;
+    renderTicketListUI();
+    tModal.style.display = "flex";
+  }
+  function enhanceCardsAndListeners(){
+    var cards = document.querySelectorAll(".history-card, .order-card, [data-order-id]");
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      if (c.getAttribute("data-rj-ticket-btn-added") === "1") continue;
+      var txt = String(c.textContent || "");
+      if (txt.indexOf("Kode") === -1 && txt.indexOf("Rp") === -1 && !c.getAttribute("data-order-id")) continue;
+      var mCode = txt.match(/Kode\s*:\s*([A-Z0-9_-]+)/i);
+      var codeVal = mCode ? mCode[1] : (c.getAttribute("data-order-id") || "ORDER");
+      var rBtn = document.createElement("button");
+      rBtn.type = "button";
+      rBtn.textContent = "Tiket Laporan";
+      rBtn.style.cssText = "margin-top:8px;width:100%;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;";
+      (function(cVal){
+        rBtn.onclick = function(ev){ ev.stopPropagation(); openTicketModal({ id: cVal, code: cVal, driver: "Mitra ReangJek" }); };
+      })(codeVal);
+      c.appendChild(rBtn);
+      c.setAttribute("data-rj-ticket-btn-added", "1");
+    }
+    var ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+    if (ord && (ord.id || ord.orderCode)) {
+      var oid = String(ord.id || ord.orderCode);
+      var ocode = String(ord.orderCode || ord.code || ord.id);
+      var drvName = String(ord.driverName || "Mitra ReangJek");
+      var st = String(ord.status || "searching_driver");
+      if (!window.__rjNotifiedOrders["created_" + oid] && st === "searching_driver") {
+        window.__rjNotifiedOrders["created_" + oid] = true;
+        showToastBanner("Orderan Baru Dibuat (" + ocode + ")", "Pesanan Anda sedang dicarikan mitra ReangJek terdekat.");
+      }
+      if (!window.__rjNotifiedOrders["done_" + oid] && st === "completed") {
+        window.__rjNotifiedOrders["done_" + oid] = true;
+        showToastBanner("Orderan Selesai (" + ocode + ")", "Perjalanan/pengantaran telah selesai. Yuk beri rating untuk " + drvName + ".", "Beri Rating", function(){
+          openGrabRatingModal({ id: oid, code: ocode, driver: drvName });
+        });
+      }
+    }
+  }
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest("button, a");
+    if (!btn) return;
+    var label = String(btn.textContent || "").trim();
+    if (label.indexOf("Beri Rating") !== -1 || label.indexOf("Rating (") !== -1) {
+      var card = btn.closest(".history-card, .order-card, [data-order-id]");
+      var cTxt = card ? String(card.textContent || "") : "";
+      var m = cTxt.match(/Kode\s*:\s*([A-Z0-9_-]+)/i);
+      var ord = window.__rjActiveOrder || {};
+      openGrabRatingModal({
+        id: (card && card.getAttribute("data-order-id")) || ord.id || (m ? m[1] : ""),
+        code: m ? m[1] : (ord.orderCode || ord.id || "ORDER"),
+        driver: ord.driverName || "Mitra ReangJek"
+      });
+    }
+  });
+  window.RJOpenRatingModal = openGrabRatingModal;
+  window.RJOpenTicketModal = openTicketModal;
+  setInterval(enhanceCardsAndListeners, 800);
+  setTimeout(enhanceCardsAndListeners, 250);
+})();
+</script>
 </body>
 </html>

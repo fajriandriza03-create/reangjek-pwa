@@ -3074,5 +3074,74 @@
   setTimeout(enhanceCardsAndListeners, 250);
 })();
 </script>
+<script id="RJ_RADIUS_MOTOR_SYNC">
+(function(){
+  function clearNearbyLayer(mapObj){
+    if (!mapObj || !mapObj.removeLayer) return;
+    if (window.__rjSearchRadiusCircle) {
+      try { mapObj.removeLayer(window.__rjSearchRadiusCircle); } catch(e){}
+      window.__rjSearchRadiusCircle = null;
+    }
+    if (Array.isArray(window.__rjNearbyMotorMarkers)) {
+      for (var i = 0; i < window.__rjNearbyMotorMarkers.length; i++) {
+        try { mapObj.removeLayer(window.__rjNearbyMotorMarkers[i]); } catch(e){}
+      }
+      window.__rjNearbyMotorMarkers = [];
+    }
+  }
+  function renderSearchRadiusAndMotors(mapObj, ord, pLat, pLng){
+    if (!mapObj || typeof L === "undefined" || !L.circle || !L.marker || !L.divIcon) return;
+    if (!isFinite(pLat) || !isFinite(pLng)) return;
+    if (!window.__rjSearchRadiusCircle) {
+      window.__rjSearchRadiusCircle = L.circle([pLat, pLng], {
+        radius: 1500,
+        color: "#059669",
+        weight: 2,
+        opacity: 0.75,
+        fillColor: "#10b981",
+        fillOpacity: 0.12
+      }).addTo(mapObj);
+    } else {
+      window.__rjSearchRadiusCircle.setLatLng([pLat, pLng]);
+    }
+    if (Array.isArray(window.__rjNearbyMotorMarkers) && window.__rjNearbyMotorMarkers.length > 0) return;
+    var offsets = [
+      [0.0042, 0.0035],
+      [-0.0038, 0.0046],
+      [0.0029, -0.0048]
+    ];
+    window.__rjNearbyMotorMarkers = [];
+    for (var i = 0; i < offsets.length; i++) {
+      var mLat = pLat + offsets[i][0];
+      var mLng = pLng + offsets[i][1];
+      var mk = L.marker([mLat, mLng], {
+        icon: L.divIcon({
+          className: "",
+          html: "<div style=\"width:28px;height:28px;border-radius:999px;background:#ffffff;color:#059669;border:2px solid #059669;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 7px rgba(0,0,0,.22);font-size:12px;\"><i class=\"fas fa-motorcycle\"></i></div>",
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        })
+      }).addTo(mapObj);
+      window.__rjNearbyMotorMarkers.push(mk);
+    }
+  }
+  function syncRadiusView(){
+    var ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+    var mapObj = window.orderMap || window.map || window.rjMap || null;
+    if (!ord || !mapObj) return;
+    var hasDriver = !!(ord.driverName && String(ord.driverName).trim() && String(ord.driverName).toLowerCase().indexOf("mencari") === -1);
+    var st = String(ord.status || "searching_driver");
+    var pLat = Number(ord.pickup && (ord.pickup.lat !== undefined ? ord.pickup.lat : ord.pickup.latitude));
+    var pLng = Number(ord.pickup && (ord.pickup.lng !== undefined ? ord.pickup.lng : ord.pickup.longitude));
+    if (!hasDriver && st === "searching_driver") {
+      renderSearchRadiusAndMotors(mapObj, ord, pLat, pLng);
+    } else {
+      clearNearbyLayer(mapObj);
+    }
+  }
+  setInterval(syncRadiusView, 1200);
+  setTimeout(syncRadiusView, 250);
+})();
+</script>
 </body>
 </html>

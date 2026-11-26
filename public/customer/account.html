@@ -2260,10 +2260,11 @@
   setTimeout(syncBadges, 150);
 })();
 </script>
+
 <script id="RJ_PROFILE_TICKET_ENTRY">
 (function(){
-  function mountProfileTicketBtn(){
-    if (document.getElementById("rjProfileTicketEntryBtn")) return;
+  function placeTicketAtBottom(){
+    if (document.getElementById("rjBottomProfileTicketBtn")) return;
     var btns = document.querySelectorAll("button");
     var logoutBtn = null;
     for (var i = 0; i < btns.length; i++) {
@@ -2272,24 +2273,27 @@
         break;
       }
     }
-    var tBtn = document.createElement("button");
-    tBtn.type = "button";
-    tBtn.id = "rjProfileTicketEntryBtn";
-    tBtn.textContent = "Tiket Laporan";
-    tBtn.style.cssText = "width:100%;margin-top:10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;";
-    tBtn.onclick = function(){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.id = "rjBottomProfileTicketBtn";
+    b.textContent = "Tiket Laporan";
+    b.style.cssText = "width:100%;margin-top:10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:800;cursor:pointer;";
+    b.onclick = function(){
       if (typeof window.RJOpenTicketModal === "function") {
         window.RJOpenTicketModal({ id: "PROFILE", code: "PUSAT BANTUAN", driver: "Mitra ReangJek" });
+      } else {
+        window.location.href = "/customer/activity.html";
       }
     };
     if (logoutBtn && logoutBtn.parentNode) {
-      logoutBtn.parentNode.insertBefore(tBtn, logoutBtn);
+      if (logoutBtn.nextSibling) logoutBtn.parentNode.insertBefore(b, logoutBtn.nextSibling);
+      else logoutBtn.parentNode.appendChild(b);
     } else if (document.body) {
-      document.body.appendChild(tBtn);
+      document.body.appendChild(b);
     }
   }
-  setInterval(mountProfileTicketBtn, 600);
-  setTimeout(mountProfileTicketBtn, 150);
+  setInterval(placeTicketAtBottom, 600);
+  setTimeout(placeTicketAtBottom, 150);
 })();
 </script>
 </body>

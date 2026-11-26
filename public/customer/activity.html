@@ -2068,5 +2068,22 @@ function renderOrders() {
   setTimeout(cleanCardReportButtons, 150);
 })();
 </script>
+<script id="RJ_CLEAN_CARD_TIKET_BTN">
+(function(){
+  function scrubCardTiketButtons(){
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var t = String(b.textContent || "").trim();
+      var inCard = b.closest(".history-card, .order-card, [data-order-id]");
+      if (inCard && t === "Tiket Laporan") {
+        if (b.parentNode) b.parentNode.removeChild(b);
+      }
+    }
+  }
+  setInterval(scrubCardTiketButtons, 350);
+  setTimeout(scrubCardTiketButtons, 100);
+})();
+</script>
 </body>
 </html>

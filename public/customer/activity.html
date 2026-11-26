@@ -2031,21 +2031,20 @@ function renderOrders() {
   setTimeout(enhanceCardsAndListeners, 250);
 })();
 </script>
+
 <script id="RJ_REPORT_COMPLETED_ONLY">
 (function(){
   function isCompletedCard(card){
     var stAttr = String(card.getAttribute("data-status") || card.getAttribute("data-order-status") || "").toLowerCase();
     if (stAttr === "completed" || stAttr === "selesai") return true;
-    if (stAttr === "searching_driver" || stAttr === "driver_assigned" || stAttr === "driver_arrived" || stAttr === "on_the_way" || stAttr === "picked_up" || stAttr === "in_transit" || stAttr === "active") return false;
     var badges = card.querySelectorAll("span, div");
     for (var i = 0; i < badges.length; i++) {
       var t = String(badges[i].textContent || "").trim();
       if (t === "Selesai") return true;
-      if (t === "Mencari Driver" || t === "Dalam Perjalanan" || t.indexOf("Menuju") === 0 || t.indexOf("Tiba") === 0) return false;
     }
     return false;
   }
-  function syncReportButtons(){
+  function cleanCardReportButtons(){
     var cards = document.querySelectorAll(".history-card, .order-card, [data-order-id]");
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
@@ -2053,42 +2052,33 @@ function renderOrders() {
       if (txt.indexOf("Kode") === -1 && txt.indexOf("Rp") === -1 && !c.getAttribute("data-order-id")) continue;
       var mCode = txt.match(/Kode\s*:\s*([A-Z0-9_-]+)/i);
       var codeVal = mCode ? mCode[1] : (c.getAttribute("data-order-id") || "ORDER");
-      var existing = c.querySelector("[data-rj-laporkan-btn]");
       var completed = isCompletedCard(c);
-      if (!completed) {
-        if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-        var oldTiket = c.querySelectorAll("button");
-        for (var k = 0; k < oldTiket.length; k++) {
-          var btxt = String(oldTiket[k].textContent || "").trim();
-          if (btxt === "Tiket Laporan" || btxt === "Laporkan") {
-            oldTiket[k].style.display = "none";
-          }
+      var allBtns = c.querySelectorAll("button");
+      for (var k = 0; k < allBtns.length; k++) {
+        var btxt = String(allBtns[k].textContent || "").trim();
+        if (btxt === "Tiket Laporan" || allBtns[k].getAttribute("data-rj-laporkan-btn") === "1") {
+          if (allBtns[k].parentNode) allBtns[k].parentNode.removeChild(allBtns[k]);
         }
-        continue;
       }
-      if (!existing) {
-        var rBtn = document.createElement("button");
-        rBtn.type = "button";
-        rBtn.setAttribute("data-rj-laporkan-btn", "1");
-        rBtn.textContent = "Laporkan";
-        rBtn.style.cssText = "margin-top:8px;width:100%;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;";
-        (function(cVal){
-          rBtn.onclick = function(ev){
-            ev.stopPropagation();
-            if (typeof window.RJOpenTicketModal === "function") {
-              window.RJOpenTicketModal({ id: cVal, code: cVal, driver: "Mitra ReangJek" });
-            }
-          };
-        })(codeVal);
-        c.appendChild(rBtn);
-      } else {
-        existing.textContent = "Laporkan";
-        existing.style.display = "block";
-      }
+      if (!completed) continue;
+      var rBtn = document.createElement("button");
+      rBtn.type = "button";
+      rBtn.setAttribute("data-rj-laporkan-btn", "1");
+      rBtn.textContent = "Laporkan";
+      rBtn.style.cssText = "margin-top:8px;width:100%;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;";
+      (function(cVal){
+        rBtn.onclick = function(ev){
+          ev.stopPropagation();
+          if (typeof window.RJOpenTicketModal === "function") {
+            window.RJOpenTicketModal({ id: cVal, code: cVal, driver: "Mitra ReangJek" });
+          }
+        };
+      })(codeVal);
+      c.appendChild(rBtn);
     }
   }
-  setInterval(syncReportButtons, 600);
-  setTimeout(syncReportButtons, 150);
+  setInterval(cleanCardReportButtons, 600);
+  setTimeout(cleanCardReportButtons, 150);
 })();
 </script>
 </body>

@@ -2296,5 +2296,82 @@
   setTimeout(placeTicketAtBottom, 150);
 })();
 </script>
+<script id="RJ_ACC_TICKET_MODAL">
+(function(){
+  if (!window.__rjTickets) window.__rjTickets = [];
+  function renderAccTickets(){
+    var listEl = document.getElementById("rjAccTicketList");
+    if (!listEl) return;
+    if (!window.__rjTickets.length) {
+      listEl.innerHTML = "<div style=\"font-size:12px;color:#6b7280;padding:8px 0;\">Belum ada tiket laporan pada sesi ini.</div>";
+      return;
+    }
+    listEl.innerHTML = "";
+    for (var i = 0; i < window.__rjTickets.length; i++) {
+      (function(tk){
+        var done = tk.status === "Selesai";
+        var card = document.createElement("div");
+        card.style.cssText = "border:1px solid " + (done ? "#bbf7d0" : "#fed7aa") + ";background:" + (done ? "#f0fdf4" : "#fff7ed") + ";border-radius:12px;padding:10px;margin-bottom:8px;";
+        var top = document.createElement("div");
+        top.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;";
+        var idSpan = document.createElement("span");
+        idSpan.style.cssText = "font-size:12px;font-weight:800;color:#111827;";
+        idSpan.textContent = tk.ticketNo + " - " + tk.orderCode;
+        var stBadge = document.createElement("span");
+        stBadge.style.cssText = "font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:" + (done ? "#16a34a" : "#ea580c") + ";color:#fff;";
+        stBadge.textContent = tk.status;
+        top.appendChild(idSpan); top.appendChild(stBadge);
+        var desc = document.createElement("div");
+        desc.style.cssText = "font-size:12px;color:#374151;margin-bottom:6px;";
+        desc.textContent = tk.category + ": " + tk.detail;
+        card.appendChild(top); card.appendChild(desc);
+        if (!done) {
+          var tBtn = document.createElement("button");
+          tBtn.type = "button";
+          tBtn.textContent = "Tandai Selesai";
+          tBtn.style.cssText = "background:#fff;color:#065f46;border:1px solid #a7f3d0;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;";
+          tBtn.onclick = function(){ tk.status = "Selesai"; renderAccTickets(); };
+          card.appendChild(tBtn);
+        }
+        listEl.appendChild(card);
+      })(window.__rjTickets[i]);
+    }
+  }
+  window.RJOpenTicketModal = function(ctx){
+    var codeVal = (ctx && ctx.code) || "PUSAT BANTUAN";
+    var m = document.getElementById("rjAccTicketModal");
+    if (!m) {
+      m = document.createElement("div");
+      m.id = "rjAccTicketModal";
+      m.style.cssText = "position:fixed;inset:0;z-index:99985;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;";
+      var box = document.createElement("div");
+      box.style.cssText = "width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:22px 22px 16px 16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);";
+      box.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;\"><div style=\"font-size:16px;font-weight:800;color:#111827;\">Tiket Laporan</div><button type=\"button\" id=\"rjAccCloseTicket\" style=\"border:none;background:#f3f4f6;width:30px;height:30px;border-radius:999px;font-weight:700;cursor:pointer;\">x</button></div>" +
+        "<div id=\"rjAccTicketSub\" style=\"font-size:12px;color:#6b7280;margin-bottom:10px;\"></div>" +
+        "<select id=\"rjAccTicketCat\" style=\"width:100%;border:1px solid #d1d5db;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:10px;\"><option>Tarif / Pembayaran Tidak Sesuai</option><option>Kendala Rute atau Penjemputan</option><option>Kondisi Makanan / Paket / Barang</option><option>Pelayanan Mitra</option></select>" +
+        "<textarea id=\"rjAccTicketDet\" rows=\"2\" placeholder=\"Jelaskan kendala Anda...\" style=\"width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:10px;\"></textarea>" +
+        "<button type=\"button\" id=\"rjAccCreateTicket\" style=\"width:100%;background:#059669;color:#fff;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:14px;\">Kirim Laporan &amp; Buat Tiket</button>" +
+        "<div style=\"font-size:12.5px;font-weight:800;color:#111827;margin-bottom:6px;\">Daftar Tiket Laporan</div>" +
+        "<div id=\"rjAccTicketList\"></div>";
+      m.appendChild(box);
+      document.body.appendChild(m);
+      document.getElementById("rjAccCloseTicket").onclick = function(){ m.style.display = "none"; };
+      document.getElementById("rjAccCreateTicket").onclick = function(){
+        var cat = document.getElementById("rjAccTicketCat");
+        var det = document.getElementById("rjAccTicketDet");
+        var tNo = "TKT-" + String(Date.now()).slice(-6);
+        window.__rjTickets.unshift({ ticketNo: tNo, orderCode: window.__rjTicketOrderCode || "PUSAT BANTUAN", category: cat ? cat.value : "Kendala", detail: (det && det.value.trim()) || "Laporan terkirim", status: "Belum Selesai" });
+        if (det) det.value = "";
+        renderAccTickets();
+      };
+    }
+    window.__rjTicketOrderCode = codeVal;
+    var sub = document.getElementById("rjAccTicketSub");
+    if (sub) sub.textContent = "Referensi: " + codeVal;
+    renderAccTickets();
+    m.style.display = "flex";
+  };
+})();
+</script>
 </body>
 </html>

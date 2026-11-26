@@ -2085,5 +2085,40 @@ function renderOrders() {
   setTimeout(scrubCardTiketButtons, 100);
 })();
 </script>
+<script id="RJ_STRICT_CARD_LAPORKAN">
+(function(){
+  function enforceSingleLaporkan(){
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var t = String(b.textContent || "").trim();
+      var inNav = b.closest("nav, .bottom-nav, .tabbar, [role=dialog], #rjTicketModal, #rjGrabRatingModal");
+      if (!inNav && t === "Tiket Laporan") {
+        if (b.parentNode) b.parentNode.removeChild(b);
+      }
+    }
+    var allBtns = Array.prototype.slice.call(document.querySelectorAll("button"));
+    var laporkanBtns = [];
+    for (var j = 0; j < allBtns.length; j++) {
+      if (String(allBtns[j].textContent || "").trim() === "Laporkan") {
+        var dlg = allBtns[j].closest("[role=dialog], #rjGrabRatingModal");
+        if (!dlg) laporkanBtns.push(allBtns[j]);
+      }
+    }
+    var seenParents = [];
+    for (var k = 0; k < laporkanBtns.length; k++) {
+      var lb = laporkanBtns[k];
+      var pNode = lb.parentNode;
+      if (pNode && seenParents.indexOf(pNode) !== -1) {
+        if (pNode) pNode.removeChild(lb);
+      } else if (pNode) {
+        seenParents.push(pNode);
+      }
+    }
+  }
+  setInterval(enforceSingleLaporkan, 300);
+  setTimeout(enforceSingleLaporkan, 100);
+})();
+</script>
 </body>
 </html>

@@ -2120,5 +2120,27 @@ function renderOrders() {
   setTimeout(enforceSingleLaporkan, 100);
 })();
 </script>
+<script id="RJ_INSTANT_SCRUB_TIKET">
+(function(){
+  function scrubNow(){
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var txt = String(b.textContent || "").trim();
+      var inModal = b.closest("#rjAccTicketModal, #rjTicketModal, #rjGrabRatingModal, [role=dialog]");
+      if (!inModal && txt === "Tiket Laporan") {
+        b.style.display = "none";
+        if (b.parentNode) b.parentNode.removeChild(b);
+      }
+    }
+  }
+  scrubNow();
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var obs = new MutationObserver(scrubNow);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  setInterval(scrubNow, 250);
+})();
+</script>
 </body>
 </html>

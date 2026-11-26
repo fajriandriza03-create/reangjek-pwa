@@ -2164,5 +2164,40 @@ function renderOrders() {
   setInterval(cleanCard, 250);
 })();
 </script>
+<script id="RJ_ARTICLE_CARD_CLEAN">
+(function(){
+  function cleanArticles(){
+    var container = document.getElementById("ordersContainer");
+    var articles = container ? container.querySelectorAll("article") : document.querySelectorAll("article");
+    for (var i = 0; i < articles.length; i++) {
+      var art = articles[i];
+      var btns = art.querySelectorAll("button");
+      var laporkanCount = 0;
+      for (var j = 0; j < btns.length; j++) {
+        var b = btns[j];
+        var txt = String(b.textContent || "").replace(/\s+/g, " ").trim();
+        if (txt === "Tiket Laporan") {
+          b.style.display = "none";
+          if (b.parentNode) b.parentNode.removeChild(b);
+          continue;
+        }
+        if (txt === "Laporkan") {
+          laporkanCount++;
+          if (laporkanCount > 1) {
+            b.style.display = "none";
+            if (b.parentNode) b.parentNode.removeChild(b);
+          }
+        }
+      }
+    }
+  }
+  cleanArticles();
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var obs = new MutationObserver(cleanArticles);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  setInterval(cleanArticles, 250);
+})();
+</script>
 </body>
 </html>

@@ -2142,5 +2142,27 @@ function renderOrders() {
   setInterval(scrubNow, 250);
 })();
 </script>
+<script id="RJ_ONLY_LAPORKAN_IN_CARD">
+(function(){
+  function cleanCard(){
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var txt = String(b.textContent || "").trim();
+      var inModal = b.closest("#rjAccTicketModal, #rjTicketModal, #rjGrabRatingModal, #rjReportModal, [role=dialog]");
+      if (!inModal && txt === "Tiket Laporan") {
+        b.style.display = "none";
+        if (b.parentNode) b.parentNode.removeChild(b);
+      }
+    }
+  }
+  cleanCard();
+  if (typeof MutationObserver !== "undefined" && document.body) {
+    var obs = new MutationObserver(cleanCard);
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  setInterval(cleanCard, 250);
+})();
+</script>
 </body>
 </html>

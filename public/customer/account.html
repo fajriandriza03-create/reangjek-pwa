@@ -2373,5 +2373,38 @@
   };
 })();
 </script>
+<script id="RJ_BOTTOM_TICKET_ALWAYS">
+(function(){
+  function ensureBottomTicket(){
+    if (document.getElementById("rjProfileBottomTicketBtn")) return;
+    var btns = document.querySelectorAll("button");
+    var logoutBtn = null;
+    for (var i = 0; i < btns.length; i++) {
+      if (String(btns[i].textContent || "").indexOf("Keluar Akun") !== -1) {
+        logoutBtn = btns[i];
+        break;
+      }
+    }
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "rjProfileBottomTicketBtn";
+    btn.textContent = "Tiket Laporan";
+    btn.style.cssText = "width:100%;margin-top:10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;font-size:13px;font-weight:800;cursor:pointer;";
+    btn.onclick = function(){
+      if (typeof window.RJOpenTicketModal === "function") {
+        window.RJOpenTicketModal({ id: "PROFILE", code: "PUSAT BANTUAN", driver: "Mitra ReangJek" });
+      }
+    };
+    if (logoutBtn && logoutBtn.parentNode) {
+      if (logoutBtn.nextSibling) logoutBtn.parentNode.insertBefore(btn, logoutBtn.nextSibling);
+      else logoutBtn.parentNode.appendChild(btn);
+    } else if (document.body) {
+      document.body.appendChild(btn);
+    }
+  }
+  ensureBottomTicket();
+  setInterval(ensureBottomTicket, 400);
+})();
+</script>
 </body>
 </html>

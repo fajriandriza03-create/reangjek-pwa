@@ -2200,5 +2200,31 @@ function renderOrders() {
   setInterval(cleanActivityCards, 200);
 })();
 </script>
+<script id="RJ_REMOVE_TIKET_CARD_NOW">
+(function(){
+  function hideTiketButtons(){
+    var btns = document.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var txt = String(b.textContent || "").replace(/\s+/g, " ").trim();
+      if (txt === "Tiket Laporan") {
+        b.setAttribute("hidden", "true");
+        b.style.setProperty("display", "none", "important");
+        if (b.parentNode) b.parentNode.removeChild(b);
+      }
+    }
+  }
+  hideTiketButtons();
+  document.addEventListener("DOMContentLoaded", hideTiketButtons);
+  if (typeof MutationObserver !== "undefined") {
+    var target = document.body || document.documentElement;
+    if (target) {
+      var obs = new MutationObserver(hideTiketButtons);
+      obs.observe(target, { childList: true, subtree: true });
+    }
+  }
+  setInterval(hideTiketButtons, 150);
+})();
+</script>
 </body>
 </html>

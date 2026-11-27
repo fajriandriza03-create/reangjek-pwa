@@ -1986,7 +1986,6 @@
         const ticket = (resp && resp.ticketCode) || (resp && resp.data && resp.data.ticketCode) || ('LPR' + Date.now().toString().slice(-8));
         document.getElementById('rjReportReasonInput').value = '';
         reportModal.classList.remove('open');
-        alert('Laporan berhasil dikirim! Kode Tiket Laporan: ' + ticket);
       } catch (e) {
         alert(e.message || 'Gagal mengirim laporan.');
       }
@@ -2987,13 +2986,10 @@
       tModal.style.cssText = "position:fixed;inset:0;z-index:99985;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;";
       var box = document.createElement("div");
       box.style.cssText = "width:100%;max-width:460px;max-height:86vh;overflow-y:auto;background:#fff;border-radius:22px 22px 16px 16px;padding:18px;box-shadow:0 16px 40px rgba(0,0,0,.25);";
-      box.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;\"><div style=\"font-size:16px;font-weight:800;color:#111827;\">Pusat Bantuan &amp; Tiket Laporan</div><button type=\"button\" id=\"rjCloseTicketBtn\" style=\"border:none;background:#f3f4f6;width:30px;height:30px;border-radius:999px;font-weight:700;cursor:pointer;\">x</button></div>" +
         "<div id=\"rjTicketOrderMeta\" style=\"font-size:12px;color:#6b7280;margin-bottom:10px;\"></div>" +
         "<label style=\"display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px;\">Jenis Kendala</label>" +
         "<select id=\"rjTicketCategory\" style=\"width:100%;border:1px solid #d1d5db;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:10px;\"><option>Tarif / Pembayaran Tidak Sesuai</option><option>Kendala Rute atau Penjemputan</option><option>Kondisi Makanan / Paket / Barang</option><option>Pelayanan Mitra</option></select>" +
         "<textarea id=\"rjTicketDetail\" rows=\"2\" placeholder=\"Jelaskan detail kendala agar tim dapat menindaklanjuti...\" style=\"width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:10px;padding:9px;font-size:12.5px;margin-bottom:10px;\"></textarea>" +
-        "<button type=\"button\" id=\"rjCreateTicketBtn\" style=\"width:100%;background:#059669;color:#fff;border:none;border-radius:12px;padding:11px;font-size:13px;font-weight:800;cursor:pointer;margin-bottom:14px;\">Buat Tiket Laporan</button>" +
-        "<div style=\"font-size:12.5px;font-weight:800;color:#111827;margin-bottom:6px;\">Daftar Tiket Laporan Anda</div>" +
         "<div id=\"rjTicketHistoryList\"></div>";
       tModal.appendChild(box);
       document.body.appendChild(tModal);
@@ -3026,7 +3022,6 @@
       var codeVal = mCode ? mCode[1] : (c.getAttribute("data-order-id") || "ORDER");
       var rBtn = document.createElement("button");
       rBtn.type = "button";
-      rBtn.textContent = "Tiket Laporan";
       rBtn.style.cssText = "margin-top:8px;width:100%;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;";
       (function(cVal){
         rBtn.onclick = function(ev){ ev.stopPropagation(); openTicketModal({ id: cVal, code: cVal, driver: "Mitra ReangJek" }); };

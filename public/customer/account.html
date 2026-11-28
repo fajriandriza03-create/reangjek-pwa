@@ -878,12 +878,12 @@ html { max-width: 100vw; overflow-x: hidden; }
         document.body.appendChild(pop);
       }
 
-      const parent = indEl.parentElement;
-      parent.style.display = 'flex';
-      parent.style.alignItems = 'center';
-      if (indEl.nextSibling !== btn) {
-        parent.insertBefore(btn, indEl.nextSibling);
-      }
+      const nav = document.querySelector(".header-nav");
+  if (nav && !nav.contains(btn)) {
+    nav.appendChild(btn);
+  } else if (indEl && indEl.parentElement && indEl.nextSibling !== btn) {
+    indEl.parentElement.insertBefore(btn, indEl.nextSibling);
+  }
 
       btn.onclick = function (e) {
         e.stopPropagation();

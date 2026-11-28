@@ -9,7 +9,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
     body { background: #e5e7eb; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
-    .app-shell { width: 100%; max-width: 480px; background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 92px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
+    .app-shell { width: 100%; max-width: min(480px, 100vw); min-width: 0; flex: 0 1 min(480px, 100vw); background: #f3f4f6; min-height: 100vh; position: relative; padding-bottom: 92px; box-shadow: 0 0 30px rgba(0,0,0,0.08); }
     .leaflet-control-attribution { display: none !important; }
 
     .top-header {
@@ -102,7 +102,10 @@
     }
     .nav-item.active { color: #047857; }
     .nav-item i { font-size: 17px; }
-  </style>
+  
+html { max-width: 100vw; overflow-x: hidden; }
+.app-shell > * { max-width: 100%; min-width: 0; }
+</style>
 
 
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_START -->

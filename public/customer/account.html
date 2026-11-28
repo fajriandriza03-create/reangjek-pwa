@@ -216,7 +216,8 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
       <label class="field-lbl" for="detailAddressInput">Alamat Lengkap & Patokan Rumah *</label>
       <input type="text" id="detailAddressInput" class="text-input" placeholder="Contoh: Jl. Sido Mukti No. 12, depan Masjid / pagar hijau" />
 
-      <button type="button" id="btnSaveProfile" class="btn-save" onclick="saveCustomerProfile()">
+      <button type="button" id="btnManualEditProfile" onclick="enableManualProfileEdit()" style="width:100%;margin-bottom:10px;padding:12px 14px;border-radius:14px;border:1.5px solid #047857;background:#ecfdf5;color:#047857;font-size:13.5px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;"><i class="fas fa-pen-to-square"></i> Edit Profil & Alamat</button>
+    <button type="button" id="btnSaveProfile" class="btn-save" onclick="saveCustomerProfile()">
         <i class="fas fa-check-circle"></i> Simpan Profil & Lanjut ke Beranda
       </button>
 
@@ -1974,5 +1975,33 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
   </button>
 </div>
 
+
+<script>
+window.enableManualProfileEdit = function() {
+  if (typeof isEditingMode !== "undefined") {
+    isEditingMode = true;
+  }
+  const fields = document.querySelectorAll("input, textarea, select");
+  fields.forEach((el) => {
+    el.disabled = false;
+    el.readOnly = false;
+    el.removeAttribute("disabled");
+    el.removeAttribute("readonly");
+    el.style.pointerEvents = "auto";
+    el.style.backgroundColor = "#ffffff";
+  });
+  const saveBtn = document.getElementById("btnSaveProfile");
+  if (saveBtn) {
+    saveBtn.disabled = false;
+    saveBtn.style.display = "block";
+    saveBtn.style.opacity = "1";
+  }
+  const target = document.getElementById("detailAddressInput") || fields[0];
+  if (target) {
+    target.focus();
+    target.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+};
+</script>
 </body>
 </html>

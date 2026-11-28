@@ -110,6 +110,8 @@ body { display: block !important; }
 #rjSwapEditActionBtn { display: flex !important; visibility: visible !important; opacity: 1 !important; margin-bottom: 10px; }
 
 input, textarea, select { pointer-events: auto !important; opacity: 1 !important; }
+
+input, textarea, select { pointer-events: auto !important; opacity: 1 !important; }
 </style>
 
 
@@ -232,6 +234,19 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
+(function unlockAccountForm() {
+  const unlock = () => {
+    document.querySelectorAll("input, textarea, select").forEach((el) => {
+      el.disabled = false;
+      el.readOnly = false;
+      el.removeAttribute("disabled");
+      el.removeAttribute("readonly");
+    });
+  };
+  unlock();
+  setInterval(unlock, 1000);
+})();
+
 (function unlockAccountForm() {
   const unlock = () => {
     document.querySelectorAll("input, textarea, select").forEach((el) => {

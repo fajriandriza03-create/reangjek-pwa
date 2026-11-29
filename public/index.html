@@ -1914,5 +1914,29 @@
   setTimeout(applySplashLayout, 150);
 })();
 </script>
+<script id="rjUnstickSplashScript">
+(function ensureSplashDismissesCleanly() {
+  let dismissed = false;
+
+  function hideSplashNow() {
+    if (dismissed) return;
+    const splash = document.getElementById("rjCustomSplash");
+    if (!splash) return;
+    dismissed = true;
+    splash.style.opacity = "0";
+    splash.style.visibility = "hidden";
+    splash.style.pointerEvents = "none";
+    setTimeout(() => {
+      if (splash && splash.parentNode) {
+        splash.style.display = "none";
+      }
+    }, 380);
+  }
+
+  // Biarkan splash tampil sebentar lalu tutup otomatis agar tidak pernah stuck
+  setTimeout(hideSplashNow, 1100);
+  window.addEventListener("load", () => setTimeout(hideSplashNow, 650), { once: true });
+})();
+</script>
 </body>
 </html>

@@ -2146,10 +2146,15 @@ window.enableManualProfileEdit = function() {
       addrEl.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (Number.isFinite(item.lat) && Number.isFinite(item.lon)) {
-      if (typeof currentLat !== "undefined") currentLat = item.lat;
-      if (typeof currentLng !== "undefined") currentLng = item.lon;
-      if (typeof updateMapPin === "function") {
-        try { updateMapPin(item.lat, item.lon); } catch (_) {}
+      if (typeof window.smoothMovePinToAddress === "function") {
+        window.smoothMovePinToAddress(item.lat, item.lon);
+      } else {
+        if (typeof currentLat !== "undefined") currentLat = item.lat;
+        if (typeof currentLng !== "undefined") currentLng = item.lon;
+        if (typeof map !== "undefined" && map && typeof map.setView === "function") map.setView([item.lat, item.lon], 17);
+        if (typeof pinMarker !== "undefined" && pinMarker && typeof pinMarker.setLatLng === "function") pinMarker.setLatLng([item.lat, item.lon]);
+      }
+    } catch (_) {}
       }
     }
     hideAllInlineBoxes();
@@ -2356,6 +2361,57 @@ window.enableManualProfileEdit = function() {
   bindInputs();
   setInterval(bindInputs, 1000);
 })();
+
+window.smoothMovePinToAddress = function(targetLat, targetLng) {
+  const lat = Number(targetLat);
+  const lng = Number(targetLng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+  if (typeof map !== "undefined" && map && typeof map.flyTo === "function") {
+    try {
+      map.flyTo([lat, lng], 17, { duration: 1.1, easeLinearity: 0.25 });
+    } catch (_) {
+      try { map.setView([lat, lng], 17); } catch (__) {}
+    }
+  }
+
+  if (typeof pinMarker === "undefined" || !pinMarker || typeof pinMarker.getLatLng !== "function") {
+    if (typeof currentLat !== "undefined") currentLat = Number(lat.toFixed(6));
+    if (typeof currentLng !== "undefined") currentLng = Number(lng.toFixed(6));
+    return;
+  }
+
+  const startPos = pinMarker.getLatLng();
+  const startLat = Number(startPos.lat);
+  const startLng = Number(startPos.lng);
+  const durationMs = 650;
+  const startTime = performance.now();
+
+  if (window.__rjPinAnimFrame) {
+    cancelAnimationFrame(window.__rjPinAnimFrame);
+  }
+
+  function step(now) {
+    const rawT = Math.min(1, (now - startTime) / durationMs);
+    const eased = 1 - Math.pow(1 - rawT, 3);
+    const curLat = startLat + (lat - startLat) * eased;
+    const curLng = startLng + (lng - startLng) * eased;
+    pinMarker.setLatLng([curLat, curLng]);
+    if (typeof currentLat !== "undefined") currentLat = Number(curLat.toFixed(6));
+    if (typeof currentLng !== "undefined") currentLng = Number(curLng.toFixed(6));
+    if (rawT < 1) {
+      window.__rjPinAnimFrame = requestAnimationFrame(step);
+    } else {
+      pinMarker.setLatLng([lat, lng]);
+      if (typeof currentLat !== "undefined") currentLat = Number(lat.toFixed(6));
+      if (typeof currentLng !== "undefined") currentLng = Number(lng.toFixed(6));
+      window.__rjPinAnimFrame = null;
+    }
+  }
+
+  window.__rjPinAnimFrame = requestAnimationFrame(step);
+};
+
 </script>
 </body>
 </html>

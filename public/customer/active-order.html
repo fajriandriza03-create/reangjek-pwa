@@ -3196,53 +3196,41 @@
 })();
 </script>
 
-<script id="rjActiveOrderCodeAndDriverFix">
-(function fixActiveOrderCodeAndDriverMarkers() {
+
+<script id="rjActiveOrderBadgeAndRadarFix">
+(function fixBadgeCodeAndRadarCircle() {
   let radarCircle = null;
-  let pulseTimer = null;
-  let activeDriverMarker = null;
+  let radarAnim = null;
 
-  function detectMode() {
-    const txt = (document.body && document.body.innerText) || "";
-    return /reangcar|mobil/i.test(txt) ? "car" : "ride";
-  }
-
-  function getPrimaryOrderCode() {
-    const bodyText = (document.body && document.body.innerText) || "";
-    const bannerMatch = bodyText.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
-    if (bannerMatch && bannerMatch[1]) return bannerMatch[1].toUpperCase();
+  function resolvePrimaryCode() {
+    const bodyTxt = (document.body && document.body.innerText) || "";
+    const m = bodyTxt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
+    if (m && m[1]) return m[1].trim().toUpperCase();
 
     const params = new URLSearchParams(window.location.search || "");
-    const qCode = params.get("code") || params.get("orderId") || params.get("id");
-    if (qCode && qCode.trim()) return qCode.trim().toUpperCase();
+    const q = params.get("code") || params.get("orderId") || params.get("id");
+    if (q && q.trim()) return q.trim().toUpperCase();
 
     return null;
   }
 
-  function syncAllDisplayedCodes() {
-    const primaryCode = getPrimaryOrderCode();
-    if (!primaryCode) return;
+  function unifyBadgeCode() {
+    const code = resolvePrimaryCode();
+    if (!code) return;
 
-    const all = Array.from(document.querySelectorAll("span, div, strong, small, p, b, code"));
-    all.forEach((el) => {
+    const nodes = Array.from(document.querySelectorAll("span, div, small, strong, b, code"));
+    nodes.forEach((el) => {
       if (el.closest("nav, .bottom-nav")) return;
-      const ownText = Array.from(el.childNodes)
-        .filter((n) => n.nodeType === Node.TEXT_NODE)
-        .map((n) => n.textContent || "")
-        .join(" ")
-        .trim();
-
-      if (/^R[A-Z0-9]{4,10}$/i.test(ownText) && ownText.toUpperCase() !== primaryCode) {
-        Array.from(el.childNodes).forEach((n) => {
-          if (n.nodeType === Node.TEXT_NODE && /^R[A-Z0-9]{4,10}$/i.test((n.textContent || "").trim())) {
-            n.textContent = primaryCode;
-          }
-        });
+      if (el.children.length > 0) return;
+      const txt = (el.textContent || "").trim();
+      if (/^Orderan Baru Dibuat/i.test(txt)) return;
+      if (/^[A-Z0-9_-]{5,28}$/.test(txt) && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER/i.test(txt) && txt !== code) {
+        el.textContent = code;
       }
     });
   }
 
-  function findMap() {
+  function getMapRef() {
     if (typeof map !== "undefined" && map && typeof map.addLayer === "function") return map;
     if (window.map && typeof window.map.addLayer === "function") return window.map;
     try {
@@ -3256,7 +3244,12 @@
     return null;
   }
 
-  function getCenter(m) {
+  function getPickupPoint(m) {
+    if (typeof state !== "undefined" && state && state.pickup) {
+      const lat = Number(state.pickup.lat);
+      const lng = Number(state.pickup.lng);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+    }
     if (m && typeof m.getCenter === "function") {
       const c = m.getCenter();
       if (c && Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lng))) {
@@ -3266,97 +3259,61 @@
     return { lat: -6.3275, lng: 108.3249 };
   }
 
-  function isDriverAssignedAndActive() {
-    const bodyText = (document.body && document.body.innerText) || "";
-    if (/mencari driver|menghubungkan dengan driver/i.test(bodyText)) return false;
-    try {
-      const raw = localStorage.getItem("rj_manual_ride_car_active_v1");
-      if (raw) {
-        const ord = JSON.parse(raw);
-        if (ord && (ord.status === "TO_PICKUP" || ord.status === "ARRIVED_PICKUP" || ord.status === "ON_TRIP")) {
-          return true;
-        }
-      }
-    } catch (_) {}
-    return false;
-  }
+  function drawRadarOnMap() {
+    const m = getMapRef();
+    if (!m || typeof L === "undefined" || !L.circle) return;
 
-  function updateMapState() {
-    const m = findMap();
-    if (!m || typeof L === "undefined") return;
+    const bodyTxt = (document.body && document.body.innerText) || "";
+    const isWaitingDriver = /mencari driver|menghubungkan dengan driver|pesanan diterima sistem/i.test(bodyTxt) && !/driver menuju titik jemput/i.test(bodyTxt);
 
-    const center = getCenter(m);
-    const bodyText = (document.body && document.body.innerText) || "";
-    const searching = /mencari driver|menghubungkan dengan driver/i.test(bodyText);
-    const assignedActive = isDriverAssignedAndActive();
-
-    if (searching && L.circle) {
-      if (!radarCircle) {
-        radarCircle = L.circle([center.lat, center.lng], {
-          radius: 650,
-          color: "#047857",
-          weight: 2.5,
-          opacity: 0.9,
-          fillColor: "#10b981",
-          fillOpacity: 0.16
-        }).addTo(m);
-      } else {
-        radarCircle.setLatLng([center.lat, center.lng]);
-      }
-
-      if (!pulseTimer) {
-        let r = 220;
-        pulseTimer = setInterval(() => {
-          if (!radarCircle) return;
-          r += 95;
-          if (r > 1100) r = 220;
-          radarCircle.setRadius(r);
-          radarCircle.setStyle({ fillOpacity: Math.max(0.05, 0.22 - (r / 1300) * 0.15) });
-        }, 320);
-      }
-    } else {
-      clearInterval(pulseTimer);
-      pulseTimer = null;
+    if (!isWaitingDriver) {
+      clearInterval(radarAnim);
+      radarAnim = null;
       if (radarCircle) {
         try { m.removeLayer(radarCircle); } catch (_) {}
         radarCircle = null;
       }
+      return;
     }
 
-    // Hanya tampilkan 1 ikon kendaraan bila order sudah diambil driver aktif; hapus marker dummy saat belum aktif
-    if (assignedActive && L.divIcon && L.marker) {
-      const emoji = detectMode() === "car" ? "🚗" : "🏍️";
-      const icon = L.divIcon({
-        className: "rj-active-single-driver-pin",
-        html: '<div style="width:36px;height:36px;border-radius:999px;background:#047857;border:2.5px solid #ffffff;box-shadow:0 4px 14px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:18px;">' + emoji + '</div>',
-        iconSize: [36, 36],
-        iconAnchor: [18, 18]
-      });
-      const drvPos = [center.lat - 0.0025, center.lng - 0.002];
-      if (!activeDriverMarker) {
-        activeDriverMarker = L.marker(drvPos, { icon, zIndexOffset: 900 }).addTo(m);
-      } else {
-        activeDriverMarker.setLatLng(drvPos);
-        activeDriverMarker.setIcon(icon);
-      }
-    } else if (activeDriverMarker) {
-      try { m.removeLayer(activeDriverMarker); } catch (_) {}
-      activeDriverMarker = null;
+    const pt = getPickupPoint(m);
+    if (!radarCircle) {
+      radarCircle = L.circle([pt.lat, pt.lng], {
+        radius: 550,
+        color: "#047857",
+        weight: 2.5,
+        opacity: 0.95,
+        fillColor: "#10b981",
+        fillOpacity: 0.18
+      }).addTo(m);
+    } else {
+      radarCircle.setLatLng([pt.lat, pt.lng]);
+    }
+
+    if (!radarAnim) {
+      let rad = 200;
+      radarAnim = setInterval(() => {
+        if (!radarCircle) return;
+        rad += 85;
+        if (rad > 950) rad = 200;
+        radarCircle.setRadius(rad);
+        radarCircle.setStyle({ fillOpacity: Math.max(0.06, 0.24 - (rad / 1150) * 0.16) });
+      }, 320);
     }
   }
 
-  function tick() {
-    syncAllDisplayedCodes();
-    updateMapState();
+  function runFix() {
+    unifyBadgeCode();
+    drawRadarOnMap();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(tick, 300));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(runFix, 300));
   } else {
-    setTimeout(tick, 300);
+    setTimeout(runFix, 300);
   }
-  setTimeout(tick, 1000);
-  setInterval(tick, 1800);
+  setTimeout(runFix, 1000);
+  setInterval(runFix, 1500);
 })();
 </script>
 </body>

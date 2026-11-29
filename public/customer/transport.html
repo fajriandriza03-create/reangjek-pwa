@@ -1856,5 +1856,118 @@
   setTimeout(applyLiveProfilePickup, 1200);
 })();
 </script>
+<script id="rjTransportProfilePickupPatch">
+(function syncPickupFromActiveProfile() {
+  function readActiveProfile() {
+    const candidates = [
+      window.__RJ_CUSTOMER_PROFILE__,
+      window.__RJ_PROFILE__,
+      window.currentUserProfile,
+      window.userProfile,
+      window.customerProfile,
+      window.rjProfile
+    ];
+
+    for (const src of candidates) {
+      if (!src || typeof src !== "object") continue;
+      const p = src.profile || src.user || src.data || src;
+      const addr =
+        p.fullAddress ||
+        p.detailAddress ||
+        p.alamatLengkap ||
+        p.address ||
+        p.alamat ||
+        [p.detailAddress || p.alamatLengkap || p.address, p.district || p.kecamatan]
+          .filter(Boolean)
+          .join(", ");
+      const lat = Number(p.lat ?? p.latitude ?? p.pickupLat);
+      const lng = Number(p.lng ?? p.lon ?? p.longitude ?? p.pickupLng);
+      if (addr && String(addr).trim()) {
+        return {
+          address: String(addr).trim(),
+          detail: String(p.detailAddress || p.patokan || p.landmark || addr).trim(),
+          district: String(p.district || p.kecamatan || "Indramayu").trim(),
+          lat: Number.isFinite(lat) ? lat : null,
+          lng: Number.isFinite(lng) ? lng : null
+        };
+      }
+    }
+
+    const domAddr = (document.getElementById("detailAddressInput")?.value || "").trim();
+    const domDist = (document.getElementById("districtInput")?.value || "").trim();
+    if (domAddr) {
+      return {
+        address: domDist && !domAddr.toLowerCase().includes(domDist.toLowerCase()) ? (domAddr + ", " + domDist) : domAddr,
+        detail: domAddr,
+        district: domDist || "Indramayu",
+        lat: null,
+        lng: null
+      };
+    }
+
+    return null;
+  }
+
+  function applyToPickupStateAndDisplay() {
+    if (window.__rjUserChangedPickup) return;
+    const prof = readActiveProfile();
+    if (!prof || !prof.address) return;
+
+    const displayEl = document.getElementById("pickupDisplay");
+    if (displayEl && !displayEl.dataset.rjManualEdited) {
+      displayEl.textContent = prof.address;
+    }
+
+    if (typeof state !== "undefined" && state) {
+      state.pickup = state.pickup || {};
+      if (!state.pickup.manualOverride) {
+        state.pickup.address = prof.address;
+        state.pickup.label = prof.address;
+        state.pickup.detail = prof.detail || prof.address;
+        state.pickup.district = prof.district;
+        if (Number.isFinite(prof.lat) && Number.isFinite(prof.lng)) {
+          state.pickup.lat = prof.lat;
+          state.pickup.lng = prof.lng;
+        }
+      }
+    }
+
+    if (Number.isFinite(prof.lat) && Number.isFinite(prof.lng)) {
+      try {
+        if (typeof window.smoothMovePinToAddress === "function") {
+          window.smoothMovePinToAddress(prof.lat, prof.lng);
+        } else if (typeof map !== "undefined" && map && typeof map.setView === "function") {
+          map.setView([prof.lat, prof.lng], 16);
+        }
+      } catch (_) {}
+    }
+
+    try {
+      if (typeof renderRoute === "function") renderRoute();
+      if (typeof updateFare === "function") updateFare();
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", function(e) {
+    const t = e.target && e.target.closest ? e.target.closest("[onclick*='openLocationPicker'], .btn-ubah-jemput, #pickupDisplay") : null;
+    if (!t) return;
+    const oc = t.getAttribute("onclick") || "";
+    if (/pickup/i.test(oc) || t.classList.contains("btn-ubah-jemput") || t.id === "pickupDisplay") {
+      window.__rjUserChangedPickup = true;
+      if (typeof state !== "undefined" && state && state.pickup) {
+        state.pickup.manualOverride = true;
+      }
+    }
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(applyToPickupStateAndDisplay, 250));
+  } else {
+    setTimeout(applyToPickupStateAndDisplay, 250);
+  }
+  setTimeout(applyToPickupStateAndDisplay, 1000);
+  setTimeout(applyToPickupStateAndDisplay, 2200);
+})();
+</script>
 </body>
 </html>

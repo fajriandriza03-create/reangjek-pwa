@@ -2228,277 +2228,205 @@ window.enableManualProfileEdit = function() {
 </script>
 
 
+
 <script>
 (function initSmartIndramayuDropdowns() {
-  const INDRAMAYU_STREETS_BY_AREA = [
-    { area: "Sindang", desa: "Panyindangan Kulon", road: "Jl. Raya Panyindangan Kulon" },
-    { area: "Sindang", desa: "Panyindangan Wetan", road: "Jl. Raya Panyindangan Wetan" },
-    { area: "Sindang", desa: "Sindang", road: "Jl. Raya Sindang" },
-    { area: "Sindang", desa: "Terusan", road: "Jl. Raya Terusan" },
-    { area: "Sindang", desa: "Kenanga", road: "Jl. Raya Kenanga" },
-    { area: "Sindang", desa: "Babadan", road: "Jl. Raya Babadan" },
-    { area: "Sindang", desa: "Rambatan Kulon", road: "Jl. Raya Rambatan Kulon" },
-    { area: "Sindang", desa: "Rambatan Wetan", road: "Jl. Raya Rambatan Wetan" },
-    { area: "Sindang", desa: "Dermayu", road: "Jl. Raya Dermayu" },
-    { area: "Sindang", desa: "Sindang", road: "Jl. Murahnara" },
-    { area: "Sindang", desa: "Sindang", road: "Jl. Samsu" },
-    { area: "Sindang", desa: "Terusan", road: "Jl. Perumahan Bumi Patra" },
-
-    { area: "Indramayu", desa: "Karangmalang", road: "Jl. Kembar / Jl. Raya Karangmalang" },
-    { area: "Indramayu", desa: "Lemahmekar", road: "Jl. Letjen Suprapto" },
-    { area: "Indramayu", desa: "Lemahabang", road: "Jl. Mayjen Sutoyo" },
-    { area: "Indramayu", desa: "Karanganyar", road: "Jl. Kapten Arya" },
-    { area: "Indramayu", desa: "Lemahmekar", road: "Jl. Jenderal Sudirman" },
-    { area: "Indramayu", desa: "Paoman", road: "Jl. Raya Paoman" },
-    { area: "Indramayu", desa: "Margadadi", road: "Jl. Olahraga" },
-    { area: "Indramayu", desa: "Margadadi", road: "Jl. MT Haryono" },
-    { area: "Indramayu", desa: "Paoman", road: "Jl. Yos Sudarso" },
-    { area: "Indramayu", desa: "Kepandean", road: "Jl. DI Panjaitan" },
-    { area: "Indramayu", desa: "Singajaya", road: "Jl. Ir. H. Juanda" },
-    { area: "Indramayu", desa: "Pekandangan", road: "Jl. Raya Pekandangan" },
-    { area: "Indramayu", desa: "Bojongsari", road: "Jl. Raya Bojongsari" },
-    { area: "Indramayu", desa: "Plumbon", road: "Jl. Raya Plumbon" },
-    { area: "Indramayu", desa: "Tambak", road: "Jl. Raya Tambak" },
-    { area: "Indramayu", desa: "Pabean Udik", road: "Jl. Raya Pabean Udik" },
-
-    { area: "Jatibarang", desa: "Jatibarang", road: "Jl. Mayor Dasuki" },
-    { area: "Jatibarang", desa: "Jatibarang Baru", road: "Jl. Raya Jatibarang - Karangampel" },
-    { area: "Jatibarang", desa: "Bulak", road: "Jl. Raya Bulak" },
-    { area: "Jatibarang", desa: "Lobener", road: "Jl. Raya Lobener" },
-    { area: "Jatibarang", desa: "Pilangsari", road: "Jl. Raya Pilangsari" },
-    { area: "Jatibarang", desa: "Pawidean", road: "Jl. Raya Pawidean" },
-    { area: "Jatibarang", desa: "Kebulen", road: "Jl. Raya Kebulen" },
-
-    { area: "Karangampel", desa: "Karangampel", road: "Jl. Raya Karangampel" },
-    { area: "Karangampel", desa: "Kaplongan", road: "Jl. Raya Kaplongan" },
-    { area: "Karangampel", desa: "Dukuh Tengah", road: "Jl. Raya Dukuh Tengah" },
-    { area: "Karangampel", desa: "Sendang", road: "Jl. Raya Sendang" },
-    { area: "Karangampel", desa: "Tanjungsari", road: "Jl. Raya Tanjungsari" },
-
-    { area: "Balongan", desa: "Balongan", road: "Jl. Raya Balongan" },
-    { area: "Balongan", desa: "Majakerta", road: "Jl. Raya Majakerta" },
-    { area: "Balongan", desa: "Sudimampir", road: "Jl. Raya Sudimampir" },
-    { area: "Balongan", desa: "Tegalurung", road: "Jl. Raya Tegalurung" },
-    { area: "Balongan", desa: "Sukareja", road: "Jl. Raya Sukareja" },
-
-    { area: "Haurgeulis", desa: "Haurgeulis", road: "Jl. Jend. Ahmad Yani Haurgeulis" },
-    { area: "Haurgeulis", desa: "Sukajati", road: "Jl. Raya Sukajati" },
-    { area: "Haurgeulis", desa: "Cipancuh", road: "Jl. Raya Cipancuh" },
-    { area: "Haurgeulis", desa: "Wanakaya", road: "Jl. Raya Wanakaya" },
-
-    { area: "Kandanghaur", desa: "Eretan Kulon", road: "Jl. Pantura Eretan Kulon" },
-    { area: "Kandanghaur", desa: "Eretan Wetan", road: "Jl. Pantura Eretan Wetan" },
-    { area: "Kandanghaur", desa: "Karanganyar", road: "Jl. Pantura Kandanghaur" },
-    { area: "Kandanghaur", desa: "Ilir", road: "Jl. Raya Ilir" },
-
-    { area: "Losarang", desa: "Losarang", road: "Jl. Pantura Losarang" },
-    { area: "Losarang", desa: "Jangga", road: "Jl. Raya Jangga" },
-    { area: "Losarang", desa: "Cemara", road: "Jl. Raya Cemara" },
-    { area: "Losarang", desa: "Muntur", road: "Jl. Raya Muntur" },
-
-    { area: "Kertasemaya", desa: "Tulungagung", road: "Jl. By Pass Kertasemaya" },
-    { area: "Kertasemaya", desa: "Tenajar", road: "Jl. Raya Tenajar" },
-    { area: "Kertasemaya", desa: "Larangan", road: "Jl. Raya Larangan" },
-
-    { area: "Sliyeg", desa: "Sliyeg", road: "Jl. Raya Sliyeg" },
-    { area: "Sliyeg", desa: "Majasari", road: "Jl. Raya Majasari" },
-    { area: "Sliyeg", desa: "Tambi", road: "Jl. Raya Tambi" },
-
-    { area: "Juntinyuat", desa: "Juntinyuat", road: "Jl. Raya Juntinyuat" },
-    { area: "Juntinyuat", desa: "Juntikebon", road: "Jl. Raya Juntikebon" },
-    { area: "Juntinyuat", desa: "Pondoh", road: "Jl. Raya Pondoh" },
-
-    { area: "Krangkeng", desa: "Krangkeng", road: "Jl. Raya Krangkeng" },
-    { area: "Krangkeng", desa: "Kalianyar", road: "Jl. Raya Kalianyar" },
-    { area: "Krangkeng", desa: "Kapringan", road: "Jl. Raya Kapringan" },
-
-    { area: "Anjatan", desa: "Anjatan", road: "Jl. Raya Anjatan" },
-    { area: "Anjatan", desa: "Bugis", road: "Jl. Raya Bugis" },
-    { area: "Patrol", desa: "Patrol", road: "Jl. Pantura Patrol" },
-    { area: "Sukra", desa: "Sukra", road: "Jl. Pantura Sukra" },
-    { area: "Lelea", desa: "Lelea", road: "Jl. Raya Lelea" },
-    { area: "Widasari", desa: "Widasari", road: "Jl. By Pass Widasari" },
-    { area: "Bangodua", desa: "Bangodua", road: "Jl. Raya Bangodua" },
-    { area: "Tukdana", desa: "Tukdana", road: "Jl. Raya Tukdana" },
-    { area: "Cikedung", desa: "Cikedung", road: "Jl. Raya Cikedung" },
-    { area: "Terisi", desa: "Terisi", road: "Jl. Raya Terisi" },
-    { area: "Gantar", desa: "Gantar", road: "Jl. Raya Gantar" },
-    { area: "Kroya", desa: "Kroya", road: "Jl. Raya Kroya" },
-    { area: "Gabuswetan", desa: "Gabuswetan", road: "Jl. Raya Gabuswetan" },
-    { area: "Bongas", desa: "Bongas", road: "Jl. Raya Bongas" },
-    { area: "Sukagumiwang", desa: "Sukagumiwang", road: "Jl. Raya Sukagumiwang" },
-    { area: "Arahan", desa: "Arahan", road: "Jl. Raya Arahan" },
-    { area: "Cantigi", desa: "Cantigi", road: "Jl. Raya Cantigi" },
-    { area: "Pasekan", desa: "Pasekan", road: "Jl. Raya Pasekan" },
-    { area: "Kedokan Bunder", desa: "Kedokan Bunder", road: "Jl. Raya Kedokan Bunder" }
-  ];
-
-  let activeMenu = null;
-  let activeInput = null;
   let fetchTimer = null;
-  const remoteCache = {};
+  const roadCache = {};
 
-  function ensureMenu() {
-    if (activeMenu) return activeMenu;
-    const el = document.createElement("div");
-    el.id = "rjFloatingAddressMenu";
-    el.style.cssText = "display:none;position:fixed;left:16px;right:16px;max-height:230px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.22);z-index:2147483647;";
-    document.body.appendChild(el);
-    activeMenu = el;
-    return el;
+  function ensureInlineBox(inputEl) {
+    const boxId = "rjInlineRoadBox_" + inputEl.id;
+    let box = document.getElementById(boxId);
+    if (!box) {
+      box = document.createElement("div");
+      box.id = boxId;
+      box.style.cssText = "display:none;margin-top:6px;margin-bottom:10px;max-height:210px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 6px 16px rgba(15,23,42,0.12);";
+      inputEl.insertAdjacentElement("afterend", box);
+    }
+    return box;
   }
 
-  function positionMenu(inputEl) {
-    const menu = ensureMenu();
-    const rect = inputEl.getBoundingClientRect();
-    const spaceBelow = window.innerHeight - rect.bottom;
-    menu.style.left = Math.max(12, rect.left) + "px";
-    menu.style.width = Math.min(window.innerWidth - 24, rect.width || (window.innerWidth - 24)) + "px";
-    if (spaceBelow < 180 && rect.top > 200) {
-      menu.style.top = "auto";
-      menu.style.bottom = (window.innerHeight - rect.top + 6) + "px";
-    } else {
-      menu.style.bottom = "auto";
-      menu.style.top = (rect.bottom + 6) + "px";
-    }
+  function hideAllInlineBoxes() {
+    document.querySelectorAll("[id^=rjInlineRoadBox_]").forEach((el) => {
+      el.style.display = "none";
+    });
+  }
+
+  function setStatusBox(inputEl, text) {
+    const box = ensureInlineBox(inputEl);
+    box.innerHTML = "<div style="padding:10px 12px;font-size:12px;color:#065f46;background:#ecfdf5;font-weight:700;">" + text + "</div>";
+    box.style.display = "block";
   }
 
   function selectRoadItem(item) {
     const distEl = document.getElementById("districtInput");
     const addrEl = document.getElementById("detailAddressInput");
     if (distEl && !window.__rjGpsDistrictLocked) {
-      distEl.value = item.desa && item.desa !== item.area ? item.area + " - " + item.desa : item.area;
+      distEl.value = item.areaLabel;
       distEl.dispatchEvent(new Event("input", { bubbles: true }));
       distEl.dispatchEvent(new Event("change", { bubbles: true }));
     }
     if (addrEl) {
-      addrEl.value = item.road + ", " + (item.desa ? item.desa + ", " : "") + "Kec. " + item.area + ", Indramayu";
+      addrEl.value = item.road + ", " + item.areaLabel + ", Kabupaten Indramayu";
       addrEl.dispatchEvent(new Event("input", { bubbles: true }));
       addrEl.dispatchEvent(new Event("change", { bubbles: true }));
     }
-    const menu = ensureMenu();
-    menu.style.display = "none";
+    hideAllInlineBoxes();
     if (addrEl && !addrEl.disabled && !addrEl.readOnly) {
       addrEl.focus();
     }
   }
 
-  function renderRoadList(inputEl, list) {
-    const menu = ensureMenu();
-    menu.innerHTML = "";
+  function renderRoadList(inputEl, queryLabel, list) {
+    const box = ensureInlineBox(inputEl);
+    box.innerHTML = "";
     if (!list.length) {
-      menu.style.display = "none";
+      box.innerHTML = "<div style="padding:10px 12px;font-size:12px;color:#64748b;">Tidak ditemukan nama jalan di peta untuk \"" + queryLabel + "\". Coba ketik nama desa/kecamatan lain di Indramayu.</div>";
+      box.style.display = "block";
       return;
     }
-    list.slice(0, 18).forEach((item) => {
+
+    const header = document.createElement("div");
+    header.textContent = "Semua Jalan di " + queryLabel + " (" + list.length + " jalan):";
+    header.style.cssText = "padding:7px 12px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;border-bottom:1px solid #d1fae5;position:sticky;top:0;";
+    box.appendChild(header);
+
+    list.forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.innerHTML = "<div style="font-weight:700;color:#0f172a;font-size:13px;">" + item.road + "</div><div style="font-size:11.5px;color:#047857;margin-top:2px;">Desa/Kel. " + (item.desa || item.area) + " • Kec. " + item.area + ", Indramayu</div>";
-      btn.style.cssText = "display:block;width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;";
+      btn.innerHTML = "<div style="font-weight:700;color:#0f172a;font-size:13px;">" + item.road + "</div><div style="font-size:11px;color:#047857;margin-top:2px;">" + item.areaLabel + ", Indramayu</div>";
+      btn.style.cssText = "display:block;width:100%;text-align:left;padding:9px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;";
       btn.addEventListener("pointerdown", function(e) {
         e.preventDefault();
         e.stopPropagation();
         selectRoadItem(item);
       });
-      menu.appendChild(btn);
+      box.appendChild(btn);
     });
-    positionMenu(inputEl);
-    menu.style.display = "block";
+    box.style.display = "block";
   }
 
-  async function fetchOsmRoadsInIndramayu(query, baseLocal, inputEl) {
-    const key = query.toLowerCase();
-    if (remoteCache[key]) {
-      const combined = [...baseLocal, ...remoteCache[key]];
-      renderRoadList(inputEl, combined);
+  async function fetchAllRoadsInIndramayuArea(rawQuery, inputEl) {
+    const cleanQ = (rawQuery || "").trim();
+    if (cleanQ.length < 3) {
+      hideAllInlineBoxes();
       return;
     }
+    const cacheKey = cleanQ.toLowerCase();
+    if (roadCache[cacheKey]) {
+      renderRoadList(inputEl, cleanQ, roadCache[cacheKey]);
+      return;
+    }
+
+    setStatusBox(inputEl, "Mencari seluruh jalan di " + cleanQ + ", Indramayu...");
+
     try {
-      const url = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=12&countrycodes=id&q=" + encodeURIComponent("Jalan " + query + " Indramayu");
-      const res = await fetch(url, { headers: { "Accept-Language": "id" } });
-      if (!res.ok) return;
-      const rows = await res.json();
-      const extra = [];
-      const seen = new Set(baseLocal.map((x) => x.road.toLowerCase()));
-      (rows || []).forEach((r) => {
-        const addr = r.address || {};
-        const disp = (r.display_name || "").toLowerCase();
-        if (!disp.includes("indramayu")) return;
-        const roadName = addr.road || (r.display_name || "").split(",")[0].trim();
-        const desaName = addr.village || addr.suburb || addr.hamlet || query;
-        const kecName = addr.city_district || addr.municipality || addr.county || query;
-        if (roadName && !seen.has(roadName.toLowerCase())) {
-          seen.add(roadName.toLowerCase());
-          extra.push({ area: kecName, desa: desaName, road: roadName });
-        }
-      });
-      remoteCache[key] = extra;
-      if (activeInput === inputEl) {
-        renderRoadList(inputEl, [...baseLocal, ...extra]);
+      // 1. Cari titik/batas desa, kelurahan, atau kecamatan di Kabupaten Indramayu via Nominatim
+      const nomUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=id&q=" + encodeURIComponent(cleanQ + ", Kabupaten Indramayu, Jawa Barat");
+      const nomRes = await fetch(nomUrl, { headers: { "Accept-Language": "id" } });
+      const places = nomRes.ok ? await nomRes.json() : [];
+
+      const indramayuPlace = (places || []).find((p) =>
+        (p.display_name || "").toLowerCase().includes("indramayu")
+      ) || (places && places[0]);
+
+      if (!indramayuPlace) {
+        renderRoadList(inputEl, cleanQ, []);
+        return;
       }
-    } catch (_) {}
+
+      const addr = indramayuPlace.address || {};
+      const desa = addr.village || addr.suburb || addr.hamlet || addr.town || "";
+      const kec = addr.city_district || addr.municipality || "";
+      const areaLabel = [desa, kec].filter(Boolean).join(", ") || cleanQ;
+
+      // 2. Tarik semua ruas jalan bernama di dalam batas wilayah / radius desa-kelurahan tersebut via Overpass API
+      let overpassQuery = "";
+      if (indramayuPlace.osm_type === "relation" && indramayuPlace.osm_id) {
+        const areaId = 3600000000 + Number(indramayuPlace.osm_id);
+        overpassQuery = "[out:json][timeout:15];area(" + areaId + ")->.searchArea;way[\"highway\"][\"name\"](area.searchArea);out tags center;";
+      } else {
+        const lat = Number(indramayuPlace.lat);
+        const lon = Number(indramayuPlace.lon);
+        overpassQuery = "[out:json][timeout:15];way[\"highway\"][\"name\"](around:2200," + lat + "," + lon + ");out tags center;";
+      }
+
+      const ovRes = await fetch("https://overpass-api.de/api/interpreter", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+        body: "data=" + encodeURIComponent(overpassQuery)
+      });
+
+      const roadMap = new Map();
+      if (ovRes.ok) {
+        const ovData = await ovRes.json();
+        (ovData.elements || []).forEach((el) => {
+          const rName = el.tags && el.tags.name ? el.tags.name.trim() : "";
+          if (!rName) return;
+          const norm = rName.toLowerCase();
+          if (!roadMap.has(norm)) {
+            roadMap.set(norm, {
+              road: rName,
+              areaLabel: areaLabel
+            });
+          }
+        });
+      }
+
+      const finalRoads = Array.from(roadMap.values()).sort((a, b) => a.road.localeCompare(b.road, "id"));
+      roadCache[cacheKey] = finalRoads;
+
+      if (document.activeElement === inputEl) {
+        renderRoadList(inputEl, areaLabel, finalRoads);
+      }
+    } catch (_) {
+      renderRoadList(inputEl, cleanQ, []);
+    }
   }
 
-  function showRoadsForQuery(inputEl, rawQuery) {
+  function triggerSearch(inputEl, value) {
     if (!inputEl || inputEl.disabled || inputEl.readOnly) return;
     if (inputEl.id === "districtInput" && window.__rjGpsDistrictLocked) return;
-    activeInput = inputEl;
-    const q = (rawQuery || "").trim().toLowerCase();
-    const localMatches = INDRAMAYU_STREETS_BY_AREA.filter((it) => {
-      if (!q) return true;
-      return (
-        it.area.toLowerCase().includes(q) ||
-        it.desa.toLowerCase().includes(q) ||
-        it.road.toLowerCase().includes(q)
-      );
-    });
-    renderRoadList(inputEl, localMatches);
-    if (q.length >= 3) {
-      clearTimeout(fetchTimer);
-      fetchTimer = setTimeout(() => {
-        fetchOsmRoadsInIndramayu(q, localMatches, inputEl);
-      }, 300);
-    }
+    clearTimeout(fetchTimer);
+    fetchTimer = setTimeout(() => {
+      fetchAllRoadsInIndramayuArea(value, inputEl);
+    }, 350);
   }
 
   function bindInputs() {
     const distEl = document.getElementById("districtInput");
     const addrEl = document.getElementById("detailAddressInput");
-    if (distEl && !distEl.dataset.rjRoadBound) {
-      distEl.dataset.rjRoadBound = "1";
-      distEl.addEventListener("click", () => showRoadsForQuery(distEl, distEl.value));
-      distEl.addEventListener("focus", () => showRoadsForQuery(distEl, distEl.value));
-      distEl.addEventListener("input", () => showRoadsForQuery(distEl, distEl.value));
+    if (distEl && !distEl.dataset.rjDynamicBound) {
+      distEl.dataset.rjDynamicBound = "1";
+      distEl.addEventListener("focus", () => triggerSearch(distEl, distEl.value));
+      distEl.addEventListener("input", () => triggerSearch(distEl, distEl.value));
     }
-    if (addrEl && !addrEl.dataset.rjRoadBound) {
-      addrEl.dataset.rjRoadBound = "1";
-      addrEl.addEventListener("click", () => {
-        const q = addrEl.value.trim() || (distEl ? distEl.value.trim() : "");
-        showRoadsForQuery(addrEl, q);
-      });
+    if (addrEl && !addrEl.dataset.rjDynamicBound) {
+      addrEl.dataset.rjDynamicBound = "1";
       addrEl.addEventListener("focus", () => {
-        const q = addrEl.value.trim() || (distEl ? distEl.value.trim() : "");
-        showRoadsForQuery(addrEl, q);
+        const q = (distEl && distEl.value.trim()) || addrEl.value.trim();
+        triggerSearch(addrEl, q);
       });
-      addrEl.addEventListener("input", () => showRoadsForQuery(addrEl, addrEl.value));
+      addrEl.addEventListener("input", () => {
+        const q = addrEl.value.trim() || (distEl ? distEl.value.trim() : "");
+        triggerSearch(addrEl, q);
+      });
     }
   }
 
   document.addEventListener("pointerdown", (e) => {
-    if (activeMenu && !activeMenu.contains(e.target) && e.target !== activeInput) {
-      activeMenu.style.display = "none";
+    const isInput = e.target && (e.target.id === "districtInput" || e.target.id === "detailAddressInput");
+    const isBox = e.target && e.target.closest && e.target.closest("[id^=rjInlineRoadBox_]");
+    if (!isInput && !isBox) {
+      hideAllInlineBoxes();
     }
   });
-  window.addEventListener("scroll", () => {
-    if (activeMenu && activeMenu.style.display === "block" && activeInput) {
-      positionMenu(activeInput);
-    }
-  }, true);
 
   bindInputs();
   setInterval(bindInputs, 1000);
 })();
 </script>
+
 
 </body>
 </html>

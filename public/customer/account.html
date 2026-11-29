@@ -1363,14 +1363,20 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
     const fields = document.querySelectorAll("#fullNameInput, #phoneInput, #districtInput, #detailAddressInput, input, textarea, select");
     fields.forEach(function (el) {
       if (!el || el.type === "hidden") return;
-      if (locked) {
-        el.readOnly = true;
-        el.setAttribute("readonly", "readonly");
-        if (el.tagName === "SELECT") el.disabled = true;
-        el.style.pointerEvents = "none";
-        el.style.backgroundColor = "#f1f5f9";
-        if (document.activeElement === el) el.blur();
-      } else {
+      if (locked && !window.__rjForceUnlocked) {
+    el.readOnly = true;
+    el.setAttribute("readonly", "readonly");
+    if (el.tagName === "SELECT") el.disabled = true;
+    el.style.pointerEvents = "none";
+    el.style.backgroundColor = "#f1f5f9";
+  } else {
+    el.disabled = false;
+    el.readOnly = false;
+    el.removeAttribute("disabled");
+    el.removeAttribute("readonly");
+    el.style.pointerEvents = "auto";
+    el.style.backgroundColor = "#ffffff";
+  } else {
         el.readOnly = false;
         el.removeAttribute("readonly");
         if (el.tagName === "SELECT") el.disabled = false;
@@ -1978,16 +1984,17 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
 
 <script>
 window.enableManualProfileEdit = function() {
-  if (typeof isEditingMode !== "undefined") {
-    isEditingMode = true;
-  }
+  window.__rjForceUnlocked = true;
+  if (typeof isEditingMode !== "undefined") isEditingMode = true;
   const fields = document.querySelectorAll("input, textarea, select");
   fields.forEach((el) => {
+    if (el.type === "hidden") return;
     el.disabled = false;
     el.readOnly = false;
     el.removeAttribute("disabled");
     el.removeAttribute("readonly");
     el.style.pointerEvents = "auto";
+    el.style.opacity = "1";
     el.style.backgroundColor = "#ffffff";
   });
   const saveBtn = document.getElementById("btnSaveProfile");

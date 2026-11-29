@@ -2429,5 +2429,166 @@
   }
 })();
 </script>
+<script id="rjFixMapVehicleAndRadar_ride">
+(function ensureVehicleLogosAndRadarCircle_ride() {
+  const MODE = "ride";
+  const LOGO = "🏍️";
+  let activeMap = null;
+  let radarCircle = null;
+  let radarPulseTimer = null;
+  let vehicleMarkers = [];
+
+  function findRealMap() {
+    if (activeMap && typeof activeMap.addLayer === "function") return activeMap;
+    if (typeof map !== "undefined" && map && typeof map.addLayer === "function") {
+      activeMap = map;
+      return activeMap;
+    }
+    if (window.map && typeof window.map.addLayer === "function") {
+      activeMap = window.map;
+      return activeMap;
+    }
+    try {
+      for (const k of Object.keys(window)) {
+        const val = window[k];
+        if (val && typeof val === "object" && typeof val.addLayer === "function" && typeof val.getCenter === "function") {
+          activeMap = val;
+          return activeMap;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function getAnchorLatLng() {
+    const m = findRealMap();
+    if (typeof state !== "undefined" && state && state.pickup) {
+      const lat = Number(state.pickup.lat);
+      const lng = Number(state.pickup.lng);
+      if (Number.isFinite(lat) && Number.isFinite(lng)) {
+        return { lat, lng };
+      }
+    }
+    if (m && typeof m.getCenter === "function") {
+      const c = m.getCenter();
+      if (c && Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lng))) {
+        return { lat: Number(c.lat), lng: Number(c.lng) };
+      }
+    }
+    return { lat: -6.3275, lng: 108.3249 };
+  }
+
+  function isSearchingNow() {
+    const panelText = (document.getElementById("rjManualOrderPanel")?.innerText || "");
+    if (/menunggu driver|mencari driver|radar aktif/i.test(panelText)) return true;
+    try {
+      const raw = localStorage.getItem("rj_manual_ride_car_active_v1");
+      if (raw) {
+        const ord = JSON.parse(raw);
+        if (ord && ord.mode === MODE && ord.status === "SEARCHING") return true;
+      }
+    } catch (_) {}
+    return Boolean(document.querySelector("[class*='radar'], [id*='radar']"));
+  }
+
+  function drawVehicleLogosOnMap(m, center) {
+    if (!m || typeof L === "undefined" || !L.divIcon || !L.marker) return;
+    vehicleMarkers.forEach((entry) => {
+      try { m.removeLayer(entry.marker); } catch (_) {}
+    });
+    vehicleMarkers = [];
+
+    const coords = [
+      [0.0022, 0.0019],
+      [-0.0025, 0.0017],
+      [0.0018, -0.0026],
+      [-0.0019, -0.0021]
+    ];
+
+    coords.forEach(([dLat, dLng], idx) => {
+      const icon = L.divIcon({
+        className: "rj-vehicle-mode-badge",
+        html: '<div style="width:34px;height:34px;border-radius:999px;background:#ffffff;border:2.5px solid #047857;box-shadow:0 4px 14px rgba(15,23,42,0.28);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;">' + LOGO + '</div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 17]
+      });
+      const mk = L.marker([center.lat + dLat, center.lng + dLng], {
+        icon: icon,
+        zIndexOffset: 900
+      }).addTo(m);
+      vehicleMarkers.push({
+        marker: mk,
+        lat: center.lat + dLat,
+        lng: center.lng + dLng,
+        phase: idx * 1.15
+      });
+    });
+
+    clearInterval(window.__rjVehicleLogoStepTimer);
+    window.__rjVehicleLogoStepTimer = setInterval(() => {
+      const curMap = findRealMap();
+      if (!curMap) return;
+      const t = Date.now() / 1500;
+      vehicleMarkers.forEach((entry) => {
+        try {
+          entry.marker.setLatLng([
+            entry.lat + Math.sin(t + entry.phase) * 0.0004,
+            entry.lng + Math.cos(t + entry.phase) * 0.0004
+          ]);
+        } catch (_) {}
+      });
+    }, 950);
+  }
+
+  function drawRadarAreaCircle(m, center) {
+    if (!m || typeof L === "undefined" || !L.circle) return;
+    const searching = isSearchingNow();
+    const baseRadius = searching ? 750 : 480;
+
+    if (!radarCircle) {
+      radarCircle = L.circle([center.lat, center.lng], {
+        radius: baseRadius,
+        color: "#047857",
+        weight: 2.5,
+        opacity: 0.9,
+        fillColor: "#10b981",
+        fillOpacity: searching ? 0.18 : 0.11
+      }).addTo(m);
+    } else {
+      radarCircle.setLatLng([center.lat, center.lng]);
+      radarCircle.setRadius(baseRadius);
+    }
+
+    clearInterval(radarPulseTimer);
+    if (searching) {
+      let r = 250;
+      radarPulseTimer = setInterval(() => {
+        if (!radarCircle) return;
+        r += 110;
+        if (r > 1200) r = 250;
+        radarCircle.setRadius(r);
+        radarCircle.setStyle({ fillOpacity: Math.max(0.06, 0.24 - (r / 1400) * 0.16) });
+      }, 300);
+    }
+  }
+
+  function refreshMapOverlays() {
+    const m = findRealMap();
+    if (!m) return;
+    const center = getAnchorLatLng();
+    drawRadarAreaCircle(m, center);
+    drawVehicleLogosOnMap(m, center);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(refreshMapOverlays, 400));
+  } else {
+    setTimeout(refreshMapOverlays, 400);
+  }
+  setTimeout(refreshMapOverlays, 1200);
+  setTimeout(refreshMapOverlays, 2500);
+  setInterval(refreshMapOverlays, 3000);
+})();
+</script>
 </body>
 </html>

@@ -160,6 +160,7 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
 </style>
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
 
+
 <style id="rjProfileActionLayoutStyle">
   .rj-profile-actions-stack {
     display: flex;
@@ -169,7 +170,7 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
     margin-bottom: 18px;
   }
   .rj-profile-actions-stack > button,
-  .rj-profile-actions-stack .rj-grab-report-account-btn {
+  .rj-profile-actions-stack .rj-grab-cek-laporan-btn {
     width: 100%;
     min-height: 46px;
     border-radius: 12px;
@@ -184,13 +185,13 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
     transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
   }
   .rj-profile-actions-stack > button:active,
-  .rj-profile-actions-stack .rj-grab-report-account-btn:active {
+  .rj-profile-actions-stack .rj-grab-cek-laporan-btn:active {
     transform: scale(0.99);
   }
-  .rj-grab-report-account-btn {
-    border: 1.5px solid #f59e0b !important;
-    background: #fffbeb !important;
-    color: #b45309 !important;
+  .rj-grab-cek-laporan-btn {
+    border: 1.5px solid #047857 !important;
+    background: #ecfdf5 !important;
+    color: #065f46 !important;
   }
 </style>
 </head>
@@ -2600,8 +2601,9 @@ window.enableManualProfileEdit = function() {
   setInterval(syncActivityState, 1000);
 })();
 </script>
+
 <script id="rjGrabAccountReportScript">
-(function initAccountGrabReportAndLayout() {
+(function initAccountGrabCekLaporan() {
   
   function showRjToast(msg, isError) {
     let toast = document.getElementById("rjGrabStyleToast");
@@ -2619,18 +2621,41 @@ window.enableManualProfileEdit = function() {
     window.__rjToastTimer = setTimeout(() => {
       toast.style.opacity = "0";
       toast.style.transform = "translateY(10px)";
-    }, 2600);
+    }, 2800);
+  }
+
+  function loadGrabReports() {
+    try {
+      const list = JSON.parse(localStorage.getItem("rj_grab_reports_v1") || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveGrabReport(rec) {
+    try {
+      const list = loadGrabReports();
+      list.unshift(rec);
+      localStorage.setItem("rj_grab_reports_v1", JSON.stringify(list.slice(0, 100)));
+    } catch (_) {}
+  }
+
+  function buildGeneratedReportCode(orderCode) {
+    const cleanOrder = String(orderCode || "PESANAN").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    return "LPR" + (cleanOrder || "PESANAN");
   }
   
+  
 function openGrabReportSheet(opts) {
-  const reportCode = opts.reportCode || ("LPR-" + Date.now());
-  const contextLabel = opts.contextLabel || "Layanan ReangJek";
+  const contextLabel = opts.contextLabel || "Pesanan ReangJek";
+  const orderCode = opts.orderCode || "PESANAN";
   const reasons = opts.reasons || [
-    "Tarif atau biaya tidak sesuai",
-    "Pelayanan driver / mitra kurang nyaman",
-    "Pesanan / barang / makanan bermasalah",
-    "Titik jemput atau rute kurang tepat",
-    "Kendala lainnya"
+    "Tarif atau ongkos kirim tidak sesuai",
+    "Driver / kurir kurang ramah atau terlambat",
+    "Makanan / barang / paket bermasalah",
+    "Titik jemput atau pengantaran tidak sesuai",
+    "Kendala pesanan lainnya"
   ];
 
   const existing = document.getElementById("rjGrabReportBackdrop");
@@ -2661,9 +2686,9 @@ function openGrabReportSheet(opts) {
       '</div>' +
       '<button type="button" id="rjCloseReportBtn" style="border:none;background:#f1f5f9;color:#334155;width:32px;height:32px;border-radius:999px;font-weight:800;cursor:pointer;">✕</button>' +
     '</div>' +
-    '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
-      '<span style="font-size:11px;font-weight:700;color:#065f46;">Kode Laporan</span>' +
-      '<span id="rjReportCodeText" style="font-size:13px;font-weight:800;color:#047857;letter-spacing:0.4px;">' + reportCode + '</span>' +
+    '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
+      '<span style="font-size:11px;font-weight:700;color:#475569;">Kode Laporan</span>' +
+      '<span id="rjReportCodeText" style="font-size:13px;font-weight:800;color:#0f172a;letter-spacing:0.4px;">-</span>' +
     '</div>' +
     '<div style="font-size:12px;font-weight:700;color:#1e293b;margin-bottom:8px;">Pilih kendala yang dialami:</div>' +
     '<div>' + reasonHtml + '</div>' +
@@ -2690,34 +2715,107 @@ function openGrabReportSheet(opts) {
     const chosen = sheet.querySelector("input[name=rjGrabReason]:checked");
     const reason = chosen ? chosen.value : reasons[0];
     const note = (sheet.querySelector("#rjReportNoteInput").value || "").trim();
+    const generatedCode = buildGeneratedReportCode(orderCode);
+    const codeEl = sheet.querySelector("#rjReportCodeText");
+    if (codeEl) {
+      codeEl.textContent = generatedCode;
+      codeEl.style.color = "#047857";
+    }
+
     const record = {
-      reportCode: reportCode,
-      orderCode: opts.orderCode || "",
+      reportCode: generatedCode,
+      orderCode: orderCode,
       contextLabel: contextLabel,
       reason: reason,
       note: note,
+      status: "Sedang Ditinjau",
       createdAt: new Date().toISOString()
     };
-    try {
-      const key = "rj_grab_reports_v1";
-      const prev = JSON.parse(localStorage.getItem(key) || "[]");
-      prev.unshift(record);
-      localStorage.setItem(key, JSON.stringify(prev.slice(0, 100)));
-    } catch (_) {}
+    saveGrabReport(record);
 
     if (typeof opts.onSubmitted === "function") {
       opts.onSubmitted(record);
     }
     closeModal();
-    showRjToast("Laporan " + reportCode + " terkirim & sedang ditinjau.");
+    showRjToast("Laporan terkirim • Kode: " + generatedCode);
   });
 }
 
 
-  function enhanceProfileButtonsAndReport() {
+  function openCekLaporanSheet() {
+    const existing = document.getElementById("rjCekLaporanBackdrop");
+    if (existing) existing.remove();
+
+    const reports = loadGrabReports();
+    const backdrop = document.createElement("div");
+    backdrop.id = "rjCekLaporanBackdrop";
+    backdrop.style.cssText = "position:fixed;inset:0;z-index:2147483645;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;";
+
+    const sheet = document.createElement("div");
+    sheet.style.cssText = "width:100%;max-width:480px;max-height:85vh;overflow-y:auto;background:#ffffff;border-radius:20px 20px 0 0;padding:18px 18px 24px;box-shadow:0 -10px 30px rgba(15,23,42,0.25);font-family:inherit;";
+
+    let itemsHtml = "";
+    if (!reports.length) {
+      itemsHtml = '<div style="padding:22px 14px;text-align:center;border:1px dashed #cbd5e1;border-radius:14px;color:#64748b;font-size:13px;">Belum ada laporan terkirim. Anda dapat melaporkan pesanan dari tab Aktivitas atau membuat laporan layanan di bawah.</div>';
+    } else {
+      itemsHtml = reports.map((r) => {
+        const dt = r.createdAt ? new Date(r.createdAt).toLocaleString("id-ID", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+        return '<div style="border:1px solid #e2e8f0;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#f8fafc;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
+            '<span style="font-size:13px;font-weight:800;color:#047857;">' + (r.reportCode || "-") + '</span>' +
+            '<span style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#b45309;">' + (r.status || "Sedang Ditinjau") + '</span>' +
+          '</div>' +
+          '<div style="font-size:12px;font-weight:700;color:#0f172a;">' + (r.contextLabel || "Layanan ReangJek") + '</div>' +
+          '<div style="font-size:12px;color:#334155;margin-top:3px;">Kendala: ' + (r.reason || "-") + '</div>' +
+          (r.note ? '<div style="font-size:12px;color:#475569;margin-top:4px;font-style:italic;">"' + r.note.replace(/</g, "&lt;") + '"</div>' : '') +
+          (dt ? '<div style="font-size:10.5px;color:#64748b;margin-top:6px;">' + dt + '</div>' : '') +
+        '</div>';
+      }).join("");
+    }
+
+    sheet.innerHTML =
+      '<div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto 14px;"></div>' +
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
+        '<div>' +
+          '<div style="font-size:16px;font-weight:800;color:#0f172a;">Cek Laporan</div>' +
+          '<div style="font-size:12px;color:#475569;margin-top:2px;">Pantau status laporan yang telah Anda kirim</div>' +
+        '</div>' +
+        '<button type="button" id="rjCloseCekLaporanBtn" style="border:none;background:#f1f5f9;color:#334155;width:32px;height:32px;border-radius:999px;font-weight:800;cursor:pointer;">✕</button>' +
+      '</div>' +
+      '<div>' + itemsHtml + '</div>' +
+      '<button type="button" id="rjOpenNewAccountReportBtn" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:1.5px solid #047857;background:#ffffff;color:#047857;font-size:13px;font-weight:800;cursor:pointer;">+ Buat Laporan Baru</button>';
+
+    backdrop.appendChild(sheet);
+    document.body.appendChild(backdrop);
+
+    const closeSheet = () => backdrop.remove();
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeSheet();
+    });
+    sheet.querySelector("#rjCloseCekLaporanBtn").addEventListener("click", closeSheet);
+    sheet.querySelector("#rjOpenNewAccountReportBtn").addEventListener("click", () => {
+      closeSheet();
+      openGrabReportSheet({
+        orderCode: "AKUN" + String(Date.now()).slice(-6),
+        contextLabel: "Laporan Akun & Layanan ReangJek",
+        reasons: [
+          "Kendala data profil atau alamat pengantaran",
+          "Masalah nomor WhatsApp atau verifikasi akun",
+          "Kendala pesanan, pembayaran, atau struk",
+          "Saran & masukan layanan ReangJek",
+          "Kendala lainnya"
+        ],
+        onSubmitted: function() {
+          enhanceProfileButtonsAndCekLaporan();
+        }
+      });
+    });
+  }
+
+  function enhanceProfileButtonsAndCekLaporan() {
     const allBtns = Array.from(document.querySelectorAll("button"));
     const logoutBtn = allBtns.find((b) => {
-      if (b.closest("#rjGrabReportBackdrop")) return false;
+      if (b.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop")) return false;
       return /keluar akun|logout/i.test((b.textContent || "").trim());
     });
     if (!logoutBtn) return;
@@ -2742,33 +2840,23 @@ function openGrabReportSheet(opts) {
       saveBtn.style.boxShadow = "0 6px 16px rgba(4, 120, 87, 0.22)";
     }
 
-    if (!document.getElementById("rjGrabAccountReportBtn")) {
-      const repBtn = document.createElement("button");
-      repBtn.type = "button";
-      repBtn.id = "rjGrabAccountReportBtn";
-      repBtn.className = "rj-grab-report-account-btn";
-      repBtn.innerHTML = '<span>⚑</span><span>Laporkan Masalah Akun &amp; Layanan</span>';
+    const count = loadGrabReports().length;
+    const labelText = count > 0 ? ("Cek Laporan (" + count + ")") : "Cek Laporan";
 
-      repBtn.addEventListener("click", function(e) {
+    let cekBtn = document.getElementById("rjGrabCekLaporanBtn");
+    if (!cekBtn) {
+      cekBtn = document.createElement("button");
+      cekBtn.type = "button";
+      cekBtn.id = "rjGrabCekLaporanBtn";
+      cekBtn.className = "rj-grab-cek-laporan-btn";
+      cekBtn.addEventListener("click", function(e) {
         e.preventDefault();
         e.stopPropagation();
-        const code = "LPR-AKUN-" + String(Date.now()).slice(-6);
-        openGrabReportSheet({
-          reportCode: code,
-          orderCode: "AKUN",
-          contextLabel: "Laporan Profil & Akun Pelanggan",
-          reasons: [
-            "Kendala data profil atau alamat pengantaran",
-            "Masalah nomor WhatsApp atau verifikasi akun",
-            "Kendala pesanan, pembayaran, atau struk",
-            "Saran & masukan layanan ReangJek",
-            "Kendala lainnya"
-          ]
-        });
+        openCekLaporanSheet();
       });
-
-      logoutBtn.insertAdjacentElement("beforebegin", repBtn);
+      logoutBtn.insertAdjacentElement("beforebegin", cekBtn);
     }
+    cekBtn.textContent = labelText;
 
     logoutBtn.style.background = "#fff5f5";
     logoutBtn.style.color = "#dc2626";
@@ -2776,11 +2864,11 @@ function openGrabReportSheet(opts) {
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enhanceProfileButtonsAndReport);
+    document.addEventListener("DOMContentLoaded", enhanceProfileButtonsAndCekLaporan);
   } else {
-    enhanceProfileButtonsAndReport();
+    enhanceProfileButtonsAndCekLaporan();
   }
-  setInterval(enhanceProfileButtonsAndReport, 900);
+  setInterval(enhanceProfileButtonsAndCekLaporan, 900);
 })();
 </script>
 </body>

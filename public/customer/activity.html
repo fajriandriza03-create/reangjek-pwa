@@ -2221,6 +2221,7 @@ function renderOrders() {
   setInterval(syncActivityState, 1000);
 })();
 </script>
+
 <script id="rjGrabActivityReportScript">
 (function initActivityGrabReportButtons() {
   
@@ -2240,18 +2241,41 @@ function renderOrders() {
     window.__rjToastTimer = setTimeout(() => {
       toast.style.opacity = "0";
       toast.style.transform = "translateY(10px)";
-    }, 2600);
+    }, 2800);
+  }
+
+  function loadGrabReports() {
+    try {
+      const list = JSON.parse(localStorage.getItem("rj_grab_reports_v1") || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveGrabReport(rec) {
+    try {
+      const list = loadGrabReports();
+      list.unshift(rec);
+      localStorage.setItem("rj_grab_reports_v1", JSON.stringify(list.slice(0, 100)));
+    } catch (_) {}
+  }
+
+  function buildGeneratedReportCode(orderCode) {
+    const cleanOrder = String(orderCode || "PESANAN").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+    return "LPR" + (cleanOrder || "PESANAN");
   }
   
+  
 function openGrabReportSheet(opts) {
-  const reportCode = opts.reportCode || ("LPR-" + Date.now());
-  const contextLabel = opts.contextLabel || "Layanan ReangJek";
+  const contextLabel = opts.contextLabel || "Pesanan ReangJek";
+  const orderCode = opts.orderCode || "PESANAN";
   const reasons = opts.reasons || [
-    "Tarif atau biaya tidak sesuai",
-    "Pelayanan driver / mitra kurang nyaman",
-    "Pesanan / barang / makanan bermasalah",
-    "Titik jemput atau rute kurang tepat",
-    "Kendala lainnya"
+    "Tarif atau ongkos kirim tidak sesuai",
+    "Driver / kurir kurang ramah atau terlambat",
+    "Makanan / barang / paket bermasalah",
+    "Titik jemput atau pengantaran tidak sesuai",
+    "Kendala pesanan lainnya"
   ];
 
   const existing = document.getElementById("rjGrabReportBackdrop");
@@ -2282,9 +2306,9 @@ function openGrabReportSheet(opts) {
       '</div>' +
       '<button type="button" id="rjCloseReportBtn" style="border:none;background:#f1f5f9;color:#334155;width:32px;height:32px;border-radius:999px;font-weight:800;cursor:pointer;">✕</button>' +
     '</div>' +
-    '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
-      '<span style="font-size:11px;font-weight:700;color:#065f46;">Kode Laporan</span>' +
-      '<span id="rjReportCodeText" style="font-size:13px;font-weight:800;color:#047857;letter-spacing:0.4px;">' + reportCode + '</span>' +
+    '<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
+      '<span style="font-size:11px;font-weight:700;color:#475569;">Kode Laporan</span>' +
+      '<span id="rjReportCodeText" style="font-size:13px;font-weight:800;color:#0f172a;letter-spacing:0.4px;">-</span>' +
     '</div>' +
     '<div style="font-size:12px;font-weight:700;color:#1e293b;margin-bottom:8px;">Pilih kendala yang dialami:</div>' +
     '<div>' + reasonHtml + '</div>' +
@@ -2311,54 +2335,49 @@ function openGrabReportSheet(opts) {
     const chosen = sheet.querySelector("input[name=rjGrabReason]:checked");
     const reason = chosen ? chosen.value : reasons[0];
     const note = (sheet.querySelector("#rjReportNoteInput").value || "").trim();
+    const generatedCode = buildGeneratedReportCode(orderCode);
+    const codeEl = sheet.querySelector("#rjReportCodeText");
+    if (codeEl) {
+      codeEl.textContent = generatedCode;
+      codeEl.style.color = "#047857";
+    }
+
     const record = {
-      reportCode: reportCode,
-      orderCode: opts.orderCode || "",
+      reportCode: generatedCode,
+      orderCode: orderCode,
       contextLabel: contextLabel,
       reason: reason,
       note: note,
+      status: "Sedang Ditinjau",
       createdAt: new Date().toISOString()
     };
-    try {
-      const key = "rj_grab_reports_v1";
-      const prev = JSON.parse(localStorage.getItem(key) || "[]");
-      prev.unshift(record);
-      localStorage.setItem(key, JSON.stringify(prev.slice(0, 100)));
-    } catch (_) {}
+    saveGrabReport(record);
 
     if (typeof opts.onSubmitted === "function") {
       opts.onSubmitted(record);
     }
     closeModal();
-    showRjToast("Laporan " + reportCode + " terkirim & sedang ditinjau.");
+    showRjToast("Laporan terkirim • Kode: " + generatedCode);
   });
 }
 
 
   function extractOrderCodeFromCard(card) {
     const raw = (card.innerText || card.textContent || "");
-    const kodeMatch = raw.match(/Kodes*:s*([A-Z0-9_-]{3,})/i);
+    const kodeMatch = raw.match(/\bKode\s*:\s*([A-Z0-9_-]{3,})\b/i);
     if (kodeMatch && kodeMatch[1]) return kodeMatch[1].trim().toUpperCase();
-    const altMatch = raw.match(/(RRd+|RJ[-_A-Z0-9]+|ORD[-_A-Z0-9]+)/i);
+    const altMatch = raw.match(/\b(RR\d+|RJ[-_A-Z0-9]+|ORD[-_A-Z0-9]+)\b/i);
     if (altMatch && altMatch[1]) return altMatch[1].trim().toUpperCase();
     return "PESANAN";
   }
 
-  function getSavedReports() {
-    try {
-      return JSON.parse(localStorage.getItem("rj_grab_reports_v1") || "[]");
-    } catch (_) {
-      return [];
-    }
-  }
-
   function attachReportButtonsToCards() {
-    const saved = getSavedReports();
+    const saved = loadGrabReports();
     const allButtons = Array.from(document.querySelectorAll("button"));
     const ratingButtons = allButtons.filter((btn) => {
       if (btn.closest("#rjGrabReportBackdrop")) return false;
       const t = (btn.textContent || "").trim();
-      return /★|Rating/i.test(t) && t.length < 30;
+      return /★|\bRating\b/i.test(t) && t.length < 30;
     });
 
     ratingButtons.forEach((ratingBtn) => {
@@ -2367,25 +2386,24 @@ function openGrabReportSheet(opts) {
       const existingBtn = parent.querySelector(".rj-grab-report-order-btn");
       const card = ratingBtn.closest(".order-card, .history-card, .activity-card, .card, [class*=card], [class*=order]") || parent.parentElement;
       const orderCode = card ? extractOrderCodeFromCard(card) : "PESANAN";
-      const reportCode = "LPR" + orderCode;
-      const alreadyReported = saved.some((r) => r.reportCode === reportCode || r.orderCode === orderCode);
+      const expectedCode = buildGeneratedReportCode(orderCode);
+      const alreadyReported = saved.some((r) => r.reportCode === expectedCode || r.orderCode === orderCode);
 
       if (existingBtn) {
-        existingBtn.textContent = alreadyReported ? ("Dilaporkan (" + reportCode + ")") : "Laporkan Pesanan";
+        existingBtn.textContent = alreadyReported ? ("Dilaporkan (" + expectedCode + ")") : "Laporkan Pesanan";
         return;
       }
 
       const repBtn = document.createElement("button");
       repBtn.type = "button";
       repBtn.className = "rj-grab-report-order-btn";
-      repBtn.textContent = alreadyReported ? ("Dilaporkan (" + reportCode + ")") : "Laporkan Pesanan";
+      repBtn.textContent = alreadyReported ? ("Dilaporkan (" + expectedCode + ")") : "Laporkan Pesanan";
       repBtn.style.cssText = "display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid #fecaca;background:#fff5f5;color:#b91c1c;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:background 0.15s ease;";
 
       repBtn.addEventListener("click", function(e) {
         e.preventDefault();
         e.stopPropagation();
         openGrabReportSheet({
-          reportCode: reportCode,
           orderCode: orderCode,
           contextLabel: "Pesanan Kode " + orderCode,
           reasons: [

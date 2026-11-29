@@ -2587,5 +2587,91 @@
   setInterval(refreshMapOverlays, 3000);
 })();
 </script>
+<script id="rjGrabAvailabilityCancelRule_car">
+(function initGrabAvailabilityAndCancel_car() {
+  const MODE = "car";
+  const ACTIVE_KEY = "rj_manual_ride_car_active_v1";
+
+  function hasAvailableDriver() {
+    // Cek sumber status driver sungguhan bila disediakan aplikasi/backend
+    if (typeof window.__RJ_AVAILABLE_DRIVERS_COUNT__ === "number") {
+      return window.__RJ_AVAILABLE_DRIVERS_COUNT__ > 0;
+    }
+    if (Array.isArray(window.__RJ_ONLINE_DRIVERS__)) {
+      return window.__RJ_ONLINE_DRIVERS__.some((d) => d && (d.online === true || d.isOnline === true || d.status === "online"));
+    }
+    try {
+      const rawFlag = localStorage.getItem("rj_driver_online_status");
+      if (rawFlag === "false" || rawFlag === "offline") return false;
+      if (rawFlag === "true" || rawFlag === "online") return true;
+    } catch (_) {}
+    // Default tetap mengizinkan order masuk antrian manual bila belum ada flag offline eksplisit
+    return true;
+  }
+
+  function applyRulesToOrderPanel() {
+    const panel = document.getElementById("rjManualOrderPanel");
+    if (!panel) return;
+
+    let order = null;
+    try {
+      const raw = localStorage.getItem(ACTIVE_KEY);
+      if (raw) order = JSON.parse(raw);
+    } catch (_) {}
+    if (!order || order.mode !== MODE) return;
+
+    // 1. Jika tidak ada driver online, tampilkan info jelas tanpa radar menggantung
+    if (order.status === "SEARCHING" && !hasAvailableDriver()) {
+      panel.innerHTML =
+        '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">' +
+          '<div>' +
+            '<div style="font-size:11px;font-weight:800;color:#b91c1c;">TIDAK ADA DRIVER ONLINE</div>' +
+            '<div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:2px;">Belum ada driver ' + (MODE === "car" ? "Car" : "Ride") + ' yang online di sekitar</div>' +
+            '<div style="font-size:12px;color:#475569;margin-top:3px;">Silakan coba cari lagi beberapa saat lagi atau ubah titik jemput.</div>' +
+          '</div>' +
+          '<button type="button" id="rjCloseNoDriverBtn" style="border:none;background:#f1f5f9;color:#334155;width:30px;height:30px;border-radius:999px;font-weight:800;cursor:pointer;">✕</button>' +
+        '</div>' +
+        '<div style="display:flex;gap:10px;margin-top:12px;">' +
+          '<button type="button" id="rjRetrySearchDriverBtn" style="flex:1.4;padding:10px;border-radius:11px;border:none;background:#047857;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">Cari Lagi</button>' +
+          '<button type="button" id="rjCancelNoDriverBtn" style="flex:1;padding:10px;border-radius:11px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">Batal</button>' +
+        '</div>';
+
+      const clearAndClose = () => {
+        try { localStorage.removeItem(ACTIVE_KEY); } catch (_) {}
+        panel.remove();
+      };
+      panel.querySelector("#rjCloseNoDriverBtn")?.addEventListener("click", clearAndClose);
+      panel.querySelector("#rjCancelNoDriverBtn")?.addEventListener("click", clearAndClose);
+      panel.querySelector("#rjRetrySearchDriverBtn")?.addEventListener("click", () => {
+        if (!hasAvailableDriver()) return;
+        clearAndClose();
+      });
+      return;
+    }
+
+    // 2. Aturan tombol Cancel sesuai tahap status ala Grab
+    const cancelBtn = panel.querySelector("#rjCancelOrderManualBtn");
+    if (cancelBtn) {
+      const canCancel = (order.status === "SEARCHING" || order.status === "TO_PICKUP");
+      if (!canCancel) {
+        cancelBtn.disabled = true;
+        cancelBtn.textContent = "Tidak Bisa Batal";
+        cancelBtn.style.opacity = "0.55";
+        cancelBtn.style.cursor = "not-allowed";
+        cancelBtn.style.background = "#f1f5f9";
+        cancelBtn.style.color = "#64748b";
+        cancelBtn.style.borderColor = "#e2e8f0";
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyRulesToOrderPanel);
+  } else {
+    applyRulesToOrderPanel();
+  }
+  setInterval(applyRulesToOrderPanel, 700);
+})();
+</script>
 </body>
 </html>

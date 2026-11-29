@@ -2144,5 +2144,129 @@
   setTimeout(syncBadges, 150);
 })();
 </script>
+<script id="rjAutoPickupFromProfileScript">
+(function initPickupFromProfile() {
+  function extractProfileAddressData() {
+    const keys = [
+      "rj_customer_profile_v1",
+      "rj_user_profile",
+      "reangjek_profile",
+      "userProfile",
+      "customerProfile",
+      "rj_profile"
+    ];
+    for (const k of keys) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        const obj = parsed && typeof parsed === "object" ? (parsed.profile || parsed.user || parsed.data || parsed) : null;
+        if (!obj || typeof obj !== "object") continue;
+
+        const addressText = (
+          obj.fullAddress ||
+          obj.detailAddress ||
+          obj.alamatLengkap ||
+          obj.address ||
+          obj.alamat ||
+          [obj.detailAddress || obj.alamatLengkap || obj.address, obj.district || obj.kecamatan].filter(Boolean).join(", ")
+        );
+        const lat = Number(obj.lat ?? obj.latitude ?? obj.pickupLat ?? obj.currentLat);
+        const lng = Number(obj.lng ?? obj.lon ?? obj.longitude ?? obj.pickupLng ?? obj.currentLng);
+
+        if (addressText && String(addressText).trim()) {
+          return {
+            address: String(addressText).trim(),
+            lat: Number.isFinite(lat) ? lat : null,
+            lng: Number.isFinite(lng) ? lng : null
+          };
+        }
+      } catch (_) {}
+    }
+
+    // Cadangan bila alamat tersimpan pada key tunggal
+    const fallbackTextKeys = ["rj_saved_address", "rj_profile_address", "savedAddress", "userAddress"];
+    for (const fk of fallbackTextKeys) {
+      const val = localStorage.getItem(fk);
+      if (val && val.trim()) {
+        return { address: val.trim(), lat: null, lng: null };
+      }
+    }
+    return null;
+  }
+
+  function applyProfilePickupToPage() {
+    if (window.__rjManualPickupOverride) return;
+    const prof = extractProfileAddressData();
+    if (!prof || !prof.address) return;
+
+    // 1. Update elemen teks / input penjemputan jika belum diubah manual
+    const candidates = Array.from(document.querySelectorAll("input, textarea, div, span, p, strong"));
+    candidates.forEach((el) => {
+      if (el.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop, nav, .bottom-nav")) return;
+      const idOrName = ((el.id || "") + " " + (el.name || "") + " " + (el.className || "")).toLowerCase();
+      const isPickupField = /pickup|jemput|origin|asal/.test(idOrName);
+      if (!isPickupField) return;
+
+      if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+        if (!el.dataset.rjUserEdited && el.value !== prof.address) {
+          el.value = prof.address;
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      } else if (el.children.length === 0) {
+        const cur = (el.textContent || "").trim();
+        if (!cur || /jl.s*jend.s*sudirman/i.test(cur) || /menunggu lokasi|mencari lokasi|gps/i.test(cur)) {
+          el.textContent = prof.address;
+        }
+      }
+    });
+
+    // 2. Jika profil punya koordinat valid dan ada objek peta/marker, geser ke koordinat profil
+    if (Number.isFinite(prof.lat) && Number.isFinite(prof.lng)) {
+      try {
+        if (typeof window.smoothMovePinToAddress === "function") {
+          window.smoothMovePinToAddress(prof.lat, prof.lng);
+        } else {
+          if (typeof map !== "undefined" && map && typeof map.setView === "function") {
+            map.setView([prof.lat, prof.lng], 17);
+          }
+          if (typeof pinMarker !== "undefined" && pinMarker && typeof pinMarker.setLatLng === "function") {
+            pinMarker.setLatLng([prof.lat, prof.lng]);
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  // Tandai override manual bila pengguna menekan tombol Ubah Jemput atau mengedit kolom jemput
+  document.addEventListener("click", function(e) {
+    const t = e.target && e.target.closest ? e.target.closest("button, a, [onclick]") : null;
+    if (!t) return;
+    const txt = (t.textContent || "").trim();
+    const oc = t.getAttribute("onclick") || "";
+    if (/ubah jemput|penjemputan|pickup/i.test(txt) || /pickup|jemput/i.test(oc)) {
+      window.__rjManualPickupOverride = true;
+    }
+  }, true);
+
+  document.addEventListener("input", function(e) {
+    const el = e.target;
+    if (!el) return;
+    const idOrName = ((el.id || "") + " " + (el.name || "") + " " + (el.className || "")).toLowerCase();
+    if (/pickup|jemput|origin|asal/.test(idOrName)) {
+      el.dataset.rjUserEdited = "1";
+      window.__rjManualPickupOverride = true;
+    }
+  }, true);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(applyProfilePickupToPage, 200));
+  } else {
+    setTimeout(applyProfilePickupToPage, 200);
+  }
+  setTimeout(applyProfilePickupToPage, 1000);
+})();
+</script>
 </body>
 </html>

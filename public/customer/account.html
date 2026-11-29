@@ -235,31 +235,6 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js">
-(function unlockAccountForm() {
-  const unlock = () => {
-    document.querySelectorAll("input, textarea, select").forEach((el) => {
-      el.disabled = false;
-      el.readOnly = false;
-      el.removeAttribute("disabled");
-      el.removeAttribute("readonly");
-    });
-  };
-  unlock();
-  setInterval(unlock, 1000);
-})();
-
-(function unlockAccountForm() {
-  const unlock = () => {
-    document.querySelectorAll("input, textarea, select").forEach((el) => {
-      el.disabled = false;
-      el.readOnly = false;
-      el.removeAttribute("disabled");
-      el.removeAttribute("readonly");
-    });
-  };
-  unlock();
-  setInterval(unlock, 1000);
-})();
 </script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -2149,6 +2124,84 @@ window.enableManualProfileEdit = function() {
     setupPicker();
   }
   setInterval(setupPicker, 1200);
+})();
+</script>
+
+<script>
+(function initProfileEditLockFlow() {
+  window.__rjProfileEditUnlocked = false;
+  window.__rjGpsDistrictLocked = false;
+
+  const FIELD_IDS = ["fullNameInput", "phoneInput", "districtInput", "detailAddressInput"];
+
+  function setFieldLock(el, locked) {
+    if (!el) return;
+    if (locked) {
+      el.readOnly = true;
+      el.disabled = true;
+      el.setAttribute("readonly", "readonly");
+      el.setAttribute("disabled", "disabled");
+      el.style.backgroundColor = "#f1f5f9";
+      el.style.color = "#475569";
+    } else {
+      el.readOnly = false;
+      el.disabled = false;
+      el.removeAttribute("readonly");
+      el.removeAttribute("disabled");
+      el.style.backgroundColor = "#ffffff";
+      el.style.color = "#0f172a";
+    }
+  }
+
+  window.applyAccountFormLockState = function() {
+    FIELD_IDS.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === "districtInput" && window.__rjGpsDistrictLocked) {
+        setFieldLock(el, true);
+        return;
+      }
+      setFieldLock(el, !window.__rjProfileEditUnlocked);
+    });
+  };
+
+  window.enableManualProfileEdit = function() {
+    window.__rjProfileEditUnlocked = true;
+    window.__rjGpsDistrictLocked = false;
+    if (typeof isEditingMode !== "undefined") isEditingMode = true;
+    window.applyAccountFormLockState();
+    const firstField = document.getElementById("districtInput") || document.getElementById("fullNameInput");
+    if (firstField) {
+      firstField.focus();
+      firstField.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
+  const origLockGps = window.lockDistrictByGps;
+  window.lockDistrictByGps = function(lockedByGps) {
+    if (typeof origLockGps === "function") origLockGps(lockedByGps);
+    window.__rjGpsDistrictLocked = Boolean(lockedByGps);
+    window.applyAccountFormLockState();
+  };
+
+  const origSave = window.saveCustomerProfile;
+  if (typeof origSave === "function" && !origSave.__rjLockWrapped) {
+    window.saveCustomerProfile = async function(...args) {
+      const res = await origSave.apply(this, args);
+      window.__rjProfileEditUnlocked = false;
+      window.__rjGpsDistrictLocked = false;
+      window.applyAccountFormLockState();
+      return res;
+    };
+    window.saveCustomerProfile.__rjLockWrapped = true;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", window.applyAccountFormLockState);
+  } else {
+    window.applyAccountFormLockState();
+  }
+  setInterval(window.applyAccountFormLockState, 1200);
 })();
 </script>
 </body>

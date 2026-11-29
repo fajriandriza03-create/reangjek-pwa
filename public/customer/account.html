@@ -2113,7 +2113,7 @@ window.enableManualProfileEdit = function() {
     if (!box) {
       box = document.createElement("div");
       box.id = boxId;
-      box.style.cssText = "display:none;margin-top:6px;margin-bottom:10px;max-height:210px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 6px 16px rgba(15,23,42,0.12);";
+      box.style.cssText = "display:none;margin-top:6px;margin-bottom:10px;max-height:220px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 6px 16px rgba(15,23,42,0.12);";
       inputEl.insertAdjacentElement("afterend", box);
     }
     return box;
@@ -2127,7 +2127,7 @@ window.enableManualProfileEdit = function() {
 
   function setStatusBox(inputEl, text) {
     const box = ensureInlineBox(inputEl);
-    box.innerHTML = "<div style=\"padding:10px 12px;font-size:12px;color:#065f46;background:#ecfdf5;font-weight:700;\">" + text + "</div>";
+    box.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#065f46;background:#ecfdf5;font-weight:700;">' + text + '</div>';
     box.style.display = "block";
   }
 
@@ -2154,7 +2154,7 @@ window.enableManualProfileEdit = function() {
     const box = ensureInlineBox(inputEl);
     box.innerHTML = "";
     if (!list.length) {
-      box.innerHTML = "<div style=\"padding:10px 12px;font-size:12px;color:#64748b;\">Belum ada data jalan untuk \"" + queryLabel + "\". Coba ketik nama desa/kelurahan/kecamatan lain di Indramayu.</div>";
+      box.innerHTML = '<div style="padding:10px 12px;font-size:12px;color:#64748b;">Tidak ditemukan nama jalan untuk "' + queryLabel + '". Coba ketik nama desa/kelurahan/kecamatan lain di Indramayu.</div>';
       box.style.display = "block";
       return;
     }
@@ -2167,7 +2167,7 @@ window.enableManualProfileEdit = function() {
     list.forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.innerHTML = "<div style=\"font-weight:700;color:#0f172a;font-size:13px;\">" + item.road + "</div><div style=\"font-size:11px;color:#047857;margin-top:2px;\">" + item.areaLabel + ", Indramayu</div>";
+      btn.innerHTML = '<div style="font-weight:700;color:#0f172a;font-size:13px;">' + item.road + '</div><div style="font-size:11px;color:#047857;margin-top:2px;">' + item.areaLabel + ', Indramayu</div>';
       btn.style.cssText = "display:block;width:100%;text-align:left;padding:9px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;";
       btn.addEventListener("pointerdown", function(e) {
         e.preventDefault();
@@ -2193,62 +2193,105 @@ window.enableManualProfileEdit = function() {
 
     setStatusBox(inputEl, "Mencari semua jalan di " + cleanQ + ", Indramayu...");
 
+    const roadMap = new Map();
+    let detectedAreaLabel = cleanQ;
+    let centerLat = -6.3275;
+    let centerLon = 108.3249;
+    let foundCenter = false;
+
+    const addRoad = (roadName, areaText) => {
+      const cleanRoad = (roadName || "").trim();
+      if (!cleanRoad) return;
+      const lower = cleanRoad.toLowerCase();
+      if (lower === cleanQ.toLowerCase() || lower === "indramayu" || lower === "jawa barat") return;
+      if (!roadMap.has(lower)) {
+        roadMap.set(lower, { road: cleanRoad, areaLabel: areaText || detectedAreaLabel });
+      }
+    };
+
     try {
-      const nomUrl = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=5&countrycodes=id&q=" + encodeURIComponent(cleanQ + ", Kabupaten Indramayu, Jawa Barat");
-      const nomRes = await fetch(nomUrl, { headers: { "Accept-Language": "id" } });
-      const places = nomRes.ok ? await nomRes.json() : [];
+      const nomUrls = [
+        "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=25&countrycodes=id&viewbox=107.85,-6.65,108.55,-6.18&bounded=1&q=" + encodeURIComponent("Jalan " + cleanQ),
+        "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=15&countrycodes=id&viewbox=107.85,-6.65,108.55,-6.18&bounded=1&q=" + encodeURIComponent(cleanQ)
+      ];
 
-      const indramayuPlace = (places || []).find((p) =>
-        (p.display_name || "").toLowerCase().includes("indramayu")
-      ) || (places && places[0]);
+      const nomResults = await Promise.all(
+        nomUrls.map((u) => fetch(u, { headers: { "Accept-Language": "id" } }).then((r) => (r.ok ? r.json() : [])).catch(() => []))
+      );
 
-      if (!indramayuPlace) {
-        renderRoadList(inputEl, cleanQ, []);
-        return;
-      }
-
-      const addr = indramayuPlace.address || {};
-      const desa = addr.village || addr.suburb || addr.hamlet || addr.town || "";
-      const kec = addr.city_district || addr.municipality || "";
-      const areaLabel = [desa, kec].filter(Boolean).join(", ") || cleanQ;
-
-      let overpassQuery = "";
-      if (indramayuPlace.osm_type === "relation" && indramayuPlace.osm_id) {
-        const areaId = 3600000000 + Number(indramayuPlace.osm_id);
-        overpassQuery = "[out:json][timeout:15];area(" + areaId + ")->.searchArea;way[\"highway\"][\"name\"](area.searchArea);out tags center;";
-      } else {
-        const lat = Number(indramayuPlace.lat);
-        const lon = Number(indramayuPlace.lon);
-        overpassQuery = "[out:json][timeout:15];way[\"highway\"][\"name\"](around:2500," + lat + "," + lon + ");out tags center;";
-      }
-
-      const ovRes = await fetch("https://overpass-api.de/api/interpreter", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
-        body: "data=" + encodeURIComponent(overpassQuery)
+      nomResults.flat().forEach((row) => {
+        const addr = row.address || {};
+        const desa = addr.village || addr.suburb || addr.hamlet || addr.town || "";
+        const kec = addr.city_district || addr.municipality || "";
+        const areaStr = [desa, kec].filter(Boolean).join(", ") || cleanQ;
+        if (!foundCenter && row.lat && row.lon) {
+          centerLat = Number(row.lat);
+          centerLon = Number(row.lon);
+          detectedAreaLabel = areaStr;
+          foundCenter = true;
+        }
+        if (addr.road) {
+          addRoad(addr.road, areaStr);
+        } else if (row.class === "highway" && row.name) {
+          addRoad(row.name, areaStr);
+        }
       });
 
-      const roadMap = new Map();
-      if (ovRes.ok) {
-        const ovData = await ovRes.json();
-        (ovData.elements || []).forEach((el) => {
-          const rName = el.tags && el.tags.name ? el.tags.name.trim() : "";
-          if (!rName) return;
-          const norm = rName.toLowerCase();
-          if (!roadMap.has(norm)) {
-            roadMap.set(norm, { road: rName, areaLabel: areaLabel });
+      const photonUrl = "https://photon.komoot.io/api/?q=" + encodeURIComponent(cleanQ + " Indramayu") + "&lat=" + centerLat + "&lon=" + centerLon + "&limit=30";
+      const phRes = await fetch(photonUrl).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (phRes && Array.isArray(phRes.features)) {
+        phRes.features.forEach((f) => {
+          const p = f.properties || {};
+          const coords = f.geometry && f.geometry.coordinates;
+          if (coords && coords.length >= 2) {
+            const lon = Number(coords[0]);
+            const lat = Number(coords[1]);
+            if (lat < -6.7 || lat > -6.1 || lon < 107.8 || lon > 108.6) return;
+            if (!foundCenter) {
+              centerLat = lat;
+              centerLon = lon;
+              foundCenter = true;
+            }
           }
+          const areaStr = [p.district || p.locality || "", p.city || p.county || ""].filter(Boolean).join(", ") || detectedAreaLabel;
+          if (p.street) addRoad(p.street, areaStr);
+          if (p.osm_key === "highway" && p.name) addRoad(p.name, areaStr);
         });
       }
 
-      const finalRoads = Array.from(roadMap.values()).sort((a, b) => a.road.localeCompare(b.road, "id"));
-      roadCache[cacheKey] = finalRoads;
-
-      if (document.activeElement === inputEl) {
-        renderRoadList(inputEl, areaLabel, finalRoads);
+      if (foundCenter) {
+        const ovQuery = '[out:json][timeout:12];way["highway"]["name"](around:3000,' + centerLat + ',' + centerLon + ');out tags;';
+        const ovEndpoints = [
+          "https://overpass-api.de/api/interpreter",
+          "https://overpass.kumi.systems/api/interpreter"
+        ];
+        for (const ep of ovEndpoints) {
+          try {
+            const ovRes = await fetch(ep, {
+              method: "POST",
+              headers: { "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8" },
+              body: "data=" + encodeURIComponent(ovQuery)
+            });
+            if (ovRes.ok) {
+              const ovData = await ovRes.json();
+              if (ovData && Array.isArray(ovData.elements) && ovData.elements.length) {
+                ovData.elements.forEach((el) => {
+                  if (el.tags && el.tags.name) addRoad(el.tags.name, detectedAreaLabel);
+                });
+                break;
+              }
+            }
+          } catch (_) {}
+        }
       }
+
+      const finalRoads = Array.from(roadMap.values()).sort((a, b) => a.road.localeCompare(b.road, "id"));
+      if (finalRoads.length > 0) {
+        roadCache[cacheKey] = finalRoads;
+      }
+      renderRoadList(inputEl, detectedAreaLabel, finalRoads);
     } catch (_) {
-      renderRoadList(inputEl, cleanQ, []);
+      renderRoadList(inputEl, cleanQ, Array.from(roadMap.values()));
     }
   }
 

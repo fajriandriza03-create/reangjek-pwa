@@ -195,24 +195,8 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
   }
 </style>
 
-<style id="rjCompactProfileStyle">
-  /* Hanya rapikan jarak antar kartu utama & tinggi peta tanpa merusak row/grid/input/chip */
-  main > .card,
-  .app-shell > .card,
-  .profile-wrap > .card,
-  section.card {
-    margin-bottom: 12px !important;
-    padding: 14px !important;
-    border-radius: 16px !important;
-  }
-  #profileMap {
-    height: 195px !important;
-    min-height: 195px !important;
-    width: 100% !important;
-    border-radius: 14px !important;
-    margin-top: 8px !important;
-    margin-bottom: 10px !important;
-  }
+
+<style id="rjUnifiedProfileStyle">
   .rj-profile-btn-row-2col {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -220,32 +204,30 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
     width: 100% !important;
     margin-bottom: 10px !important;
   }
-  .rj-profile-btn-row-2col > button {
-    width: 100% !important;
-    min-height: 44px !important;
-    border-radius: 12px !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 6px !important;
-    box-sizing: border-box !important;
-    padding: 10px 10px !important;
-  }
+  .rj-profile-btn-row-2col > button,
   .rj-profile-btn-full {
     width: 100% !important;
-    min-height: 44px !important;
+    min-height: 46px !important;
+    height: 46px !important;
     border-radius: 12px !important;
     font-size: 13.5px !important;
     font-weight: 700 !important;
+    line-height: 1.2 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 8px !important;
+    gap: 7px !important;
     box-sizing: border-box !important;
-    padding: 11px 14px !important;
+    padding: 11px 12px !important;
     margin-bottom: 10px !important;
+  }
+  .rj-profile-btn-row-2col > button {
+    margin-bottom: 0 !important;
+  }
+  .rj-locked-label-chip {
+    opacity: 0.65 !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
   }
 </style>
 </head>
@@ -2949,9 +2931,59 @@ function openGrabReportSheet(opts) {
 })();
 </script>
 
-<script id="rjCompactProfileScript">
-(function cleanCompactProfileButtons() {
-  function arrangeButtonsCleanly() {
+
+<script id="rjUnifiedProfileScript">
+(function initProfileLockAndConsistentButtons() {
+  let isProfileEditing = false;
+
+  function setEditMode(editing) {
+    isProfileEditing = Boolean(editing);
+
+    const editableInputs = document.querySelectorAll("input, textarea");
+    editableInputs.forEach((inp) => {
+      if (inp.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop")) return;
+      if (inp.type === "hidden") return;
+      if (!isProfileEditing) {
+        inp.setAttribute("readonly", "readonly");
+        inp.setAttribute("aria-disabled", "true");
+        inp.style.backgroundColor = "#f1f5f9";
+      } else {
+        inp.removeAttribute("readonly");
+        inp.removeAttribute("aria-disabled");
+        inp.style.backgroundColor = "#ffffff";
+      }
+    });
+
+    const labelChips = document.querySelectorAll(".lbl-chip, [onclick*='selectAddrLabel']");
+    labelChips.forEach((chip) => {
+      if (!isProfileEditing) {
+        chip.classList.add("rj-locked-label-chip");
+        chip.setAttribute("disabled", "disabled");
+      } else {
+        chip.classList.remove("rj-locked-label-chip");
+        chip.removeAttribute("disabled");
+      }
+    });
+
+    const allBtns = Array.from(document.querySelectorAll("button"));
+    const gpsBtn = allBtns.find((b) => /lokasi gps|gunakan lokasi/i.test((b.textContent || "").trim()));
+    if (gpsBtn) {
+      if (!isProfileEditing) {
+        gpsBtn.classList.add("rj-locked-label-chip");
+        gpsBtn.setAttribute("disabled", "disabled");
+      } else {
+        gpsBtn.classList.remove("rj-locked-label-chip");
+        gpsBtn.removeAttribute("disabled");
+      }
+    }
+
+    const saveBtn = allBtns.find((b) => !b.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop") && /simpan profil/i.test((b.textContent || "").trim()));
+    if (saveBtn) {
+      saveBtn.style.display = isProfileEditing ? "inline-flex" : "none";
+    }
+  }
+
+  function arrangeProfileButtonsOnce() {
     const allBtns = Array.from(document.querySelectorAll("button"));
     const logoutBtn = allBtns.find((b) => {
       if (b.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop")) return false;
@@ -2962,7 +2994,6 @@ function openGrabReportSheet(opts) {
     const parent = logoutBtn.parentElement;
     if (!parent) return;
 
-    // Bersihkan kelas grid lama yang mungkin menempel pada container/input
     parent.classList.remove("rj-profile-actions-stack");
     parent.style.display = "block";
 
@@ -2986,6 +3017,12 @@ function openGrabReportSheet(opts) {
       if (editBtn.parentElement !== topPairRow) {
         topPairRow.appendChild(editBtn);
       }
+      if (!editBtn.dataset.rjEditHooked) {
+        editBtn.dataset.rjEditHooked = "1";
+        editBtn.addEventListener("click", function() {
+          setEditMode(true);
+        });
+      }
     }
 
     if (cekBtn) {
@@ -3005,6 +3042,12 @@ function openGrabReportSheet(opts) {
       if (saveBtn.parentElement !== parent || saveBtn.nextSibling !== topPairRow) {
         parent.insertBefore(saveBtn, topPairRow);
       }
+      if (!saveBtn.dataset.rjSaveHooked) {
+        saveBtn.dataset.rjSaveHooked = "1";
+        saveBtn.addEventListener("click", function() {
+          setTimeout(() => setEditMode(false), 300);
+        });
+      }
     }
 
     logoutBtn.classList.remove("rj-full-span-btn");
@@ -3015,12 +3058,27 @@ function openGrabReportSheet(opts) {
     logoutBtn.style.marginBottom = "0";
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", arrangeButtonsCleanly);
-  } else {
-    arrangeButtonsCleanly();
+  // Cegah klik chip label saat belum mode edit
+  document.addEventListener("click", function(e) {
+    if (isProfileEditing) return;
+    const chip = e.target && e.target.closest ? e.target.closest(".lbl-chip, [onclick*='selectAddrLabel']") : null;
+    if (chip) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+
+  function boot() {
+    arrangeProfileButtonsOnce();
+    setEditMode(false);
   }
-  setInterval(arrangeButtonsCleanly, 900);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(boot, 120));
+  } else {
+    setTimeout(boot, 120);
+  }
 })();
 </script>
 </body>

@@ -3195,39 +3195,54 @@
   setTimeout(tick, 200);
 })();
 </script>
-<script id="rjActiveOrderCodeAndMapFix">
-(function syncActiveOrderCodeAndOverlays() {
+
+<script id="rjActiveOrderCodeAndDriverFix">
+(function fixActiveOrderCodeAndDriverMarkers() {
   let radarCircle = null;
   let pulseTimer = null;
-  let driverPins = [];
+  let activeDriverMarker = null;
 
-  function detectServiceMode() {
+  function detectMode() {
+    const txt = (document.body && document.body.innerText) || "";
+    return /reangcar|mobil/i.test(txt) ? "car" : "ride";
+  }
+
+  function getPrimaryOrderCode() {
     const bodyText = (document.body && document.body.innerText) || "";
-    if (/reangcar|mobil/i.test(bodyText)) return "car";
-    return "ride";
+    const bannerMatch = bodyText.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
+    if (bannerMatch && bannerMatch[1]) return bannerMatch[1].toUpperCase();
+
+    const params = new URLSearchParams(window.location.search || "");
+    const qCode = params.get("code") || params.get("orderId") || params.get("id");
+    if (qCode && qCode.trim()) return qCode.trim().toUpperCase();
+
+    return null;
   }
 
-  function getVehicleEmoji() {
-    return detectServiceMode() === "car" ? "🚗" : "🏍️";
-  }
-
-  function unifyOrderCodes() {
-    const bannerMatch = (document.body.innerText || "").match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
-    const primaryCode = bannerMatch && bannerMatch[1] ? bannerMatch[1].toUpperCase() : null;
+  function syncAllDisplayedCodes() {
+    const primaryCode = getPrimaryOrderCode();
     if (!primaryCode) return;
 
-    const candidates = Array.from(document.querySelectorAll("span, div, strong, small, p"));
-    candidates.forEach((el) => {
+    const all = Array.from(document.querySelectorAll("span, div, strong, small, p, b, code"));
+    all.forEach((el) => {
       if (el.closest("nav, .bottom-nav")) return;
-      if (el.children.length > 0) return;
-      const txt = (el.textContent || "").trim();
-      if (/^R[A-Z0-9]{4,10}$/i.test(txt) && txt.toUpperCase() !== primaryCode) {
-        el.textContent = primaryCode;
+      const ownText = Array.from(el.childNodes)
+        .filter((n) => n.nodeType === Node.TEXT_NODE)
+        .map((n) => n.textContent || "")
+        .join(" ")
+        .trim();
+
+      if (/^R[A-Z0-9]{4,10}$/i.test(ownText) && ownText.toUpperCase() !== primaryCode) {
+        Array.from(el.childNodes).forEach((n) => {
+          if (n.nodeType === Node.TEXT_NODE && /^R[A-Z0-9]{4,10}$/i.test((n.textContent || "").trim())) {
+            n.textContent = primaryCode;
+          }
+        });
       }
     });
   }
 
-  function findActiveLeafletMap() {
+  function findMap() {
     if (typeof map !== "undefined" && map && typeof map.addLayer === "function") return map;
     if (window.map && typeof window.map.addLayer === "function") return window.map;
     try {
@@ -3241,7 +3256,7 @@
     return null;
   }
 
-  function getCenterCoords(m) {
+  function getCenter(m) {
     if (m && typeof m.getCenter === "function") {
       const c = m.getCenter();
       if (c && Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lng))) {
@@ -3251,15 +3266,31 @@
     return { lat: -6.3275, lng: 108.3249 };
   }
 
-  function renderRadiusAndVehicleIcons() {
-    const m = findActiveLeafletMap();
+  function isDriverAssignedAndActive() {
+    const bodyText = (document.body && document.body.innerText) || "";
+    if (/mencari driver|menghubungkan dengan driver/i.test(bodyText)) return false;
+    try {
+      const raw = localStorage.getItem("rj_manual_ride_car_active_v1");
+      if (raw) {
+        const ord = JSON.parse(raw);
+        if (ord && (ord.status === "TO_PICKUP" || ord.status === "ARRIVED_PICKUP" || ord.status === "ON_TRIP")) {
+          return true;
+        }
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function updateMapState() {
+    const m = findMap();
     if (!m || typeof L === "undefined") return;
 
-    const center = getCenterCoords(m);
-    const emoji = getVehicleEmoji();
-    const isSearching = /mencari driver|menghubungkan dengan driver/i.test(document.body.innerText || "");
+    const center = getCenter(m);
+    const bodyText = (document.body && document.body.innerText) || "";
+    const searching = /mencari driver|menghubungkan dengan driver/i.test(bodyText);
+    const assignedActive = isDriverAssignedAndActive();
 
-    if (isSearching && L.circle) {
+    if (searching && L.circle) {
       if (!radarCircle) {
         radarCircle = L.circle([center.lat, center.lng], {
           radius: 650,
@@ -3292,37 +3323,40 @@
       }
     }
 
-    if (L.divIcon && L.marker && driverPins.length === 0) {
-      const offsets = [
-        [0.0021, 0.0018],
-        [-0.0023, 0.0016],
-        [0.0017, -0.0024]
-      ];
-      offsets.forEach(([dLat, dLng]) => {
-        const icon = L.divIcon({
-          className: "rj-active-order-vehicle-pin",
-          html: '<div style="width:32px;height:32px;border-radius:999px;background:#ffffff;border:2px solid #047857;box-shadow:0 4px 12px rgba(15,23,42,0.25);display:flex;align-items:center;justify-content:center;font-size:16px;">' + emoji + '</div>',
-          iconSize: [32, 32],
-          iconAnchor: [16, 16]
-        });
-        const mk = L.marker([center.lat + dLat, center.lng + dLng], { icon, zIndexOffset: 900 }).addTo(m);
-        driverPins.push(mk);
+    // Hanya tampilkan 1 ikon kendaraan bila order sudah diambil driver aktif; hapus marker dummy saat belum aktif
+    if (assignedActive && L.divIcon && L.marker) {
+      const emoji = detectMode() === "car" ? "🚗" : "🏍️";
+      const icon = L.divIcon({
+        className: "rj-active-single-driver-pin",
+        html: '<div style="width:36px;height:36px;border-radius:999px;background:#047857;border:2.5px solid #ffffff;box-shadow:0 4px 14px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:18px;">' + emoji + '</div>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
       });
+      const drvPos = [center.lat - 0.0025, center.lng - 0.002];
+      if (!activeDriverMarker) {
+        activeDriverMarker = L.marker(drvPos, { icon, zIndexOffset: 900 }).addTo(m);
+      } else {
+        activeDriverMarker.setLatLng(drvPos);
+        activeDriverMarker.setIcon(icon);
+      }
+    } else if (activeDriverMarker) {
+      try { m.removeLayer(activeDriverMarker); } catch (_) {}
+      activeDriverMarker = null;
     }
   }
 
-  function runAll() {
-    unifyOrderCodes();
-    renderRadiusAndVehicleIcons();
+  function tick() {
+    syncAllDisplayedCodes();
+    updateMapState();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(runAll, 350));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(tick, 300));
   } else {
-    setTimeout(runAll, 350);
+    setTimeout(tick, 300);
   }
-  setTimeout(runAll, 1200);
-  setInterval(runAll, 2000);
+  setTimeout(tick, 1000);
+  setInterval(tick, 1800);
 })();
 </script>
 </body>

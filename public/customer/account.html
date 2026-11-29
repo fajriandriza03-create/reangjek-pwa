@@ -194,6 +194,51 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
     color: #065f46 !important;
   }
 </style>
+<style id="rjCompactProfileStyle">
+  /* Ringkas jarak antar kartu & hilangkan teks pengantar panjang yang tidak perlu */
+  .card, .profile-card, .section-card, [class*="card"] {
+    margin-bottom: 12px !important;
+    padding: 14px !important;
+    border-radius: 16px !important;
+  }
+  .card p, .profile-card p, [class*="card"] p {
+    margin-top: 4px !important;
+    margin-bottom: 8px !important;
+    line-height: 1.4 !important;
+    font-size: 12px !important;
+  }
+  #profileMap, .leaflet-container, [id*="map"] {
+    height: 190px !important;
+    min-height: 190px !important;
+    border-radius: 14px !important;
+    margin-top: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .rj-profile-actions-stack {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+    margin-bottom: 18px !important;
+  }
+  .rj-profile-actions-stack .rj-full-span-btn {
+    grid-column: 1 / -1 !important;
+  }
+  .rj-profile-actions-stack > button,
+  .rj-profile-actions-stack .rj-grab-cek-laporan-btn {
+    width: 100% !important;
+    min-height: 44px !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+  }
+</style>
 </head>
 <body>
 
@@ -2892,6 +2937,72 @@ function openGrabReportSheet(opts) {
     syncBadgeNow();
   }
   setInterval(syncBadgeNow, 800);
+})();
+</script>
+<script id="rjCompactProfileScript">
+(function tightenProfileLayoutOnly() {
+  function applyCompactLayout() {
+    // 1. Rapikan teks pengantar panjang agar lebih ringkas tanpa menghapus elemen fungsional
+    document.querySelectorAll("p").forEach((p) => {
+      if (p.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop, [id^=rjInlineRoadBox_]")) return;
+      const t = (p.textContent || "").trim();
+      if (/otomatis dipakai saat anda memesan/i.test(t)) {
+        p.textContent = "Dipakai otomatis untuk pemesanan & WhatsApp driver.";
+      } else if (/geser pin peta reangjekmaps/i.test(t)) {
+        p.textContent = "Geser pin peta atau pilih lokasi Indramayu.";
+      }
+    });
+
+    // 2. Atur barisan tombol aksi profil: Edit + Cek Laporan sejajar, Simpan penuh saat edit aktif, Keluar di bawah
+    const allBtns = Array.from(document.querySelectorAll("button"));
+    const logoutBtn = allBtns.find((b) => {
+      if (b.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop")) return false;
+      return /keluar akun|logout/i.test((b.textContent || "").trim());
+    });
+    if (!logoutBtn) return;
+
+    const stack = logoutBtn.parentElement;
+    if (stack) {
+      stack.classList.add("rj-profile-actions-stack");
+    }
+
+    const editBtn = allBtns.find((b) => /edit profil/i.test((b.textContent || "").trim()));
+    const saveBtn = allBtns.find((b) => /simpan profil/i.test((b.textContent || "").trim()));
+    const cekBtn = document.getElementById("rjGrabCekLaporanBtn");
+
+    if (editBtn) {
+      editBtn.classList.remove("rj-full-span-btn");
+      editBtn.style.background = "#f0fdf4";
+      editBtn.style.color = "#047857";
+      editBtn.style.border = "1.5px solid #047857";
+    }
+
+    if (cekBtn) {
+      cekBtn.classList.remove("rj-full-span-btn");
+    }
+
+    if (saveBtn) {
+      saveBtn.classList.add("rj-full-span-btn");
+      saveBtn.style.background = "#047857";
+      saveBtn.style.color = "#ffffff";
+      saveBtn.style.border = "none";
+      saveBtn.style.boxShadow = "0 6px 14px rgba(4, 120, 87, 0.22)";
+    }
+
+    if (logoutBtn) {
+      logoutBtn.classList.add("rj-full-span-btn");
+      logoutBtn.style.background = "#fff5f5";
+      logoutBtn.style.color = "#dc2626";
+      logoutBtn.style.border = "1.5px solid #fecaca";
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applyCompactLayout);
+  } else {
+    applyCompactLayout();
+  }
+  setInterval(applyCompactLayout, 900);
 })();
 </script>
 </body>

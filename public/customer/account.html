@@ -2154,6 +2154,7 @@ window.enableManualProfileEdit = function() {
   }
 
   window.applyAccountFormLockState = function() {
+    const isLocked = !window.__rjProfileEditUnlocked;
     FIELD_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
@@ -2161,7 +2162,28 @@ window.enableManualProfileEdit = function() {
         setFieldLock(el, true);
         return;
       }
-      setFieldLock(el, !window.__rjProfileEditUnlocked);
+      setFieldLock(el, isLocked);
+    });
+
+    const mapFrame = document.querySelector(".map-frame");
+    if (mapFrame) {
+      mapFrame.style.pointerEvents = isLocked ? "none" : "auto";
+      mapFrame.style.touchAction = isLocked ? "none" : "auto";
+      let shield = document.getElementById("rjMapLockShield");
+      if (!shield) {
+        shield = document.createElement("div");
+        shield.id = "rjMapLockShield";
+        shield.style.cssText = "position:absolute;inset:0;z-index:1200;background:transparent;";
+        if (getComputedStyle(mapFrame).position === "static") mapFrame.style.position = "relative";
+        mapFrame.appendChild(shield);
+      }
+      shield.style.display = isLocked ? "block" : "none";
+    }
+
+    document.querySelectorAll(".btn-gps, .label-pill, .addr-label-btn, [data-label]").forEach((btn) => {
+      btn.disabled = isLocked;
+      btn.style.pointerEvents = isLocked ? "none" : "auto";
+      btn.style.opacity = isLocked ? "0.65" : "1";
     });
   };
 

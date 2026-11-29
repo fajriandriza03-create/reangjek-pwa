@@ -2010,5 +2010,146 @@ window.enableManualProfileEdit = function() {
   }
 };
 </script>
+
+<script>
+(function initIndramayuDistrictPicker() {
+  const INDRAMAYU_REGIONS = [
+    "Indramayu (Kota Indramayu, Kepandean, Karangmalang, Lemahmekar, Paoman, Margadadi, Pekandangan)",
+    "Sindang (Panyindangan Kulon, Panyindangan Wetan, Sindang, Terusan, Kenanga, Babadan, Rambatan)",
+    "Jatibarang (Jatibarang, Jatibarang Baru, Bulak, Pawidean, Pilangsari, Lobener, Kebulen)",
+    "Karangampel (Karangampel, Kaplongan, Dukuh Tengah, Pring GAC / Pringgacala, Sendang, Tanjungsari)",
+    "Kertasemaya (Kertasemaya, Tulungagung, Tenajar, Tenajar Kidul, Tenajar Lor, Larangan, Manguntara)",
+    "Haurgeulis (Haurgeulis, Haurkolot, Sukajati, Cipancuh, Wanakaya, Mekarjati)",
+    "Kandanghaur (Kandanghaur, Eretan Kulon, Eretan Wetan, Karanganyar, Ilir, Wirakanan)",
+    "Losarang (Losarang, Cemara, Jangga, Muntur, Puntang, Rajasinga)",
+    "Lelea (Lelea, Cempeh, Langgensari, Tamansari, Telagasari, Tugu)",
+    "Bangodua (Bangodua, Beduyut, Karanggetas, Malangsari, Rancasari, Wanasari)",
+    "Widasari (Widasari, Kongsijaya, Leuwigede, Ujungaris, Ujungjaya, Bangkaloa Ilir)",
+    "Sliyeg (Sliyeg, Majasari, Mekargading, Sleman, Tambi, Tugu Kidul)",
+    "Juntinyuat (Juntinyuat, Juntikebon, Juntiweden, Pondoh, Sambimaya, Tinumpuk)",
+    "Krangkeng (Krangkeng, Dukuhjati, Kalianyar, Kapringan, Luwunggesik, Singaraja)",
+    "Cikedung (Cikedung, Cikedung Lor, Amis, Jambak, Loyang, Mundakjaya)",
+    "Terisi (Terisi, Cikawung, Karangasem, Kendayakan, Manggungan, Rajasinga)",
+    "Gantar (Gantar, Bantarwaru, Baleraja, Gantar, Mekarjaya, Sanca)",
+    "Kroya (Kroya, Jayamulya, Kroya, Sukamelang, Sumbon, Temiyang)",
+    "Gabuswetan (Gabuswetan, Babakanjaya, Drunten Kulon, Drunten Wetan, Gabuskulon, Kedungdowo)",
+    "Bongas (Bongas, Cipaat, Kertajaya, Margamulya, Plawangan, Sidamulya)",
+    "Anjatan (Anjatan, Anjatan Baru, Anjatan Utara, Bugis, Cilandak, Kopyah)",
+    "Sukra (Sukra, Karanglayung, Sukra, Sumuradem, Sumuradem Timur, Ujunggebang)",
+    "Patrol (Patrol, Arjasari, Bugel, Limpas, Mekarsari, Patrol, Patrol Baru)",
+    "Sukagumiwang (Sukagumiwang, Cadangpinggan, Cibeber, Gunungsari, Gedangan, Tersana)",
+    "Tukdana (Tukdana, Bodas, Cangko, Gadel, Kerticala, Lajer, Sukadana, Tukdana)",
+    "Arahan (Arahan, Arahan Kidul, Arahan Lor, Cidempet, Linggajati, Pranggong, Tawangsari)",
+    "Cantigi (Cantigi, Cantigi Kulon, Cantigi Wetan, Lamarantarung, Panyingkiran Kidul, Panyingkiran Lor)",
+    "Pasekan (Pasekan, Brondong, Karanganyar, Pabean Ilir, Pasekan, Totoharjo)",
+    "Balongan (Balongan, Balongan, Gelarmendala, Majakerta, Rawadalem, Sudimampir, Sukareja, Tegalurung)",
+    "Kedokan Bunder (Kedokan Bunder, Kedokan Bunder Wetan, Kedokanagung, Jayalaksana, Kapringan, Cangkingan)",
+    "Trisi / Terisi (Cikawung, Karangasem, Kendayakan, Manggungan, Rajasinga, Terisi)"
+  ];
+
+  window.lockDistrictByGps = function(lockedByGps) {
+    window.__rjGpsDistrictLocked = Boolean(lockedByGps);
+    const distEl = document.getElementById("districtInput");
+    const dropEl = document.getElementById("rjIndramayuDistrictDropdown");
+    if (dropEl) dropEl.style.display = "none";
+    if (!distEl) return;
+    if (window.__rjGpsDistrictLocked) {
+      distEl.readOnly = true;
+      distEl.disabled = true;
+      distEl.setAttribute("readonly", "readonly");
+      distEl.style.backgroundColor = "#f1f5f9";
+      distEl.style.pointerEvents = "none";
+    } else {
+      distEl.readOnly = false;
+      distEl.disabled = false;
+      distEl.removeAttribute("readonly");
+      distEl.removeAttribute("disabled");
+      distEl.style.backgroundColor = "#ffffff";
+      distEl.style.pointerEvents = "auto";
+    }
+  };
+
+  function setupPicker() {
+    const distEl = document.getElementById("districtInput");
+    if (!distEl || distEl.dataset.rjPickerBound) return;
+    distEl.dataset.rjPickerBound = "1";
+
+    const parent = distEl.parentElement;
+    if (parent && getComputedStyle(parent).position === "static") {
+      parent.style.position = "relative";
+    }
+
+    const drop = document.createElement("div");
+    drop.id = "rjIndramayuDistrictDropdown";
+    drop.style.cssText = "display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:210px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,0.14);z-index:9999;";
+    parent.appendChild(drop);
+
+    function renderOptions(query) {
+      if (window.__rjGpsDistrictLocked) {
+        drop.style.display = "none";
+        return;
+      }
+      const q = (query || "").trim().toLowerCase();
+      const matches = INDRAMAYU_REGIONS.filter((item) => !q || item.toLowerCase().includes(q));
+      drop.innerHTML = "";
+      if (!matches.length) {
+        drop.style.display = "none";
+        return;
+      }
+      matches.slice(0, 15).forEach((entry) => {
+        const opt = document.createElement("button");
+        opt.type = "button";
+        opt.textContent = entry;
+        opt.style.cssText = "display:block;width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;color:#0f172a;font-size:12.5px;line-height:1.35;cursor:pointer;";
+        opt.onmousedown = function(e) {
+          e.preventDefault();
+          const shortKec = entry.split(" (")[0];
+          distEl.value = shortKec;
+          distEl.dispatchEvent(new Event("input", { bubbles: true }));
+          distEl.dispatchEvent(new Event("change", { bubbles: true }));
+          drop.style.display = "none";
+          const addrEl = document.getElementById("detailAddressInput");
+          if (addrEl) addrEl.focus();
+        };
+        drop.appendChild(opt);
+      });
+      drop.style.display = "block";
+    }
+
+    distEl.addEventListener("focus", () => renderOptions(distEl.value));
+    distEl.addEventListener("input", () => renderOptions(distEl.value));
+    document.addEventListener("click", (e) => {
+      if (!drop.contains(e.target) && e.target !== distEl) {
+        drop.style.display = "none";
+      }
+    });
+  }
+
+  const origDetectGps = window.detectGpsLocation;
+  if (typeof origDetectGps === "function" && !origDetectGps.__rjWrapped) {
+    window.detectGpsLocation = async function(...args) {
+      const res = await origDetectGps.apply(this, args);
+      window.lockDistrictByGps(true);
+      const addrEl = document.getElementById("detailAddressInput");
+      if (addrEl) addrEl.focus();
+      return res;
+    };
+    window.detectGpsLocation.__rjWrapped = true;
+  }
+
+  const origManualEdit = window.enableManualProfileEdit;
+  window.enableManualProfileEdit = function(...args) {
+    window.lockDistrictByGps(false);
+    if (typeof origManualEdit === "function") return origManualEdit.apply(this, args);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupPicker);
+  } else {
+    setupPicker();
+  }
+  setInterval(setupPicker, 1200);
+})();
+</script>
 </body>
 </html>

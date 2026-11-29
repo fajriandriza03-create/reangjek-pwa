@@ -1735,69 +1735,68 @@
   setTimeout(syncBadges, 150);
 })();
 </script>
+
 <script id="rjAutoPickupFromProfileScript">
-(function initPickupFromProfile() {
-  function extractProfileAddressData() {
-    const keys = [
-      "rj_customer_profile_v1",
-      "rj_user_profile",
-      "reangjek_profile",
-      "userProfile",
-      "customerProfile",
-      "rj_profile"
+(function initPickupFromProfileData() {
+  function extractLiveProfileData() {
+    // 1. Cek objek/state profil yang sudah dimuat oleh aplikasi / backend di window
+    const globalCandidates = [
+      window.__RJ_CUSTOMER_PROFILE__,
+      window.__RJ_PROFILE__,
+      window.currentUserProfile,
+      window.userProfile,
+      window.customerProfile,
+      window.rjProfile
     ];
-    for (const k of keys) {
-      try {
-        const raw = localStorage.getItem(k);
-        if (!raw) continue;
-        const parsed = JSON.parse(raw);
-        const obj = parsed && typeof parsed === "object" ? (parsed.profile || parsed.user || parsed.data || parsed) : null;
-        if (!obj || typeof obj !== "object") continue;
 
-        const addressText = (
-          obj.fullAddress ||
-          obj.detailAddress ||
-          obj.alamatLengkap ||
-          obj.address ||
-          obj.alamat ||
-          [obj.detailAddress || obj.alamatLengkap || obj.address, obj.district || obj.kecamatan].filter(Boolean).join(", ")
-        );
-        const lat = Number(obj.lat ?? obj.latitude ?? obj.pickupLat ?? obj.currentLat);
-        const lng = Number(obj.lng ?? obj.lon ?? obj.longitude ?? obj.pickupLng ?? obj.currentLng);
+    for (const src of globalCandidates) {
+      if (!src || typeof src !== "object") continue;
+      const obj = src.profile || src.user || src.data || src;
+      const addr =
+        obj.fullAddress ||
+        obj.detailAddress ||
+        obj.alamatLengkap ||
+        obj.address ||
+        obj.alamat ||
+        [obj.detailAddress || obj.alamatLengkap || obj.address, obj.district || obj.kecamatan]
+          .filter(Boolean)
+          .join(", ");
+      const lat = Number(obj.lat ?? obj.latitude ?? obj.pickupLat);
+      const lng = Number(obj.lng ?? obj.lon ?? obj.longitude ?? obj.pickupLng);
 
-        if (addressText && String(addressText).trim()) {
-          return {
-            address: String(addressText).trim(),
-            lat: Number.isFinite(lat) ? lat : null,
-            lng: Number.isFinite(lng) ? lng : null
-          };
-        }
-      } catch (_) {}
-    }
-
-    // Cadangan bila alamat tersimpan pada key tunggal
-    const fallbackTextKeys = ["rj_saved_address", "rj_profile_address", "savedAddress", "userAddress"];
-    for (const fk of fallbackTextKeys) {
-      const val = localStorage.getItem(fk);
-      if (val && val.trim()) {
-        return { address: val.trim(), lat: null, lng: null };
+      if (addr && String(addr).trim()) {
+        return {
+          address: String(addr).trim(),
+          lat: Number.isFinite(lat) ? lat : null,
+          lng: Number.isFinite(lng) ? lng : null
+        };
       }
     }
+
+    // 2. Cek nilai input profil jika ada di DOM saat ini
+    const distVal = (document.getElementById("districtInput")?.value || "").trim();
+    const addrVal = (document.getElementById("detailAddressInput")?.value || "").trim();
+    if (addrVal) {
+      return {
+        address: distVal && !addrVal.toLowerCase().includes(distVal.toLowerCase()) ? (addrVal + ", " + distVal) : addrVal,
+        lat: null,
+        lng: null
+      };
+    }
+
     return null;
   }
 
-  function applyProfilePickupToPage() {
+  function applyLiveProfilePickup() {
     if (window.__rjManualPickupOverride) return;
-    const prof = extractProfileAddressData();
+    const prof = extractLiveProfileData();
     if (!prof || !prof.address) return;
 
-    // 1. Update elemen teks / input penjemputan jika belum diubah manual
     const candidates = Array.from(document.querySelectorAll("input, textarea, div, span, p, strong"));
     candidates.forEach((el) => {
       if (el.closest("#rjGrabReportBackdrop, #rjCekLaporanBackdrop, nav, .bottom-nav")) return;
       const idOrName = ((el.id || "") + " " + (el.name || "") + " " + (el.className || "")).toLowerCase();
-      const isPickupField = /pickup|jemput|origin|asal/.test(idOrName);
-      if (!isPickupField) return;
+      if (!/pickup|jemput|origin|asal/.test(idOrName)) return;
 
       if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
         if (!el.dataset.rjUserEdited && el.value !== prof.address) {
@@ -1813,7 +1812,6 @@
       }
     });
 
-    // 2. Jika profil punya koordinat valid dan ada objek peta/marker, geser ke koordinat profil
     if (Number.isFinite(prof.lat) && Number.isFinite(prof.lng)) {
       try {
         if (typeof window.smoothMovePinToAddress === "function") {
@@ -1830,7 +1828,6 @@
     }
   }
 
-  // Tandai override manual bila pengguna menekan tombol Ubah Jemput atau mengedit kolom jemput
   document.addEventListener("click", function(e) {
     const t = e.target && e.target.closest ? e.target.closest("button, a, [onclick]") : null;
     if (!t) return;
@@ -1852,11 +1849,11 @@
   }, true);
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(applyProfilePickupToPage, 200));
+    document.addEventListener("DOMContentLoaded", () => setTimeout(applyLiveProfilePickup, 250));
   } else {
-    setTimeout(applyProfilePickupToPage, 200);
+    setTimeout(applyLiveProfilePickup, 250);
   }
-  setTimeout(applyProfilePickupToPage, 1000);
+  setTimeout(applyLiveProfilePickup, 1200);
 })();
 </script>
 </body>

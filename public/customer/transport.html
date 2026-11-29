@@ -1970,5 +1970,464 @@
 })();
 </script>
 
+<script id="rjManualRideCarCustomer_ride">
+(function initManualRideCarCustomer_ride() {
+  const MODE = "ride";
+  const ICON_EMOJI = "🏍️";
+  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rj_manual_ride_car_v1") : null;
+
+  let radarCircle = null;
+  let radarTimer = null;
+  let onlineMarkers = [];
+  let driverMarker = null;
+  let routeLine = null;
+  let lastNotifiedStatus = "";
+
+  function showToast(msg, isError) {
+    let el = document.getElementById("rjManualFlowToast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "rjManualFlowToast";
+      el.style.cssText = "position:fixed;left:16px;right:16px;bottom:84px;z-index:2147483647;padding:12px 16px;border-radius:12px;color:#fff;font-size:13px;font-weight:700;text-align:center;box-shadow:0 10px 24px rgba(15,23,42,0.24);transition:opacity 0.2s ease;";
+      document.body.appendChild(el);
+    }
+    el.style.background = isError ? "#b91c1c" : "#047857";
+    el.textContent = msg;
+    el.style.opacity = "1";
+    clearTimeout(window.__rjManualToastTimer);
+    window.__rjManualToastTimer = setTimeout(() => { el.style.opacity = "0"; }, 2600);
+  }
+
+  function getMapInstance() {
+    if (typeof map !== "undefined" && map && typeof map.addLayer === "function") return map;
+    if (window.map && typeof window.map.addLayer === "function") return window.map;
+    return null;
+  }
+
+  function readPickupInfo() {
+    const sPickup = (typeof state !== "undefined" && state && state.pickup) ? state.pickup : {};
+    const domPickup = (document.getElementById("pickupDisplay")?.textContent || "").trim();
+    const domDetailInput = (document.getElementById("pickupDetailInput")?.value || document.getElementById("detailAddressInput")?.value || "").trim();
+
+    const address = String(sPickup.address || sPickup.label || domPickup || "").trim();
+    const detail = String(sPickup.detail || sPickup.patokan || sPickup.landmark || domDetailInput || "").trim();
+    const lat = Number(sPickup.lat);
+    const lng = Number(sPickup.lng);
+
+    const hasValidAddress = Boolean(address) && !/mendeteksi lokasi|mencari lokasi|pilih lokasi/i.test(address);
+    const hasValidDetail = Boolean(detail || (sPickup.address && sPickup.detail !== undefined && String(sPickup.detail).trim().length > 0));
+
+    return {
+      address: hasValidAddress ? address : "",
+      detail: detail || (hasValidAddress ? address : ""),
+      hasValidAddress,
+      hasValidDetail,
+      lat: Number.isFinite(lat) ? lat : -6.3275,
+      lng: Number.isFinite(lng) ? lng : 108.3249
+    };
+  }
+
+  function readDropoffInfo() {
+    const sDrop = (typeof state !== "undefined" && state && state.dropoff) ? state.dropoff : null;
+    const domDrop = (document.getElementById("dropoffDisplay")?.textContent || "").trim();
+    const label = String((sDrop && (sDrop.address || sDrop.label || sDrop.detail)) || domDrop || "").trim();
+    const valid = Boolean(label) && !/caris*&s*pilih lokasi tujuan|pilih tujuan/i.test(label);
+    const p = readPickupInfo();
+    return {
+      valid,
+      label: valid ? label : "",
+      lat: sDrop && Number.isFinite(Number(sDrop.lat)) ? Number(sDrop.lat) : p.lat + 0.014,
+      lng: sDrop && Number.isFinite(Number(sDrop.lng)) ? Number(sDrop.lng) : p.lng + 0.012
+    };
+  }
+
+  function readActiveOrder() {
+    try {
+      const raw = localStorage.getItem("rj_manual_ride_car_active_v1");
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && parsed.mode === MODE ? parsed : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function saveActiveOrder(orderObj) {
+    try {
+      if (!orderObj) {
+        localStorage.removeItem("rj_manual_ride_car_active_v1");
+      } else {
+        localStorage.setItem("rj_manual_ride_car_active_v1", JSON.stringify(orderObj));
+        const poolRaw = localStorage.getItem("rj_manual_ride_car_queue_v1") || "[]";
+        const pool = JSON.parse(poolRaw);
+        const list = Array.isArray(pool) ? pool : [];
+        const idx = list.findIndex((x) => x.orderId === orderObj.orderId);
+        if (idx >= 0) list[idx] = orderObj;
+        else list.unshift(orderObj);
+        localStorage.setItem("rj_manual_ride_car_queue_v1", JSON.stringify(list.slice(0, 30)));
+      }
+      if (channel) channel.postMessage({ type: "ORDER_UPDATED", order: orderObj, mode: MODE });
+    } catch (_) {}
+  }
+
+  function clearMapLayers() {
+    const m = getMapInstance();
+    if (!m) return;
+    clearInterval(radarTimer);
+    if (radarCircle) { try { m.removeLayer(radarCircle); } catch (_) {} radarCircle = null; }
+    if (driverMarker) { try { m.removeLayer(driverMarker); } catch (_) {} driverMarker = null; }
+    if (routeLine) { try { m.removeLayer(routeLine); } catch (_) {} routeLine = null; }
+  }
+
+  function renderOnlineDriverLogos() {
+    const m = getMapInstance();
+    if (!m || typeof L === "undefined" || !L.divIcon) return;
+    onlineMarkers.forEach((item) => {
+      try { m.removeLayer(item.marker); } catch (_) {}
+    });
+    onlineMarkers = [];
+
+    const p = readPickupInfo();
+    const spots = [
+      [0.0024, 0.0021],
+      [-0.0026, 0.0018],
+      [0.0019, -0.0028],
+      [-0.0021, -0.0022]
+    ];
+
+    spots.forEach(([dLat, dLng], i) => {
+      const icon = L.divIcon({
+        className: "rj-driver-logo-pin",
+        html: '<div style="width:32px;height:32px;border-radius:999px;background:#ffffff;border:2px solid #047857;box-shadow:0 4px 12px rgba(15,23,42,0.2);display:flex;align-items:center;justify-content:center;font-size:16px;">' + ICON_EMOJI + '</div>',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
+      });
+      const mk = L.marker([p.lat + dLat, p.lng + dLng], { icon, interactive: false }).addTo(m);
+      onlineMarkers.push({ marker: mk, baseLat: p.lat + dLat, baseLng: p.lng + dLng, phase: i * 1.2 });
+    });
+
+    clearInterval(window.__rjOnlineLogoDrift);
+    window.__rjOnlineLogoDrift = setInterval(() => {
+      const t = Date.now() / 1400;
+      onlineMarkers.forEach((item) => {
+        try {
+          item.marker.setLatLng([
+            item.baseLat + Math.sin(t + item.phase) * 0.00045,
+            item.baseLng + Math.cos(t + item.phase) * 0.00045
+          ]);
+        } catch (_) {}
+      });
+    }, 900);
+  }
+
+  function showRadarRing(lat, lng) {
+    const m = getMapInstance();
+    if (!m || typeof L === "undefined" || !L.circle) return;
+    if (radarCircle) { try { m.removeLayer(radarCircle); } catch (_) {} }
+    let r = 160;
+    radarCircle = L.circle([lat, lng], {
+      radius: r,
+      color: "#047857",
+      weight: 2,
+      fillColor: "#10b981",
+      fillOpacity: 0.16
+    }).addTo(m);
+
+    clearInterval(radarTimer);
+    radarTimer = setInterval(() => {
+      if (!radarCircle) return;
+      r += 90;
+      if (r > 1050) r = 160;
+      radarCircle.setRadius(r);
+      radarCircle.setStyle({ fillOpacity: Math.max(0.05, 0.22 - (r / 1350) * 0.16) });
+    }, 320);
+  }
+
+  function renderMapForOrder(order) {
+    const m = getMapInstance();
+    if (!m || typeof L === "undefined" || !L.divIcon) return;
+    const p = order.pickup || readPickupInfo();
+    const d = order.dropoff || readDropoffInfo();
+
+    if (order.status === "SEARCHING") {
+      if (driverMarker) { try { m.removeLayer(driverMarker); } catch (_) {} driverMarker = null; }
+      if (routeLine) { try { m.removeLayer(routeLine); } catch (_) {} routeLine = null; }
+      showRadarRing(p.lat, p.lng);
+      return;
+    }
+
+    if (radarCircle) { try { m.removeLayer(radarCircle); } catch (_) {} radarCircle = null; }
+    clearInterval(radarTimer);
+
+    const drvLat = Number.isFinite(Number(order.driverLat)) ? Number(order.driverLat) : p.lat - 0.004;
+    const drvLng = Number.isFinite(Number(order.driverLng)) ? Number(order.driverLng) : p.lng - 0.003;
+
+    const icon = L.divIcon({
+      className: "rj-active-driver-pin",
+      html: '<div style="width:40px;height:40px;border-radius:999px;background:#047857;border:3px solid #ffffff;box-shadow:0 6px 18px rgba(4,120,87,0.38);display:flex;align-items:center;justify-content:center;font-size:20px;">' + ICON_EMOJI + '</div>',
+      iconSize: [40, 40],
+      iconAnchor: [20, 20]
+    });
+
+    if (!driverMarker) driverMarker = L.marker([drvLat, drvLng], { icon }).addTo(m);
+    else { driverMarker.setLatLng([drvLat, drvLng]); driverMarker.setIcon(icon); }
+
+    if (routeLine) { try { m.removeLayer(routeLine); } catch (_) {} routeLine = null; }
+    if (L.polyline) {
+      const pts = order.status === "ON_TRIP" ? [[drvLat, drvLng], [d.lat, d.lng]] : [[drvLat, drvLng], [p.lat, p.lng]];
+      routeLine = L.polyline(pts, {
+        color: "#047857",
+        weight: 4,
+        dashArray: order.status === "ON_TRIP" ? null : "7, 7"
+      }).addTo(m);
+    }
+  }
+
+  function closeRatingModal() {
+    const bd = document.getElementById("rjClosableRatingBackdrop");
+    if (bd) bd.remove();
+  }
+
+  function openClosableRatingModal(order) {
+    closeRatingModal();
+    let stars = 5;
+    const tags = new Set(["Ramah", "Rute Tepat"]);
+    const tagList = ["Ramah", "Rute Tepat", "Berkendara Aman", "Tepat Waktu"];
+    const driverName = (order.driver && order.driver.name) ? order.driver.name : "Driver ReangJek";
+    const driverInfo = (order.driver && (order.driver.vehicle || order.driver.plate))
+      ? ((order.driver.vehicle || "") + (order.driver.plate ? " • " + order.driver.plate : ""))
+      : (MODE === "car" ? "ReangCar" : "ReangRide");
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "rjClosableRatingBackdrop";
+    backdrop.style.cssText = "position:fixed;inset:0;z-index:2147483647;background:rgba(15,23,42,0.55);display:flex;align-items:flex-end;justify-content:center;";
+
+    const sheet = document.createElement("div");
+    sheet.style.cssText = "width:100%;max-width:480px;background:#ffffff;border-radius:22px 22px 0 0;padding:18px 18px 24px;box-shadow:0 -10px 30px rgba(15,23,42,0.25);font-family:inherit;";
+
+    sheet.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+        '<span style="font-size:11px;font-weight:800;color:#047857;letter-spacing:0.4px;">PERJALANAN SELESAI</span>' +
+        '<button type="button" id="rjCloseRatingX" aria-label="Tutup" style="border:none;background:#f1f5f9;color:#334155;width:32px;height:32px;border-radius:999px;font-weight:800;cursor:pointer;">✕</button>' +
+      '</div>' +
+      '<div style="text-align:center;">' +
+        '<div style="font-size:17px;font-weight:800;color:#0f172a;">Beri Rating untuk ' + driverName + '</div>' +
+        '<div style="font-size:12px;color:#64748b;margin-top:2px;">' + ICON_EMOJI + ' ' + driverInfo + '</div>' +
+      '</div>' +
+      '<div id="rjRatingStarsBox" style="display:flex;justify-content:center;gap:10px;margin:14px 0;"></div>' +
+      '<div id="rjRatingTagsBox" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px;"></div>' +
+      '<textarea id="rjRatingNoteBox" rows="2" placeholder="Catatan tambahan (opsional)..." style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;color:#0f172a;"></textarea>' +
+      '<div style="display:flex;gap:10px;margin-top:14px;">' +
+        '<button type="button" id="rjDismissRatingBtn" style="flex:1;padding:12px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">Tutup</button>' +
+        '<button type="button" id="rjSendRatingBtn" style="flex:1.6;padding:12px;border-radius:12px;border:none;background:#047857;color:#ffffff;font-size:13px;font-weight:800;cursor:pointer;">Kirim Rating</button>' +
+      '</div>';
+
+    backdrop.appendChild(sheet);
+    document.body.appendChild(backdrop);
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeRatingModal();
+    });
+    sheet.querySelector("#rjCloseRatingX").addEventListener("click", closeRatingModal);
+    sheet.querySelector("#rjDismissRatingBtn").addEventListener("click", closeRatingModal);
+
+    const starsBox = sheet.querySelector("#rjRatingStarsBox");
+    function drawStars() {
+      starsBox.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i <= stars ? "★" : "☆";
+        btn.style.cssText = "border:none;background:transparent;font-size:32px;cursor:pointer;color:" + (i <= stars ? "#f59e0b" : "#cbd5e1") + ";padding:0 2px;";
+        btn.addEventListener("click", () => { stars = i; drawStars(); });
+        starsBox.appendChild(btn);
+      }
+    }
+
+    const tagsBox = sheet.querySelector("#rjRatingTagsBox");
+    function drawTags() {
+      tagsBox.innerHTML = "";
+      tagList.forEach((tg) => {
+        const active = tags.has(tg);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = tg;
+        btn.style.cssText = "padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid " + (active ? "#047857" : "#cbd5e1") + ";background:" + (active ? "#ecfdf5" : "#fff") + ";color:" + (active ? "#047857" : "#475569") + ";";
+        btn.addEventListener("click", () => {
+          if (tags.has(tg)) tags.delete(tg);
+          else tags.add(tg);
+          drawTags();
+        });
+        tagsBox.appendChild(btn);
+      });
+    }
+
+    drawStars();
+    drawTags();
+
+    sheet.querySelector("#rjSendRatingBtn").addEventListener("click", () => {
+      closeRatingModal();
+      saveActiveOrder(null);
+      clearMapLayers();
+      const panel = document.getElementById("rjManualOrderPanel");
+      if (panel) panel.remove();
+      showToast("Rating " + stars + "★ terkirim.");
+    });
+  }
+
+  function renderManualOrderPanel(order) {
+    let panel = document.getElementById("rjManualOrderPanel");
+    if (!order) {
+      if (panel) panel.remove();
+      clearMapLayers();
+      return;
+    }
+
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "rjManualOrderPanel";
+      panel.style.cssText = "position:fixed;left:12px;right:12px;bottom:14px;z-index:2147483640;max-width:468px;margin:0 auto;background:#ffffff;border-radius:20px;padding:16px;box-shadow:0 14px 34px rgba(15,23,42,0.28);border:1px solid #e2e8f0;font-family:inherit;";
+      document.body.appendChild(panel);
+    }
+
+    if (lastNotifiedStatus !== order.status) {
+      lastNotifiedStatus = order.status;
+      if (order.status === "TO_PICKUP") showToast("Orderan diterima driver.");
+      else if (order.status === "ARRIVED_PICKUP") showToast("Driver tiba di titik jemput.");
+      else if (order.status === "ON_TRIP") showToast("Perjalanan menuju tujuan dimulai.");
+      else if (order.status === "COMPLETED") {
+        showToast("Perjalanan selesai.");
+        openClosableRatingModal(order);
+      }
+    }
+
+    if (order.status === "SEARCHING") {
+      panel.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">' +
+          '<div>' +
+            '<div style="font-size:11px;font-weight:800;color:#047857;">KODE: ' + order.orderId + '</div>' +
+            '<div style="font-size:14px;font-weight:800;color:#0f172a;">Menunggu driver menerima order...</div>' +
+            '<div style="font-size:12px;color:#475569;margin-top:2px;">Radar aktif • ' + ICON_EMOJI + ' ' + (order.fareText || "") + '</div>' +
+          '</div>' +
+          '<button type="button" id="rjCancelOrderManualBtn" style="padding:8px 12px;border-radius:10px;border:1px solid #fecaca;background:#fff5f5;color:#dc2626;font-size:12px;font-weight:700;cursor:pointer;">Batalkan</button>' +
+        '</div>';
+      panel.querySelector("#rjCancelOrderManualBtn").addEventListener("click", () => {
+        saveActiveOrder(null);
+        renderManualOrderPanel(null);
+        showToast("Orderan dibatalkan.");
+      });
+      renderMapForOrder(order);
+      return;
+    }
+
+    let heading = "Driver Menuju Titik Jemput";
+    if (order.status === "ARRIVED_PICKUP") heading = "Driver Sudah Tiba di Titik Jemput";
+    else if (order.status === "ON_TRIP") heading = "Dalam Perjalanan Menuju Tujuan";
+    else if (order.status === "COMPLETED") heading = "Perjalanan Selesai";
+
+    const drvName = (order.driver && order.driver.name) ? order.driver.name : "Driver Aktif";
+    const drvMeta = (order.driver && (order.driver.vehicle || order.driver.plate))
+      ? ((order.driver.vehicle || "") + (order.driver.plate ? " • " + order.driver.plate : ""))
+      : (MODE === "car" ? "Layanan ReangCar" : "Layanan ReangRide");
+
+    panel.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+        '<div>' +
+          '<div style="font-size:11px;font-weight:800;color:#047857;">KODE: ' + order.orderId + '</div>' +
+          '<div style="font-size:14.5px;font-weight:800;color:#0f172a;">' + heading + '</div>' +
+        '</div>' +
+        '<div style="font-size:14px;font-weight:800;color:#047857;">' + (order.fareText || "") + '</div>' +
+      '</div>' +
+      '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;">' +
+        '<div style="width:40px;height:40px;border-radius:999px;background:#047857;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;">' + ICON_EMOJI + '</div>' +
+        '<div>' +
+          '<div style="font-size:13.5px;font-weight:800;color:#0f172a;">' + drvName + '</div>' +
+          '<div style="font-size:12px;color:#475569;">' + drvMeta + '</div>' +
+        '</div>' +
+      '</div>' +
+      (order.status === "COMPLETED"
+        ? '<button type="button" id="rjReopenRatingBtn" style="width:100%;margin-top:10px;padding:11px;border-radius:12px;border:none;background:#f59e0b;color:#fff;font-size:13px;font-weight:800;cursor:pointer;">★ Buka / Beri Rating</button>'
+        : '');
+
+    const reopenBtn = panel.querySelector("#rjReopenRatingBtn");
+    if (reopenBtn) {
+      reopenBtn.addEventListener("click", () => openClosableRatingModal(order));
+    }
+
+    renderMapForOrder(order);
+  }
+
+  // Validasi wajib isi alamat jemput, detail jemput, dan tujuan sebelum memulai order
+  document.addEventListener("click", function(e) {
+    const btn = e.target && e.target.closest ? e.target.closest("#btnSubmitRide, [onclick*='submitRideOrder']") : null;
+    if (!btn) return;
+
+    const p = readPickupInfo();
+    const d = readDropoffInfo();
+
+    if (!p.hasValidAddress) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      showToast("Lengkapi alamat penjemputan terlebih dahulu.", true);
+      return;
+    }
+    if (!p.hasValidDetail) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      showToast("Lengkapi detail patokan penjemputan terlebih dahulu.", true);
+      return;
+    }
+    if (!d.valid) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      showToast("Pilih tujuan penurunan terlebih dahulu.", true);
+      return;
+    }
+
+    const fareEl = document.querySelector(".fare-price, #fareDisplay, [id*='fare']");
+    const fareText = (fareEl && fareEl.textContent && fareEl.textContent.trim()) || "";
+    const orderObj = {
+      orderId: (MODE === "car" ? "RC" : "RR") + String(Date.now()).slice(-6),
+      mode: MODE,
+      status: "SEARCHING",
+      pickup: p,
+      dropoff: d,
+      fareText: fareText,
+      createdAt: new Date().toISOString()
+    };
+    saveActiveOrder(orderObj);
+    renderManualOrderPanel(orderObj);
+  }, true);
+
+  if (channel) {
+    channel.onmessage = (ev) => {
+      if (ev && ev.data && ev.data.type === "ORDER_UPDATED" && ev.data.mode === MODE) {
+        renderManualOrderPanel(ev.data.order);
+      }
+    };
+  }
+
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === "rj_manual_ride_car_active_v1") {
+      renderManualOrderPanel(readActiveOrder());
+    }
+  });
+
+  function boot() {
+    renderOnlineDriverLogos();
+    const active = readActiveOrder();
+    if (active) renderManualOrderPanel(active);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(boot, 300));
+  } else {
+    setTimeout(boot, 300);
+  }
+})();
+</script>
 </body>
 </html>

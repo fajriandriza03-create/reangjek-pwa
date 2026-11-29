@@ -851,5 +851,162 @@
 <!-- RJ_AUTOFILL_PICKUP_UNLOCKED_END -->
 
 
+<script id="rjManualRideCarDriverControl">
+(function initManualDriverControls() {
+  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rj_manual_ride_car_v1") : null;
+
+  function getDriverIdentity() {
+    const candidates = [
+      window.__RJ_DRIVER_PROFILE__,
+      window.driverProfile,
+      window.currentDriver
+    ];
+    for (const src of candidates) {
+      if (src && typeof src === "object") {
+        const d = src.profile || src.data || src;
+        if (d.name || d.nama || d.vehicle || d.plate) {
+          return {
+            name: d.name || d.nama || "Driver",
+            vehicle: d.vehicle || d.kendaraan || "",
+            plate: d.plate || d.plat || ""
+          };
+        }
+      }
+    }
+    return { name: "Driver", vehicle: "", plate: "" };
+  }
+
+  function loadQueue() {
+    try {
+      const activeRaw = localStorage.getItem("rj_manual_ride_car_active_v1");
+      const poolRaw = localStorage.getItem("rj_manual_ride_car_queue_v1") || "[]";
+      const pool = JSON.parse(poolRaw);
+      const list = Array.isArray(pool) ? pool : [];
+      if (activeRaw) {
+        const active = JSON.parse(activeRaw);
+        if (active && active.orderId && !list.some((x) => x.orderId === active.orderId)) {
+          list.unshift(active);
+        }
+      }
+      return list.filter((o) => o && (o.mode === "ride" || o.mode === "car") && o.status !== "RATED");
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function persistOrderState(updated) {
+    try {
+      const poolRaw = localStorage.getItem("rj_manual_ride_car_queue_v1") || "[]";
+      const pool = JSON.parse(poolRaw);
+      const list = Array.isArray(pool) ? pool : [];
+      const idx = list.findIndex((x) => x.orderId === updated.orderId);
+      if (idx >= 0) list[idx] = updated;
+      else list.unshift(updated);
+      localStorage.setItem("rj_manual_ride_car_queue_v1", JSON.stringify(list.slice(0, 30)));
+
+      if (updated.status === "RATED") {
+        localStorage.removeItem("rj_manual_ride_car_active_v1");
+      } else {
+        localStorage.setItem("rj_manual_ride_car_active_v1", JSON.stringify(updated));
+      }
+      if (channel) channel.postMessage({ type: "ORDER_UPDATED", order: updated.status === "RATED" ? null : updated, mode: updated.mode });
+    } catch (_) {}
+  }
+
+  function renderManualDriverCard() {
+    let card = document.getElementById("rjManualDriverOrderCard");
+    if (!card) {
+      card = document.createElement("div");
+      card.id = "rjManualDriverOrderCard";
+      card.style.cssText = "margin:10px 14px;padding:12px 14px;border-radius:14px;background:#ffffff;border:1px solid #d1fae5;box-shadow:0 4px 14px rgba(15,23,42,0.06);font-family:inherit;";
+      const mainEl = document.querySelector("main") || document.body;
+      mainEl.insertBefore(card, mainEl.firstChild);
+    }
+
+    const queue = loadQueue();
+    if (!queue.length) {
+      card.style.display = "none";
+      return;
+    }
+
+    const cur = queue[0];
+    card.style.display = "block";
+    const p = cur.pickup || {};
+    const d = cur.dropoff || {};
+
+    let btnText = "Terima Orderan";
+    let nextStatus = "TO_PICKUP";
+    if (cur.status === "TO_PICKUP") {
+      btnText = "Tiba di Titik Jemput";
+      nextStatus = "ARRIVED_PICKUP";
+    } else if (cur.status === "ARRIVED_PICKUP") {
+      btnText = "Mulai Perjalanan";
+      nextStatus = "ON_TRIP";
+    } else if (cur.status === "ON_TRIP") {
+      btnText = "Selesaikan Perjalanan";
+      nextStatus = "COMPLETED";
+    } else if (cur.status === "COMPLETED") {
+      btnText = "Menunggu Rating Pelanggan";
+      nextStatus = "COMPLETED";
+    }
+
+    card.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
+        '<span style="font-size:12px;font-weight:800;color:#047857;">' + (cur.mode === "car" ? "🚗 CAR" : "🏍️ RIDE") + ' • ' + cur.orderId + '</span>' +
+        '<span style="font-size:12px;font-weight:800;color:#0f172a;">' + (cur.fareText || "") + '</span>' +
+      '</div>' +
+      '<div style="font-size:12px;color:#334155;"><b>Jemput:</b> ' + (p.address || p.label || "-") + '</div>' +
+      '<div style="font-size:12px;color:#334155;margin-top:2px;"><b>Detail Jemput:</b> ' + (p.detail || "-") + '</div>' +
+      '<div style="font-size:12px;color:#334155;margin-top:2px;"><b>Tujuan:</b> ' + (d.label || "-") + '</div>' +
+      '<div style="font-size:11px;font-weight:700;color:#b45309;margin-top:6px;">Tahap: ' + cur.status + '</div>' +
+      '<button type="button" id="rjManualDriverStepBtn" ' + (cur.status === "COMPLETED" ? "disabled" : "") + ' style="width:100%;margin-top:8px;padding:10px 12px;border-radius:11px;border:none;background:' + (cur.status === "COMPLETED" ? "#94a3b8" : "#047857") + ';color:#fff;font-size:13px;font-weight:800;cursor:pointer;">' + btnText + '</button>';
+
+    const actionBtn = card.querySelector("#rjManualDriverStepBtn");
+    if (actionBtn && cur.status !== "COMPLETED") {
+      actionBtn.addEventListener("click", () => {
+        const drv = getDriverIdentity();
+        const pLat = Number(p.lat) || -6.3275;
+        const pLng = Number(p.lng) || 108.3249;
+        const dLat = Number(d.lat) || (pLat + 0.014);
+        const dLng = Number(d.lng) || (pLng + 0.012);
+
+        let drvLat = pLat - 0.004;
+        let drvLng = pLng - 0.003;
+        if (nextStatus === "ARRIVED_PICKUP" || nextStatus === "ON_TRIP") {
+          drvLat = pLat;
+          drvLng = pLng;
+        } else if (nextStatus === "COMPLETED") {
+          drvLat = dLat;
+          drvLng = dLng;
+        }
+
+        const nextOrder = {
+          ...cur,
+          status: nextStatus,
+          driver: drv,
+          driverLat: drvLat,
+          driverLng: drvLng
+        };
+        persistOrderState(nextOrder);
+        renderManualDriverCard();
+      });
+    }
+  }
+
+  if (channel) channel.onmessage = () => renderManualDriverCard();
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === "rj_manual_ride_car_active_v1" || ev.key === "rj_manual_ride_car_queue_v1") {
+      renderManualDriverCard();
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", renderManualDriverCard);
+  } else {
+    renderManualDriverCard();
+  }
+  setInterval(renderManualDriverCard, 1200);
+})();
+</script>
 </body>
 </html>

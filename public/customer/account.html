@@ -2153,9 +2153,6 @@ window.enableManualProfileEdit = function() {
       }
     }
     hideAllInlineBoxes();
-    if (addrEl && !addrEl.disabled && !addrEl.readOnly) {
-      addrEl.focus();
-    }
   }
 
   function renderResultsList(inputEl, queryLabel, list) {
@@ -2178,7 +2175,19 @@ window.enableManualProfileEdit = function() {
       const badge = item.category ? '<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#ecfdf5;color:#047857;font-size:10px;font-weight:700;">' + item.category + '</span>' : "";
       btn.innerHTML = '<div style="font-weight:700;color:#0f172a;font-size:13px;">' + item.title + badge + '</div><div style="font-size:11px;color:#475569;margin-top:2px;">' + item.subtitle + '</div>';
       btn.style.cssText = "display:block;width:100%;text-align:left;padding:9px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;";
-      btn.addEventListener("pointerdown", function(e) {
+      let startX = 0, startY = 0, moved = false;
+      btn.addEventListener("touchstart", function(e) {
+        const t = e.touches && e.touches[0];
+        if (t) { startX = t.clientX; startY = t.clientY; moved = false; }
+      }, { passive: true });
+      btn.addEventListener("touchmove", function(e) {
+        const t = e.touches && e.touches[0];
+        if (t && (Math.abs(t.clientX - startX) > 8 || Math.abs(t.clientY - startY) > 8)) {
+          moved = true;
+        }
+      }, { passive: true });
+      btn.addEventListener("click", function(e) {
+        if (moved) return;
         e.preventDefault();
         e.stopPropagation();
         selectPlaceItem(item);

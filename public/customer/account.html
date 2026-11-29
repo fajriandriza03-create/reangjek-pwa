@@ -160,6 +160,39 @@ input, textarea, select { pointer-events: auto !important; opacity: 1 !important
 </style>
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
 
+<style id="rjProfileActionLayoutStyle">
+  .rj-profile-actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+    margin-bottom: 18px;
+  }
+  .rj-profile-actions-stack > button,
+  .rj-profile-actions-stack .rj-grab-report-account-btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  .rj-profile-actions-stack > button:active,
+  .rj-profile-actions-stack .rj-grab-report-account-btn:active {
+    transform: scale(0.99);
+  }
+  .rj-grab-report-account-btn {
+    border: 1.5px solid #f59e0b !important;
+    background: #fffbeb !important;
+    color: #b45309 !important;
+  }
+</style>
 </head>
 <body>
 
@@ -2565,6 +2598,189 @@ window.enableManualProfileEdit = function() {
     syncActivityState();
   }
   setInterval(syncActivityState, 1000);
+})();
+</script>
+<script id="rjGrabAccountReportScript">
+(function initAccountGrabReportAndLayout() {
+  
+  function showRjToast(msg, isError) {
+    let toast = document.getElementById("rjGrabStyleToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "rjGrabStyleToast";
+      toast.style.cssText = "position:fixed;left:16px;right:16px;bottom:84px;z-index:2147483647;padding:12px 16px;border-radius:12px;color:#ffffff;font-size:13px;font-weight:700;text-align:center;box-shadow:0 10px 25px rgba(15,23,42,0.22);opacity:0;transform:translateY(10px);transition:opacity 0.22s ease,transform 0.22s ease;pointer-events:none;";
+      document.body.appendChild(toast);
+    }
+    toast.style.background = isError ? "#b91c1c" : "#047857";
+    toast.textContent = msg;
+    toast.style.opacity = "1";
+    toast.style.transform = "translateY(0)";
+    clearTimeout(window.__rjToastTimer);
+    window.__rjToastTimer = setTimeout(() => {
+      toast.style.opacity = "0";
+      toast.style.transform = "translateY(10px)";
+    }, 2600);
+  }
+  
+function openGrabReportSheet(opts) {
+  const reportCode = opts.reportCode || ("LPR-" + Date.now());
+  const contextLabel = opts.contextLabel || "Layanan ReangJek";
+  const reasons = opts.reasons || [
+    "Tarif atau biaya tidak sesuai",
+    "Pelayanan driver / mitra kurang nyaman",
+    "Pesanan / barang / makanan bermasalah",
+    "Titik jemput atau rute kurang tepat",
+    "Kendala lainnya"
+  ];
+
+  const existing = document.getElementById("rjGrabReportBackdrop");
+  if (existing) existing.remove();
+
+  const backdrop = document.createElement("div");
+  backdrop.id = "rjGrabReportBackdrop";
+  backdrop.style.cssText = "position:fixed;inset:0;z-index:2147483646;background:rgba(15,23,42,0.52);display:flex;align-items:flex-end;justify-content:center;padding:0;";
+
+  const sheet = document.createElement("div");
+  sheet.style.cssText = "width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:#ffffff;border-radius:20px 20px 0 0;padding:18px 18px 24px;box-shadow:0 -10px 30px rgba(15,23,42,0.25);font-family:inherit;";
+
+  let reasonHtml = "";
+  reasons.forEach((r, idx) => {
+    const checked = idx === 0 ? "checked" : "";
+    reasonHtml += '<label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e2e8f0;border-radius:11px;margin-bottom:8px;cursor:pointer;font-size:13px;color:#0f172a;background:#f8fafc;">' +
+      '<input type="radio" name="rjGrabReason" value="' + r.replace(/"/g, "&quot;") + '" ' + checked + ' style="accent-color:#047857;width:16px;height:16px;" />' +
+      '<span>' + r + '</span>' +
+    '</label>';
+  });
+
+  sheet.innerHTML =
+    '<div style="width:40px;height:4px;border-radius:999px;background:#cbd5e1;margin:0 auto 14px;"></div>' +
+    '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;">' +
+      '<div>' +
+        '<div style="font-size:16px;font-weight:800;color:#0f172a;">Tinjau &amp; Buat Laporan</div>' +
+        '<div style="font-size:12px;color:#475569;margin-top:2px;">' + contextLabel + '</div>' +
+      '</div>' +
+      '<button type="button" id="rjCloseReportBtn" style="border:none;background:#f1f5f9;color:#334155;width:32px;height:32px;border-radius:999px;font-weight:800;cursor:pointer;">✕</button>' +
+    '</div>' +
+    '<div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:10px 12px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;">' +
+      '<span style="font-size:11px;font-weight:700;color:#065f46;">Kode Laporan</span>' +
+      '<span id="rjReportCodeText" style="font-size:13px;font-weight:800;color:#047857;letter-spacing:0.4px;">' + reportCode + '</span>' +
+    '</div>' +
+    '<div style="font-size:12px;font-weight:700;color:#1e293b;margin-bottom:8px;">Pilih kendala yang dialami:</div>' +
+    '<div>' + reasonHtml + '</div>' +
+    '<div style="margin-top:10px;">' +
+      '<label style="display:block;font-size:12px;font-weight:700;color:#1e293b;margin-bottom:6px;">Detail tambahan (opsional)</label>' +
+      '<textarea id="rjReportNoteInput" rows="3" placeholder="Tuliskan kronologi singkat agar tim kami lebih mudah meninjau..." style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:13px;font-family:inherit;color:#0f172a;resize:vertical;"></textarea>' +
+    '</div>' +
+    '<div style="display:flex;gap:10px;margin-top:16px;">' +
+      '<button type="button" id="rjCancelReportBtn" style="flex:1;padding:12px;border-radius:12px;border:1px solid #cbd5e1;background:#ffffff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;">Batal</button>' +
+      '<button type="button" id="rjSubmitReportBtn" style="flex:1.5;padding:12px;border-radius:12px;border:none;background:#047857;color:#ffffff;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(4,120,87,0.25);">Kirim Laporan</button>' +
+    '</div>';
+
+  backdrop.appendChild(sheet);
+  document.body.appendChild(backdrop);
+
+  const closeModal = () => backdrop.remove();
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+  sheet.querySelector("#rjCloseReportBtn").addEventListener("click", closeModal);
+  sheet.querySelector("#rjCancelReportBtn").addEventListener("click", closeModal);
+
+  sheet.querySelector("#rjSubmitReportBtn").addEventListener("click", () => {
+    const chosen = sheet.querySelector("input[name=rjGrabReason]:checked");
+    const reason = chosen ? chosen.value : reasons[0];
+    const note = (sheet.querySelector("#rjReportNoteInput").value || "").trim();
+    const record = {
+      reportCode: reportCode,
+      orderCode: opts.orderCode || "",
+      contextLabel: contextLabel,
+      reason: reason,
+      note: note,
+      createdAt: new Date().toISOString()
+    };
+    try {
+      const key = "rj_grab_reports_v1";
+      const prev = JSON.parse(localStorage.getItem(key) || "[]");
+      prev.unshift(record);
+      localStorage.setItem(key, JSON.stringify(prev.slice(0, 100)));
+    } catch (_) {}
+
+    if (typeof opts.onSubmitted === "function") {
+      opts.onSubmitted(record);
+    }
+    closeModal();
+    showRjToast("Laporan " + reportCode + " terkirim & sedang ditinjau.");
+  });
+}
+
+
+  function enhanceProfileButtonsAndReport() {
+    const allBtns = Array.from(document.querySelectorAll("button"));
+    const logoutBtn = allBtns.find((b) => {
+      if (b.closest("#rjGrabReportBackdrop")) return false;
+      return /keluar akun|logout/i.test((b.textContent || "").trim());
+    });
+    if (!logoutBtn) return;
+
+    const container = logoutBtn.parentElement;
+    if (container && !container.classList.contains("rj-profile-actions-stack")) {
+      container.classList.add("rj-profile-actions-stack");
+    }
+
+    const saveBtn = allBtns.find((b) => /simpan profil/i.test((b.textContent || "").trim()));
+    const editBtn = allBtns.find((b) => /edit profil/i.test((b.textContent || "").trim()));
+
+    if (editBtn) {
+      editBtn.style.background = "#f0fdf4";
+      editBtn.style.color = "#047857";
+      editBtn.style.border = "1.5px solid #047857";
+    }
+    if (saveBtn) {
+      saveBtn.style.background = "#047857";
+      saveBtn.style.color = "#ffffff";
+      saveBtn.style.border = "none";
+      saveBtn.style.boxShadow = "0 6px 16px rgba(4, 120, 87, 0.22)";
+    }
+
+    if (!document.getElementById("rjGrabAccountReportBtn")) {
+      const repBtn = document.createElement("button");
+      repBtn.type = "button";
+      repBtn.id = "rjGrabAccountReportBtn";
+      repBtn.className = "rj-grab-report-account-btn";
+      repBtn.innerHTML = '<span>⚑</span><span>Laporkan Masalah Akun &amp; Layanan</span>';
+
+      repBtn.addEventListener("click", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const code = "LPR-AKUN-" + String(Date.now()).slice(-6);
+        openGrabReportSheet({
+          reportCode: code,
+          orderCode: "AKUN",
+          contextLabel: "Laporan Profil & Akun Pelanggan",
+          reasons: [
+            "Kendala data profil atau alamat pengantaran",
+            "Masalah nomor WhatsApp atau verifikasi akun",
+            "Kendala pesanan, pembayaran, atau struk",
+            "Saran & masukan layanan ReangJek",
+            "Kendala lainnya"
+          ]
+        });
+      });
+
+      logoutBtn.insertAdjacentElement("beforebegin", repBtn);
+    }
+
+    logoutBtn.style.background = "#fff5f5";
+    logoutBtn.style.color = "#dc2626";
+    logoutBtn.style.border = "1.5px solid #fecaca";
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", enhanceProfileButtonsAndReport);
+  } else {
+    enhanceProfileButtonsAndReport();
+  }
+  setInterval(enhanceProfileButtonsAndReport, 900);
 })();
 </script>
 </body>

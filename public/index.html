@@ -1676,5 +1676,151 @@
   });
 })();
 </script>
+<script>
+(function initActivityBadgeSync() {
+  const SEEN_KEY = "rj_seen_activity_orders_v1";
+  const COUNT_KEY = "rj_activity_badge_count_v1";
+  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rj_activity_badge_channel") : null;
+
+  function getSeenSet() {
+    try {
+      const raw = sessionStorage.getItem(SEEN_KEY) || localStorage.getItem(SEEN_KEY) || "[]";
+      const arr = JSON.parse(raw);
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveSeenSet(setObj) {
+    try {
+      const arr = Array.from(setObj);
+      const json = JSON.stringify(arr);
+      sessionStorage.setItem(SEEN_KEY, json);
+      localStorage.setItem(SEEN_KEY, json);
+    } catch (_) {}
+  }
+
+  function renderActivityBadge(count) {
+    const safeCount = Math.max(0, Number(count) || 0);
+    try {
+      sessionStorage.setItem(COUNT_KEY, String(safeCount));
+      localStorage.setItem(COUNT_KEY, String(safeCount));
+    } catch (_) {}
+
+    const navTargets = Array.from(document.querySelectorAll("a, button, .nav-item, .bottom-nav-item, [onclick]")).filter((el) => {
+      const txt = (el.textContent || "").trim();
+      return /Aktivitas/i.test(txt) || (el.getAttribute("href") || "").includes("activity.html");
+    });
+
+    navTargets.forEach((navEl) => {
+      let badge = navEl.querySelector(".rj-activity-notif-badge");
+      if (safeCount <= 0) {
+        if (badge) badge.remove();
+        return;
+      }
+      if (!badge) {
+        if (getComputedStyle(navEl).position === "static") {
+          navEl.style.position = "relative";
+        }
+        badge = document.createElement("span");
+        badge.className = "rj-activity-notif-badge";
+        badge.style.cssText = "position:absolute;top:2px;right:14px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#dc2626;color:#ffffff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(220,38,38,0.35);z-index:20;pointer-events:none;";
+        navEl.appendChild(badge);
+      }
+      badge.textContent = String(safeCount);
+    });
+  }
+
+  function extractOrderKey(el) {
+    if (!el) return "";
+    const attrKeys = ["data-order-id", "data-id", "data-order", "data-code", "id"];
+    for (const k of attrKeys) {
+      const v = el.getAttribute && el.getAttribute(k);
+      if (v && v.trim()) return v.trim();
+    }
+    const text = (el.innerText || el.textContent || "").trim().replace(/s+/g, " ");
+    if (!text) return "";
+    const codeMatch = text.match(/(RJ[-_A-Z0-9]+|ORD[-_A-Z0-9]+|#d{3,})/i);
+    if (codeMatch) return codeMatch[1];
+    return text.slice(0, 80);
+  }
+
+  function recomputeFromActivityDom() {
+    if (!window.location.pathname.includes("activity.html")) {
+      const stored = Number(sessionStorage.getItem(COUNT_KEY) || localStorage.getItem(COUNT_KEY) || 0);
+      renderActivityBadge(stored);
+      return;
+    }
+
+    const seen = getSeenSet();
+    const candidates = Array.from(document.querySelectorAll(".order-card, .history-card, .activity-item, .order-item, [data-order-id], [class*=order], [class*=history], [class*=activity]")).filter((el) => {
+      if (el.closest("nav, .bottom-nav, header")) return false;
+      const t = (el.innerText || "").trim();
+      return t.length > 25 && t.length < 1500 && el.querySelectorAll("button, a, [class*=card], [class*=item]").length < 8;
+    });
+
+    const uniqueItems = [];
+    const seenKeys = new Set();
+    candidates.forEach((el) => {
+      const key = extractOrderKey(el);
+      if (key && !seenKeys.has(key)) {
+        seenKeys.add(key);
+        uniqueItems.push({ el, key });
+      }
+    });
+
+    if (uniqueItems.length > 0) {
+      let unseenCount = 0;
+      uniqueItems.forEach(({ el, key }) => {
+        const isSeen = seen.has(key);
+        if (!isSeen) unseenCount += 1;
+        el.style.opacity = isSeen ? "0.78" : "1";
+
+        if (!el.dataset.rjSeenBound) {
+          el.dataset.rjSeenBound = "1";
+          el.addEventListener("click", function() {
+            const currentSeen = getSeenSet();
+            if (!currentSeen.has(key)) {
+              currentSeen.add(key);
+              saveSeenSet(currentSeen);
+              recomputeFromActivityDom();
+              if (channel) channel.postMessage({ type: "ACTIVITY_BADGE_UPDATED" });
+            }
+          }, { capture: true });
+        }
+      });
+      renderActivityBadge(unseenCount);
+    } else {
+      const existingNavBadge = Array.from(document.querySelectorAll("a, button, .nav-item, .bottom-nav-item")).find((el) => /Aktivitas/i.test(el.textContent || ""));
+      if (existingNavBadge) {
+        const n = Number((existingNavBadge.textContent || "").replace(/D+/g, "")) || 0;
+        if (n > 0) renderActivityBadge(n);
+      }
+    }
+  }
+
+  window.addEventListener("storage", function(e) {
+    if (e.key === COUNT_KEY || e.key === SEEN_KEY) {
+      recomputeFromActivityDom();
+    }
+  });
+
+  if (channel) {
+    channel.onmessage = function(ev) {
+      if (ev && ev.data && ev.data.type === "ACTIVITY_BADGE_UPDATED") {
+        recomputeFromActivityDom();
+      }
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", recomputeFromActivityDom);
+  } else {
+    recomputeFromActivityDom();
+  }
+  setInterval(recomputeFromActivityDom, 1000);
+})();
+</script>
 </body>
 </html>

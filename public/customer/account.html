@@ -2205,72 +2205,122 @@ window.enableManualProfileEdit = function() {
 })();
 </script>
 
+
 <script>
 (function initSmartIndramayuDropdowns() {
-  const DISTRICT_ITEMS = [
-    "Indramayu — Kota Indramayu, Kepandean, Karangmalang, Lemahmekar, Paoman, Margadadi, Pekandangan",
-    "Sindang — Panyindangan Kulon, Panyindangan Wetan, Sindang, Terusan, Kenanga, Babadan, Rambatan",
-    "Jatibarang — Jatibarang, Jatibarang Baru, Bulak, Pawidean, Pilangsari, Lobener, Kebulen",
-    "Karangampel — Karangampel, Kaplongan, Dukuh Tengah, Pringgacala, Sendang, Tanjungsari",
-    "Kertasemaya — Kertasemaya, Tulungagung, Tenajar, Tenajar Kidul, Tenajar Lor, Larangan, Manguntara",
-    "Haurgeulis — Haurgeulis, Haurkolot, Sukajati, Cipancuh, Wanakaya, Mekarjati",
-    "Kandanghaur — Kandanghaur, Eretan Kulon, Eretan Wetan, Karanganyar, Ilir, Wirakanan",
-    "Losarang — Losarang, Cemara, Jangga, Muntur, Puntang, Rajasinga",
-    "Lelea — Lelea, Cempeh, Langgensari, Tamansari, Telagasari, Tugu",
-    "Bangodua — Bangodua, Beduyut, Karanggetas, Malangsari, Rancasari, Wanasari",
-    "Widasari — Widasari, Kongsijaya, Leuwigede, Ujungaris, Ujungjaya, Bangkaloa Ilir",
-    "Sliyeg — Sliyeg, Majasari, Mekargading, Sleman, Tambi, Tugu Kidul",
-    "Juntinyuat — Juntinyuat, Juntikebon, Juntiweden, Pondoh, Sambimaya, Tinumpuk",
-    "Krangkeng — Krangkeng, Dukuhjati, Kalianyar, Kapringan, Luwunggesik, Singaraja",
-    "Cikedung — Cikedung, Cikedung Lor, Amis, Jambak, Loyang, Mundakjaya",
-    "Terisi — Terisi, Cikawung, Karangasem, Kendayakan, Manggungan, Rajasinga",
-    "Gantar — Gantar, Bantarwaru, Baleraja, Gantar, Mekarjaya, Sanca",
-    "Kroya — Kroya, Jayamulya, Kroya, Sukamelang, Sumbon, Temiyang",
-    "Gabuswetan — Gabuswetan, Babakanjaya, Drunten Kulon, Drunten Wetan, Gabuskulon, Kedungdowo",
-    "Bongas — Bongas, Cipaat, Kertajaya, Margamulya, Plawangan, Sidamulya",
-    "Anjatan — Anjatan, Anjatan Baru, Anjatan Utara, Bugis, Cilandak, Kopyah",
-    "Sukra — Sukra, Karanglayung, Sukra, Sumuradem, Sumuradem Timur, Ujunggebang",
-    "Patrol — Patrol, Arjasari, Bugel, Limpas, Mekarsari, Patrol, Patrol Baru",
-    "Sukagumiwang — Sukagumiwang, Cadangpinggan, Cibeber, Gunungsari, Gedangan, Tersana",
-    "Tukdana — Tukdana, Bodas, Cangko, Gadel, Kerticala, Lajer, Sukadana, Tukdana",
-    "Arahan — Arahan, Arahan Kidul, Arahan Lor, Cidempet, Linggajati, Pranggong, Tawangsari",
-    "Cantigi — Cantigi, Cantigi Kulon, Cantigi Wetan, Lamarantarung, Panyingkiran Kidul, Panyingkiran Lor",
-    "Pasekan — Pasekan, Brondong, Karanganyar, Pabean Ilir, Pasekan, Totoharjo",
-    "Balongan — Balongan, Gelarmendala, Majakerta, Rawadalem, Sudimampir, Sukareja, Tegalurung",
-    "Kedokan Bunder — Kedokan Bunder, Kedokan Bunder Wetan, Kedokanagung, Jayalaksana, Kapringan, Cangkingan"
-  ];
+  const INDRAMAYU_STREETS_BY_AREA = [
+    { area: "Sindang", desa: "Panyindangan Kulon", road: "Jl. Raya Panyindangan Kulon" },
+    { area: "Sindang", desa: "Panyindangan Wetan", road: "Jl. Raya Panyindangan Wetan" },
+    { area: "Sindang", desa: "Sindang", road: "Jl. Raya Sindang" },
+    { area: "Sindang", desa: "Terusan", road: "Jl. Raya Terusan" },
+    { area: "Sindang", desa: "Kenanga", road: "Jl. Raya Kenanga" },
+    { area: "Sindang", desa: "Babadan", road: "Jl. Raya Babadan" },
+    { area: "Sindang", desa: "Rambatan Kulon", road: "Jl. Raya Rambatan Kulon" },
+    { area: "Sindang", desa: "Rambatan Wetan", road: "Jl. Raya Rambatan Wetan" },
+    { area: "Sindang", desa: "Dermayu", road: "Jl. Raya Dermayu" },
+    { area: "Sindang", desa: "Sindang", road: "Jl. Murahnara" },
+    { area: "Sindang", desa: "Sindang", road: "Jl. Samsu" },
+    { area: "Sindang", desa: "Terusan", road: "Jl. Perumahan Bumi Patra" },
 
-  const STREET_ITEMS = [
-    "Jl. Letjen Suprapto, Indramayu",
-    "Jl. Mayjen Sutoyo, Indramayu",
-    "Jl. Kapten Arya, Indramayu",
-    "Jl. Jenderal Sudirman, Indramayu",
-    "Jl. MT Haryono, Indramayu",
-    "Jl. Yos Sudarso, Indramayu",
-    "Jl. Olahraga, Indramayu",
-    "Jl. DI Panjaitan, Indramayu",
-    "Jl. Ir. H. Juanda, Indramayu",
-    "Jl. Siliwangi, Indramayu",
-    "Jl. Gatot Subroto, Indramayu",
-    "Jl. Kembar / Jl. Raya Karangmalang, Indramayu",
-    "Jl. Raya Sindang, Indramayu",
-    "Jl. Raya Jatibarang, Indramayu",
-    "Jl. Raya Karangampel, Indramayu",
-    "Jl. Raya Haurgeulis, Indramayu",
-    "Jl. Raya Kandanghaur / Eretan, Indramayu",
-    "Jl. Raya Losarang, Indramayu",
-    "Jl. Raya Balongan, Indramayu",
-    "Jl. Raya Sukra / Patrol, Indramayu"
+    { area: "Indramayu", desa: "Karangmalang", road: "Jl. Kembar / Jl. Raya Karangmalang" },
+    { area: "Indramayu", desa: "Lemahmekar", road: "Jl. Letjen Suprapto" },
+    { area: "Indramayu", desa: "Lemahabang", road: "Jl. Mayjen Sutoyo" },
+    { area: "Indramayu", desa: "Karanganyar", road: "Jl. Kapten Arya" },
+    { area: "Indramayu", desa: "Lemahmekar", road: "Jl. Jenderal Sudirman" },
+    { area: "Indramayu", desa: "Paoman", road: "Jl. Raya Paoman" },
+    { area: "Indramayu", desa: "Margadadi", road: "Jl. Olahraga" },
+    { area: "Indramayu", desa: "Margadadi", road: "Jl. MT Haryono" },
+    { area: "Indramayu", desa: "Paoman", road: "Jl. Yos Sudarso" },
+    { area: "Indramayu", desa: "Kepandean", road: "Jl. DI Panjaitan" },
+    { area: "Indramayu", desa: "Singajaya", road: "Jl. Ir. H. Juanda" },
+    { area: "Indramayu", desa: "Pekandangan", road: "Jl. Raya Pekandangan" },
+    { area: "Indramayu", desa: "Bojongsari", road: "Jl. Raya Bojongsari" },
+    { area: "Indramayu", desa: "Plumbon", road: "Jl. Raya Plumbon" },
+    { area: "Indramayu", desa: "Tambak", road: "Jl. Raya Tambak" },
+    { area: "Indramayu", desa: "Pabean Udik", road: "Jl. Raya Pabean Udik" },
+
+    { area: "Jatibarang", desa: "Jatibarang", road: "Jl. Mayor Dasuki" },
+    { area: "Jatibarang", desa: "Jatibarang Baru", road: "Jl. Raya Jatibarang - Karangampel" },
+    { area: "Jatibarang", desa: "Bulak", road: "Jl. Raya Bulak" },
+    { area: "Jatibarang", desa: "Lobener", road: "Jl. Raya Lobener" },
+    { area: "Jatibarang", desa: "Pilangsari", road: "Jl. Raya Pilangsari" },
+    { area: "Jatibarang", desa: "Pawidean", road: "Jl. Raya Pawidean" },
+    { area: "Jatibarang", desa: "Kebulen", road: "Jl. Raya Kebulen" },
+
+    { area: "Karangampel", desa: "Karangampel", road: "Jl. Raya Karangampel" },
+    { area: "Karangampel", desa: "Kaplongan", road: "Jl. Raya Kaplongan" },
+    { area: "Karangampel", desa: "Dukuh Tengah", road: "Jl. Raya Dukuh Tengah" },
+    { area: "Karangampel", desa: "Sendang", road: "Jl. Raya Sendang" },
+    { area: "Karangampel", desa: "Tanjungsari", road: "Jl. Raya Tanjungsari" },
+
+    { area: "Balongan", desa: "Balongan", road: "Jl. Raya Balongan" },
+    { area: "Balongan", desa: "Majakerta", road: "Jl. Raya Majakerta" },
+    { area: "Balongan", desa: "Sudimampir", road: "Jl. Raya Sudimampir" },
+    { area: "Balongan", desa: "Tegalurung", road: "Jl. Raya Tegalurung" },
+    { area: "Balongan", desa: "Sukareja", road: "Jl. Raya Sukareja" },
+
+    { area: "Haurgeulis", desa: "Haurgeulis", road: "Jl. Jend. Ahmad Yani Haurgeulis" },
+    { area: "Haurgeulis", desa: "Sukajati", road: "Jl. Raya Sukajati" },
+    { area: "Haurgeulis", desa: "Cipancuh", road: "Jl. Raya Cipancuh" },
+    { area: "Haurgeulis", desa: "Wanakaya", road: "Jl. Raya Wanakaya" },
+
+    { area: "Kandanghaur", desa: "Eretan Kulon", road: "Jl. Pantura Eretan Kulon" },
+    { area: "Kandanghaur", desa: "Eretan Wetan", road: "Jl. Pantura Eretan Wetan" },
+    { area: "Kandanghaur", desa: "Karanganyar", road: "Jl. Pantura Kandanghaur" },
+    { area: "Kandanghaur", desa: "Ilir", road: "Jl. Raya Ilir" },
+
+    { area: "Losarang", desa: "Losarang", road: "Jl. Pantura Losarang" },
+    { area: "Losarang", desa: "Jangga", road: "Jl. Raya Jangga" },
+    { area: "Losarang", desa: "Cemara", road: "Jl. Raya Cemara" },
+    { area: "Losarang", desa: "Muntur", road: "Jl. Raya Muntur" },
+
+    { area: "Kertasemaya", desa: "Tulungagung", road: "Jl. By Pass Kertasemaya" },
+    { area: "Kertasemaya", desa: "Tenajar", road: "Jl. Raya Tenajar" },
+    { area: "Kertasemaya", desa: "Larangan", road: "Jl. Raya Larangan" },
+
+    { area: "Sliyeg", desa: "Sliyeg", road: "Jl. Raya Sliyeg" },
+    { area: "Sliyeg", desa: "Majasari", road: "Jl. Raya Majasari" },
+    { area: "Sliyeg", desa: "Tambi", road: "Jl. Raya Tambi" },
+
+    { area: "Juntinyuat", desa: "Juntinyuat", road: "Jl. Raya Juntinyuat" },
+    { area: "Juntinyuat", desa: "Juntikebon", road: "Jl. Raya Juntikebon" },
+    { area: "Juntinyuat", desa: "Pondoh", road: "Jl. Raya Pondoh" },
+
+    { area: "Krangkeng", desa: "Krangkeng", road: "Jl. Raya Krangkeng" },
+    { area: "Krangkeng", desa: "Kalianyar", road: "Jl. Raya Kalianyar" },
+    { area: "Krangkeng", desa: "Kapringan", road: "Jl. Raya Kapringan" },
+
+    { area: "Anjatan", desa: "Anjatan", road: "Jl. Raya Anjatan" },
+    { area: "Anjatan", desa: "Bugis", road: "Jl. Raya Bugis" },
+    { area: "Patrol", desa: "Patrol", road: "Jl. Pantura Patrol" },
+    { area: "Sukra", desa: "Sukra", road: "Jl. Pantura Sukra" },
+    { area: "Lelea", desa: "Lelea", road: "Jl. Raya Lelea" },
+    { area: "Widasari", desa: "Widasari", road: "Jl. By Pass Widasari" },
+    { area: "Bangodua", desa: "Bangodua", road: "Jl. Raya Bangodua" },
+    { area: "Tukdana", desa: "Tukdana", road: "Jl. Raya Tukdana" },
+    { area: "Cikedung", desa: "Cikedung", road: "Jl. Raya Cikedung" },
+    { area: "Terisi", desa: "Terisi", road: "Jl. Raya Terisi" },
+    { area: "Gantar", desa: "Gantar", road: "Jl. Raya Gantar" },
+    { area: "Kroya", desa: "Kroya", road: "Jl. Raya Kroya" },
+    { area: "Gabuswetan", desa: "Gabuswetan", road: "Jl. Raya Gabuswetan" },
+    { area: "Bongas", desa: "Bongas", road: "Jl. Raya Bongas" },
+    { area: "Sukagumiwang", desa: "Sukagumiwang", road: "Jl. Raya Sukagumiwang" },
+    { area: "Arahan", desa: "Arahan", road: "Jl. Raya Arahan" },
+    { area: "Cantigi", desa: "Cantigi", road: "Jl. Raya Cantigi" },
+    { area: "Pasekan", desa: "Pasekan", road: "Jl. Raya Pasekan" },
+    { area: "Kedokan Bunder", desa: "Kedokan Bunder", road: "Jl. Raya Kedokan Bunder" }
   ];
 
   let activeMenu = null;
   let activeInput = null;
+  let fetchTimer = null;
+  const remoteCache = {};
 
   function ensureMenu() {
     if (activeMenu) return activeMenu;
     const el = document.createElement("div");
     el.id = "rjFloatingAddressMenu";
-    el.style.cssText = "display:none;position:fixed;left:16px;right:16px;max-height:220px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.22);z-index:2147483647;";
+    el.style.cssText = "display:none;position:fixed;left:16px;right:16px;max-height:230px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.22);z-index:2147483647;";
     document.body.appendChild(el);
     activeMenu = el;
     return el;
@@ -2291,41 +2341,42 @@ window.enableManualProfileEdit = function() {
     }
   }
 
-  function showDropdownFor(inputEl, items, mode) {
-    if (!inputEl || inputEl.disabled || inputEl.readOnly) return;
-    if (mode === "district" && window.__rjGpsDistrictLocked) return;
-    activeInput = inputEl;
-    const q = (inputEl.value || "").trim().toLowerCase();
-    const filtered = items.filter((it) => !q || it.toLowerCase().includes(q)).slice(0, 12);
+  function selectRoadItem(item) {
+    const distEl = document.getElementById("districtInput");
+    const addrEl = document.getElementById("detailAddressInput");
+    if (distEl && !window.__rjGpsDistrictLocked) {
+      distEl.value = item.desa && item.desa !== item.area ? item.area + " - " + item.desa : item.area;
+      distEl.dispatchEvent(new Event("input", { bubbles: true }));
+      distEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    if (addrEl) {
+      addrEl.value = item.road + ", " + (item.desa ? item.desa + ", " : "") + "Kec. " + item.area + ", Indramayu";
+      addrEl.dispatchEvent(new Event("input", { bubbles: true }));
+      addrEl.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    const menu = ensureMenu();
+    menu.style.display = "none";
+    if (addrEl && !addrEl.disabled && !addrEl.readOnly) {
+      addrEl.focus();
+    }
+  }
+
+  function renderRoadList(inputEl, list) {
     const menu = ensureMenu();
     menu.innerHTML = "";
-    if (!filtered.length) {
+    if (!list.length) {
       menu.style.display = "none";
       return;
     }
-    filtered.forEach((entry) => {
+    list.slice(0, 18).forEach((item) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = entry;
-      btn.style.cssText = "display:block;width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;color:#0f172a;font-size:12.5px;line-height:1.35;cursor:pointer;";
+      btn.innerHTML = "<div style="font-weight:700;color:#0f172a;font-size:13px;">" + item.road + "</div><div style="font-size:11.5px;color:#047857;margin-top:2px;">Desa/Kel. " + (item.desa || item.area) + " • Kec. " + item.area + ", Indramayu</div>";
+      btn.style.cssText = "display:block;width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;";
       btn.addEventListener("pointerdown", function(e) {
         e.preventDefault();
         e.stopPropagation();
-        if (mode === "district") {
-          inputEl.value = entry.split(" — ")[0];
-        } else {
-          inputEl.value = entry;
-        }
-        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
-        inputEl.dispatchEvent(new Event("change", { bubbles: true }));
-        menu.style.display = "none";
-        if (mode === "district") {
-          const addrEl = document.getElementById("detailAddressInput");
-          if (addrEl && !addrEl.disabled && !addrEl.readOnly) {
-            addrEl.focus();
-            showDropdownFor(addrEl, STREET_ITEMS, "street");
-          }
-        }
+        selectRoadItem(item);
       });
       menu.appendChild(btn);
     });
@@ -2333,20 +2384,81 @@ window.enableManualProfileEdit = function() {
     menu.style.display = "block";
   }
 
+  async function fetchOsmRoadsInIndramayu(query, baseLocal, inputEl) {
+    const key = query.toLowerCase();
+    if (remoteCache[key]) {
+      const combined = [...baseLocal, ...remoteCache[key]];
+      renderRoadList(inputEl, combined);
+      return;
+    }
+    try {
+      const url = "https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=12&countrycodes=id&q=" + encodeURIComponent("Jalan " + query + " Indramayu");
+      const res = await fetch(url, { headers: { "Accept-Language": "id" } });
+      if (!res.ok) return;
+      const rows = await res.json();
+      const extra = [];
+      const seen = new Set(baseLocal.map((x) => x.road.toLowerCase()));
+      (rows || []).forEach((r) => {
+        const addr = r.address || {};
+        const disp = (r.display_name || "").toLowerCase();
+        if (!disp.includes("indramayu")) return;
+        const roadName = addr.road || (r.display_name || "").split(",")[0].trim();
+        const desaName = addr.village || addr.suburb || addr.hamlet || query;
+        const kecName = addr.city_district || addr.municipality || addr.county || query;
+        if (roadName && !seen.has(roadName.toLowerCase())) {
+          seen.add(roadName.toLowerCase());
+          extra.push({ area: kecName, desa: desaName, road: roadName });
+        }
+      });
+      remoteCache[key] = extra;
+      if (activeInput === inputEl) {
+        renderRoadList(inputEl, [...baseLocal, ...extra]);
+      }
+    } catch (_) {}
+  }
+
+  function showRoadsForQuery(inputEl, rawQuery) {
+    if (!inputEl || inputEl.disabled || inputEl.readOnly) return;
+    if (inputEl.id === "districtInput" && window.__rjGpsDistrictLocked) return;
+    activeInput = inputEl;
+    const q = (rawQuery || "").trim().toLowerCase();
+    const localMatches = INDRAMAYU_STREETS_BY_AREA.filter((it) => {
+      if (!q) return true;
+      return (
+        it.area.toLowerCase().includes(q) ||
+        it.desa.toLowerCase().includes(q) ||
+        it.road.toLowerCase().includes(q)
+      );
+    });
+    renderRoadList(inputEl, localMatches);
+    if (q.length >= 3) {
+      clearTimeout(fetchTimer);
+      fetchTimer = setTimeout(() => {
+        fetchOsmRoadsInIndramayu(q, localMatches, inputEl);
+      }, 300);
+    }
+  }
+
   function bindInputs() {
     const distEl = document.getElementById("districtInput");
     const addrEl = document.getElementById("detailAddressInput");
-    if (distEl && !distEl.dataset.rjSmartBound) {
-      distEl.dataset.rjSmartBound = "1";
-      distEl.addEventListener("click", () => showDropdownFor(distEl, DISTRICT_ITEMS, "district"));
-      distEl.addEventListener("focus", () => showDropdownFor(distEl, DISTRICT_ITEMS, "district"));
-      distEl.addEventListener("input", () => showDropdownFor(distEl, DISTRICT_ITEMS, "district"));
+    if (distEl && !distEl.dataset.rjRoadBound) {
+      distEl.dataset.rjRoadBound = "1";
+      distEl.addEventListener("click", () => showRoadsForQuery(distEl, distEl.value));
+      distEl.addEventListener("focus", () => showRoadsForQuery(distEl, distEl.value));
+      distEl.addEventListener("input", () => showRoadsForQuery(distEl, distEl.value));
     }
-    if (addrEl && !addrEl.dataset.rjSmartBound) {
-      addrEl.dataset.rjSmartBound = "1";
-      addrEl.addEventListener("click", () => showDropdownFor(addrEl, STREET_ITEMS, "street"));
-      addrEl.addEventListener("focus", () => showDropdownFor(addrEl, STREET_ITEMS, "street"));
-      addrEl.addEventListener("input", () => showDropdownFor(addrEl, STREET_ITEMS, "street"));
+    if (addrEl && !addrEl.dataset.rjRoadBound) {
+      addrEl.dataset.rjRoadBound = "1";
+      addrEl.addEventListener("click", () => {
+        const q = addrEl.value.trim() || (distEl ? distEl.value.trim() : "");
+        showRoadsForQuery(addrEl, q);
+      });
+      addrEl.addEventListener("focus", () => {
+        const q = addrEl.value.trim() || (distEl ? distEl.value.trim() : "");
+        showRoadsForQuery(addrEl, q);
+      });
+      addrEl.addEventListener("input", () => showRoadsForQuery(addrEl, addrEl.value));
     }
   }
 
@@ -2365,5 +2477,6 @@ window.enableManualProfileEdit = function() {
   setInterval(bindInputs, 1000);
 })();
 </script>
+
 </body>
 </html>

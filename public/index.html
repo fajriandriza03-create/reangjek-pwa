@@ -536,6 +536,45 @@
 </style>
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
 
+<style id="rjSplashRefinedStyle">
+  #splashScreen, .splash-screen, [id*="splash"], [class*="splash-"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 28px 24px;
+    gap: 14px;
+  }
+  .rj-splash-brand-title {
+    display: none !important;
+  }
+  .rj-splash-tagline-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    line-height: 1.3;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+    margin-top: 4px;
+  }
+  .rj-splash-subcopy {
+    max-width: 310px;
+    margin: 2px auto 0;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: 0.15px;
+  }
+</style>
 </head>
 <body>
 
@@ -1838,6 +1877,55 @@
     syncActivityState();
   }
   setInterval(syncActivityState, 1000);
+})();
+</script>
+<script id="rjSplashRefinedScript">
+(function refineSplashTypography() {
+  function applySplashLayout() {
+    const splash = document.getElementById("splashScreen") || document.querySelector(".splash-screen, [id*='splash' i], [class*='splash' i]");
+    if (!splash) return;
+
+    splash.querySelectorAll("h1, h2, .brand-name, .splash-title, .app-title").forEach((el) => {
+      const txt = (el.textContent || "").trim().toLowerCase();
+      if (txt === "reang-jek" || txt === "reang jek" || txt === "reangjek") {
+        el.classList.add("rj-splash-brand-title");
+        el.style.display = "none";
+      }
+    });
+
+    const allTextNodes = Array.from(splash.querySelectorAll("p, span, div, h3, strong"));
+    allTextNodes.forEach((el) => {
+      if (el.children.length > 0) return;
+      const t = (el.textContent || "").trim();
+      if (/andalan warga indramayu/i.test(t)) {
+        el.className = "rj-splash-tagline-pill";
+        el.textContent = "Andalan Warga Indramayu";
+      } else if (/ojek motor.*kuliner lokal/i.test(t) || /hemat.*terpercaya/i.test(t)) {
+        el.className = "rj-splash-subcopy";
+      }
+    });
+
+    // Jika teks "Andalan Warga Indramayu" belum ada di dalam splash, buat agar tetap menonjol
+    const hasTagline = Array.from(splash.querySelectorAll("*")).some((n) => /andalan warga indramayu/i.test((n.textContent || "").trim()));
+    if (!hasTagline) {
+      const imgOrBox = splash.querySelector("img, .splash-logo, .logo-box") || splash.firstElementChild;
+      const pill = document.createElement("div");
+      pill.className = "rj-splash-tagline-pill";
+      pill.textContent = "Andalan Warga Indramayu";
+      if (imgOrBox && imgOrBox.insertAdjacentElement) {
+        imgOrBox.insertAdjacentElement("afterend", pill);
+      } else {
+        splash.appendChild(pill);
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", applySplashLayout);
+  } else {
+    applySplashLayout();
+  }
+  setTimeout(applySplashLayout, 150);
 })();
 </script>
 </body>

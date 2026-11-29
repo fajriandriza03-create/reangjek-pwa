@@ -2094,6 +2094,7 @@ window.enableManualProfileEdit = function() {
 
 
 
+
 <script>
 (function initIndramayuAllVillageRoads() {
   let fetchTimer = null;
@@ -2114,7 +2115,7 @@ window.enableManualProfileEdit = function() {
     if (!box) {
       box = document.createElement("div");
       box.id = boxId;
-      box.style.cssText = "display:none;margin-top:6px;margin-bottom:10px;max-height:230px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 6px 16px rgba(15,23,42,0.12);";
+      box.style.cssText = "display:none;margin-top:6px;margin-bottom:10px;max-height:230px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 6px 16px rgba(15,23,42,0.12);-webkit-overflow-scrolling:touch;";
       inputEl.insertAdjacentElement("afterend", box);
     }
     return box;
@@ -2132,6 +2133,56 @@ window.enableManualProfileEdit = function() {
     box.style.display = "block";
   }
 
+  function smoothMovePinToAddress(targetLat, targetLng) {
+    const lat = Number(targetLat);
+    const lng = Number(targetLng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    if (typeof map !== "undefined" && map && typeof map.flyTo === "function") {
+      try {
+        map.flyTo([lat, lng], 17, { duration: 1.1, easeLinearity: 0.25 });
+      } catch (_) {
+        try { map.setView([lat, lng], 17); } catch (__) {}
+      }
+    }
+
+    if (typeof pinMarker === "undefined" || !pinMarker || typeof pinMarker.getLatLng !== "function") {
+      if (typeof currentLat !== "undefined") currentLat = Number(lat.toFixed(6));
+      if (typeof currentLng !== "undefined") currentLng = Number(lng.toFixed(6));
+      return;
+    }
+
+    const startPos = pinMarker.getLatLng();
+    const startLat = Number(startPos.lat);
+    const startLng = Number(startPos.lng);
+    const durationMs = 650;
+    const startTime = performance.now();
+
+    if (window.__rjPinAnimFrame) {
+      cancelAnimationFrame(window.__rjPinAnimFrame);
+    }
+
+    function step(now) {
+      const rawT = Math.min(1, (now - startTime) / durationMs);
+      const eased = 1 - Math.pow(1 - rawT, 3);
+      const curLat = startLat + (lat - startLat) * eased;
+      const curLng = startLng + (lng - startLng) * eased;
+      pinMarker.setLatLng([curLat, curLng]);
+      if (typeof currentLat !== "undefined") currentLat = Number(curLat.toFixed(6));
+      if (typeof currentLng !== "undefined") currentLng = Number(curLng.toFixed(6));
+      if (rawT < 1) {
+        window.__rjPinAnimFrame = requestAnimationFrame(step);
+      } else {
+        pinMarker.setLatLng([lat, lng]);
+        if (typeof currentLat !== "undefined") currentLat = Number(lat.toFixed(6));
+        if (typeof currentLng !== "undefined") currentLng = Number(lng.toFixed(6));
+        window.__rjPinAnimFrame = null;
+      }
+    }
+
+    window.__rjPinAnimFrame = requestAnimationFrame(step);
+  }
+
   function selectPlaceItem(item) {
     const distEl = document.getElementById("districtInput");
     const addrEl = document.getElementById("detailAddressInput");
@@ -2145,18 +2196,7 @@ window.enableManualProfileEdit = function() {
       addrEl.dispatchEvent(new Event("input", { bubbles: true }));
       addrEl.dispatchEvent(new Event("change", { bubbles: true }));
     }
-    if (Number.isFinite(item.lat) && Number.isFinite(item.lon)) {
-      if (typeof window.smoothMovePinToAddress === "function") {
-        window.smoothMovePinToAddress(item.lat, item.lon);
-      } else {
-        if (typeof currentLat !== "undefined") currentLat = item.lat;
-        if (typeof currentLng !== "undefined") currentLng = item.lon;
-        if (typeof map !== "undefined" && map && typeof map.setView === "function") map.setView([item.lat, item.lon], 17);
-        if (typeof pinMarker !== "undefined" && pinMarker && typeof pinMarker.setLatLng === "function") pinMarker.setLatLng([item.lat, item.lon]);
-      }
-    } catch (_) {}
-      }
-    }
+    smoothMovePinToAddress(item.lat, item.lon);
     hideAllInlineBoxes();
   }
 
@@ -2170,8 +2210,8 @@ window.enableManualProfileEdit = function() {
     }
 
     const header = document.createElement("div");
-    header.textContent = 'Hasil Tempat & Jalan "' + queryLabel + '" (' + list.length + '):';
-    header.style.cssText = "padding:7px 12px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;border-bottom:1px solid #d1fae5;position:sticky;top:0;";
+    header.textContent = 'Rekomendasi Tempat & Jalan "' + queryLabel + '" (' + list.length + '):';
+    header.style.cssText = "padding:7px 12px;background:#ecfdf5;color:#065f46;font-size:11px;font-weight:800;border-bottom:1px solid #d1fae5;position:sticky;top:0;z-index:2;";
     box.appendChild(header);
 
     list.forEach((item) => {
@@ -2180,6 +2220,7 @@ window.enableManualProfileEdit = function() {
       const badge = item.category ? '<span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#ecfdf5;color:#047857;font-size:10px;font-weight:700;">' + item.category + '</span>' : "";
       btn.innerHTML = '<div style="font-weight:700;color:#0f172a;font-size:13px;">' + item.title + badge + '</div><div style="font-size:11px;color:#475569;margin-top:2px;">' + item.subtitle + '</div>';
       btn.style.cssText = "display:block;width:100%;text-align:left;padding:9px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;cursor:pointer;";
+
       let startX = 0, startY = 0, moved = false;
       btn.addEventListener("touchstart", function(e) {
         const t = e.touches && e.touches[0];
@@ -2361,57 +2402,6 @@ window.enableManualProfileEdit = function() {
   bindInputs();
   setInterval(bindInputs, 1000);
 })();
-
-window.smoothMovePinToAddress = function(targetLat, targetLng) {
-  const lat = Number(targetLat);
-  const lng = Number(targetLng);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
-
-  if (typeof map !== "undefined" && map && typeof map.flyTo === "function") {
-    try {
-      map.flyTo([lat, lng], 17, { duration: 1.1, easeLinearity: 0.25 });
-    } catch (_) {
-      try { map.setView([lat, lng], 17); } catch (__) {}
-    }
-  }
-
-  if (typeof pinMarker === "undefined" || !pinMarker || typeof pinMarker.getLatLng !== "function") {
-    if (typeof currentLat !== "undefined") currentLat = Number(lat.toFixed(6));
-    if (typeof currentLng !== "undefined") currentLng = Number(lng.toFixed(6));
-    return;
-  }
-
-  const startPos = pinMarker.getLatLng();
-  const startLat = Number(startPos.lat);
-  const startLng = Number(startPos.lng);
-  const durationMs = 650;
-  const startTime = performance.now();
-
-  if (window.__rjPinAnimFrame) {
-    cancelAnimationFrame(window.__rjPinAnimFrame);
-  }
-
-  function step(now) {
-    const rawT = Math.min(1, (now - startTime) / durationMs);
-    const eased = 1 - Math.pow(1 - rawT, 3);
-    const curLat = startLat + (lat - startLat) * eased;
-    const curLng = startLng + (lng - startLng) * eased;
-    pinMarker.setLatLng([curLat, curLng]);
-    if (typeof currentLat !== "undefined") currentLat = Number(curLat.toFixed(6));
-    if (typeof currentLng !== "undefined") currentLng = Number(curLng.toFixed(6));
-    if (rawT < 1) {
-      window.__rjPinAnimFrame = requestAnimationFrame(step);
-    } else {
-      pinMarker.setLatLng([lat, lng]);
-      if (typeof currentLat !== "undefined") currentLat = Number(lat.toFixed(6));
-      if (typeof currentLng !== "undefined") currentLng = Number(lng.toFixed(6));
-      window.__rjPinAnimFrame = null;
-    }
-  }
-
-  window.__rjPinAnimFrame = requestAnimationFrame(step);
-};
-
 </script>
 </body>
 </html>

@@ -2204,5 +2204,166 @@ window.enableManualProfileEdit = function() {
   setInterval(window.applyAccountFormLockState, 1200);
 })();
 </script>
+
+<script>
+(function initSmartIndramayuDropdowns() {
+  const DISTRICT_ITEMS = [
+    "Indramayu — Kota Indramayu, Kepandean, Karangmalang, Lemahmekar, Paoman, Margadadi, Pekandangan",
+    "Sindang — Panyindangan Kulon, Panyindangan Wetan, Sindang, Terusan, Kenanga, Babadan, Rambatan",
+    "Jatibarang — Jatibarang, Jatibarang Baru, Bulak, Pawidean, Pilangsari, Lobener, Kebulen",
+    "Karangampel — Karangampel, Kaplongan, Dukuh Tengah, Pringgacala, Sendang, Tanjungsari",
+    "Kertasemaya — Kertasemaya, Tulungagung, Tenajar, Tenajar Kidul, Tenajar Lor, Larangan, Manguntara",
+    "Haurgeulis — Haurgeulis, Haurkolot, Sukajati, Cipancuh, Wanakaya, Mekarjati",
+    "Kandanghaur — Kandanghaur, Eretan Kulon, Eretan Wetan, Karanganyar, Ilir, Wirakanan",
+    "Losarang — Losarang, Cemara, Jangga, Muntur, Puntang, Rajasinga",
+    "Lelea — Lelea, Cempeh, Langgensari, Tamansari, Telagasari, Tugu",
+    "Bangodua — Bangodua, Beduyut, Karanggetas, Malangsari, Rancasari, Wanasari",
+    "Widasari — Widasari, Kongsijaya, Leuwigede, Ujungaris, Ujungjaya, Bangkaloa Ilir",
+    "Sliyeg — Sliyeg, Majasari, Mekargading, Sleman, Tambi, Tugu Kidul",
+    "Juntinyuat — Juntinyuat, Juntikebon, Juntiweden, Pondoh, Sambimaya, Tinumpuk",
+    "Krangkeng — Krangkeng, Dukuhjati, Kalianyar, Kapringan, Luwunggesik, Singaraja",
+    "Cikedung — Cikedung, Cikedung Lor, Amis, Jambak, Loyang, Mundakjaya",
+    "Terisi — Terisi, Cikawung, Karangasem, Kendayakan, Manggungan, Rajasinga",
+    "Gantar — Gantar, Bantarwaru, Baleraja, Gantar, Mekarjaya, Sanca",
+    "Kroya — Kroya, Jayamulya, Kroya, Sukamelang, Sumbon, Temiyang",
+    "Gabuswetan — Gabuswetan, Babakanjaya, Drunten Kulon, Drunten Wetan, Gabuskulon, Kedungdowo",
+    "Bongas — Bongas, Cipaat, Kertajaya, Margamulya, Plawangan, Sidamulya",
+    "Anjatan — Anjatan, Anjatan Baru, Anjatan Utara, Bugis, Cilandak, Kopyah",
+    "Sukra — Sukra, Karanglayung, Sukra, Sumuradem, Sumuradem Timur, Ujunggebang",
+    "Patrol — Patrol, Arjasari, Bugel, Limpas, Mekarsari, Patrol, Patrol Baru",
+    "Sukagumiwang — Sukagumiwang, Cadangpinggan, Cibeber, Gunungsari, Gedangan, Tersana",
+    "Tukdana — Tukdana, Bodas, Cangko, Gadel, Kerticala, Lajer, Sukadana, Tukdana",
+    "Arahan — Arahan, Arahan Kidul, Arahan Lor, Cidempet, Linggajati, Pranggong, Tawangsari",
+    "Cantigi — Cantigi, Cantigi Kulon, Cantigi Wetan, Lamarantarung, Panyingkiran Kidul, Panyingkiran Lor",
+    "Pasekan — Pasekan, Brondong, Karanganyar, Pabean Ilir, Pasekan, Totoharjo",
+    "Balongan — Balongan, Gelarmendala, Majakerta, Rawadalem, Sudimampir, Sukareja, Tegalurung",
+    "Kedokan Bunder — Kedokan Bunder, Kedokan Bunder Wetan, Kedokanagung, Jayalaksana, Kapringan, Cangkingan"
+  ];
+
+  const STREET_ITEMS = [
+    "Jl. Letjen Suprapto, Indramayu",
+    "Jl. Mayjen Sutoyo, Indramayu",
+    "Jl. Kapten Arya, Indramayu",
+    "Jl. Jenderal Sudirman, Indramayu",
+    "Jl. MT Haryono, Indramayu",
+    "Jl. Yos Sudarso, Indramayu",
+    "Jl. Olahraga, Indramayu",
+    "Jl. DI Panjaitan, Indramayu",
+    "Jl. Ir. H. Juanda, Indramayu",
+    "Jl. Siliwangi, Indramayu",
+    "Jl. Gatot Subroto, Indramayu",
+    "Jl. Kembar / Jl. Raya Karangmalang, Indramayu",
+    "Jl. Raya Sindang, Indramayu",
+    "Jl. Raya Jatibarang, Indramayu",
+    "Jl. Raya Karangampel, Indramayu",
+    "Jl. Raya Haurgeulis, Indramayu",
+    "Jl. Raya Kandanghaur / Eretan, Indramayu",
+    "Jl. Raya Losarang, Indramayu",
+    "Jl. Raya Balongan, Indramayu",
+    "Jl. Raya Sukra / Patrol, Indramayu"
+  ];
+
+  let activeMenu = null;
+  let activeInput = null;
+
+  function ensureMenu() {
+    if (activeMenu) return activeMenu;
+    const el = document.createElement("div");
+    el.id = "rjFloatingAddressMenu";
+    el.style.cssText = "display:none;position:fixed;left:16px;right:16px;max-height:220px;overflow-y:auto;background:#ffffff;border:1.5px solid #047857;border-radius:12px;box-shadow:0 12px 28px rgba(15,23,42,0.22);z-index:2147483647;";
+    document.body.appendChild(el);
+    activeMenu = el;
+    return el;
+  }
+
+  function positionMenu(inputEl) {
+    const menu = ensureMenu();
+    const rect = inputEl.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    menu.style.left = Math.max(12, rect.left) + "px";
+    menu.style.width = Math.min(window.innerWidth - 24, rect.width || (window.innerWidth - 24)) + "px";
+    if (spaceBelow < 180 && rect.top > 200) {
+      menu.style.top = "auto";
+      menu.style.bottom = (window.innerHeight - rect.top + 6) + "px";
+    } else {
+      menu.style.bottom = "auto";
+      menu.style.top = (rect.bottom + 6) + "px";
+    }
+  }
+
+  function showDropdownFor(inputEl, items, mode) {
+    if (!inputEl || inputEl.disabled || inputEl.readOnly) return;
+    if (mode === "district" && window.__rjGpsDistrictLocked) return;
+    activeInput = inputEl;
+    const q = (inputEl.value || "").trim().toLowerCase();
+    const filtered = items.filter((it) => !q || it.toLowerCase().includes(q)).slice(0, 12);
+    const menu = ensureMenu();
+    menu.innerHTML = "";
+    if (!filtered.length) {
+      menu.style.display = "none";
+      return;
+    }
+    filtered.forEach((entry) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = entry;
+      btn.style.cssText = "display:block;width:100%;text-align:left;padding:10px 12px;border:none;border-bottom:1px solid #f1f5f9;background:#ffffff;color:#0f172a;font-size:12.5px;line-height:1.35;cursor:pointer;";
+      btn.addEventListener("pointerdown", function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (mode === "district") {
+          inputEl.value = entry.split(" — ")[0];
+        } else {
+          inputEl.value = entry;
+        }
+        inputEl.dispatchEvent(new Event("input", { bubbles: true }));
+        inputEl.dispatchEvent(new Event("change", { bubbles: true }));
+        menu.style.display = "none";
+        if (mode === "district") {
+          const addrEl = document.getElementById("detailAddressInput");
+          if (addrEl && !addrEl.disabled && !addrEl.readOnly) {
+            addrEl.focus();
+            showDropdownFor(addrEl, STREET_ITEMS, "street");
+          }
+        }
+      });
+      menu.appendChild(btn);
+    });
+    positionMenu(inputEl);
+    menu.style.display = "block";
+  }
+
+  function bindInputs() {
+    const distEl = document.getElementById("districtInput");
+    const addrEl = document.getElementById("detailAddressInput");
+    if (distEl && !distEl.dataset.rjSmartBound) {
+      distEl.dataset.rjSmartBound = "1";
+      distEl.addEventListener("click", () => showDropdownFor(distEl, DISTRICT_ITEMS, "district"));
+      distEl.addEventListener("focus", () => showDropdownFor(distEl, DISTRICT_ITEMS, "district"));
+      distEl.addEventListener("input", () => showDropdownFor(distEl, DISTRICT_ITEMS, "district"));
+    }
+    if (addrEl && !addrEl.dataset.rjSmartBound) {
+      addrEl.dataset.rjSmartBound = "1";
+      addrEl.addEventListener("click", () => showDropdownFor(addrEl, STREET_ITEMS, "street"));
+      addrEl.addEventListener("focus", () => showDropdownFor(addrEl, STREET_ITEMS, "street"));
+      addrEl.addEventListener("input", () => showDropdownFor(addrEl, STREET_ITEMS, "street"));
+    }
+  }
+
+  document.addEventListener("pointerdown", (e) => {
+    if (activeMenu && !activeMenu.contains(e.target) && e.target !== activeInput) {
+      activeMenu.style.display = "none";
+    }
+  });
+  window.addEventListener("scroll", () => {
+    if (activeMenu && activeMenu.style.display === "block" && activeInput) {
+      positionMenu(activeInput);
+    }
+  }, true);
+
+  bindInputs();
+  setInterval(bindInputs, 1000);
+})();
+</script>
 </body>
 </html>

@@ -2058,169 +2058,7 @@ function renderOrders() {
 
 
 
-<script>
-(function initUnifiedAktivitasBadge() {
-  const SEEN_KEY = "rj_seen_activity_items_v1";
-  const COUNT_KEY = "rj_aktivitas_badge_count_v1";
-  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rj_aktivitas_badge_sync") : null;
 
-  function loadSeenSet() {
-    try {
-      const raw = localStorage.getItem(SEEN_KEY) || "[]";
-      const parsed = JSON.parse(raw);
-      return new Set(Array.isArray(parsed) ? parsed.map(String) : []);
-    } catch (_) {
-      return new Set();
-    }
-  }
-
-  function saveSeenSet(setObj) {
-    try {
-      localStorage.setItem(SEEN_KEY, JSON.stringify(Array.from(setObj)));
-    } catch (_) {}
-  }
-
-  function findAktivitasNavButton() {
-    const btns = Array.from(document.querySelectorAll("button.nav-btn, a.nav-btn, .bottom-nav button, .bottom-nav a, nav button, nav a"));
-    return btns.find((el) => {
-      const txt = (el.textContent || "").trim();
-      const oc = el.getAttribute("onclick") || "";
-      const hr = el.getAttribute("href") || "";
-      return /^Aktivitas$/i.test(txt) || /Aktivitas/i.test(txt) || oc.includes("activity.html") || hr.includes("activity.html");
-    });
-  }
-
-  function applyBadgeNumber(num) {
-    const count = Math.max(0, Number(num) || 0);
-    try {
-      localStorage.setItem(COUNT_KEY, String(count));
-    } catch (_) {}
-
-    const navBtn = findAktivitasNavButton();
-    let badge = document.getElementById("rjBadgeAktivitas") || (navBtn ? navBtn.querySelector(".rj-badge-aktivitas, .badge, [id*=badge]") : null);
-
-    if (count <= 0) {
-      if (badge) {
-        badge.textContent = "0";
-        badge.style.display = "none";
-      }
-      return;
-    }
-
-    if (!badge && navBtn) {
-      if (getComputedStyle(navBtn).position === "static") {
-        navBtn.style.position = "relative";
-      }
-      badge = document.createElement("span");
-      badge.id = "rjBadgeAktivitas";
-      badge.className = "rj-badge-aktivitas";
-      badge.style.cssText = "position:absolute;top:2px;right:14px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#dc2626;color:#ffffff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(220,38,38,0.35);z-index:30;pointer-events:none;";
-      navBtn.appendChild(badge);
-    }
-
-    if (badge) {
-      badge.textContent = String(count);
-      badge.style.display = "inline-flex";
-      badge.style.alignItems = "center";
-      badge.style.justifyContent = "center";
-    }
-  }
-
-  function getOrderItemKey(el, idx) {
-    const attrs = ["data-order-id", "data-id", "data-order", "data-code", "id"];
-    for (const a of attrs) {
-      const val = el.getAttribute && el.getAttribute(a);
-      if (val && val.trim() && val.trim() !== "rjBadgeAktivitas") return val.trim();
-    }
-    const cleanText = (el.innerText || el.textContent || "").trim().replace(/s+/g, " ");
-    const codeMatch = cleanText.match(/(RJ[-_A-Z0-9]+|ORD[-_A-Z0-9]+|#d{2,})/i);
-    if (codeMatch) return codeMatch[1];
-    return "item_" + idx + "_" + cleanText.slice(0, 60);
-  }
-
-  function syncActivityState() {
-    const isActivityPage = window.location.pathname.includes("activity.html");
-    const savedCount = Number(localStorage.getItem(COUNT_KEY) || "0");
-
-    if (!isActivityPage) {
-      const existingBadge = document.getElementById("rjBadgeAktivitas");
-      const currentDomCount = existingBadge && existingBadge.style.display !== "none"
-        ? Number((existingBadge.textContent || "").replace(/D+/g, "")) || 0
-        : 0;
-      const effective = savedCount > 0 ? savedCount : currentDomCount;
-      applyBadgeNumber(effective);
-      return;
-    }
-
-    const seenSet = loadSeenSet();
-    const cards = Array.from(document.querySelectorAll(".order-card, .history-card, .activity-card, .order-item, .history-item, .activity-item, [class*=order-], [class*=history-], [class*=activity-]")).filter((el) => {
-      if (el.closest("nav, .bottom-nav, header, #rjBadgeAktivitas")) return false;
-      const txt = (el.innerText || "").trim();
-      return txt.length > 20 && txt.length < 1800 && el.querySelectorAll("button, a").length < 8;
-    });
-
-    const uniqueCards = [];
-    const seenKeys = new Set();
-    cards.forEach((el, idx) => {
-      const key = getOrderItemKey(el, idx);
-      if (!seenKeys.has(key)) {
-        seenKeys.add(key);
-        uniqueCards.push({ el, key });
-      }
-    });
-
-    if (uniqueCards.length > 0) {
-      let remainingUnseen = 0;
-      uniqueCards.forEach(({ el, key }) => {
-        const isSeen = seenSet.has(key);
-        if (!isSeen) remainingUnseen += 1;
-        el.style.opacity = isSeen ? "0.72" : "1";
-
-        if (!el.dataset.rjAktivitasBound) {
-          el.dataset.rjAktivitasBound = "1";
-          el.addEventListener("click", function() {
-            const latestSeen = loadSeenSet();
-            if (!latestSeen.has(key)) {
-              latestSeen.add(key);
-              saveSeenSet(latestSeen);
-              const nextCount = Math.max(0, remainingUnseen - 1);
-              applyBadgeNumber(nextCount);
-              syncActivityState();
-              if (channel) channel.postMessage({ type: "SYNC_AKTIVITAS_COUNT", count: nextCount });
-            }
-          }, { capture: true });
-        }
-      });
-
-      const finalCount = savedCount > 0 && savedCount < remainingUnseen ? savedCount : remainingUnseen;
-      applyBadgeNumber(finalCount);
-    } else if (savedCount > 0) {
-      applyBadgeNumber(savedCount);
-    }
-  }
-
-  window.addEventListener("storage", function(e) {
-    if (e.key === COUNT_KEY || e.key === SEEN_KEY) {
-      syncActivityState();
-    }
-  });
-
-  if (channel) {
-    channel.onmessage = function(ev) {
-      if (ev && ev.data && ev.data.type === "SYNC_AKTIVITAS_COUNT") {
-        applyBadgeNumber(ev.data.count);
-      }
-    };
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", syncActivityState);
-  } else {
-    syncActivityState();
-  }
-  setInterval(syncActivityState, 1000);
-})();
-</script>
 
 <script id="rjGrabActivityReportScript">
 (function initActivityGrabReportButtons() {
@@ -2429,6 +2267,191 @@ function openGrabReportSheet(opts) {
     attachReportButtonsToCards();
   }
   setInterval(attachReportButtonsToCards, 900);
+})();
+</script>
+<script id="rjUnifiedAktivitasBadgeScript">
+(function initFixedAktivitasBadge() {
+  const SEEN_KEY = "rj_seen_activity_items_v1";
+  const COUNT_KEY = "rj_aktivitas_badge_count_v1";
+  const SEEN_COUNT_KEY = "rj_aktivitas_seen_total_v1";
+  const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("rj_aktivitas_badge_sync") : null;
+
+  function loadSeenSet() {
+    try {
+      const raw = localStorage.getItem(SEEN_KEY) || "[]";
+      const arr = JSON.parse(raw);
+      return new Set(Array.isArray(arr) ? arr.map(String) : []);
+    } catch (_) {
+      return new Set();
+    }
+  }
+
+  function saveSeenSet(setObj) {
+    try {
+      const arr = Array.from(setObj);
+      localStorage.setItem(SEEN_KEY, JSON.stringify(arr));
+      localStorage.setItem(SEEN_COUNT_KEY, String(arr.length));
+    } catch (_) {}
+  }
+
+  function findAktivitasBtn() {
+    const btns = Array.from(document.querySelectorAll("button.nav-btn, a.nav-btn, .bottom-nav button, .bottom-nav a, nav button, nav a"));
+    return btns.find((el) => {
+      const txt = (el.textContent || "").trim();
+      const oc = el.getAttribute("onclick") || "";
+      const hr = el.getAttribute("href") || "";
+      return /^Aktivitas$/i.test(txt) || /\bAktivitas\b/i.test(txt) || oc.includes("activity.html") || hr.includes("activity.html");
+    });
+  }
+
+  function paintBadge(num) {
+    const count = Math.max(0, Number(num) || 0);
+    try {
+      localStorage.setItem(COUNT_KEY, String(count));
+    } catch (_) {}
+
+    const navBtn = findAktivitasBtn();
+    let badge = document.getElementById("rjBadgeAktivitas") || (navBtn ? navBtn.querySelector(".rj-badge-aktivitas") : null);
+
+    if (count <= 0) {
+      if (badge) {
+        badge.textContent = "0";
+        badge.style.display = "none";
+      }
+      return;
+    }
+
+    if (!badge && navBtn) {
+      if (getComputedStyle(navBtn).position === "static") {
+        navBtn.style.position = "relative";
+      }
+      badge = document.createElement("span");
+      badge.id = "rjBadgeAktivitas";
+      badge.className = "rj-badge-aktivitas";
+      badge.style.cssText = "position:absolute;top:2px;right:14px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#dc2626;color:#ffffff;font-size:10.5px;font-weight:800;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(220,38,38,0.35);z-index:30;pointer-events:none;";
+      navBtn.appendChild(badge);
+    }
+
+    if (badge) {
+      badge.textContent = String(count);
+      badge.style.display = "inline-flex";
+      badge.style.alignItems = "center";
+      badge.style.justifyContent = "center";
+    }
+  }
+
+  function extractCardKey(el, fallbackIdx) {
+    const txt = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+    const kodeMatch = txt.match(/\bKode\s*:\s*([A-Z0-9_-]{3,})\b/i);
+    if (kodeMatch) return kodeMatch[1].toUpperCase();
+    const codeMatch = txt.match(/\b(RR\d+|RJ[-_A-Z0-9]+|ORD[-_A-Z0-9]+)\b/i);
+    if (codeMatch) return codeMatch[1].toUpperCase();
+    return "CARD_" + fallbackIdx + "_" + txt.slice(0, 50);
+  }
+
+  function findOrderCardsInActivity() {
+    const allEls = Array.from(document.querySelectorAll("div, article, li, section"));
+    const cards = [];
+    for (const el of allEls) {
+      if (el.closest("nav, .bottom-nav, header, #rjGrabReportBackdrop, #rjCekLaporanBackdrop")) continue;
+      const txt = (el.innerText || "").trim();
+      const hasOrderSignal = /Kode\s*:/i.test(txt) || /\bRR\d+\b/i.test(txt) || /Pesan Lagi/i.test(txt) || /Beri Rating/i.test(txt);
+      if (!hasOrderSignal) continue;
+      if (txt.length < 30 || txt.length > 2200) continue;
+
+      // Hindari memilih wrapper list besar yang membungkus banyak kartu sekaligus
+      const innerCardCount = Array.from(el.children).filter((ch) => {
+        const ct = (ch.innerText || "").trim();
+        return /Kode\s*:/i.test(ct) || /\bRR\d+\b/i.test(ct) || /Pesan Lagi/i.test(ct);
+      }).length;
+      if (innerCardCount > 1) continue;
+
+      cards.push(el);
+    }
+    return cards;
+  }
+
+  function syncBadgeNow() {
+    const isActivity = window.location.pathname.includes("activity.html");
+    const seenSet = loadSeenSet();
+    const storedCountRaw = localStorage.getItem(COUNT_KEY);
+    let currentCount = storedCountRaw !== null ? Math.max(0, Number(storedCountRaw) || 0) : null;
+
+    if (currentCount === null) {
+      const existing = document.getElementById("rjBadgeAktivitas");
+      if (existing && existing.textContent) {
+        currentCount = Math.max(0, Number(existing.textContent.replace(/\D+/g, "")) || 0);
+      } else {
+        currentCount = 0;
+      }
+    }
+
+    if (isActivity) {
+      const cards = findOrderCardsInActivity();
+      if (cards.length > 0) {
+        cards.forEach((card, idx) => {
+          const key = extractCardKey(card, idx);
+          const isSeen = seenSet.has(key);
+          card.style.opacity = isSeen ? "0.75" : "1";
+
+          if (!card.dataset.rjReadBound) {
+            card.dataset.rjReadBound = "1";
+            card.addEventListener("click", function() {
+              const latestSeen = loadSeenSet();
+              if (!latestSeen.has(key)) {
+                latestSeen.add(key);
+                saveSeenSet(latestSeen);
+                const prevNum = Math.max(0, Number(localStorage.getItem(COUNT_KEY) || currentCount || 0));
+                const nextNum = Math.max(0, prevNum - 1);
+                paintBadge(nextNum);
+                syncBadgeNow();
+                if (channel) channel.postMessage({ type: "UPDATE_AKTIVITAS_COUNT", count: nextNum });
+              }
+            }, { capture: true });
+          }
+        });
+      }
+    }
+
+    paintBadge(currentCount);
+  }
+
+  // Cegah skrip lama menimpa count yang sudah berkurang saat item dibaca
+  const origSetBadgeCount = window.setBadgeCount;
+  if (typeof origSetBadgeCount === "function") {
+    window.setBadgeCount = function(targetEl, badgeId, rawCount) {
+      if (badgeId === "rjBadgeAktivitas") {
+        const seenCount = loadSeenSet().size;
+        const adjusted = Math.max(0, (Number(rawCount) || 0) - seenCount);
+        const stored = localStorage.getItem(COUNT_KEY);
+        const finalNum = stored !== null ? Math.min(adjusted, Math.max(0, Number(stored) || 0)) : adjusted;
+        paintBadge(finalNum);
+        return;
+      }
+      return origSetBadgeCount.apply(this, arguments);
+    };
+  }
+
+  window.addEventListener("storage", function(e) {
+    if (e.key === COUNT_KEY || e.key === SEEN_KEY) {
+      syncBadgeNow();
+    }
+  });
+
+  if (channel) {
+    channel.onmessage = function(ev) {
+      if (ev && ev.data && ev.data.type === "UPDATE_AKTIVITAS_COUNT") {
+        paintBadge(ev.data.count);
+      }
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncBadgeNow);
+  } else {
+    syncBadgeNow();
+  }
+  setInterval(syncBadgeNow, 800);
 })();
 </script>
 </body>

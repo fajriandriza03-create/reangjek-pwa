@@ -341,7 +341,7 @@
       window.__rjOrderMap = orderMap;
 // RJ_MAIN_RADAR_SYNC
 (function(){
-  const R_KM = 5;
+  const R_KM = 15;
   let circle = null;
   let group = null;
   let drivers = [];
@@ -450,10 +450,10 @@
       const payload = data && data.data ? data.data : data;
       if (payload && Array.isArray(payload.drivers)) {
         drivers = payload.drivers;
-        note = drivers.length > 0 ? (drivers.length + " driver aktif") : "belum ada driver online dalam 5 km";
+        note = drivers.length > 0 ? (drivers.length + " driver aktif") : "belum ada driver online dalam 15 km";
       } else if (!note.startsWith("HTTP")) {
         drivers = [];
-        note = "belum ada driver online dalam 5 km";
+        note = "belum ada driver online dalam 15 km";
       }
     } catch (_) {
       drivers = [];
@@ -552,10 +552,10 @@
 
     if (badge) {
       badge.style.display = "inline-flex";
-      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>Mencari driver (5km) · " + note + "</span>";
+      badge.innerHTML = "<i class=\"fas fa-satellite-dish\"></i><span>Mencari driver (15km) · " + note + "</span>";
     }
     if (barTitleEl) {
-      barTitleEl.innerHTML = "<i class=\"fas fa-satellite-dish\"></i> Sedang Mencari Driver (Radius 5 km)";
+      barTitleEl.innerHTML = "<i class=\"fas fa-satellite-dish\"></i> Sedang Mencari Driver (Radius 15 km)";
     }
     if (sumEl) {
       sumEl.textContent = "Mencari driver di sekitar Anda · " + note;
@@ -2405,7 +2405,7 @@
 
               <div id="rjFullscreenInfoBar" style="display:none;position:fixed;left:12px;right:12px;bottom:14px;z-index:10000;background:rgba(15,23,42,0.92);color:#fff;padding:10px 14px;border-radius:14px;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,0.35);">
                 <div style="font-size:12px;line-height:1.35;">
-                  <div style="font-weight:700;"><i class="fas fa-satellite-dish"></i> Radar Radius 5 km</div>
+                  <div style="font-weight:700;"><i class="fas fa-satellite-dish"></i> Radar Radius 15 km</div>
                   <div id="rjFullscreenDriverSummary" style="opacity:0.9;font-size:11px;">Memuat driver aktif...</div>
                 </div>
                 <button type="button" id="btnExitMapFullscreen" style="border:none;background:#14b8a6;color:#042f2e;font-weight:700;font-size:12px;padding:8px 12px;border-radius:10px;cursor:pointer;flex-shrink:0;">Kecilkan Peta</button>
@@ -3113,7 +3113,7 @@
     if (!el) return;
     var t = String(el.textContent || "");
     if (t.indexOf("err:") !== -1 || t.indexOf("Script error") !== -1) {
-      el.textContent = "Radar Radius 5 km • Memuat driver aktif...";
+      el.textContent = "Radar Radius 15 km • Memuat driver aktif...";
     }
   }
   function clearNearby(mapObj){

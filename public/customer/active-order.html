@@ -3199,43 +3199,46 @@
 
 
 
-<script id="rjActiveOrderExactSync">
-(function syncExactActiveOrder() {
-  let radarLayer = null;
-  let activePin = null;
-  let observerTimer = null;
 
-  function getMainCode() {
-    const txt = (document.body && document.body.innerText) || "";
-    const match = txt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
-    if (match && match[1]) return match[1].trim().toUpperCase();
+<script id="rjActiveOrderSteadyCode">
+(function steadyOrderCodeBadge() {
+  let radarCircle = null;
+  let busy = false;
+
+  function resolveOrderCode() {
+    const bodyTxt = (document.body && document.body.innerText) || "";
+    const m = bodyTxt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
+    if (m && m[1]) return m[1].trim().toUpperCase();
 
     const params = new URLSearchParams(window.location.search || "");
     const q = params.get("code") || params.get("orderId") || params.get("id");
     return q && q.trim() ? q.trim().toUpperCase() : null;
   }
 
-  function syncCodeBadge() {
-    const code = getMainCode();
+  function applySteadyCode() {
+    if (busy) return;
+    const code = resolveOrderCode();
     if (!code) return;
 
-    const infoBox = document.querySelector(".driver-info, .driver-row");
-    if (!infoBox) return;
+    const infoCard = document.querySelector(".card-box .driver-row, .driver-info");
+    if (!infoCard) return;
 
-    const nodes = infoBox.querySelectorAll("span, small, div, code, b");
-    nodes.forEach((el) => {
-      if (el.id === "driverNameText" || el.id === "driverPlateText") return;
-      if (el.children.length > 0) return;
-      const t = (el.textContent || "").trim();
-      if (/^[A-Z0-9_-]{6,28}$/.test(t) && t !== code) {
+    const targets = infoCard.querySelectorAll("span, small, div, code, b");
+    for (const el of targets) {
+      if (el.id === "driverNameText" || el.id === "driverPlateText") continue;
+      if (el.children.length > 0) continue;
+      const cur = (el.textContent || "").trim();
+      if (/^J8TWJYK30JMDDY3HCW46$/i.test(cur) || (/^[A-Z0-9_-]{6,28}$/.test(cur) && cur !== code && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER/i.test(cur))) {
+        busy = true;
         el.textContent = code;
+        setTimeout(() => { busy = false; }, 50);
       }
-    });
+    }
   }
 
-  function syncRadarAndActiveDriver() {
+  function keepRadarOnMap() {
     const m = window.__rjOrderMap || (typeof orderMap !== "undefined" ? orderMap : null);
-    if (!m || typeof L === "undefined") return;
+    if (!m || typeof L === "undefined" || !L.circle) return;
 
     const lat = Number(window.__rjPickupLat);
     const lng = Number(window.__rjPickupLng);
@@ -3244,15 +3247,13 @@
       Number.isFinite(lng) ? lng : 108.3249
     ];
 
-    const driverNameTxt = ((document.getElementById("driverNameText")?.textContent) || "").trim();
-    const statusTxt = ((document.getElementById("statusBadgeText")?.textContent) || "").trim();
-    const isSearching = /mencari driver|menghubungkan/i.test(driverNameTxt + " " + statusTxt);
-    const hasRealAssignedDriver = !isSearching && Boolean(driverNameTxt) && !/mencari|menunggu|belum ada/i.test(driverNameTxt);
+    const statusTxt = ((document.getElementById("statusBadgeText")?.textContent) || "") + " " + ((document.getElementById("driverNameText")?.textContent) || "");
+    const searching = /mencari driver|menghubungkan/i.test(statusTxt);
 
-    if (isSearching && L.circle) {
-      if (!radarLayer) {
-        radarLayer = L.circle(center, {
-          radius: 1200,
+    if (searching) {
+      if (!radarCircle) {
+        radarCircle = L.circle(center, {
+          radius: 900,
           color: "#047857",
           weight: 2.5,
           opacity: 0.9,
@@ -3260,44 +3261,18 @@
           fillOpacity: 0.16
         }).addTo(m);
       } else {
-        radarLayer.setLatLng(center);
-        if (m.hasLayer && !m.hasLayer(radarLayer)) radarLayer.addTo(m);
+        radarCircle.setLatLng(center);
+        if (m.hasLayer && !m.hasLayer(radarCircle)) radarCircle.addTo(m);
       }
-    } else if (radarLayer) {
-      try { m.removeLayer(radarLayer); } catch (_) {}
-      radarLayer = null;
+    } else if (radarCircle) {
+      try { m.removeLayer(radarCircle); } catch (_) {}
+      radarCircle = null;
     }
-
-    if (hasRealAssignedDriver && L.divIcon && L.marker) {
-      const bodyTxt = (document.body && document.body.innerText) || "";
-      const emoji = /mobil|reangcar/i.test(bodyTxt) ? "🚗" : "🏍️";
-      const icon = L.divIcon({
-        className: "rj-real-driver-marker",
-        html: '<div style="width:36px;height:36px;border-radius:999px;background:#047857;border:2.5px solid #ffffff;box-shadow:0 4px 12px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:18px;">' + emoji + '</div>',
-        iconSize: [36, 36],
-        iconAnchor: [18, 18]
-      });
-      const drvLatLng = [center[0] - 0.0025, center[1] - 0.002];
-      if (!activePin) {
-        activePin = L.marker(drvLatLng, { icon, zIndexOffset: 900 }).addTo(m);
-      } else {
-        activePin.setLatLng(drvLatLng);
-        activePin.setIcon(icon);
-      }
-    } else if (activePin) {
-      try { m.removeLayer(activePin); } catch (_) {}
-      activePin = null;
-    }
-  }
-
-  function runSync() {
-    syncCodeBadge();
-    syncRadarAndActiveDriver();
   }
 
   const obs = new MutationObserver(() => {
-    clearTimeout(observerTimer);
-    observerTimer = setTimeout(runSync, 120);
+    applySteadyCode();
+    keepRadarOnMap();
   });
 
   if (document.body) {
@@ -3305,11 +3280,15 @@
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(runSync, 300));
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(applySteadyCode, 250);
+      setTimeout(keepRadarOnMap, 350);
+    });
   } else {
-    setTimeout(runSync, 300);
+    setTimeout(applySteadyCode, 250);
+    setTimeout(keepRadarOnMap, 350);
   }
-  setTimeout(runSync, 1200);
+  setTimeout(applySteadyCode, 1200);
 })();
 </script>
 </body>

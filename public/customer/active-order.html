@@ -3202,10 +3202,11 @@
 
 
 
-<script id="rjActiveOrderSingleMotorFix">
-(function syncSingleMotorIconOnActiveOrder() {
+
+<script id="rjGrabCleanDriverMarker">
+(function grabCleanDriverMarker() {
   let radarCircle = null;
-  let motorMarker = null;
+  let driverIconMarker = null;
   let updating = false;
 
   function resolveCanonicalCode() {
@@ -3263,15 +3264,30 @@
     }
   }
 
-  function isDriverExplicitlyOffline() {
-    if (typeof window.__RJ_AVAILABLE_DRIVERS_COUNT__ === "number" && window.__RJ_AVAILABLE_DRIVERS_COUNT__ <= 0) {
-      return true;
+  function getRealDriverLatLng() {
+    const ord = window.__rjActiveOrder || {};
+    const ext = window.__RJ_DRIVER_COORDS__ || ord.driverLocation || ord.driverCoords || null;
+
+    const latCandidates = [
+      ord.driverLat,
+      ord.driverLatitude,
+      ext && ext.lat,
+      ext && ext.latitude
+    ];
+    const lngCandidates = [
+      ord.driverLng,
+      ord.driverLongitude,
+      ext && ext.lng,
+      ext && ext.longitude
+    ];
+
+    const lat = latCandidates.map(Number).find((n) => Number.isFinite(n));
+    const lng = lngCandidates.map(Number).find((n) => Number.isFinite(n));
+
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      return [lat, lng];
     }
-    try {
-      const st = localStorage.getItem("rj_driver_online_status");
-      if (st === "false" || st === "offline") return true;
-    } catch (_) {}
-    return false;
+    return null;
   }
 
   function syncMapOverlays() {
@@ -3287,9 +3303,6 @@
 
     const drvName = ((document.getElementById("driverNameText")?.textContent) || "").trim();
     const isSearching = /mencari driver|mencari kurir|menghubungkan/i.test(drvName);
-    const ord = window.__rjActiveOrder || {};
-    const hasAssignedDriver = !isSearching && Boolean(ord.driverName || (drvName && !/mencari|menunggu|belum ada/i.test(drvName)));
-    const showMotor = (isSearching && !isDriverExplicitlyOffline()) || hasAssignedDriver;
 
     if (isSearching && L.circle) {
       if (!radarCircle) {
@@ -3310,29 +3323,28 @@
       radarCircle = null;
     }
 
-    if (showMotor && L.divIcon && L.marker) {
+    const realPos = getRealDriverLatLng();
+    if (realPos && L.divIcon && L.marker) {
+      const ord = window.__rjActiveOrder || {};
       const svc = String(ord.serviceType || ord.service || ord.type || document.body.innerText || "").toLowerCase();
       const emoji = /car|mobil|reangcar/.test(svc) ? "🚗" : "🏍️";
       const icon = L.divIcon({
-        className: "rj-single-motor-icon",
-        html: '<div style="width:38px;height:38px;border-radius:999px;background:#ffffff;border:2.5px solid #047857;box-shadow:0 5px 14px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:19px;">' + emoji + '</div>',
-        iconSize: [38, 38],
-        iconAnchor: [19, 19]
+        className: "rj-grab-clean-vehicle-pin",
+        html: '<div style="font-size:26px;line-height:1;filter:drop-shadow(0 3px 6px rgba(15,23,42,0.42));transform:translateY(-2px);">' + emoji + '</div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14]
       });
 
-      const dLat = Number.isFinite(Number(ord.driverLat)) ? Number(ord.driverLat) : (center[0] - 0.0028);
-      const dLng = Number.isFinite(Number(ord.driverLng)) ? Number(ord.driverLng) : (center[1] - 0.0022);
-
-      if (!motorMarker) {
-        motorMarker = L.marker([dLat, dLng], { icon, zIndexOffset: 950 }).addTo(m);
+      if (!driverIconMarker) {
+        driverIconMarker = L.marker(realPos, { icon, zIndexOffset: 950 }).addTo(m);
       } else {
-        motorMarker.setLatLng([dLat, dLng]);
-        motorMarker.setIcon(icon);
-        if (m.hasLayer && !m.hasLayer(motorMarker)) motorMarker.addTo(m);
+        driverIconMarker.setLatLng(realPos);
+        driverIconMarker.setIcon(icon);
+        if (m.hasLayer && !m.hasLayer(driverIconMarker)) driverIconMarker.addTo(m);
       }
-    } else if (motorMarker) {
-      try { m.removeLayer(motorMarker); } catch (_) {}
-      motorMarker = null;
+    } else if (driverIconMarker) {
+      try { m.removeLayer(driverIconMarker); } catch (_) {}
+      driverIconMarker = null;
     }
   }
 

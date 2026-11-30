@@ -3200,45 +3200,71 @@
 
 
 
-<script id="rjActiveOrderSteadyCode">
-(function steadyOrderCodeBadge() {
+
+<script id="rjActiveOrderResiMapFix">
+(function fixResiCodeAndRadarMap() {
   let radarCircle = null;
-  let busy = false;
+  let driverMarker = null;
+  let updating = false;
 
-  function resolveOrderCode() {
+  function resolveCanonicalCode() {
+    const ord = window.__rjActiveOrder || {};
+    const resiEl = document.getElementById("resiCodeText");
+    const fromResiEl = (resiEl && resiEl.textContent || "").trim();
+
+    const candidates = [
+      ord.orderCode,
+      ord.resiNumber,
+      ord.resiCode,
+      ord.trackingCode,
+      ord.code,
+      fromResiEl
+    ].map((v) => (v == null ? "" : String(v).trim())).filter(Boolean);
+
+    const prefixed = candidates.find((c) => /^R[A-Z0-9_-]{3,20}$/i.test(c));
+    if (prefixed) return prefixed.toUpperCase();
+
     const bodyTxt = (document.body && document.body.innerText) || "";
-    const m = bodyTxt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
-    if (m && m[1]) return m[1].trim().toUpperCase();
+    const bannerM = bodyTxt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
+    if (bannerM && bannerM[1]) return bannerM[1].trim().toUpperCase();
 
-    const params = new URLSearchParams(window.location.search || "");
-    const q = params.get("code") || params.get("orderId") || params.get("id");
-    return q && q.trim() ? q.trim().toUpperCase() : null;
+    if (candidates[0]) return candidates[0].toUpperCase();
+    if (ord.id) return String(ord.id).trim();
+    return null;
   }
 
-  function applySteadyCode() {
-    if (busy) return;
-    const code = resolveOrderCode();
+  function syncResiAndDriverBadge() {
+    if (updating) return;
+    const code = resolveCanonicalCode();
     if (!code) return;
 
-    const infoCard = document.querySelector(".card-box .driver-row, .driver-info");
-    if (!infoCard) return;
-
-    const targets = infoCard.querySelectorAll("span, small, div, code, b");
-    for (const el of targets) {
-      if (el.id === "driverNameText" || el.id === "driverPlateText") continue;
-      if (el.children.length > 0) continue;
-      const cur = (el.textContent || "").trim();
-      if (/^J8TWJYK30JMDDY3HCW46$/i.test(cur) || (/^[A-Z0-9_-]{6,28}$/.test(cur) && cur !== code && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER/i.test(cur))) {
-        busy = true;
-        el.textContent = code;
-        setTimeout(() => { busy = false; }, 50);
+    updating = true;
+    try {
+      const resiEl = document.getElementById("resiCodeText");
+      if (resiEl && resiEl.textContent.trim() !== code) {
+        resiEl.textContent = code;
       }
+
+      const infoCard = document.querySelector(".card-box .driver-row, .driver-info");
+      if (infoCard) {
+        const els = infoCard.querySelectorAll("span, small, div, code, b");
+        els.forEach((el) => {
+          if (el.id === "driverNameText" || el.id === "driverPlateText") return;
+          if (el.children.length > 0) return;
+          const t = (el.textContent || "").trim();
+          if (/^[A-Z0-9_-]{5,30}$/.test(t) && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER|AKTIF|SIAP|MELUNCUR/i.test(t) && t !== code) {
+            el.textContent = code;
+          }
+        });
+      }
+    } finally {
+      setTimeout(() => { updating = false; }, 40);
     }
   }
 
-  function keepRadarOnMap() {
+  function syncMapOverlays() {
     const m = window.__rjOrderMap || (typeof orderMap !== "undefined" ? orderMap : null);
-    if (!m || typeof L === "undefined" || !L.circle) return;
+    if (!m || typeof L === "undefined") return;
 
     const lat = Number(window.__rjPickupLat);
     const lng = Number(window.__rjPickupLng);
@@ -3247,13 +3273,15 @@
       Number.isFinite(lng) ? lng : 108.3249
     ];
 
-    const statusTxt = ((document.getElementById("statusBadgeText")?.textContent) || "") + " " + ((document.getElementById("driverNameText")?.textContent) || "");
-    const searching = /mencari driver|menghubungkan/i.test(statusTxt);
+    const drvName = ((document.getElementById("driverNameText")?.textContent) || "").trim();
+    const isSearching = /mencari driver|mencari kurir|menghubungkan/i.test(drvName);
+    const ord = window.__rjActiveOrder || {};
+    const hasRealDriver = !isSearching && Boolean(ord.driverName || (drvName && !/mencari|menunggu|belum ada/i.test(drvName)));
 
-    if (searching) {
+    if (isSearching && L.circle) {
       if (!radarCircle) {
         radarCircle = L.circle(center, {
-          radius: 900,
+          radius: 1000,
           color: "#047857",
           weight: 2.5,
           opacity: 0.9,
@@ -3268,11 +3296,36 @@
       try { m.removeLayer(radarCircle); } catch (_) {}
       radarCircle = null;
     }
+
+    if (hasRealDriver && L.divIcon && L.marker) {
+      const svc = String(ord.serviceType || ord.service || ord.type || document.body.innerText || "").toLowerCase();
+      const emoji = /car|mobil|reangcar/.test(svc) ? "🚗" : "🏍️";
+      const icon = L.divIcon({
+        className: "rj-real-driver-icon",
+        html: '<div style="width:36px;height:36px;border-radius:999px;background:#047857;border:2.5px solid #ffffff;box-shadow:0 4px 12px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:18px;">' + emoji + '</div>',
+        iconSize: [36, 36],
+        iconAnchor: [18, 18]
+      });
+      const pos = [center[0] - 0.0024, center[1] - 0.0018];
+      if (!driverMarker) {
+        driverMarker = L.marker(pos, { icon, zIndexOffset: 900 }).addTo(m);
+      } else {
+        driverMarker.setLatLng(pos);
+        driverMarker.setIcon(icon);
+      }
+    } else if (driverMarker) {
+      try { m.removeLayer(driverMarker); } catch (_) {}
+      driverMarker = null;
+    }
   }
 
+  let debounce = null;
   const obs = new MutationObserver(() => {
-    applySteadyCode();
-    keepRadarOnMap();
+    clearTimeout(debounce);
+    debounce = setTimeout(() => {
+      syncResiAndDriverBadge();
+      syncMapOverlays();
+    }, 100);
   });
 
   if (document.body) {
@@ -3281,14 +3334,15 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
-      setTimeout(applySteadyCode, 250);
-      setTimeout(keepRadarOnMap, 350);
+      setTimeout(syncResiAndDriverBadge, 300);
+      setTimeout(syncMapOverlays, 400);
     });
   } else {
-    setTimeout(applySteadyCode, 250);
-    setTimeout(keepRadarOnMap, 350);
+    setTimeout(syncResiAndDriverBadge, 300);
+    setTimeout(syncMapOverlays, 400);
   }
-  setTimeout(applySteadyCode, 1200);
+  setTimeout(syncResiAndDriverBadge, 1200);
+  setTimeout(syncMapOverlays, 1200);
 })();
 </script>
 </body>

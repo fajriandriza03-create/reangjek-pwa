@@ -1983,5 +1983,55 @@
   setInterval(renderManualDriverCard, 1200);
 })();
 </script>
+<script id="rjSyncDriverStatusLocation">
+(function syncDriverOnlineAndCoordsToBackend() {
+  let lastSyncTs = 0;
+
+  function pushStatusLocation(force) {
+    const now = Date.now();
+    if (!force && now - lastSyncTs < 15000) return;
+    if (!window.ReangApi || typeof window.ReangApi.post !== "function") return;
+    if (typeof dState === "undefined" || !dState) return;
+
+    const payload = {
+      isOnline: Boolean(dState.isOnline)
+    };
+    const lat = Number(dState.driverLat);
+    const lng = Number(dState.driverLng);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      payload.lat = lat;
+      payload.lng = lng;
+    }
+
+    lastSyncTs = now;
+    window.ReangApi.post("/api/driver/status-location", payload).catch(() => {});
+  }
+
+  if (typeof centerDriverGps === "function") {
+    const origCenter = centerDriverGps;
+    window.centerDriverGps = function wrappedCenterDriverGps() {
+      const res = origCenter.apply(this, arguments);
+      setTimeout(() => pushStatusLocation(false), 1200);
+      return res;
+    };
+  }
+
+  if (typeof updateOnlineUI === "function") {
+    const origUpdateOnlineUI = updateOnlineUI;
+    window.updateOnlineUI = function wrappedUpdateOnlineUI() {
+      const res = origUpdateOnlineUI.apply(this, arguments);
+      setTimeout(() => pushStatusLocation(true), 250);
+      return res;
+    };
+  }
+
+  setTimeout(() => pushStatusLocation(true), 2000);
+  setInterval(() => {
+    if (typeof dState !== "undefined" && dState && dState.isOnline) {
+      pushStatusLocation(false);
+    }
+  }, 30000);
+})();
+</script>
 </body>
 </html>

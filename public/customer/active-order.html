@@ -3197,40 +3197,46 @@
 </script>
 
 
-<script id="rjActiveOrderBadgeAndRadarFix">
-(function fixBadgeCodeAndRadarCircle() {
-  let radarCircle = null;
-  let radarAnim = null;
 
-  function resolvePrimaryCode() {
+<script id="rjActiveOrderStableFix">
+(function stabilizeCodeAndRadar() {
+  let radarCircle = null;
+  let pulseTimer = null;
+  let syncingCode = false;
+
+  function getPrimaryCode() {
     const bodyTxt = (document.body && document.body.innerText) || "";
     const m = bodyTxt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
     if (m && m[1]) return m[1].trim().toUpperCase();
 
     const params = new URLSearchParams(window.location.search || "");
     const q = params.get("code") || params.get("orderId") || params.get("id");
-    if (q && q.trim()) return q.trim().toUpperCase();
-
-    return null;
+    return q && q.trim() ? q.trim().toUpperCase() : null;
   }
 
-  function unifyBadgeCode() {
-    const code = resolvePrimaryCode();
+  function applyCodeOnce() {
+    if (syncingCode) return;
+    const code = getPrimaryCode();
     if (!code) return;
 
-    const nodes = Array.from(document.querySelectorAll("span, div, small, strong, b, code"));
-    nodes.forEach((el) => {
-      if (el.closest("nav, .bottom-nav")) return;
-      if (el.children.length > 0) return;
-      const txt = (el.textContent || "").trim();
-      if (/^Orderan Baru Dibuat/i.test(txt)) return;
-      if (/^[A-Z0-9_-]{5,28}$/.test(txt) && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER/i.test(txt) && txt !== code) {
-        el.textContent = code;
-      }
-    });
+    syncingCode = true;
+    try {
+      const els = document.querySelectorAll("span, div, small, strong, b, code");
+      els.forEach((el) => {
+        if (el.closest("nav, .bottom-nav")) return;
+        if (el.children.length > 0) return;
+        const txt = (el.textContent || "").trim();
+        if (/^Orderan Baru Dibuat/i.test(txt)) return;
+        if (/^J8TWJYK30JMDDY3HCW46$/i.test(txt) || (/^[A-Z0-9_-]{6,28}$/.test(txt) && txt !== code && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER|AKTIF|SELESAI|BATALKAN|BERANDA/i.test(txt))) {
+          el.textContent = code;
+        }
+      });
+    } finally {
+      setTimeout(() => { syncingCode = false; }, 30);
+    }
   }
 
-  function getMapRef() {
+  function findMap() {
     if (typeof map !== "undefined" && map && typeof map.addLayer === "function") return map;
     if (window.map && typeof window.map.addLayer === "function") return window.map;
     try {
@@ -3244,31 +3250,32 @@
     return null;
   }
 
-  function getPickupPoint(m) {
+  function getPickupLatLng(m) {
     if (typeof state !== "undefined" && state && state.pickup) {
       const lat = Number(state.pickup.lat);
       const lng = Number(state.pickup.lng);
-      if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+      if (Number.isFinite(lat) && Number.isFinite(lng)) return [lat, lng];
     }
+    const blueDot = document.querySelector(".pin-pickup, [class*='pickup']");
     if (m && typeof m.getCenter === "function") {
       const c = m.getCenter();
       if (c && Number.isFinite(Number(c.lat)) && Number.isFinite(Number(c.lng))) {
-        return { lat: Number(c.lat), lng: Number(c.lng) };
+        return [Number(c.lat), Number(c.lng)];
       }
     }
-    return { lat: -6.3275, lng: 108.3249 };
+    return [-6.3275, 108.3249];
   }
 
-  function drawRadarOnMap() {
-    const m = getMapRef();
+  function ensureRadarVisible() {
+    const m = findMap();
     if (!m || typeof L === "undefined" || !L.circle) return;
 
-    const bodyTxt = (document.body && document.body.innerText) || "";
-    const isWaitingDriver = /mencari driver|menghubungkan dengan driver|pesanan diterima sistem/i.test(bodyTxt) && !/driver menuju titik jemput/i.test(bodyTxt);
+    const txt = (document.body && document.body.innerText) || "";
+    const isSearching = /mencari driver|menghubungkan dengan driver|0 driver/i.test(txt) && !/driver menuju titik jemput/i.test(txt);
 
-    if (!isWaitingDriver) {
-      clearInterval(radarAnim);
-      radarAnim = null;
+    if (!isSearching) {
+      clearInterval(pulseTimer);
+      pulseTimer = null;
       if (radarCircle) {
         try { m.removeLayer(radarCircle); } catch (_) {}
         radarCircle = null;
@@ -3276,44 +3283,63 @@
       return;
     }
 
-    const pt = getPickupPoint(m);
-    if (!radarCircle) {
-      radarCircle = L.circle([pt.lat, pt.lng], {
-        radius: 550,
-        color: "#047857",
-        weight: 2.5,
-        opacity: 0.95,
-        fillColor: "#10b981",
-        fillOpacity: 0.18
-      }).addTo(m);
+    const pt = getPickupLatLng(m);
+    if (!radarCircle || !m.hasLayer || !m.hasLayer(radarCircle)) {
+      try {
+        radarCircle = L.circle(pt, {
+          radius: 650,
+          color: "#047857",
+          weight: 2.5,
+          opacity: 0.95,
+          fillColor: "#10b981",
+          fillOpacity: 0.18
+        }).addTo(m);
+      } catch (_) {}
     } else {
-      radarCircle.setLatLng([pt.lat, pt.lng]);
+      radarCircle.setLatLng(pt);
     }
 
-    if (!radarAnim) {
-      let rad = 200;
-      radarAnim = setInterval(() => {
+    if (!pulseTimer) {
+      let r = 240;
+      pulseTimer = setInterval(() => {
         if (!radarCircle) return;
-        rad += 85;
-        if (rad > 950) rad = 200;
-        radarCircle.setRadius(rad);
-        radarCircle.setStyle({ fillOpacity: Math.max(0.06, 0.24 - (rad / 1150) * 0.16) });
-      }, 320);
+        const curMap = findMap();
+        if (curMap && curMap.hasLayer && !curMap.hasLayer(radarCircle)) {
+          try { radarCircle.addTo(curMap); } catch (_) {}
+        }
+        r += 80;
+        if (r > 950) r = 240;
+        try {
+          radarCircle.setRadius(r);
+          radarCircle.setStyle({ fillOpacity: Math.max(0.06, 0.24 - (r / 1150) * 0.16) });
+        } catch (_) {}
+      }, 360);
     }
   }
 
-  function runFix() {
-    unifyBadgeCode();
-    drawRadarOnMap();
+  const observer = new MutationObserver(() => {
+    applyCodeOnce();
+    ensureRadarVisible();
+  });
+
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  } else {
+    document.addEventListener("DOMContentLoaded", () => {
+      observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    });
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => setTimeout(runFix, 300));
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(applyCodeOnce, 250);
+      setTimeout(ensureRadarVisible, 400);
+    });
   } else {
-    setTimeout(runFix, 300);
+    setTimeout(applyCodeOnce, 250);
+    setTimeout(ensureRadarVisible, 400);
   }
-  setTimeout(runFix, 1000);
-  setInterval(runFix, 1500);
+  setInterval(ensureRadarVisible, 2500);
 })();
 </script>
 </body>

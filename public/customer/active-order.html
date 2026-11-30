@@ -3204,175 +3204,46 @@
 
 
 
-<script id="rjGrabCleanDriverMarker">
-(function grabCleanDriverMarker() {
-  let radarCircle = null;
-  let driverIconMarker = null;
-  let updating = false;
 
-  function resolveCanonicalCode() {
+<script id="rjNearbyDriverCleanIconStyle">
+(function enhanceRealNearbyDriverIcons() {
+  function detectServiceEmoji() {
     const ord = window.__rjActiveOrder || {};
-    const resiEl = document.getElementById("resiCodeText");
-    const fromResiEl = (resiEl && resiEl.textContent || "").trim();
-
-    const candidates = [
-      ord.orderCode,
-      ord.resiNumber,
-      ord.resiCode,
-      ord.trackingCode,
-      ord.code,
-      fromResiEl
-    ].map((v) => (v == null ? "" : String(v).trim())).filter(Boolean);
-
-    const prefixed = candidates.find((c) => /^R[A-Z0-9_-]{3,20}$/i.test(c));
-    if (prefixed) return prefixed.toUpperCase();
-
-    const bodyTxt = (document.body && document.body.innerText) || "";
-    const bannerM = bodyTxt.match(/Orderan Baru Dibuats*(([A-Z0-9_-]{3,}))/i);
-    if (bannerM && bannerM[1]) return bannerM[1].trim().toUpperCase();
-
-    if (candidates[0]) return candidates[0].toUpperCase();
-    if (ord.id) return String(ord.id).trim();
-    return null;
+    const svc = String(ord.serviceType || ord.service || ord.type || document.body.innerText || "").toLowerCase();
+    return /car|mobil|reangcar/.test(svc) ? "🚗" : "🏍️";
   }
 
-  function syncCodeBadge() {
-    if (updating) return;
-    const code = resolveCanonicalCode();
-    if (!code) return;
-
-    updating = true;
-    try {
-      const resiEl = document.getElementById("resiCodeText");
-      if (resiEl && resiEl.textContent.trim() !== code) {
-        resiEl.textContent = code;
-      }
-
-      const infoCard = document.querySelector(".card-box .driver-row, .driver-info");
-      if (infoCard) {
-        const els = infoCard.querySelectorAll("span, small, div, code, b");
-        els.forEach((el) => {
-          if (el.id === "driverNameText" || el.id === "driverPlateText") return;
-          if (el.children.length > 0) return;
-          const t = (el.textContent || "").trim();
-          if (/^[A-Z0-9_-]{5,30}$/.test(t) && !/INDRAMAYU|REANGBIKE|REANGCAR|MOTOR|MOBIL|DRIVER|AKTIF|SIAP|MELUNCUR/i.test(t) && t !== code) {
-            el.textContent = code;
-          }
-        });
-      }
-    } finally {
-      setTimeout(() => { updating = false; }, 40);
-    }
-  }
-
-  function getRealDriverLatLng() {
-    const ord = window.__rjActiveOrder || {};
-    const ext = window.__RJ_DRIVER_COORDS__ || ord.driverLocation || ord.driverCoords || null;
-
-    const latCandidates = [
-      ord.driverLat,
-      ord.driverLatitude,
-      ext && ext.lat,
-      ext && ext.latitude
-    ];
-    const lngCandidates = [
-      ord.driverLng,
-      ord.driverLongitude,
-      ext && ext.lng,
-      ext && ext.longitude
-    ];
-
-    const lat = latCandidates.map(Number).find((n) => Number.isFinite(n));
-    const lng = lngCandidates.map(Number).find((n) => Number.isFinite(n));
-
-    if (Number.isFinite(lat) && Number.isFinite(lng)) {
-      return [lat, lng];
-    }
-    return null;
-  }
-
-  function syncMapOverlays() {
+  function applyCleanIconToMapMarkers() {
     const m = window.__rjOrderMap || (typeof orderMap !== "undefined" ? orderMap : null);
-    if (!m || typeof L === "undefined") return;
+    if (!m || typeof L === "undefined" || !L.divIcon) return;
 
-    const lat = Number(window.__rjPickupLat);
-    const lng = Number(window.__rjPickupLng);
-    const center = [
-      Number.isFinite(lat) ? lat : -6.3275,
-      Number.isFinite(lng) ? lng : 108.3249
-    ];
-
-    const drvName = ((document.getElementById("driverNameText")?.textContent) || "").trim();
-    const isSearching = /mencari driver|mencari kurir|menghubungkan/i.test(drvName);
-
-    if (isSearching && L.circle) {
-      if (!radarCircle) {
-        radarCircle = L.circle(center, {
-          radius: 1000,
-          color: "#047857",
-          weight: 2.5,
-          opacity: 0.9,
-          fillColor: "#10b981",
-          fillOpacity: 0.16
-        }).addTo(m);
-      } else {
-        radarCircle.setLatLng(center);
-        if (m.hasLayer && !m.hasLayer(radarCircle)) radarCircle.addTo(m);
-      }
-    } else if (radarCircle) {
-      try { m.removeLayer(radarCircle); } catch (_) {}
-      radarCircle = null;
-    }
-
-    const realPos = getRealDriverLatLng();
-    if (realPos && L.divIcon && L.marker) {
-      const ord = window.__rjActiveOrder || {};
-      const svc = String(ord.serviceType || ord.service || ord.type || document.body.innerText || "").toLowerCase();
-      const emoji = /car|mobil|reangcar/.test(svc) ? "🚗" : "🏍️";
-      const icon = L.divIcon({
-        className: "rj-grab-clean-vehicle-pin",
-        html: '<div style="font-size:26px;line-height:1;filter:drop-shadow(0 3px 6px rgba(15,23,42,0.42));transform:translateY(-2px);">' + emoji + '</div>',
-        iconSize: [28, 28],
-        iconAnchor: [14, 14]
-      });
-
-      if (!driverIconMarker) {
-        driverIconMarker = L.marker(realPos, { icon, zIndexOffset: 950 }).addTo(m);
-      } else {
-        driverIconMarker.setLatLng(realPos);
-        driverIconMarker.setIcon(icon);
-        if (m.hasLayer && !m.hasLayer(driverIconMarker)) driverIconMarker.addTo(m);
-      }
-    } else if (driverIconMarker) {
-      try { m.removeLayer(driverIconMarker); } catch (_) {}
-      driverIconMarker = null;
-    }
-  }
-
-  let debounce = null;
-  const obs = new MutationObserver(() => {
-    clearTimeout(debounce);
-    debounce = setTimeout(() => {
-      syncCodeBadge();
-      syncMapOverlays();
-    }, 100);
-  });
-
-  if (document.body) {
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => {
-      setTimeout(syncCodeBadge, 300);
-      setTimeout(syncMapOverlays, 450);
+    const emoji = detectServiceEmoji();
+    const cleanIcon = L.divIcon({
+      className: "rj-grab-vehicle-marker",
+      html: '<div style="font-size:26px;line-height:1;filter:drop-shadow(0 3px 6px rgba(15,23,42,0.45));transform:translateY(-2px);">' + emoji + '</div>',
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
     });
-  } else {
-    setTimeout(syncCodeBadge, 300);
-    setTimeout(syncMapOverlays, 450);
+
+    m.eachLayer((layer) => {
+      if (layer && typeof layer.setIcon === "function" && typeof layer.getLatLng === "function") {
+        const el = layer.getElement && layer.getElement();
+        const isPickupOrDropPin = el && (el.classList.contains("pin-pickup") || el.classList.contains("pin-dropoff") || el.querySelector(".pin-pickup, .pin-dropoff"));
+        if (!isPickupOrDropPin) {
+          try { layer.setIcon(cleanIcon); } catch (_) {}
+        }
+      }
+    });
   }
-  setTimeout(syncCodeBadge, 1200);
-  setTimeout(syncMapOverlays, 1200);
+
+  const obs = new MutationObserver(() => {
+    setTimeout(applyCleanIconToMapMarkers, 120);
+  });
+  if (document.body) {
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+  setTimeout(applyCleanIconToMapMarkers, 600);
+  setTimeout(applyCleanIconToMapMarkers, 1500);
 })();
 </script>
 </body>

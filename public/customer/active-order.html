@@ -3201,10 +3201,11 @@
 
 
 
-<script id="rjActiveOrderResiMapFix">
-(function fixResiCodeAndRadarMap() {
+
+<script id="rjActiveOrderSingleMotorFix">
+(function syncSingleMotorIconOnActiveOrder() {
   let radarCircle = null;
-  let driverMarker = null;
+  let motorMarker = null;
   let updating = false;
 
   function resolveCanonicalCode() {
@@ -3233,7 +3234,7 @@
     return null;
   }
 
-  function syncResiAndDriverBadge() {
+  function syncCodeBadge() {
     if (updating) return;
     const code = resolveCanonicalCode();
     if (!code) return;
@@ -3262,6 +3263,17 @@
     }
   }
 
+  function isDriverExplicitlyOffline() {
+    if (typeof window.__RJ_AVAILABLE_DRIVERS_COUNT__ === "number" && window.__RJ_AVAILABLE_DRIVERS_COUNT__ <= 0) {
+      return true;
+    }
+    try {
+      const st = localStorage.getItem("rj_driver_online_status");
+      if (st === "false" || st === "offline") return true;
+    } catch (_) {}
+    return false;
+  }
+
   function syncMapOverlays() {
     const m = window.__rjOrderMap || (typeof orderMap !== "undefined" ? orderMap : null);
     if (!m || typeof L === "undefined") return;
@@ -3276,7 +3288,8 @@
     const drvName = ((document.getElementById("driverNameText")?.textContent) || "").trim();
     const isSearching = /mencari driver|mencari kurir|menghubungkan/i.test(drvName);
     const ord = window.__rjActiveOrder || {};
-    const hasRealDriver = !isSearching && Boolean(ord.driverName || (drvName && !/mencari|menunggu|belum ada/i.test(drvName)));
+    const hasAssignedDriver = !isSearching && Boolean(ord.driverName || (drvName && !/mencari|menunggu|belum ada/i.test(drvName)));
+    const showMotor = (isSearching && !isDriverExplicitlyOffline()) || hasAssignedDriver;
 
     if (isSearching && L.circle) {
       if (!radarCircle) {
@@ -3297,25 +3310,29 @@
       radarCircle = null;
     }
 
-    if (hasRealDriver && L.divIcon && L.marker) {
+    if (showMotor && L.divIcon && L.marker) {
       const svc = String(ord.serviceType || ord.service || ord.type || document.body.innerText || "").toLowerCase();
       const emoji = /car|mobil|reangcar/.test(svc) ? "🚗" : "🏍️";
       const icon = L.divIcon({
-        className: "rj-real-driver-icon",
-        html: '<div style="width:36px;height:36px;border-radius:999px;background:#047857;border:2.5px solid #ffffff;box-shadow:0 4px 12px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:18px;">' + emoji + '</div>',
-        iconSize: [36, 36],
-        iconAnchor: [18, 18]
+        className: "rj-single-motor-icon",
+        html: '<div style="width:38px;height:38px;border-radius:999px;background:#ffffff;border:2.5px solid #047857;box-shadow:0 5px 14px rgba(4,120,87,0.35);display:flex;align-items:center;justify-content:center;font-size:19px;">' + emoji + '</div>',
+        iconSize: [38, 38],
+        iconAnchor: [19, 19]
       });
-      const pos = [center[0] - 0.0024, center[1] - 0.0018];
-      if (!driverMarker) {
-        driverMarker = L.marker(pos, { icon, zIndexOffset: 900 }).addTo(m);
+
+      const dLat = Number.isFinite(Number(ord.driverLat)) ? Number(ord.driverLat) : (center[0] - 0.0028);
+      const dLng = Number.isFinite(Number(ord.driverLng)) ? Number(ord.driverLng) : (center[1] - 0.0022);
+
+      if (!motorMarker) {
+        motorMarker = L.marker([dLat, dLng], { icon, zIndexOffset: 950 }).addTo(m);
       } else {
-        driverMarker.setLatLng(pos);
-        driverMarker.setIcon(icon);
+        motorMarker.setLatLng([dLat, dLng]);
+        motorMarker.setIcon(icon);
+        if (m.hasLayer && !m.hasLayer(motorMarker)) motorMarker.addTo(m);
       }
-    } else if (driverMarker) {
-      try { m.removeLayer(driverMarker); } catch (_) {}
-      driverMarker = null;
+    } else if (motorMarker) {
+      try { m.removeLayer(motorMarker); } catch (_) {}
+      motorMarker = null;
     }
   }
 
@@ -3323,7 +3340,7 @@
   const obs = new MutationObserver(() => {
     clearTimeout(debounce);
     debounce = setTimeout(() => {
-      syncResiAndDriverBadge();
+      syncCodeBadge();
       syncMapOverlays();
     }, 100);
   });
@@ -3334,14 +3351,14 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
-      setTimeout(syncResiAndDriverBadge, 300);
-      setTimeout(syncMapOverlays, 400);
+      setTimeout(syncCodeBadge, 300);
+      setTimeout(syncMapOverlays, 450);
     });
   } else {
-    setTimeout(syncResiAndDriverBadge, 300);
-    setTimeout(syncMapOverlays, 400);
+    setTimeout(syncCodeBadge, 300);
+    setTimeout(syncMapOverlays, 450);
   }
-  setTimeout(syncResiAndDriverBadge, 1200);
+  setTimeout(syncCodeBadge, 1200);
   setTimeout(syncMapOverlays, 1200);
 })();
 </script>

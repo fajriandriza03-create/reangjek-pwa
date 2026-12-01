@@ -2681,5 +2681,69 @@
   setInterval(applyRulesToOrderPanel, 700);
 })();
 </script>
+
+<script id="rjApplyProfileSavedPickup">
+(function applyProfileAddressToPickupOnce() {
+  let appliedFromProfile = false;
+
+  function pickProfileObj() {
+    if (typeof state !== "undefined" && state && state.currentUser && typeof state.currentUser === "object") {
+      return state.currentUser;
+    }
+    if (window.__rjCurrentUser && typeof window.__rjCurrentUser === "object") {
+      return window.__rjCurrentUser;
+    }
+    return null;
+  }
+
+  function applyIfReady() {
+    if (appliedFromProfile) return;
+    if (typeof state === "undefined" || !state || !state.pickup) return;
+    const u = pickProfileObj();
+    if (!u || typeof u !== "object") return;
+
+    const saved = (u.savedAddress && typeof u.savedAddress === "object")
+      ? u.savedAddress
+      : ((u.defaultAddress && typeof u.defaultAddress === "object") ? u.defaultAddress : null);
+
+    const pLat = Number(
+      (saved && (saved.lat ?? saved.latitude)) ??
+      u.addressLat ?? u.lat ?? u.lastLat ?? NaN
+    );
+    const pLng = Number(
+      (saved && (saved.lng ?? saved.longitude)) ??
+      u.addressLng ?? u.lng ?? u.lastLng ?? NaN
+    );
+    const addrText = String(
+      (saved && (saved.address || saved.street || saved.label)) ||
+      u.address || u.homeAddress || u.alamat || ""
+    ).trim();
+    const detailText = String(
+      (saved && (saved.detail || saved.note || saved.patokan)) ||
+      u.addressDetail || u.detailAlamat || ""
+    ).trim();
+
+    if (!addrText && (!Number.isFinite(pLat) || !Number.isFinite(pLng))) return;
+
+    appliedFromProfile = true;
+    if (Number.isFinite(pLat)) state.pickup.lat = pLat;
+    if (Number.isFinite(pLng)) state.pickup.lng = pLng;
+    if (addrText) state.pickup.street = addrText;
+    if (detailText) state.pickup.detail = detailText;
+
+    try {
+      if (typeof renderPickupUI === "function") renderPickupUI();
+      if (typeof updateFarePreview === "function") updateFarePreview();
+      const m = typeof getMapInstance === "function" ? getMapInstance() : null;
+      if (m && typeof m.setView === "function" && Number.isFinite(state.pickup.lat) && Number.isFinite(state.pickup.lng)) {
+        m.setView([state.pickup.lat, state.pickup.lng], typeof m.getZoom === "function" ? Math.max(15, m.getZoom()) : 15, { animate: false });
+      }
+    } catch (_) {}
+  }
+
+  setInterval(applyIfReady, 500);
+  setTimeout(applyIfReady, 200);
+})();
+</script>
 </body>
 </html>

@@ -2764,5 +2764,77 @@
   setTimeout(applyIfReady, 200);
 })();
 </script>
+
+<script id="rjRefreshPickupOnProfileSync">
+(function () {
+  function syncFromStoredProfile() {
+    if (window.__rjUserChangedPickup) return;
+    if (typeof state === "undefined" || !state || !state.pickup) return;
+    if (state.pickup.manualOverride) return;
+
+    let raw = "";
+    try {
+      raw = localStorage.getItem("rj_user_profile") || "";
+    } catch (_) {}
+    if (!raw) return;
+
+    try {
+      const parsed = JSON.parse(raw);
+      const u = (parsed && typeof parsed === "object") ? (parsed.user || parsed.data || parsed) : null;
+      if (!u || typeof u !== "object") return;
+
+      const sAddr = (u.savedAddress && typeof u.savedAddress === "object")
+        ? u.savedAddress
+        : ((u.defaultAddress && typeof u.defaultAddress === "object") ? u.defaultAddress : null);
+
+      const pLat = Number(
+        (sAddr && (sAddr.lat ?? sAddr.latitude)) ??
+        u.addressLat ?? u.lat ?? u.lastLat ?? NaN
+      );
+      const pLng = Number(
+        (sAddr && (sAddr.lng ?? sAddr.longitude)) ??
+        u.addressLng ?? u.lng ?? u.lastLng ?? NaN
+      );
+      const pStreet = String(
+        (sAddr && (sAddr.address || sAddr.street || sAddr.label)) ||
+        u.address || u.homeAddress || u.alamat ||
+        (sAddr && sAddr.district ? "Indramayu, " + sAddr.district : "") || ""
+      ).trim();
+      const pDetail = String(
+        (sAddr && (sAddr.detail || sAddr.note || sAddr.patokan)) ||
+        u.addressDetail || u.detailAlamat || ""
+      ).trim();
+
+      let changed = false;
+      if (Number.isFinite(pLat) && state.pickup.lat !== pLat) {
+        state.pickup.lat = pLat;
+        changed = true;
+      }
+      if (Number.isFinite(pLng) && state.pickup.lng !== pLng) {
+        state.pickup.lng = pLng;
+        changed = true;
+      }
+      if (pStreet && state.pickup.street !== pStreet) {
+        state.pickup.street = pStreet;
+        changed = true;
+      }
+      if (pDetail && state.pickup.detail !== pDetail) {
+        state.pickup.detail = pDetail;
+        changed = true;
+      }
+
+      if (changed) {
+        if (typeof renderPickupUI === "function") renderPickupUI();
+        if (typeof applyToPickupStateAndDisplay === "function") applyToPickupStateAndDisplay();
+        if (typeof updateFarePreview === "function") updateFarePreview();
+      }
+    } catch (_) {}
+  }
+
+  setInterval(syncFromStoredProfile, 800);
+  setTimeout(syncFromStoredProfile, 400);
+  setTimeout(syncFromStoredProfile, 1800);
+})();
+</script>
 </body>
 </html>

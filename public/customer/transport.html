@@ -694,6 +694,25 @@
           return;
         }
         const cached = JSON.parse(localStorage.getItem('rj_user_profile') || '{}');
+      try {
+        const pObj = (cached && typeof cached === 'object') ? (cached.user || cached.data || cached) : {};
+        const sAddr = (pObj && typeof pObj.savedAddress === 'object') ? pObj.savedAddress : null;
+        const pLat = Number((sAddr && (sAddr.lat ?? sAddr.latitude)) ?? pObj.lat ?? pObj.lastLat ?? NaN);
+        const pLng = Number((sAddr && (sAddr.lng ?? sAddr.longitude)) ?? pObj.lng ?? pObj.lastLng ?? NaN);
+        const pStreet = String((sAddr && (sAddr.address || sAddr.street || sAddr.label)) || pObj.address || pObj.homeAddress || (sAddr && sAddr.district ? `Indramayu, ${sAddr.district}` : '') || '').trim();
+        const pDetail = String((sAddr && (sAddr.detail || sAddr.note)) || pObj.addressDetail || '').trim();
+        if (typeof state !== 'undefined' && state && state.pickup) {
+          if (Number.isFinite(pLat)) state.pickup.lat = pLat;
+          if (Number.isFinite(pLng)) state.pickup.lng = pLng;
+          if (pStreet) state.pickup.street = pStreet;
+          if (pDetail) state.pickup.detail = pDetail;
+          if (typeof renderPickupUI === 'function') renderPickupUI();
+          const mObj = typeof getMapInstance === 'function' ? getMapInstance() : null;
+          if (mObj && typeof mObj.setView === 'function' && Number.isFinite(state.pickup.lat) && Number.isFinite(state.pickup.lng)) {
+            mObj.setView([state.pickup.lat, state.pickup.lng], typeof mObj.getZoom === 'function' ? Math.max(15, mObj.getZoom()) : 15, { animate: false });
+          }
+        }
+      } catch (_) {}
         state.currentUser = {
           uid: user.uid,
           name: savedAddr.name || cached.name || user.displayName || 'Pelanggan',

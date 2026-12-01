@@ -2703,7 +2703,7 @@
         window.__rjLiveDriverMarker = L.marker([drvLat, drvLng], {
           icon: L.divIcon({
             className: "",
-            html: "<div style=\"width:30px;height:30px;border-radius:999px;background:#059669;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);font-size:13px;\"><i class=\"fas fa-motorcycle\"></i></div>",
+            "<div style=\"font-size:24px;line-height:1;filter:drop-shadow(0 3px 6px rgba(15,23,42,0.45));\">🏍️</div>",
             iconSize: [30, 30],
             iconAnchor: [15, 15]
           })
@@ -3349,6 +3349,56 @@
   }
   setTimeout(syncCodeBadge, 1200);
   setTimeout(syncRadarAndNearbyGroup, 1200);
+})();
+</script>
+<script id="rjCenterOrderPickupSync">
+(function syncOrderPickupViewOncePerOrder() {
+  let lastCenteredOrderKey = "";
+
+  function extractCoord(obj, keys) {
+    if (!obj || typeof obj !== "object") return NaN;
+    for (let i = 0; i < keys.length; i++) {
+      const k = keys[i];
+      const parts = k.split(".");
+      let cur = obj;
+      for (let j = 0; j < parts.length; j++) {
+        cur = cur ? cur[parts[j]] : undefined;
+      }
+      if (cur !== undefined && cur !== null && cur !== "") {
+        const n = Number(cur);
+        if (Number.isFinite(n)) return n;
+      }
+    }
+    return NaN;
+  }
+
+  function applyPickupCenter() {
+    const mapObj = window.orderMap || window.map || window.rjMap || null;
+    const ord = window.__rjActiveOrder || (typeof activeOrder !== "undefined" ? activeOrder : null);
+    if (!mapObj || !ord || typeof mapObj.setView !== "function") return;
+
+    const orderKey = String(ord.id || ord.orderId || ord.orderCode || "");
+    if (!orderKey || orderKey === lastCenteredOrderKey) return;
+
+    const pLat = extractCoord(ord, ["pickup.lat", "pickup.latitude", "pickupLat", "origin.lat", "origin.latitude"]);
+    const pLng = extractCoord(ord, ["pickup.lng", "pickup.longitude", "pickupLng", "origin.lng", "origin.longitude"]);
+    if (!Number.isFinite(pLat) || !Number.isFinite(pLng)) return;
+
+    window.__rjPickupLat = pLat;
+    window.__rjPickupLng = pLng;
+    lastCenteredOrderKey = orderKey;
+
+    try {
+      const z = typeof mapObj.getZoom === "function" ? Math.max(15, mapObj.getZoom()) : 15;
+      mapObj.setView([pLat, pLng], z, { animate: false });
+      if (typeof mapObj.invalidateSize === "function") {
+        setTimeout(() => { try { mapObj.invalidateSize(); } catch (_) {} }, 120);
+      }
+    } catch (_) {}
+  }
+
+  setInterval(applyPickupCenter, 700);
+  setTimeout(applyPickupCenter, 250);
 })();
 </script>
 </body>

@@ -458,9 +458,11 @@
       document.getElementById('btnGoogleLogin').addEventListener('click', async function () {
         try {
           clearBoxes();
-          await window.ReangAuth.signInWithGoogle();
+          var provider = new firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
+          await window.ReangAuth.auth.signInWithPopup(provider);
           await boot();
-        } catch (err) { showError('Login Google gagal. Coba lagi ya.'); }
+        } catch (err) { showError('Login Google gagal di browser dalam aplikasi. Buka panel ini langsung di Chrome, atau masuk pakai email dan kata sandi di bawah.'); }
       });
       document.getElementById('btnEmailLogin').addEventListener('click', async function () {
         var email = document.getElementById('emailInput').value.trim();

@@ -720,7 +720,7 @@
     <!-- Pilihan Mitra Populer -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">Pilihan Populer Hari Ini</h2>
+        <h2 class="section-title">Mitra Kuliner & Belanja</h2>
         <span class="section-link" onclick="window.handleServiceClick('/customer/food-shop.html?type=all', 'Semua Mitra Resto & Mart')">Lihat Semua</span>
       </div>
       <div class="merchant-list" id="popularMixedMerchantList"></div>
@@ -793,7 +793,7 @@
       currentUserProfile: null,
       pendingTargetUrl: '/customer/account.html',
       pendingServiceLabel: 'Layanan ReangJek',
-      adminWhatsappNumber: '6281234567890'
+      adminWhatsappNumber: ''
     };
 
     window.switchAuthTab = function(mode) {
@@ -845,6 +845,10 @@
   };
 
     window.triggerWhatsAppDirect = function() {
+      if (!window.rjState.adminWhatsappNumber) {
+        window.showModalAlert('Nomor WhatsApp admin belum diatur. Silakan masuk dengan Akun Google untuk memesan.', 'error');
+        return;
+      }
       const label = window.rjState.pendingServiceLabel || 'Layanan ReangJek';
       const text = `Halo Admin ReangJek 👋, saya mau order layanan *${label}*. Mohon dibantu proses pemesanannya ya.`;
       const waUrl = `https://wa.me/${window.rjState.adminWhatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -1024,61 +1028,18 @@
         }, 3500);
       }
 
-      const DUMMY_POPULAR_MIXED = [
-        {
-          type: 'food',
-          icon: '🍜',
-          bg: '#ffedd5',
-          name: 'Cimol Lezat Mang Uji (Terlaris)',
-          meta: '0.6 km • ⭐ 4.9 • Cimol Goreng, Krezz & Kuah',
-          tag: 'ReangFood • Terlaris Terdekat',
-          url: '/customer/food-shop.html?type=food',
-          label: 'ReangFood (Kuliner)'
-        },
-        {
-          type: 'mart',
-          icon: '🛒',
-          bg: '#e0e7ff',
-          name: 'Toko Sembako & Minimarket Dermayu',
-          meta: '0.8 km • ⭐ 4.9 • Beras, Minyak, Gula & Kopi',
-          tag: 'ReangMart • Toko Terdekat',
-          url: '/customer/food-shop.html?type=mart',
-          label: 'ReangMart (Belanja)'
-        },
-        {
-          type: 'food',
-          icon: '🍛',
-          bg: '#dcfce7',
-          name: 'Nasi Lengko & Empal Gentong Pantura',
-          meta: '1.1 km • ⭐ 4.8 • Kuliner Khas Indramayu',
-          tag: 'ReangFood • Terlaris Terdekat',
-          url: '/customer/food-shop.html?type=food',
-          label: 'ReangFood (Kuliner)'
-        },
-        {
-          type: 'mart',
-          icon: '🥬',
-          bg: '#fef3c7',
-          name: 'Warung Segar & Kebutuhan Harian Karangsong',
-          meta: '1.4 km • ⭐ 4.8 • Sayur Segar, Telur & Bumbu Dapur',
-          tag: 'ReangMart • Toko Terdekat',
-          url: '/customer/food-shop.html?type=mart',
-          label: 'ReangMart (Belanja)'
-        }
-      ];
-
       const listEl = document.getElementById('popularMixedMerchantList');
       if (listEl) {
-        listEl.innerHTML = DUMMY_POPULAR_MIXED.map(m => `
-          <div class="merchant-card" onclick="window.handleServiceClick('${m.url}', '${m.label}')">
-            <div class="merchant-thumb" style="background:${m.bg};">${m.icon}</div>
+        listEl.innerHTML = `
+          <div class="merchant-card" style="cursor:default;">
+            <div class="merchant-thumb" style="background:#ecfdf5;">🛵</div>
             <div class="merchant-info">
-              <div class="merchant-title">${m.name}</div>
-              <div class="merchant-meta">Buka • ${m.meta}</div>
-              <span class="merchant-tag">${m.tag}</span>
+              <div class="merchant-title">Mitra kuliner & belanja segera hadir</div>
+              <div class="merchant-meta">Kami sedang menyiapkan mitra resto dan toko lokal Indramayu.</div>
+              <span class="merchant-tag">ReangFood & ReangMart</span>
             </div>
           </div>
-        `).join('');
+        `;
       }
     })();
 
@@ -1447,7 +1408,7 @@
 
     setTimeout(pollBadges, 500);
     setTimeout(pollBadges, 1800);
-    setInterval(pollBadges, 9000);
+    setInterval(pollBadges, 20000);
   })();
 </script>
 <!-- RJ_BOTTOM_NAV_BADGES_END -->
@@ -1492,7 +1453,7 @@
   }
   .rj-notif-popover {
     position: fixed;
-    top: 112px;
+    bottom: 84px;
     right: 14px;
     width: min(320px, calc(100vw - 28px));
     max-height: 65dvh;
@@ -1649,7 +1610,7 @@
     ensureBellBesideIndramayu();
     setTimeout(() => { ensureBellBesideIndramayu(); loadUnreadNotifications(); }, 350);
     setTimeout(() => { ensureBellBesideIndramayu(); loadUnreadNotifications(); }, 1400);
-    setInterval(loadUnreadNotifications, 10000);
+    setInterval(loadUnreadNotifications, 30000);
   })();
 </script>
 <!-- RJ_HEADER_BELL_NOTIF_END -->

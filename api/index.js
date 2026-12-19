@@ -26,19 +26,20 @@ module.exports = async (req, res) => {
     const p = (req.url || "").split("?")[0].replace(/^\/api\/?/, "").replace(/\/+$/, "");
     const loadFn = loaderMap[p];
     if (!loadFn) {
-      return res.status(404).json({ ok: false, message: "Endpoint tidak ditemukan: " + p });
+      return res.status(404).json({ ok: false, code: "NOT_FOUND", message: "Endpoint tidak ditemukan." });
     }
     const mod = loadFn();
     const fn = mod && (typeof mod === "function" ? mod : mod.default);
     if (typeof fn !== "function") {
-      return res.status(500).json({ ok: false, message: "Handler tidak valid untuk: " + p });
+      return res.status(500).json({ ok: false, code: "INTERNAL_ERROR", message: "Terjadi kesalahan pada server. Silakan coba lagi." });
     }
     return await fn(req, res);
   } catch (e) {
     console.error("[API_ERROR]", e);
     return res.status(500).json({
       ok: false,
-      message: e && e.message ? e.message : "Server Error"
+      code: "INTERNAL_ERROR",
+      message: "Terjadi kesalahan pada server. Silakan coba lagi."
     });
   }
 };

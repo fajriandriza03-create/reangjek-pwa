@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#047857" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>ReangJek — Super Admin</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #1f2937; color: #111827; display: flex; justify-content: center; min-height: 100vh; }
+    .app-shell { width: 100%; max-width: 520px; background: #f3f4f6; min-height: 100vh; position: relative; padding: 18px 16px 96px; box-shadow: 0 0 30px rgba(0,0,0,.2); display: flex; flex-direction: column; }
+    h1 { font-size: 20px; color: #065f46; }
+    .subtitle { font-size: 13px; color: #6b7280; margin-top: 4px; }
+    .card { background: #fff; border-radius: 16px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+    .card h2 { font-size: 15px; margin-bottom: 10px; color: #111827; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; }
+    .stat .num { font-size: 22px; font-weight: 900; color: #065f46; }
+    .stat .label { font-size: 12px; color: #374151; margin-top: 2px; }
+    .stat.warn { background: #fffbeb; border-color: #fde68a; }
+    .stat.warn .num { color: #92400e; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+    .row:last-child { border-bottom: none; }
+    .row .main { min-width: 0; flex: 1; }
+    .row .title { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .row .meta { font-size: 12px; color: #6b7280; margin-top: 2px; overflow-wrap: anywhere; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: #3730a3; }
+    .badge.green { background: #d1fae5; color: #065f46; }
+    .badge.red { background: #fee2e2; color: #991b1b; }
+    .badge.amber { background: #fef3c7; color: #92400e; }
+    .btn { border: none; border-radius: 12px; padding: 12px 16px; font-size: 14px; font-weight: 800; cursor: pointer; min-height: 48px; }
+    .btn-primary { background: #047857; color: #fff; width: 100%; }
+    .btn-ghost { background: #e5e7eb; color: #111827; }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-sm { padding: 9px 12px; min-height: 42px; font-size: 13px; border-radius: 10px; }
+    .btn:disabled { opacity: .55; cursor: wait; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .actions .btn { flex: 1; }
+    input, select { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 12px; font-size: 15px; background: #fff; margin-top: 8px; }
+    label { font-size: 13px; font-weight: 700; color: #374151; display: block; margin-top: 12px; }
+    .empty { text-align: center; color: #6b7280; font-size: 13px; padding: 22px 10px; }
+    .error-box { background: #fee2e2; color: #991b1b; border-radius: 12px; padding: 12px; font-size: 13px; margin-top: 12px; display: none; }
+    .ok-box { background: #d1fae5; color: #065f46; border-radius: 12px; padding: 12px; font-size: 13px; margin-top: 12px; display: none; }
+    .tab-page { display: none; }
+    .tab-page.active { display: block; }
+    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; background: #fff; border-top: 1px solid #e5e7eb; display: none; z-index: 50; padding-bottom: env(safe-area-inset-bottom); }
+    .bottom-nav button { flex: 1; background: none; border: none; padding: 10px 2px 12px; font-size: 11px; font-weight: 700; color: #6b7280; cursor: pointer; min-height: 58px; }
+    .bottom-nav button i { display: block; font-size: 19px; margin-bottom: 3px; }
+    .bottom-nav button.active { color: #047857; }
+    .login-wrap { margin-top: auto; }
+    .proof-img { width: 100%; max-height: 320px; object-fit: contain; border-radius: 12px; margin-top: 10px; background: #f9fafb; }
+    .price-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .price-grid label { margin-top: 8px; font-size: 11px; }
+    .price-grid input { margin-top: 4px; padding: 10px 8px; font-size: 14px; }
+    .muted { font-size: 12px; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <h1>ReangJek Super Admin</h1>
+    <p class="subtitle" id="whoami">Panel operasional Kabupaten Indramayu</p>
+
+    <div class="error-box" id="errorBox"></div>
+    <div class="ok-box" id="okBox"></div>
+
+    <section id="loginGate" class="login-wrap" style="display:none">
+      <div class="card">
+        <h2>Masuk sebagai super admin</h2>
+        <p class="muted">Pakai akun yang emailnya sama dengan email super admin awal yang diatur di server. Akun lain akan ditolak.</p>
+        <label for="emailInput">Email</label>
+        <input id="emailInput" type="email" autocomplete="email" placeholder="email@contoh.com" />
+        <label for="passwordInput">Kata sandi</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Kata sandi" />
+        <div class="actions">
+          <button class="btn btn-primary" id="btnEmailLogin">Masuk dengan email</button>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost" id="btnGoogleLogin" style="width:100%"><i class="fa-brands fa-google"></i> Masuk dengan Google</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="deniedGate" class="login-wrap" style="display:none">
+      <div class="card">
+        <h2>Akses ditolak</h2>
+        <p class="muted" id="deniedText">Akun ini bukan super admin.</p>
+        <div class="actions">
+          <button class="btn btn-danger" id="btnSignOutDenied">Keluar dan ganti akun</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="panel" style="display:none">
+      <section class="tab-page active" id="tab-ringkasan">
+        <div class="card">
+          <h2>Ringkasan</h2>
+          <div class="grid" id="overviewGrid"><div class="empty">Memuat…</div></div>
+          <div class="actions"><button class="btn btn-ghost" data-refresh="ringkasan">Muat ulang</button></div>
+        </div>
+        <div class="card">
+          <h2>Riwayat aksi admin</h2>
+          <div id="logsList"><div class="empty">Memuat…</div></div>
+        </div>
+      </section>
+
+      <section class="tab-page" id="tab-pengguna">
+        <div class="card">
+          <h2>Pengguna</h2>
+          <input id="userSearch" type="search" placeholder="Cari nama, email, atau nomor HP" />
+          <select id="userRoleFilter">
+            <option value="">Semua role</option>
+            <option value="customer">Customer</option>
+            <option value="driver">Driver</option>
+            <option value="resto">Resto</option>
+            <option value="admin_ops">Admin Ops</option>
+            <option value="super_admin">Super Admin</option>
+          </select>
+          <div class="actions"><button class="btn btn-primary" id="btnUserSearch">Cari / muat ulang</button></div>
+          <div id="usersList" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+        </div>
+      </section>
+
+      <section class="tab-page" id="tab-order">
+        <div class="card">
+          <h2>Order terbaru</h2>
+          <select id="orderStatusFilter">
+            <option value="">Semua status</option>
+            <option value="searching_driver">Mencari driver</option>
+            <option value="driver_assigned">Driver ditugaskan</option>
+            <option value="completed">Selesai</option>
+            <option value="cancelled">Dibatalkan</option>
+          </select>
+          <div class="actions"><button class="btn btn-primary" id="btnOrderSearch">Muat ulang</button></div>
+          <div id="ordersList" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+        </div>
+      </section>
+
+      <section class="tab-page" id="tab-keuangan">
+        <div class="card">
+          <h2>Cashout driver menunggu</h2>
+          <p class="muted">Setujui hanya setelah transfer manual benar-benar dilakukan. Tolak akan mengembalikan saldo ke dompet driver.</p>
+          <div id="withdrawalsList" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+        </div>
+        <div class="card">
+          <h2>Bukti pembayaran menunggu verifikasi</h2>
+          <div id="proofsList"><div class="empty">Memuat…</div></div>
+          <div class="actions"><button class="btn btn-ghost" data-refresh="keuangan">Muat ulang</button></div>
+        </div>
+      </section>
+
+      <section class="tab-page" id="tab-pengaturan">
+        <div class="card">
+          <h2>Tarif layanan (Rp)</h2>
+          <p class="muted">Perubahan langsung dipakai perhitungan tarif server untuk order baru.</p>
+          <div id="pricingForm"><div class="empty">Memuat…</div></div>
+          <div class="actions"><button class="btn btn-primary" id="btnSavePricing">Simpan tarif</button></div>
+        </div>
+        <div class="card">
+          <h2>Nomor WhatsApp admin</h2>
+          <label for="waInput">Nomor WA (kosongkan untuk menonaktifkan tombol WA)</label>
+          <input id="waInput" type="tel" placeholder="08xxxxxxxxxx" />
+          <div class="actions"><button class="btn btn-primary" id="btnSaveWa">Simpan nomor WA</button></div>
+        </div>
+        <div class="card">
+          <h2>Akun</h2>
+          <div class="actions"><button class="btn btn-danger" id="btnSignOut">Keluar</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-tab="ringkasan" class="active"><i class="fa-solid fa-chart-simple"></i>Ringkasan</button>
+    <button data-tab="pengguna"><i class="fa-solid fa-users"></i>Pengguna</button>
+    <button data-tab="order"><i class="fa-solid fa-receipt"></i>Order</button>
+    <button data-tab="keuangan"><i class="fa-solid fa-wallet"></i>Keuangan</button>
+    <button data-tab="pengaturan"><i class="fa-solid fa-gear"></i>Pengaturan</button>
+  </nav>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="/assets/js/config/firebase-auth.js"></script>
+  <script src="/assets/js/core/api.js"></script>
+  <script>
+    (function () {
+      var loaded = {};
+      var pricingKeys = [];
+
+      function esc(v) {
+        return String(v == null ? '' : v)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function rupiah(n) { return 'Rp ' + Number(n || 0).toLocaleString('id-ID'); }
+      function fmtDate(iso) {
+        if (!iso) return '-';
+        var d = new Date(iso);
+        return isNaN(d) ? '-' : d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      }
+      function showError(msg) {
+        var box = document.getElementById('errorBox');
+        box.textContent = msg || 'Terjadi kesalahan.';
+        box.style.display = 'block';
+        document.getElementById('okBox').style.display = 'none';
+      }
+      function showOk(msg) {
+        var box = document.getElementById('okBox');
+        box.textContent = msg;
+        box.style.display = 'block';
+        document.getElementById('errorBox').style.display = 'none';
+      }
+      function clearBoxes() {
+        document.getElementById('errorBox').style.display = 'none';
+        document.getElementById('okBox').style.display = 'none';
+      }
+      function stat(label, value, warn) {
+        return '<div class="stat' + (warn && Number(value) > 0 ? ' warn' : '') + '"><div class="num">' +
+          esc(value == null ? '-' : value) + '</div><div class="label">' + esc(label) + '</div></div>';
+      }
+
+      async function loadOverview() {
+        var res = await window.ReangApi.get('/api/admin/overview');
+        var d = res.data || {};
+        var byRole = d.usersByRole || {};
+        document.getElementById('overviewGrid').innerHTML =
+          stat('Order hari ini', d.ordersToday) +
+          stat('Mencari driver', d.ordersSearching, true) +
+          stat('Order berjalan', d.ordersActive) +
+          stat('Total pengguna', d.usersTotal) +
+          stat('Driver', byRole.driver) +
+          stat('Resto', byRole.resto) +
+          stat('Bukti bayar menunggu', d.paymentProofPending, true) +
+          stat('Cashout menunggu', d.withdrawalsPending, true) +
+          stat('Laporan order terbuka', d.reportsOpen, true) +
+          stat('Akun disuspend', d.usersSuspended, true);
+        var logsRes = await window.ReangApi.get('/api/admin/logs?limit=20');
+        var logs = (logsRes.data && logsRes.data.logs) || [];
+        document.getElementById('logsList').innerHTML = logs.length ? logs.map(function (l) {
+          return '<div class="row"><div class="main"><div class="title">' + esc(l.summary || l.action) + '</div>' +
+            '<div class="meta">' + esc(fmtDate(l.createdAt)) + ' • ' + esc(l.actorEmail) + '</div></div></div>';
+        }).join('') : '<div class="empty">Belum ada aksi admin tercatat.</div>';
+      }
+
+      function roleBadge(role) { return '<span class="badge">' + esc(role) + '</span>'; }
+      function statusBadge(status) {
+        var cls = status === 'active' || status === 'completed' ? 'green'
+          : status === 'suspended' || status === 'cancelled' ? 'red' : 'amber';
+        return '<span class="badge ' + cls + '">' + esc(status || '-') + '</span>';
+      }
+
+      async function loadUsers() {
+        var role = document.getElementById('userRoleFilter').value;
+        var q = document.getElementById('userSearch').value.trim();
+        var qs = '?limit=50' + (role ? '&role=' + encodeURIComponent(role) : '') + (q ? '&q=' + encodeURIComponent(q) : '');
+        var res = await window.ReangApi.get('/api/admin/users' + qs);
+        var users = (res.data && res.data.users) || [];
+        document.getElementById('usersList').innerHTML = users.length ? users.map(function (u) {
+          var suspended = u.status === 'suspended';
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + esc(u.name || '(tanpa nama)') + ' ' + roleBadge(u.role) + ' ' + statusBadge(u.status) + '</div>' +
+            '<div class="meta">' + esc(u.email) + (u.phone ? ' • ' + esc(u.phone) : '') + ' • gabung ' + esc(fmtDate(u.createdAt)) + '</div>' +
+            '<div class="actions">' +
+              '<button class="btn btn-sm ' + (suspended ? 'btn-primary' : 'btn-danger') + '" data-user-action="' + (suspended ? 'activate' : 'suspend') + '" data-uid="' + esc(u.uid) + '" data-name="' + esc(u.name || u.email) + '">' + (suspended ? 'Aktifkan' : 'Suspend') + '</button>' +
+              '<select data-role-select="' + esc(u.uid) + '" style="flex:1;margin-top:0;padding:9px">' +
+                ['customer', 'driver', 'resto', 'admin_ops', 'super_admin'].map(function (r) {
+                  return '<option value="' + r + '"' + (r === u.role ? ' selected' : '') + '>' + r + '</option>';
+                }).join('') +
+              '</select>' +
+              '<button class="btn btn-sm btn-ghost" data-user-action="set_role" data-uid="' + esc(u.uid) + '" data-name="' + esc(u.name || u.email) + '">Ubah role</button>' +
+            '</div></div></div>';
+        }).join('') : '<div class="empty">Tidak ada pengguna yang cocok.</div>';
+      }
+
+      async function loadOrders() {
+        var status = document.getElementById('orderStatusFilter').value;
+        var qs = '?limit=50' + (status ? '&status=' + encodeURIComponent(status) : '');
+        var res = await window.ReangApi.get('/api/admin/orders' + qs);
+        var orders = (res.data && res.data.orders) || [];
+        document.getElementById('ordersList').innerHTML = orders.length ? orders.map(function (o) {
+          var canCancel = o.status === 'searching_driver' || o.status === 'driver_assigned';
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + esc(o.orderCode || o.id) + ' • ' + esc(o.serviceName || o.serviceType) + ' ' + statusBadge(o.status) + '</div>' +
+            '<div class="meta">' + esc(o.customerName) + (o.customerPhone ? ' • ' + esc(o.customerPhone) : '') + ' • ' + esc(fmtDate(o.createdAt)) + '</div>' +
+            '<div class="meta">' + esc(o.pickupAddress) + ' → ' + esc(o.dropoffAddress) + '</div>' +
+            '<div class="meta">' + rupiah(o.totalAmount) + ' • ' + esc(o.paymentMethod || '-') + ' / ' + esc(o.paymentStatus || '-') +
+              (o.driverName ? ' • driver: ' + esc(o.driverName) : '') + (o.hasReport ? ' • <b>ada laporan</b>' : '') + '</div>' +
+            (canCancel ? '<div class="actions"><button class="btn btn-sm btn-danger" data-order-cancel="' + esc(o.id) + '" data-code="' + esc(o.orderCode || o.id) + '">Batalkan order</button></div>' : '') +
+            '</div></div>';
+        }).join('') : '<div class="empty">Belum ada order.</div>';
+      }
+
+      async function loadFinance() {
+        var res = await window.ReangApi.get('/api/admin/finance');
+        var d = res.data || {};
+        var wds = d.withdrawals || [];
+        document.getElementById('withdrawalsList').innerHTML = wds.length ? wds.map(function (w) {
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + rupiah(w.amount) + ' <span class="badge amber">PENDING</span></div>' +
+            '<div class="meta">' + esc(w.bankName) + ' ' + esc(w.accountNumber) + ' a.n. ' + esc(w.accountHolder) + '</div>' +
+            '<div class="meta">Driver ' + esc(w.uid) + ' • ' + esc(fmtDate(w.createdAt)) + '</div>' +
+            '<div class="actions">' +
+              '<button class="btn btn-sm btn-primary" data-cashout="approve_cashout" data-id="' + esc(w.id) + '" data-amount="' + esc(w.amount) + '">Sudah transfer, setujui</button>' +
+              '<button class="btn btn-sm btn-danger" data-cashout="reject_cashout" data-id="' + esc(w.id) + '" data-amount="' + esc(w.amount) + '">Tolak</button>' +
+            '</div></div></div>';
+        }).join('') : '<div class="empty">Tidak ada cashout menunggu. 🎉</div>';
+
+        var proofs = d.paymentProofs || [];
+        document.getElementById('proofsList').innerHTML = proofs.length ? proofs.map(function (p) {
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + esc(p.orderCode || p.orderId) + ' • ' + rupiah(p.totalAmount) + '</div>' +
+            '<div class="meta">' + esc(p.customerName) + ' • ' + esc(p.paymentMethod || '-') + ' • ' + esc(fmtDate(p.createdAt)) + '</div>' +
+            (p.paymentProofUrl ? '<img class="proof-img" alt="Bukti pembayaran" src="' + esc(p.paymentProofUrl) + '" />' : '<div class="meta">Foto bukti tidak tersedia.</div>') +
+            '<div class="actions">' +
+              '<button class="btn btn-sm btn-primary" data-proof="verify_payment" data-id="' + esc(p.orderId) + '">Bukti valid, setujui</button>' +
+              '<button class="btn btn-sm btn-danger" data-proof="reject_payment" data-id="' + esc(p.orderId) + '">Tolak</button>' +
+            '</div></div></div>';
+        }).join('') : '<div class="empty">Tidak ada bukti pembayaran menunggu.</div>';
+      }
+
+      async function loadSettings() {
+        var res = await window.ReangApi.get('/api/admin/settings');
+        var d = res.data || {};
+        var pricing = d.pricing || {};
+        pricingKeys = Object.keys(pricing);
+        document.getElementById('pricingForm').innerHTML = pricingKeys.map(function (key) {
+          var p = pricing[key];
+          return '<div style="margin-top:14px"><b style="font-size:14px">' + esc(p.name) + '</b>' +
+            (p.source === 'default' ? ' <span class="badge amber">tarif bawaan kode</span>' : '') +
+            '<div class="price-grid">' +
+              '<div><label>Dasar</label><input type="number" min="3000" step="500" data-price="' + key + ':baseFare" value="' + esc(p.baseFare) + '" /></div>' +
+              '<div><label>Per km</label><input type="number" min="1000" step="100" data-price="' + key + ':perKm" value="' + esc(p.perKm) + '" /></div>' +
+              '<div><label>Minimum</label><input type="number" min="5000" step="500" data-price="' + key + ':minFare" value="' + esc(p.minFare) + '" /></div>' +
+            '</div></div>';
+        }).join('');
+        document.getElementById('waInput').value = d.adminWhatsapp || '';
+      }
+
+      var loaders = {
+        ringkasan: loadOverview,
+        pengguna: loadUsers,
+        order: loadOrders,
+        keuangan: loadFinance,
+        pengaturan: loadSettings
+      };
+
+      async function loadTab(tab, force) {
+        if (loaded[tab] && !force) return;
+        try {
+          clearBoxes();
+          await loaders[tab]();
+          loaded[tab] = true;
+        } catch (err) {
+          showError(err.message || 'Gagal memuat data.');
+        }
+      }
+
+      function switchTab(tab) {
+        document.querySelectorAll('.tab-page').forEach(function (el) { el.classList.remove('active'); });
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.querySelectorAll('#bottomNav button').forEach(function (b) {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        window.scrollTo(0, 0);
+        loadTab(tab, false);
+      }
+
+      document.querySelectorAll('#bottomNav button').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.dataset.tab); });
+      });
+      document.querySelectorAll('[data-refresh]').forEach(function (b) {
+        b.addEventListener('click', function () { loadTab(b.dataset.refresh, true); });
+      });
+      document.getElementById('btnUserSearch').addEventListener('click', function () { loadTab('pengguna', true); });
+      document.getElementById('btnOrderSearch').addEventListener('click', function () { loadTab('order', true); });
+
+      document.addEventListener('click', async function (ev) {
+        var btn = ev.target.closest('button');
+        if (!btn) return;
+        try {
+          if (btn.dataset.userAction) {
+            var action = btn.dataset.userAction;
+            var payload = { uid: btn.dataset.uid, action: action };
+            var label = action === 'suspend' ? 'Suspend' : action === 'activate' ? 'Aktifkan' : 'Ubah role';
+            if (action === 'set_role') {
+              var sel = document.querySelector('[data-role-select="' + btn.dataset.uid + '"]');
+              payload.role = sel ? sel.value : '';
+              label += ' menjadi ' + payload.role;
+            }
+            if (!window.confirm(label + ' akun ' + btn.dataset.name + '?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/user-action', payload);
+            showOk('Pengguna berhasil diperbarui.');
+            await loadTab('pengguna', true);
+          } else if (btn.dataset.orderCancel) {
+            if (!window.confirm('Batalkan order ' + btn.dataset.code + '?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/orders', { orderId: btn.dataset.orderCancel, action: 'cancel_order' });
+            showOk('Order dibatalkan.');
+            await loadTab('order', true);
+          } else if (btn.dataset.cashout) {
+            var approve = btn.dataset.cashout === 'approve_cashout';
+            var msg = approve
+              ? 'Pastikan transfer ' + rupiah(btn.dataset.amount) + ' sudah benar-benar dilakukan. Setujui cashout ini?'
+              : 'Tolak cashout ' + rupiah(btn.dataset.amount) + '? Saldo akan dikembalikan ke dompet driver.';
+            if (!window.confirm(msg)) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/finance', { withdrawalId: btn.dataset.id, action: btn.dataset.cashout });
+            showOk('Cashout berhasil diproses.');
+            await loadTab('keuangan', true);
+          } else if (btn.dataset.proof) {
+            var okProof = btn.dataset.proof === 'verify_payment';
+            if (!window.confirm(okProof ? 'Bukti pembayaran ini valid?' : 'Tolak bukti pembayaran ini?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/orders', { orderId: btn.dataset.id, action: btn.dataset.proof });
+            showOk('Status pembayaran diperbarui.');
+            await loadTab('keuangan', true);
+          }
+        } catch (err) {
+          btn.disabled = false;
+          showError(err.message || 'Aksi gagal.');
+        }
+      });
+
+      document.getElementById('btnSavePricing').addEventListener('click', async function () {
+        var pricing = {};
+        document.querySelectorAll('[data-price]').forEach(function (input) {
+          var parts = input.dataset.price.split(':');
+          pricing[parts[0]] = pricing[parts[0]] || {};
+          pricing[parts[0]][parts[1]] = Number(input.value);
+        });
+        if (!window.confirm('Simpan tarif baru? Order baru akan memakai tarif ini.')) return;
+        try {
+          await window.ReangApi.post('/api/admin/settings', { pricing: pricing });
+          showOk('Tarif tersimpan.');
+          await loadTab('pengaturan', true);
+        } catch (err) { showError(err.message || 'Gagal menyimpan tarif.'); }
+      });
+
+      document.getElementById('btnSaveWa').addEventListener('click', async function () {
+        try {
+          await window.ReangApi.post('/api/admin/settings', {
+            adminWhatsapp: document.getElementById('waInput').value.trim()
+          });
+          showOk('Nomor WhatsApp admin tersimpan.');
+          await loadTab('pengaturan', true);
+        } catch (err) { showError(err.message || 'Gagal menyimpan nomor WA.'); }
+      });
+
+      async function signOut() {
+        try { await window.ReangAuth.auth.signOut(); } catch (_) {}
+        window.location.reload();
+      }
+      document.getElementById('btnSignOut').addEventListener('click', signOut);
+      document.getElementById('btnSignOutDenied').addEventListener('click', signOut);
+
+      document.getElementById('btnGoogleLogin').addEventListener('click', async function () {
+        try {
+          clearBoxes();
+          await window.ReangAuth.signInWithGoogle();
+          await boot();
+        } catch (err) { showError('Login Google gagal. Coba lagi ya.'); }
+      });
+      document.getElementById('btnEmailLogin').addEventListener('click', async function () {
+        var email = document.getElementById('emailInput').value.trim();
+        var password = document.getElementById('passwordInput').value;
+        if (!email || !password) { showError('Isi email dan kata sandi dulu.'); return; }
+        try {
+          clearBoxes();
+          await window.ReangAuth.auth.signInWithEmailAndPassword(email, password);
+          await boot();
+        } catch (err) { showError('Login gagal. Periksa email dan kata sandi.'); }
+      });
+
+      async function boot() {
+        var user = window.ReangAuth.auth.currentUser;
+        if (!user) {
+          document.getElementById('loginGate').style.display = 'block';
+          document.getElementById('panel').style.display = 'none';
+          document.getElementById('bottomNav').style.display = 'none';
+          return;
+        }
+        try {
+          var session = await window.ReangApi.get('/api/auth/session');
+          var me = (session.data && session.data.user) || {};
+          if (me.role !== 'super_admin') {
+            document.getElementById('loginGate').style.display = 'none';
+            document.getElementById('panel').style.display = 'none';
+            document.getElementById('bottomNav').style.display = 'none';
+            document.getElementById('deniedText').textContent =
+              'Akun ' + (me.email || user.email || '') + ' berperan sebagai ' + (me.role || 'customer') +
+              ', bukan super admin. Masuk memakai akun super admin untuk membuka panel ini.';
+            document.getElementById('deniedGate').style.display = 'block';
+            return;
+          }
+          document.getElementById('whoami').textContent =
+            'Masuk sebagai ' + (me.name || me.email || 'super admin') + ' • ' + (me.email || '');
+          document.getElementById('loginGate').style.display = 'none';
+          document.getElementById('deniedGate').style.display = 'none';
+          document.getElementById('panel').style.display = 'block';
+          document.getElementById('bottomNav').style.display = 'flex';
+          await loadTab('ringkasan', true);
+        } catch (err) {
+          showError(err.message || 'Gagal memeriksa sesi login.');
+          document.getElementById('loginGate').style.display = 'block';
+        }
+      }
+
+      window.ReangAuth.auth.onAuthStateChanged(function () { boot(); });
+    })();
+  </script>
+</body>
+</html>

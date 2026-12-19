@@ -18,7 +18,14 @@ const loaderMap = {
   "resto/orders": () => require("../lib/api-handlers/resto/orders"),
   "resto/store-finance": () => require("../lib/api-handlers/resto/store-finance"),
   "shared/chat": () => require("../lib/api-handlers/shared/chat"),
-  "shared/config": () => require("../lib/api-handlers/shared/config")
+  "shared/config": () => require("../lib/api-handlers/shared/config"),
+  "admin/overview": () => require("../lib/api-handlers/admin/overview"),
+  "admin/users": () => require("../lib/api-handlers/admin/users"),
+  "admin/user-action": () => require("../lib/api-handlers/admin/user-action"),
+  "admin/orders": () => require("../lib/api-handlers/admin/orders"),
+  "admin/finance": () => require("../lib/api-handlers/admin/finance"),
+  "admin/settings": () => require("../lib/api-handlers/admin/settings"),
+  "admin/logs": () => require("../lib/api-handlers/admin/logs")
 };
 
 module.exports = async (req, res) => {

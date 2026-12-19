@@ -16,11 +16,13 @@
     .card { background: #fff; border-radius: 16px; padding: 16px; margin-top: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
     .card h2 { font-size: 15px; margin-bottom: 10px; color: #111827; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .stat { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; }
+    .stat { background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 12px; text-align: left; width: 100%; cursor: pointer; }
     .stat .num { font-size: 22px; font-weight: 900; color: #065f46; }
     .stat .label { font-size: 12px; color: #374151; margin-top: 2px; }
     .stat.warn { background: #fffbeb; border-color: #fde68a; }
     .stat.warn .num { color: #92400e; }
+    .stat.alert { background: #fef2f2; border-color: #fecaca; }
+    .stat.alert .num { color: #991b1b; }
     .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
     .row:last-child { border-bottom: none; }
     .row .main { min-width: 0; flex: 1; }
@@ -34,11 +36,11 @@
     .btn-primary { background: #047857; color: #fff; width: 100%; }
     .btn-ghost { background: #e5e7eb; color: #111827; }
     .btn-danger { background: #dc2626; color: #fff; }
-    .btn-sm { padding: 9px 12px; min-height: 42px; font-size: 13px; border-radius: 10px; }
+    .btn-sm { padding: 9px 12px; min-height: 44px; font-size: 13px; border-radius: 10px; }
     .btn:disabled { opacity: .55; cursor: wait; }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .actions .btn { flex: 1; }
-    input, select { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 12px; font-size: 15px; background: #fff; margin-top: 8px; }
+    input, select, textarea { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 12px; font-size: 15px; background: #fff; margin-top: 8px; }
     label { font-size: 13px; font-weight: 700; color: #374151; display: block; margin-top: 12px; }
     .empty { text-align: center; color: #6b7280; font-size: 13px; padding: 22px 10px; }
     .error-box { background: #fee2e2; color: #991b1b; border-radius: 12px; padding: 12px; font-size: 13px; margin-top: 12px; display: none; }
@@ -55,6 +57,11 @@
     .price-grid label { margin-top: 8px; font-size: 11px; }
     .price-grid input { margin-top: 4px; padding: 10px 8px; font-size: 14px; }
     .muted { font-size: 12px; color: #6b7280; }
+    .detail-box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; }
+    .detail-box .meta { color: #4b5563; margin-top: 3px; overflow-wrap: anywhere; }
+    .kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid #eef2f7; font-size: 13px; }
+    .kv:last-child { border-bottom: none; }
+    .kv b { text-align: right; }
   </style>
 </head>
 <body>
@@ -96,16 +103,51 @@
       <section class="tab-page active" id="tab-ringkasan">
         <div class="card">
           <h2>Ringkasan</h2>
-          <div class="grid" id="overviewGrid"><div class="empty">Memuat…</div></div>
+          <p class="muted">Ketuk kartu untuk langsung ke tab terkait. Kartu kuning/merah artinya ada yang menunggu tindakan.</p>
+          <div class="grid" id="overviewGrid" style="margin-top:10px"><div class="empty">Memuat…</div></div>
           <div class="actions"><button class="btn btn-ghost" data-refresh="ringkasan">Muat ulang</button></div>
-        </div>
-        <div class="card">
-          <h2>Riwayat aksi admin</h2>
-          <div id="logsList"><div class="empty">Memuat…</div></div>
         </div>
       </section>
 
-      <section class="tab-page" id="tab-pengguna">
+      <section class="tab-page" id="tab-operasional">
+        <div class="card">
+          <h2>Live ops — driver online &amp; order berjalan</h2>
+          <div id="opsCounts" class="muted">Memuat…</div>
+          <div id="opsOrders" style="margin-top:8px"></div>
+          <div id="orderDetail"></div>
+          <h2 style="margin-top:16px">Driver online</h2>
+          <div id="opsDrivers"></div>
+          <div class="actions"><button class="btn btn-ghost" data-refresh="operasional">Muat ulang</button></div>
+        </div>
+        <div class="card">
+          <h2>Order terbaru</h2>
+          <select id="orderStatusFilter">
+            <option value="">Semua status</option>
+            <option value="searching_driver">Mencari driver</option>
+            <option value="driver_assigned">Driver ditugaskan</option>
+            <option value="completed">Selesai</option>
+            <option value="cancelled">Dibatalkan</option>
+          </select>
+          <div class="actions"><button class="btn btn-primary" id="btnOrderSearch">Muat ulang</button></div>
+          <div id="ordersList" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+        </div>
+        <div class="card">
+          <h2>Komplain &amp; SOS terbuka</h2>
+          <div id="reportsList"><div class="empty">Memuat…</div></div>
+          <h2 style="margin-top:16px">Sudah selesai (terakhir)</h2>
+          <div id="reportsDoneList"></div>
+        </div>
+      </section>
+
+      <section class="tab-page" id="tab-mitra">
+        <div class="card">
+          <h2>Antrean verifikasi mitra</h2>
+          <p class="muted">Pengajuan driver/restoran dari aplikasi. Setujui hanya setelah data/berkas dicek (mis. lewat WhatsApp). Menyetujui akan mengaktifkan role mitra dan menandai terverifikasi.</p>
+          <div id="partnersPending" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+          <h2 style="margin-top:16px">Keputusan terakhir</h2>
+          <div id="partnersDecided"></div>
+          <div class="actions"><button class="btn btn-ghost" data-refresh="mitra">Muat ulang</button></div>
+        </div>
         <div class="card">
           <h2>Pengguna</h2>
           <input id="userSearch" type="search" placeholder="Cari nama, email, atau nomor HP" />
@@ -122,22 +164,14 @@
         </div>
       </section>
 
-      <section class="tab-page" id="tab-order">
-        <div class="card">
-          <h2>Order terbaru</h2>
-          <select id="orderStatusFilter">
-            <option value="">Semua status</option>
-            <option value="searching_driver">Mencari driver</option>
-            <option value="driver_assigned">Driver ditugaskan</option>
-            <option value="completed">Selesai</option>
-            <option value="cancelled">Dibatalkan</option>
-          </select>
-          <div class="actions"><button class="btn btn-primary" id="btnOrderSearch">Muat ulang</button></div>
-          <div id="ordersList" style="margin-top:8px"><div class="empty">Memuat…</div></div>
-        </div>
-      </section>
-
       <section class="tab-page" id="tab-keuangan">
+        <div class="card">
+          <h2>Laporan keuangan harian</h2>
+          <label for="reportDate">Tanggal (Asia/Jakarta)</label>
+          <input id="reportDate" type="date" />
+          <div class="actions"><button class="btn btn-primary" id="btnLoadReport">Lihat laporan</button></div>
+          <div id="financeReport" style="margin-top:8px"><div class="empty">Memuat…</div></div>
+        </div>
         <div class="card">
           <h2>Cashout driver menunggu</h2>
           <p class="muted">Setujui hanya setelah transfer manual benar-benar dilakukan. Tolak akan mengembalikan saldo ke dompet driver.</p>
@@ -150,7 +184,44 @@
         </div>
       </section>
 
-      <section class="tab-page" id="tab-pengaturan">
+      <section class="tab-page" id="tab-lainnya">
+        <div class="card">
+          <h2>Promo / voucher</h2>
+          <div id="promosList"><div class="empty">Memuat…</div></div>
+          <h2 style="margin-top:16px">Buat promo baru</h2>
+          <label for="promoCode">Kode promo</label>
+          <input id="promoCode" type="text" placeholder="mis. REANGHEMAT" />
+          <label for="promoName">Nama promo (opsional)</label>
+          <input id="promoName" type="text" placeholder="mis. Hemat awal bulan" />
+          <label for="promoType">Jenis diskon</label>
+          <select id="promoType">
+            <option value="fixed">Nominal (Rp)</option>
+            <option value="percent">Persen (%)</option>
+          </select>
+          <label for="promoValue">Nilai diskon</label>
+          <input id="promoValue" type="number" min="1" placeholder="mis. 5000 atau 20" />
+          <label for="promoMax">Maksimal diskon Rp (khusus persen, 0 = tanpa batas)</label>
+          <input id="promoMax" type="number" min="0" value="0" />
+          <label for="promoMin">Minimal transaksi Rp</label>
+          <input id="promoMin" type="number" min="0" value="0" />
+          <label for="promoService">Berlaku untuk layanan</label>
+          <select id="promoService">
+            <option value="all">Semua layanan</option>
+            <option value="reangbike">ReangBike</option>
+            <option value="reangcar">ReangCar</option>
+            <option value="reangfood">ReangFood</option>
+            <option value="reangmart">ReangMart</option>
+            <option value="reangjastip">ReangJastip</option>
+            <option value="reangexpress">ReangExpress</option>
+          </select>
+          <label for="promoLimit">Batas total pemakaian (kosong = tanpa batas)</label>
+          <input id="promoLimit" type="number" min="1" placeholder="mis. 100" />
+          <label for="promoStarts">Mulai berlaku (opsional)</label>
+          <input id="promoStarts" type="datetime-local" />
+          <label for="promoExpires">Berakhir (opsional)</label>
+          <input id="promoExpires" type="datetime-local" />
+          <div class="actions"><button class="btn btn-primary" id="btnCreatePromo">Buat promo</button></div>
+        </div>
         <div class="card">
           <h2>Tarif layanan (Rp)</h2>
           <p class="muted">Perubahan langsung dipakai perhitungan tarif server untuk order baru.</p>
@@ -164,6 +235,11 @@
           <div class="actions"><button class="btn btn-primary" id="btnSaveWa">Simpan nomor WA</button></div>
         </div>
         <div class="card">
+          <h2>Riwayat aksi admin</h2>
+          <div id="logsList"><div class="empty">Memuat…</div></div>
+          <div class="actions"><button class="btn btn-ghost" data-refresh="lainnya">Muat ulang</button></div>
+        </div>
+        <div class="card">
           <h2>Akun</h2>
           <div class="actions"><button class="btn btn-danger" id="btnSignOut">Keluar</button></div>
         </div>
@@ -173,10 +249,10 @@
 
   <nav class="bottom-nav" id="bottomNav">
     <button data-tab="ringkasan" class="active"><i class="fa-solid fa-chart-simple"></i>Ringkasan</button>
-    <button data-tab="pengguna"><i class="fa-solid fa-users"></i>Pengguna</button>
-    <button data-tab="order"><i class="fa-solid fa-receipt"></i>Order</button>
+    <button data-tab="operasional"><i class="fa-solid fa-tower-broadcast"></i>Operasional</button>
+    <button data-tab="mitra"><i class="fa-solid fa-id-card"></i>Mitra</button>
     <button data-tab="keuangan"><i class="fa-solid fa-wallet"></i>Keuangan</button>
-    <button data-tab="pengaturan"><i class="fa-solid fa-gear"></i>Pengaturan</button>
+    <button data-tab="lainnya"><i class="fa-solid fa-ellipsis"></i>Lainnya</button>
   </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -187,6 +263,8 @@
     (function () {
       var loaded = {};
       var pricingKeys = [];
+      var freeDrivers = [];
+      var currentOrderId = '';
 
       function esc(v) {
         return String(v == null ? '' : v)
@@ -199,11 +277,17 @@
         var d = new Date(iso);
         return isNaN(d) ? '-' : d.toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
       }
+      function waLink(phone) {
+        var digits = String(phone || '').replace(/\D/g, '');
+        if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+        return digits.length >= 9 ? 'https://wa.me/' + digits : '';
+      }
       function showError(msg) {
         var box = document.getElementById('errorBox');
         box.textContent = msg || 'Terjadi kesalahan.';
         box.style.display = 'block';
         document.getElementById('okBox').style.display = 'none';
+        box.scrollIntoView({ block: 'center' });
       }
       function showOk(msg) {
         var box = document.getElementById('okBox');
@@ -215,9 +299,16 @@
         document.getElementById('errorBox').style.display = 'none';
         document.getElementById('okBox').style.display = 'none';
       }
-      function stat(label, value, warn) {
-        return '<div class="stat' + (warn && Number(value) > 0 ? ' warn' : '') + '"><div class="num">' +
-          esc(value == null ? '-' : value) + '</div><div class="label">' + esc(label) + '</div></div>';
+      function stat(label, value, level, tab) {
+        var cls = level && Number(value) > 0 ? ' ' + level : '';
+        return '<button type="button" class="stat' + cls + '" data-goto="' + esc(tab || 'ringkasan') + '"><div class="num">' +
+          esc(value == null ? '-' : value) + '</div><div class="label">' + esc(label) + '</div></button>';
+      }
+      function roleBadge(role) { return '<span class="badge">' + esc(role) + '</span>'; }
+      function statusBadge(status) {
+        var cls = ['active', 'completed', 'verified', 'APPROVED', 'RESOLVED', 'resolved'].includes(status) ? 'green'
+          : ['suspended', 'cancelled', 'rejected', 'REJECTED'].includes(status) ? 'red' : 'amber';
+        return '<span class="badge ' + cls + '">' + esc(status || '-') + '</span>';
       }
 
       async function loadOverview() {
@@ -225,29 +316,179 @@
         var d = res.data || {};
         var byRole = d.usersByRole || {};
         document.getElementById('overviewGrid').innerHTML =
-          stat('Order hari ini', d.ordersToday) +
-          stat('Mencari driver', d.ordersSearching, true) +
-          stat('Order berjalan', d.ordersActive) +
-          stat('Total pengguna', d.usersTotal) +
-          stat('Driver', byRole.driver) +
-          stat('Resto', byRole.resto) +
-          stat('Bukti bayar menunggu', d.paymentProofPending, true) +
-          stat('Cashout menunggu', d.withdrawalsPending, true) +
-          stat('Laporan order terbuka', d.reportsOpen, true) +
-          stat('Akun disuspend', d.usersSuspended, true);
-        var logsRes = await window.ReangApi.get('/api/admin/logs?limit=20');
-        var logs = (logsRes.data && logsRes.data.logs) || [];
-        document.getElementById('logsList').innerHTML = logs.length ? logs.map(function (l) {
-          return '<div class="row"><div class="main"><div class="title">' + esc(l.summary || l.action) + '</div>' +
-            '<div class="meta">' + esc(fmtDate(l.createdAt)) + ' • ' + esc(l.actorEmail) + '</div></div></div>';
-        }).join('') : '<div class="empty">Belum ada aksi admin tercatat.</div>';
+          stat('SOS terbuka', d.sosOpen, 'alert', 'operasional') +
+          stat('Verifikasi mitra menunggu', d.partnerApplicationsPending, 'warn', 'mitra') +
+          stat('Order mencari driver', d.ordersSearching, 'warn', 'operasional') +
+          stat('Komplain terbuka', d.reportsOpen, 'warn', 'operasional') +
+          stat('Order hari ini', d.ordersToday, '', 'operasional') +
+          stat('Order selesai hari ini', d.ordersCompletedToday, '', 'keuangan') +
+          stat('Driver online', d.driversOnline, '', 'operasional') +
+          stat('Order berjalan', d.ordersActive, '', 'operasional') +
+          stat('Bukti bayar menunggu', d.paymentProofPending, 'warn', 'keuangan') +
+          stat('Cashout menunggu', d.withdrawalsPending, 'warn', 'keuangan') +
+          stat('Total pengguna', d.usersTotal, '', 'mitra') +
+          stat('Driver / Resto', (byRole.driver == null ? '-' : byRole.driver) + ' / ' + (byRole.resto == null ? '-' : byRole.resto), '', 'mitra') +
+          stat('Akun disuspend', d.usersSuspended, 'warn', 'mitra');
       }
 
-      function roleBadge(role) { return '<span class="badge">' + esc(role) + '</span>'; }
-      function statusBadge(status) {
-        var cls = status === 'active' || status === 'completed' ? 'green'
-          : status === 'suspended' || status === 'cancelled' ? 'red' : 'amber';
-        return '<span class="badge ' + cls + '">' + esc(status || '-') + '</span>';
+      function orderRow(o, withDetail) {
+        var canCancel = ['searching_driver', 'driver_assigned', 'driver_arrived'].includes(o.status);
+        return '<div class="row"><div class="main">' +
+          '<div class="title">' + esc(o.orderCode || o.id) + ' • ' + esc(o.serviceName || o.serviceType) + ' ' + statusBadge(o.status) +
+          (o.waitingMinutes != null && o.waitingMinutes >= 5 ? ' <span class="badge red">menunggu ' + esc(o.waitingMinutes) + ' mnt</span>' : '') + '</div>' +
+          '<div class="meta">' + esc(o.customerName) + (o.customerPhone ? ' • ' + esc(o.customerPhone) : '') + ' • ' + esc(fmtDate(o.createdAt)) + '</div>' +
+          '<div class="meta">' + esc(o.pickupAddress) + ' → ' + esc(o.dropoffAddress) + '</div>' +
+          '<div class="meta">' + rupiah(o.totalAmount) + (o.paymentMethod ? ' • ' + esc(o.paymentMethod) + ' / ' + esc(o.paymentStatus || '-') : '') +
+            (o.driverName ? ' • driver: ' + esc(o.driverName) : ' • belum ada driver') + (o.hasReport ? ' • <b>ada laporan</b>' : '') + '</div>' +
+          '<div class="actions">' +
+            (withDetail ? '<button class="btn btn-sm btn-ghost" data-order-detail="' + esc(o.id) + '">Detail / tangani</button>' : '') +
+            (canCancel ? '<button class="btn btn-sm btn-danger" data-order-cancel="' + esc(o.id) + '" data-code="' + esc(o.orderCode || o.id) + '">Batalkan</button>' : '') +
+          '</div></div></div>';
+      }
+
+      async function loadOps() {
+        var res = await window.ReangApi.get('/api/admin/ops');
+        var d = res.data || {};
+        var c = d.counts || {};
+        freeDrivers = (d.driversOnline || []).filter(function (x) { return !x.busy; });
+        document.getElementById('opsCounts').textContent =
+          'Driver online: ' + (c.driversOnline || 0) + ' (bebas ' + (c.driversFree || 0) + ') • Order berjalan: ' +
+          (c.ordersActive || 0) + ' • Mencari driver: ' + (c.ordersSearching || 0) + ' • dimuat ' + fmtDate(d.generatedAt);
+        var orders = d.activeOrders || [];
+        document.getElementById('opsOrders').innerHTML = orders.length
+          ? orders.map(function (o) { return orderRow(o, true); }).join('')
+          : '<div class="empty">Tidak ada order berjalan saat ini.</div>';
+        var drivers = d.driversOnline || [];
+        document.getElementById('opsDrivers').innerHTML = drivers.length ? drivers.map(function (x) {
+          var wa = waLink(x.phone);
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + esc(x.name || x.uid) + ' ' + (x.busy ? '<span class="badge amber">sedang order</span>' : '<span class="badge green">bebas</span>') + '</div>' +
+            '<div class="meta">' + esc(x.vehicleType || '-') + (x.plateNumber ? ' • ' + esc(x.plateNumber) : '') +
+              (x.rating != null ? ' • rating ' + esc(x.rating) : '') + ' • ' + esc(x.totalTrips || 0) + ' trip • sumber online: ' + esc(x.onlineSource || '-') + '</div>' +
+            (wa ? '<div class="actions"><a class="btn btn-sm btn-ghost" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="' + esc(wa) + '">Chat WhatsApp</a></div>' : '') +
+            '</div></div>';
+        }).join('') : '<div class="empty">Belum ada driver online.</div>';
+      }
+
+      async function loadOrderDetail(orderId) {
+        var res = await window.ReangApi.get('/api/admin/orders?id=' + encodeURIComponent(orderId));
+        var o = (res.data && res.data.order) || {};
+        currentOrderId = o.id || orderId;
+        var canReassign = ['searching_driver', 'driver_assigned', 'driver_arrived'].includes(o.status);
+        var items = (o.items || []).map(function (it) {
+          return '<div class="meta">• ' + esc(it.name) + ' x' + esc(it.qty) + ' — ' + rupiah(it.price) + '</div>';
+        }).join('');
+        var tl = o.timeline || {};
+        document.getElementById('orderDetail').innerHTML =
+          '<div class="detail-box"><b>Detail order ' + esc(o.orderCode || o.id) + '</b> ' + statusBadge(o.status) +
+          '<div class="meta">' + esc(o.serviceName || o.serviceType) + ' • ' + esc(o.distanceKm) + ' km • total ' + rupiah(o.totalAmount) +
+            ' (ongkir ' + rupiah(o.deliveryFee) + ', item ' + rupiah(o.itemsSubtotal) + ', diskon ' + rupiah(o.discountAmount) + ')</div>' +
+          '<div class="meta">Pelanggan: ' + esc(o.customerName) + (o.customerPhone ? ' • ' + esc(o.customerPhone) : '') + '</div>' +
+          '<div class="meta">Jemput: ' + esc(o.pickupAddress) + '</div>' +
+          '<div class="meta">Tujuan: ' + esc(o.dropoffAddress) + '</div>' +
+          (o.storeName ? '<div class="meta">Toko: ' + esc(o.storeName) + '</div>' : '') +
+          (o.recipientName ? '<div class="meta">Penerima: ' + esc(o.recipientName) + ' ' + esc(o.recipientPhone) + '</div>' : '') +
+          (o.notes ? '<div class="meta">Catatan: ' + esc(o.notes) + '</div>' : '') +
+          items +
+          '<div class="meta">Driver: ' + esc(o.driverName || 'belum ada') + (o.driverPlate ? ' • ' + esc(o.driverPlate) : '') + (o.driverPhone ? ' • ' + esc(o.driverPhone) : '') + '</div>' +
+          '<div class="meta">Bayar: ' + esc(o.paymentMethod || '-') + ' / ' + esc(o.paymentStatus || '-') + (o.hasPaymentProof ? ' • ada foto bukti' : '') + '</div>' +
+          '<div class="meta">Dibuat ' + esc(fmtDate(tl.createdAt)) + ' • diterima driver ' + esc(fmtDate(tl.acceptedAt)) +
+            ' • selesai ' + esc(fmtDate(tl.completedAt)) + ' • dibatalkan ' + esc(fmtDate(tl.cancelledAt)) + '</div>' +
+          (o.cancelReason ? '<div class="meta">Alasan batal: ' + esc(o.cancelReason) + '</div>' : '') +
+          (o.reassignReason ? '<div class="meta">Terakhir dipindah: ' + esc(o.reassignReason) + ' (' + esc(fmtDate(tl.reassignedAt)) + ')</div>' : '') +
+          (canReassign
+            ? '<label for="reassignDriver">Tugaskan ke driver online yang bebas</label>' +
+              '<select id="reassignDriver">' +
+                (freeDrivers.length
+                  ? freeDrivers.map(function (x) {
+                      return '<option value="' + esc(x.uid) + '">' + esc(x.name || x.uid) + ' • ' + esc(x.vehicleType || '-') + (x.plateNumber ? ' • ' + esc(x.plateNumber) : '') + '</option>';
+                    }).join('')
+                  : '<option value="">Tidak ada driver online yang bebas</option>') +
+              '</select>' +
+              '<label for="reassignReason">Alasan pemindahan</label>' +
+              '<input id="reassignReason" type="text" placeholder="mis. driver lama tidak merespons" />' +
+              '<div class="actions"><button class="btn btn-primary" id="btnReassign" ' + (freeDrivers.length ? '' : 'disabled') + '>Tugaskan ulang driver</button></div>'
+            : '<div class="meta">Order ini tidak bisa dipindah driver dari panel (status sudah berjalan jauh/selesai).</div>') +
+          '</div>';
+        document.getElementById('orderDetail').scrollIntoView({ block: 'center' });
+      }
+
+      async function loadOrders() {
+        var status = document.getElementById('orderStatusFilter').value;
+        var qs = '?limit=50' + (status ? '&status=' + encodeURIComponent(status) : '');
+        var res = await window.ReangApi.get('/api/admin/orders' + qs);
+        var orders = (res.data && res.data.orders) || [];
+        document.getElementById('ordersList').innerHTML = orders.length
+          ? orders.map(function (o) { return orderRow(o, true); }).join('')
+          : '<div class="empty">Belum ada order.</div>';
+      }
+
+      function reportRow(r, open) {
+        var wa = waLink(r.phone);
+        return '<div class="row"><div class="main">' +
+          '<div class="title">' + (r.source === 'sos' ? '🚨 SOS' : 'Komplain') + ' • ' + esc(r.reporterName || '(tanpa nama)') + ' ' + statusBadge(r.status) + '</div>' +
+          '<div class="meta">' + esc(r.message || '(tanpa pesan)') + '</div>' +
+          '<div class="meta">' + esc(fmtDate(r.createdAt)) + (r.orderCode ? ' • order ' + esc(r.orderCode) : '') + (r.orderId ? ' • ID order ' + esc(r.orderId) : '') + (r.phone ? ' • ' + esc(r.phone) : '') + '</div>' +
+          (r.adminNote ? '<div class="meta">Catatan admin: ' + esc(r.adminNote) + '</div>' : '') +
+          (open ? '<div class="actions">' +
+            (wa ? '<a class="btn btn-sm btn-ghost" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="' + esc(wa) + '">Chat WA</a>' : '') +
+            '<button class="btn btn-sm btn-ghost" data-report-action="in_progress" data-source="' + esc(r.source) + '" data-id="' + esc(r.id) + '">Ditangani</button>' +
+            '<button class="btn btn-sm btn-primary" data-report-action="resolve" data-source="' + esc(r.source) + '" data-id="' + esc(r.id) + '">Selesai</button>' +
+          '</div>' : '') +
+          '</div></div>';
+      }
+
+      async function loadReports() {
+        var res = await window.ReangApi.get('/api/admin/reports');
+        var d = res.data || {};
+        var open = d.open || [];
+        document.getElementById('reportsList').innerHTML = open.length
+          ? open.map(function (r) { return reportRow(r, true); }).join('')
+          : '<div class="empty">Tidak ada komplain/SOS terbuka. 🎉</div>';
+        var done = d.resolved || [];
+        document.getElementById('reportsDoneList').innerHTML = done.length
+          ? done.map(function (r) { return reportRow(r, false); }).join('')
+          : '<div class="empty">Belum ada yang selesai.</div>';
+      }
+
+      async function loadOperasional() {
+        await loadOps();
+        await loadOrders();
+        await loadReports();
+      }
+
+      function partnerRow(a, pending) {
+        var wa = waLink(a.phone);
+        var detail = a.partnerType === 'driver'
+          ? 'Driver • ' + esc(a.vehicleType || '-') + (a.plateNumber ? ' • plat ' + esc(a.plateNumber) : '') +
+            (a.vehicleModel ? ' • ' + esc(a.vehicleModel) : '') + ' • SIM ' + (a.hasSimNumber ? 'terisi' : 'kosong')
+          : 'Resto • ' + esc(a.storeName || '-') + (a.storeCategory ? ' • ' + esc(a.storeCategory) : '') +
+            (a.storeAddress ? ' • ' + esc(a.storeAddress) : '');
+        return '<div class="row"><div class="main">' +
+          '<div class="title">' + esc(a.applicantName || '(tanpa nama)') + ' ' + statusBadge(a.status) + '</div>' +
+          '<div class="meta">' + detail + '</div>' +
+          '<div class="meta">' + esc(a.phone || '') + ' • diajukan ' + esc(fmtDate(a.createdAt)) +
+            (a.reviewedAt ? ' • diputuskan ' + esc(fmtDate(a.reviewedAt)) : '') + '</div>' +
+          (a.reviewReason ? '<div class="meta">Alasan: ' + esc(a.reviewReason) + '</div>' : '') +
+          (pending ? '<div class="actions">' +
+            (wa ? '<a class="btn btn-sm btn-ghost" style="flex:1;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="' + esc(wa) + '">Chat WA</a>' : '') +
+            '<button class="btn btn-sm btn-primary" data-partner-action="approve_application" data-id="' + esc(a.id) + '" data-name="' + esc(a.applicantName) + '">Setujui</button>' +
+            '<button class="btn btn-sm btn-danger" data-partner-action="reject_application" data-id="' + esc(a.id) + '" data-name="' + esc(a.applicantName) + '">Tolak</button>' +
+          '</div>' : '') +
+          '</div></div>';
+      }
+
+      async function loadPartners() {
+        var res = await window.ReangApi.get('/api/admin/partners');
+        var d = res.data || {};
+        var pending = d.pending || [];
+        document.getElementById('partnersPending').innerHTML = pending.length
+          ? pending.map(function (a) { return partnerRow(a, true); }).join('')
+          : '<div class="empty">Tidak ada pengajuan mitra menunggu.</div>';
+        var decided = d.decided || [];
+        document.getElementById('partnersDecided').innerHTML = decided.length
+          ? decided.map(function (a) { return partnerRow(a, false); }).join('')
+          : '<div class="empty">Belum ada keputusan verifikasi.</div>';
       }
 
       async function loadUsers() {
@@ -258,11 +499,21 @@
         var users = (res.data && res.data.users) || [];
         document.getElementById('usersList').innerHTML = users.length ? users.map(function (u) {
           var suspended = u.status === 'suspended';
+          var isPartner = u.role === 'driver' || u.role === 'resto';
           return '<div class="row"><div class="main">' +
-            '<div class="title">' + esc(u.name || '(tanpa nama)') + ' ' + roleBadge(u.role) + ' ' + statusBadge(u.status) + '</div>' +
-            '<div class="meta">' + esc(u.email) + (u.phone ? ' • ' + esc(u.phone) : '') + ' • gabung ' + esc(fmtDate(u.createdAt)) + '</div>' +
+            '<div class="title">' + esc(u.name || '(tanpa nama)') + ' ' + roleBadge(u.role) + ' ' + statusBadge(u.status) +
+            (isPartner ? ' ' + statusBadge(u.verificationStatus) : '') +
+            (u.isOnline ? ' <span class="badge green">online</span>' : '') + '</div>' +
+            '<div class="meta">' + esc(u.email) + (u.phone ? ' • ' + esc(u.phone) : '') +
+              (u.plateNumber ? ' • ' + esc(u.plateNumber) : '') + ' • gabung ' + esc(fmtDate(u.createdAt)) + '</div>' +
             '<div class="actions">' +
               '<button class="btn btn-sm ' + (suspended ? 'btn-primary' : 'btn-danger') + '" data-user-action="' + (suspended ? 'activate' : 'suspend') + '" data-uid="' + esc(u.uid) + '" data-name="' + esc(u.name || u.email) + '">' + (suspended ? 'Aktifkan' : 'Suspend') + '</button>' +
+              (isPartner && u.verificationStatus !== 'verified'
+                ? '<button class="btn btn-sm btn-primary" data-verify-action="verify_user" data-uid="' + esc(u.uid) + '" data-name="' + esc(u.name || u.email) + '">Verifikasi</button>'
+                : '') +
+              (isPartner && u.verificationStatus === 'verified'
+                ? '<button class="btn btn-sm btn-ghost" data-verify-action="unverify_user" data-uid="' + esc(u.uid) + '" data-name="' + esc(u.name || u.email) + '">Cabut verifikasi</button>'
+                : '') +
               '<select data-role-select="' + esc(u.uid) + '" style="flex:1;margin-top:0;padding:9px">' +
                 ['customer', 'driver', 'resto', 'admin_ops', 'super_admin'].map(function (r) {
                   return '<option value="' + r + '"' + (r === u.role ? ' selected' : '') + '>' + r + '</option>';
@@ -273,25 +524,41 @@
         }).join('') : '<div class="empty">Tidak ada pengguna yang cocok.</div>';
       }
 
-      async function loadOrders() {
-        var status = document.getElementById('orderStatusFilter').value;
-        var qs = '?limit=50' + (status ? '&status=' + encodeURIComponent(status) : '');
-        var res = await window.ReangApi.get('/api/admin/orders' + qs);
-        var orders = (res.data && res.data.orders) || [];
-        document.getElementById('ordersList').innerHTML = orders.length ? orders.map(function (o) {
-          var canCancel = o.status === 'searching_driver' || o.status === 'driver_assigned';
-          return '<div class="row"><div class="main">' +
-            '<div class="title">' + esc(o.orderCode || o.id) + ' • ' + esc(o.serviceName || o.serviceType) + ' ' + statusBadge(o.status) + '</div>' +
-            '<div class="meta">' + esc(o.customerName) + (o.customerPhone ? ' • ' + esc(o.customerPhone) : '') + ' • ' + esc(fmtDate(o.createdAt)) + '</div>' +
-            '<div class="meta">' + esc(o.pickupAddress) + ' → ' + esc(o.dropoffAddress) + '</div>' +
-            '<div class="meta">' + rupiah(o.totalAmount) + ' • ' + esc(o.paymentMethod || '-') + ' / ' + esc(o.paymentStatus || '-') +
-              (o.driverName ? ' • driver: ' + esc(o.driverName) : '') + (o.hasReport ? ' • <b>ada laporan</b>' : '') + '</div>' +
-            (canCancel ? '<div class="actions"><button class="btn btn-sm btn-danger" data-order-cancel="' + esc(o.id) + '" data-code="' + esc(o.orderCode || o.id) + '">Batalkan order</button></div>' : '') +
-            '</div></div>';
-        }).join('') : '<div class="empty">Belum ada order.</div>';
+      async function loadMitra() {
+        await loadPartners();
+        await loadUsers();
+      }
+
+      async function loadFinanceReport() {
+        var date = document.getElementById('reportDate').value;
+        var res = await window.ReangApi.get('/api/admin/finance-report' + (date ? '?date=' + encodeURIComponent(date) : ''));
+        var d = res.data || {};
+        function kv(label, value) { return '<div class="kv"><span>' + esc(label) + '</span><b>' + esc(value) + '</b></div>'; }
+        var svc = (d.byService || []).map(function (s) {
+          return kv(s.serviceName || s.serviceType, s.orders + ' order • ' + rupiah(s.grossAmount) + ' • komisi ' + rupiah(s.commission));
+        }).join('');
+        document.getElementById('financeReport').innerHTML =
+          '<p class="muted">Tanggal ' + esc(d.date) + ' (' + esc(d.timezone) + ')' +
+          (d.truncated ? ' • data sangat banyak, hitungan dibatasi 500 order selesai' : '') + '</p>' +
+          kv('Order dibuat', d.ordersCreated) +
+          kv('Order selesai', d.ordersCompleted) +
+          kv('Pendapatan kotor', rupiah(d.grossAmount)) +
+          kv('Ongkir', rupiah(d.deliveryFee)) +
+          kv('Subtotal item', rupiah(d.itemsSubtotal)) +
+          kv('Diskon promo', rupiah(d.discountAmount)) +
+          kv('Komisi platform', rupiah(d.commission) + (d.commissionEstimatedCount ? ' (termasuk estimasi 15% untuk ' + d.commissionEstimatedCount + ' order)' : '')) +
+          kv('Pendapatan bersih driver', rupiah(d.driverNet)) +
+          kv('Tunai', rupiah(d.cashAmount)) +
+          kv('QRIS', rupiah(d.qrisAmount)) +
+          (d.otherPaymentAmount ? kv('Pembayaran lain', rupiah(d.otherPaymentAmount)) : '') +
+          kv('Cashout disetujui', d.cashoutApprovedCount + ' • ' + rupiah(d.cashoutApprovedAmount)) +
+          kv('Cashout ditolak', d.cashoutRejectedCount) +
+          kv('Pengajuan cashout driver', d.cashoutRequestedCount + ' • ' + rupiah(d.cashoutRequestedAmount)) +
+          (svc ? '<h2 style="margin-top:14px">Per layanan</h2>' + svc : '<div class="empty">Belum ada order selesai pada tanggal ini.</div>');
       }
 
       async function loadFinance() {
+        await loadFinanceReport();
         var res = await window.ReangApi.get('/api/admin/finance');
         var d = res.data || {};
         var wds = d.withdrawals || [];
@@ -319,6 +586,25 @@
         }).join('') : '<div class="empty">Tidak ada bukti pembayaran menunggu.</div>';
       }
 
+      async function loadPromos() {
+        var res = await window.ReangApi.get('/api/admin/promos');
+        var promos = (res.data && res.data.promos) || [];
+        document.getElementById('promosList').innerHTML = promos.length ? promos.map(function (p) {
+          var disc = p.discountType === 'percent'
+            ? p.discountValue + '%' + (p.maxDiscount ? ' maks ' + rupiah(p.maxDiscount) : '')
+            : rupiah(p.discountValue);
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + esc(p.code) + ' ' + (p.isActive ? '<span class="badge green">aktif</span>' : '<span class="badge red">nonaktif</span>') + '</div>' +
+            '<div class="meta">' + esc(p.name || '') + ' diskon ' + esc(disc) + ' • min. ' + rupiah(p.minOrder) + ' • layanan ' + esc(p.serviceType) + '</div>' +
+            '<div class="meta">Dipakai ' + esc(p.usedCount) + (p.usageLimit != null ? ' dari ' + esc(p.usageLimit) : ' (tanpa batas)') +
+              (p.startsAt ? ' • mulai ' + esc(fmtDate(p.startsAt)) : '') + (p.expiresAt ? ' • berakhir ' + esc(fmtDate(p.expiresAt)) : '') +
+              ' • sumber ' + esc(p.collection) + '</div>' +
+            '<div class="actions"><button class="btn btn-sm ' + (p.isActive ? 'btn-danger' : 'btn-primary') + '" data-promo-toggle="' + esc(p.id) + '" data-collection="' + esc(p.collection) + '" data-active="' + (p.isActive ? '0' : '1') + '" data-code="' + esc(p.code) + '">' +
+              (p.isActive ? 'Nonaktifkan' : 'Aktifkan') + '</button></div>' +
+            '</div></div>';
+        }).join('') : '<div class="empty">Belum ada promo. Buat promo pertama di bawah ini.</div>';
+      }
+
       async function loadSettings() {
         var res = await window.ReangApi.get('/api/admin/settings');
         var d = res.data || {};
@@ -337,12 +623,27 @@
         document.getElementById('waInput').value = d.adminWhatsapp || '';
       }
 
+      async function loadLogs() {
+        var logsRes = await window.ReangApi.get('/api/admin/logs?limit=30');
+        var logs = (logsRes.data && logsRes.data.logs) || [];
+        document.getElementById('logsList').innerHTML = logs.length ? logs.map(function (l) {
+          return '<div class="row"><div class="main"><div class="title">' + esc(l.summary || l.action) + '</div>' +
+            '<div class="meta">' + esc(fmtDate(l.createdAt)) + ' • ' + esc(l.actorEmail) + '</div></div></div>';
+        }).join('') : '<div class="empty">Belum ada aksi admin tercatat.</div>';
+      }
+
+      async function loadLainnya() {
+        await loadPromos();
+        await loadSettings();
+        await loadLogs();
+      }
+
       var loaders = {
         ringkasan: loadOverview,
-        pengguna: loadUsers,
-        order: loadOrders,
+        operasional: loadOperasional,
+        mitra: loadMitra,
         keuangan: loadFinance,
-        pengaturan: loadSettings
+        lainnya: loadLainnya
       };
 
       async function loadTab(tab, force) {
@@ -372,36 +673,104 @@
       document.querySelectorAll('[data-refresh]').forEach(function (b) {
         b.addEventListener('click', function () { loadTab(b.dataset.refresh, true); });
       });
-      document.getElementById('btnUserSearch').addEventListener('click', function () { loadTab('pengguna', true); });
-      document.getElementById('btnOrderSearch').addEventListener('click', function () { loadTab('order', true); });
+      document.getElementById('btnUserSearch').addEventListener('click', function () { loadTab('mitra', true); });
+      document.getElementById('btnOrderSearch').addEventListener('click', function () { loadTab('operasional', true); });
+      document.getElementById('btnLoadReport').addEventListener('click', async function () {
+        try { clearBoxes(); await loadFinanceReport(); } catch (err) { showError(err.message || 'Gagal memuat laporan.'); }
+      });
 
       document.addEventListener('click', async function (ev) {
+        var gotoBtn = ev.target.closest('[data-goto]');
+        if (gotoBtn) { switchTab(gotoBtn.dataset.goto); return; }
         var btn = ev.target.closest('button');
         if (!btn) return;
         try {
-          if (btn.dataset.userAction) {
+          if (btn.id === 'btnReassign') {
+            var sel = document.getElementById('reassignDriver');
+            var reasonEl = document.getElementById('reassignReason');
+            if (!sel || !sel.value) { showError('Pilih driver tujuan dulu.'); return; }
+            if (!window.confirm('Tugaskan order ini ke driver terpilih?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/orders', {
+              orderId: currentOrderId, action: 'reassign_driver',
+              driverUid: sel.value, reason: reasonEl ? reasonEl.value.trim() : ''
+            });
+            showOk('Order berhasil ditugaskan ke driver baru.');
+            document.getElementById('orderDetail').innerHTML = '';
+            await loadTab('operasional', true);
+          } else if (btn.dataset.orderDetail) {
+            await loadOrderDetail(btn.dataset.orderDetail);
+          } else if (btn.dataset.partnerAction) {
+            var approve = btn.dataset.partnerAction === 'approve_application';
+            var payload = { action: btn.dataset.partnerAction, appId: btn.dataset.id };
+            if (approve) {
+              if (!window.confirm('Setujui pengajuan ' + btn.dataset.name + '? Akunnya akan aktif sebagai mitra terverifikasi.')) return;
+            } else {
+              var reason = window.prompt('Alasan penolakan untuk ' + btn.dataset.name + ' (wajib):');
+              if (!reason) return;
+              payload.reason = reason;
+            }
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/partners', payload);
+            showOk(approve ? 'Pengajuan disetujui, mitra aktif.' : 'Pengajuan ditolak.');
+            await loadTab('mitra', true);
+            loaded.ringkasan = false;
+          } else if (btn.dataset.verifyAction) {
+            var verify = btn.dataset.verifyAction === 'verify_user';
+            if (!window.confirm((verify ? 'Verifikasi' : 'Cabut verifikasi') + ' akun ' + btn.dataset.name + '?' +
+              (verify ? '' : ' Akun akan berstatus pending dan tidak bisa menerima order sampai diverifikasi lagi.'))) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/partners', { action: btn.dataset.verifyAction, uid: btn.dataset.uid });
+            showOk('Status verifikasi diperbarui.');
+            await loadTab('mitra', true);
+          } else if (btn.dataset.reportAction) {
+            var resolve = btn.dataset.reportAction === 'resolve';
+            if (!window.confirm(resolve ? 'Tandai laporan ini selesai?' : 'Tandai laporan ini sedang ditangani?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/reports', {
+              source: btn.dataset.source, id: btn.dataset.id, action: btn.dataset.reportAction
+            });
+            showOk('Laporan diperbarui.');
+            await loadTab('operasional', true);
+            loaded.ringkasan = false;
+          } else if (btn.dataset.promoToggle) {
+            var activate = btn.dataset.active === '1';
+            if (!window.confirm((activate ? 'Aktifkan' : 'Nonaktifkan') + ' promo ' + btn.dataset.code + '?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/promos', {
+              action: 'set_active', id: btn.dataset.promoToggle,
+              collection: btn.dataset.collection, isActive: activate
+            });
+            showOk('Status promo diperbarui.');
+            await loadTab('lainnya', true);
+          } else if (btn.dataset.userAction) {
             var action = btn.dataset.userAction;
-            var payload = { uid: btn.dataset.uid, action: action };
+            var userPayload = { uid: btn.dataset.uid, action: action };
             var label = action === 'suspend' ? 'Suspend' : action === 'activate' ? 'Aktifkan' : 'Ubah role';
             if (action === 'set_role') {
-              var sel = document.querySelector('[data-role-select="' + btn.dataset.uid + '"]');
-              payload.role = sel ? sel.value : '';
-              label += ' menjadi ' + payload.role;
+              var roleSel = document.querySelector('[data-role-select="' + btn.dataset.uid + '"]');
+              userPayload.role = roleSel ? roleSel.value : '';
+              label += ' menjadi ' + userPayload.role;
             }
             if (!window.confirm(label + ' akun ' + btn.dataset.name + '?')) return;
             btn.disabled = true;
-            await window.ReangApi.post('/api/admin/user-action', payload);
+            await window.ReangApi.post('/api/admin/user-action', userPayload);
             showOk('Pengguna berhasil diperbarui.');
-            await loadTab('pengguna', true);
+            await loadTab('mitra', true);
           } else if (btn.dataset.orderCancel) {
-            if (!window.confirm('Batalkan order ' + btn.dataset.code + '?')) return;
+            var cancelReason = window.prompt('Alasan membatalkan order ' + btn.dataset.code + ':', 'Dibatalkan oleh super admin');
+            if (cancelReason === null) return;
             btn.disabled = true;
-            await window.ReangApi.post('/api/admin/orders', { orderId: btn.dataset.orderCancel, action: 'cancel_order' });
+            await window.ReangApi.post('/api/admin/orders', {
+              orderId: btn.dataset.orderCancel, action: 'cancel_order', reason: cancelReason
+            });
             showOk('Order dibatalkan.');
-            await loadTab('order', true);
+            document.getElementById('orderDetail').innerHTML = '';
+            await loadTab('operasional', true);
+            loaded.ringkasan = false;
           } else if (btn.dataset.cashout) {
-            var approve = btn.dataset.cashout === 'approve_cashout';
-            var msg = approve
+            var approveCashout = btn.dataset.cashout === 'approve_cashout';
+            var msg = approveCashout
               ? 'Pastikan transfer ' + rupiah(btn.dataset.amount) + ' sudah benar-benar dilakukan. Setujui cashout ini?'
               : 'Tolak cashout ' + rupiah(btn.dataset.amount) + '? Saldo akan dikembalikan ke dompet driver.';
             if (!window.confirm(msg)) return;
@@ -423,6 +792,29 @@
         }
       });
 
+      document.getElementById('btnCreatePromo').addEventListener('click', async function () {
+        var payload = {
+          action: 'create',
+          code: document.getElementById('promoCode').value.trim(),
+          name: document.getElementById('promoName').value.trim(),
+          discountType: document.getElementById('promoType').value,
+          discountValue: Number(document.getElementById('promoValue').value),
+          maxDiscount: Number(document.getElementById('promoMax').value || 0),
+          minOrder: Number(document.getElementById('promoMin').value || 0),
+          serviceType: document.getElementById('promoService').value,
+          usageLimit: document.getElementById('promoLimit').value,
+          startsAt: document.getElementById('promoStarts').value,
+          expiresAt: document.getElementById('promoExpires').value
+        };
+        if (!window.confirm('Buat promo ' + payload.code.toUpperCase() + '?')) return;
+        try {
+          clearBoxes();
+          await window.ReangApi.post('/api/admin/promos', payload);
+          showOk('Promo berhasil dibuat.');
+          await loadTab('lainnya', true);
+        } catch (err) { showError(err.message || 'Gagal membuat promo.'); }
+      });
+
       document.getElementById('btnSavePricing').addEventListener('click', async function () {
         var pricing = {};
         document.querySelectorAll('[data-price]').forEach(function (input) {
@@ -434,7 +826,7 @@
         try {
           await window.ReangApi.post('/api/admin/settings', { pricing: pricing });
           showOk('Tarif tersimpan.');
-          await loadTab('pengaturan', true);
+          await loadTab('lainnya', true);
         } catch (err) { showError(err.message || 'Gagal menyimpan tarif.'); }
       });
 
@@ -444,7 +836,7 @@
             adminWhatsapp: document.getElementById('waInput').value.trim()
           });
           showOk('Nomor WhatsApp admin tersimpan.');
-          await loadTab('pengaturan', true);
+          await loadTab('lainnya', true);
         } catch (err) { showError(err.message || 'Gagal menyimpan nomor WA.'); }
       });
 
@@ -498,6 +890,8 @@
           }
           document.getElementById('whoami').textContent =
             'Masuk sebagai ' + (me.name || me.email || 'super admin') + ' • ' + (me.email || '');
+          var jakartaToday = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+          document.getElementById('reportDate').value = jakartaToday;
           document.getElementById('loginGate').style.display = 'none';
           document.getElementById('deniedGate').style.display = 'none';
           document.getElementById('panel').style.display = 'block';

@@ -25,7 +25,12 @@ const loaderMap = {
   "admin/orders": () => require("../lib/api-handlers/admin/orders"),
   "admin/finance": () => require("../lib/api-handlers/admin/finance"),
   "admin/settings": () => require("../lib/api-handlers/admin/settings"),
-  "admin/logs": () => require("../lib/api-handlers/admin/logs")
+  "admin/logs": () => require("../lib/api-handlers/admin/logs"),
+  "admin/partners": () => require("../lib/api-handlers/admin/partners"),
+  "admin/ops": () => require("../lib/api-handlers/admin/ops"),
+  "admin/reports": () => require("../lib/api-handlers/admin/reports"),
+  "admin/finance-report": () => require("../lib/api-handlers/admin/finance-report"),
+  "admin/promos": () => require("../lib/api-handlers/admin/promos")
 };
 
 module.exports = async (req, res) => {

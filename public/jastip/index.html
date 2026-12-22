@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jastip — ReangJek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{
+  --brand:#075E63; --brand-dark:#05494d; --bg:#F7F8F7; --card:#fff;
+  --ink:#17211D; --muted:#5c6b64; --line:#e2e8e4; --warn:#b7791f;
+  --bad:#8a1f1f; --bad-bg:#fdecec; --ok-bg:#e7f2ee; --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 20px 220px}
+header{padding:8px 0 4px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:21px;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:14px}
+.hidden{display:none!important}
+.muted{color:var(--muted)} .small{font-size:14px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.grow{flex:1;min-width:0}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--ok-bg);
+  color:var(--brand);font-size:13px;font-weight:700}
+.price{font-weight:800;color:var(--brand)}
+button{font-family:inherit}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:800;
+  cursor:pointer;padding:12px 16px;background:#fff;color:var(--brand)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:active{background:var(--brand-dark)}
+.btn-ghost{border:2px solid var(--brand)}
+.btn-danger{border:2px solid var(--bad);color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;
+  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  font-family:inherit}
+textarea{min-height:64px;resize:vertical}
+.err{display:none;background:var(--bad-bg);color:var(--bad);border-radius:12px;
+  padding:12px;margin-top:12px}
+.err.show{display:block}
+.notice{background:#fdf3e0;color:#6d4c10;border-radius:12px;padding:12px;margin-top:14px}
+.oknotice{background:var(--ok-bg);color:var(--brand);border-radius:12px;padding:12px;margin-top:14px}
+.empty{text-align:center;color:var(--muted);padding:28px 16px}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,248,247,.97);
+  border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:1000}
+.bottomInner{max-width:560px;margin:0 auto}
+.payrow{display:flex;gap:10px;margin-top:8px}
+.paybtn{flex:1;min-height:64px;border:2px solid var(--line);border-radius:16px;background:#fff;
+  font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.paybtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
+.optbtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
+  border-radius:14px;background:#fff;font-size:16px;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
+.optbtn.on{border-color:var(--brand);background:var(--ok-bg);font-weight:700}
+.bigAmount{font-size:38px;font-weight:900;text-align:center;color:var(--brand);margin:6px 0}
+.bigPlate{font-size:40px;font-weight:900;letter-spacing:2px;text-align:center;color:var(--brand);margin:4px 0}
+.bigCode{font-size:52px;font-weight:900;letter-spacing:6px;text-align:center;color:var(--brand);margin:6px 0}
+.totalRow{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+#toast{position:fixed;left:20px;right:20px;bottom:190px;z-index:1100;max-width:520px;
+  margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;
+  text-align:center;display:none}
+#toast.show{display:block}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Daftar item */
+.itemRow{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;background:#fff}
+.itemRow label{margin-top:8px}
+.itemGrid{display:flex;gap:10px}
+.itemGrid .qtyBox{width:104px;flex:none}
+.itemGrid .grow{min-width:0}
+.removeBtn{width:100%;min-height:52px;margin-top:10px;border:2px solid var(--bad);
+  border-radius:12px;background:#fff;color:var(--bad);font-size:16px;font-weight:800;cursor:pointer}
+/* Pilihan ukuran paket */
+.sizeRow{display:flex;gap:10px;margin-top:8px}
+.sizeBtn{flex:1;min-height:88px;border:2px solid var(--line);border-radius:16px;background:#fff;
+  font-size:18px;font-weight:800;color:var(--ink);cursor:pointer;padding:10px 6px}
+.sizeBtn small{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:4px}
+.sizeBtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
+/* Peta */
+.modeRow{display:flex;gap:10px}
+.modeBtn{flex:1;min-height:60px;border:2px solid var(--line);border-radius:16px;background:#fff;
+  font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.modeBtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
+.modeBtn .dot{width:16px;height:16px;border-radius:50%;flex:none}
+.dotPickup{background:#1a9e54}.dotDropoff{background:#d64545}
+.mapWrap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+#map{height:320px;width:100%;background:#e8eeea;z-index:0}
+.mapMark{position:absolute;left:10px;top:10px;z-index:600;background:rgba(255,255,255,.88);
+  color:var(--brand);font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;
+  pointer-events:none}
+.pinIcon{background:transparent;border:0}
+.pinDot{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+  border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center}
+.pinDot span{transform:rotate(45deg);color:#fff;font-weight:900;font-size:15px}
+.pinPickup{background:#1a9e54}.pinDropoff{background:#d64545}
+.resultBtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
+  border-radius:14px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
+.resultBtn b{display:block;font-size:16px}
+/* Status bertahap */
+.steps{margin:14px 0 0;padding:0;list-style:none}
+.steps li{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--muted)}
+.steps li .sdot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;background:#fff}
+.steps li.done{color:var(--brand);font-weight:700}
+.steps li.done .sdot{background:var(--brand);border-color:var(--brand);color:#fff}
+.steps li.now{color:var(--ink);font-weight:800}
+.steps li.now .sdot{border-color:var(--brand);color:var(--brand)}
+.detailList{margin:8px 0 0;padding-left:20px}
+.detailList li{margin:4px 0}
+/* Chat */
+.chatBox{max-height:300px;overflow:auto;padding:4px 2px}
+.bubble{max-width:82%;padding:10px 14px;border-radius:16px;margin:8px 0;
+  background:#eef2f0;color:var(--ink);clear:both}
+.bubble.me{background:var(--brand);color:#fff;float:right}
+.bubble .who{display:block;font-size:12px;font-weight:800;opacity:.75;margin-bottom:2px}
+.chatClear{clear:both}
+.quickRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quickBtn{min-height:48px;padding:8px 14px;border:2px solid var(--brand);border-radius:999px;
+  background:#fff;color:var(--brand);font-size:15px;font-weight:700;cursor:pointer}
+.chatSendRow{display:flex;gap:10px;margin-top:10px}
+.chatSendRow input{flex:1;min-width:0}
+.chatSendRow .btn{width:auto;min-width:104px;flex:none}
+/* Rating */
+.starRow{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.starBtn{width:58px;height:58px;border:0;background:transparent;cursor:pointer;color:#c9d4ce;padding:4px}
+.starBtn svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linejoin:round}
+.starBtn.on{color:#e8a13a}
+.starBtn.on svg{fill:#e8a13a}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--ok-bg);
+  border-top-color:var(--brand);border-radius:50%;animation:sp 0.9s linear infinite;
+  vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="pageTitle">Jastip</h1>
+    <p class="sub" id="pageSub">Titip belanja di toko pilihanmu, diantar ke rumah.</p>
+  </header>
+
+  <!-- Masuk dulu (pola sama halaman motor) -->
+  <section id="loginView" class="card hidden">
+    <p style="margin-top:0"><b>Masuk dulu untuk pesan.</b>
+      Pesanan perlu akun supaya driver tahu pesanan ini milikmu.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com">
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandimu">
+    <div id="loginErr" class="err"></div>
+    <button id="btnLogin" class="btn btn-primary" style="margin-top:16px">Masuk</button>
+    <button id="btnGoogle" class="btn btn-ghost" style="margin-top:10px">Masuk dengan Google</button>
+  </section>
+  <div id="authWait" class="card empty" aria-live="polite">Memeriksa login…</div>
+
+  <!-- Formulir pesan -->
+  <section id="mainView" class="hidden">
+
+    <div class="card">
+      <h2 style="margin-top:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9A2 2 0 0 1 5.5 19z"/><path d="M8 10l4-6 4 6"/></svg> Titip belanja apa?</h2>
+      <p class="muted" style="margin-top:0">Driver pergi belanja dulu ke toko tujuan,
+        lalu mengantar belanjaanmu. Kamu bayar <b>harga barang sesuai struk</b>
+        ditambah <b>ongkir</b>. Kalau barang tidak ada, driver kabari lewat chat.</p>
+      <div id="itemsBox"></div>
+      <button id="btnAddItem" class="btn btn-ghost" style="margin-top:14px" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tambah barang</button>
+
+      <label for="storeName">Toko tujuan</label>
+      <input id="storeName" type="text" maxlength="120"
+        placeholder="Contoh: Pasar Jatibarang / Indomaret Jl. Sudirman">
+      <label for="maxBudget">Batas harga belanja (Rp)</label>
+      <input id="maxBudget" type="text" inputmode="numeric" maxlength="12"
+        placeholder="Contoh: 100000">
+      <p class="muted small" style="margin:6px 0 0">Driver tidak belanja melebihi batas ini.
+        Kosongkan kalau tidak ada batas.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Diantar ke mana?</h2>
+      <p class="muted small" id="mapHint" style="margin:10px 0 0"></p>
+      <div class="mapWrap">
+        <div id="map" aria-label="Peta Indramayu"></div>
+        <div class="mapMark">ReangJek</div>
+      </div>
+      <div id="mapErr" class="err"></div>
+      <button id="btnGps" class="btn btn-ghost" style="margin-top:12px" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg> Pakai lokasi GPS saya untuk alamat antar</button>
+
+      <label for="searchInput">Cari alamat / tempat</label>
+      <div class="chatSendRow" style="margin-top:0">
+        <input id="searchInput" type="text" maxlength="120"
+          placeholder="Contoh: Pasar Jatibarang">
+        <button id="btnSearch" class="btn btn-primary" type="button">Cari</button>
+      </div>
+      <p class="muted small" style="margin:6px 0 0">Hasil pencarian dipasang sebagai titik
+        <b id="searchModeLabel"></b>.</p>
+      <div id="searchErr" class="err"></div>
+      <div id="searchResults"></div>
+
+      <label for="dropoffAddress">Alamat antar (boleh diketik sendiri)</label>
+      <textarea id="dropoffAddress" maxlength="250"
+        placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
+      <p class="muted small" style="margin-bottom:0">Pin di peta menentukan jarak dan ongkir.
+        Alamat tulisan membantu driver menemukan tempatnya persis.</p>
+    </div>
+
+    <div class="card" id="quoteCard">
+      <h2 style="margin-top:0">Ongkir &amp; bayar</h2>
+      <div id="quoteState" class="muted" aria-live="polite">Pasang pin alamat antar dulu, ongkir dari server akan muncul di sini.</div>
+      <div id="quoteDist" class="muted small" style="margin-top:6px"></div>
+      <div id="quoteErr" class="err"></div>
+
+      <label>Cara bayar</label>
+      <div class="payrow">
+        <button id="payCash" class="paybtn on" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg> Tunai</button>
+        <button id="payQris" class="paybtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg> QRIS</button>
+      </div>
+      <p class="muted small" id="payHint">Bayar tunai ke driver: harga barang sesuai struk + ongkir.</p>
+
+      <label for="orderNotes">Catatan untuk driver (boleh kosong)</label>
+      <input id="orderNotes" type="text" maxlength="300" placeholder="Contoh: rumah pagar hijau, ketuk pintu saja">
+      <p class="muted small" style="margin:6px 0 0">Jangan tulis nomor HP di catatan.
+        Catatan disaring server, ngobrol lewat chat di aplikasi saja.</p>
+      <div id="orderErr" class="err"></div>
+    </div>
+  </section>
+
+  <!-- Status pesanan -->
+  <section id="statusView" class="hidden">
+    <div class="card" style="text-align:center">
+      <p style="margin:0" class="muted">Kode pesanan</p>
+      <div class="bigAmount" id="statusCode" style="font-size:32px">-</div>
+      <div id="statusHead" aria-live="polite"></div>
+      <ol class="steps" id="statusSteps" style="text-align:left"></ol>
+      <div id="statusErr" class="err" style="text-align:left"></div>
+    </div>
+
+    <div class="card hidden" id="codeCard" style="text-align:center">
+      <p class="muted" style="margin:0">Kode terima paket</p>
+      <div class="bigCode" id="deliveryCode">-</div>
+      <p style="margin:0">Berikan kode ini ke <b>penerima</b>. Penerima menyebutkan
+        kode ini ke driver saat paket diterima. Jangan berikan ke orang lain.</p>
+    </div>
+
+    <div class="card hidden" id="detailCard">
+      <h2 style="margin-top:0">Rincian pesanan</h2>
+      <div id="detailBody"></div>
+    </div>
+
+    <div class="card hidden" id="driverCard">
+      <p class="muted small" style="margin:0;text-align:center">Driver kamu</p>
+      <div class="bigPlate" id="driverPlate">-</div>
+      <p style="text-align:center;margin:0">
+        <b id="driverName">-</b>
+        <span class="muted" id="driverMeta"></span></p>
+      <p class="muted small" style="text-align:center;margin:8px 0 0">
+        Cocokkan plat nomor ini dengan driver yang datang. Ngobrol lewat chat
+        di bawah, nomor HP tidak dibagikan.</p>
+    </div>
+
+    <div class="card hidden" id="payCard"></div>
+
+    <div class="card hidden" id="chatCard">
+      <h2 style="margin-top:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg> Chat dengan driver</h2>
+      <div id="chatBox" class="chatBox" aria-live="polite">
+        <p class="muted small">Belum ada pesan.</p>
+      </div>
+      <div id="chatErr" class="err"></div>
+      <div class="quickRow" id="quickRow"></div>
+      <div class="chatSendRow">
+        <input id="chatInput" type="text" maxlength="300" placeholder="Tulis pesan…">
+        <button id="btnChatSend" class="btn btn-primary" type="button">Kirim</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="ratingCard">
+      <h2 style="margin-top:0;text-align:center">Pesanan selesai</h2>
+      <p class="muted" style="text-align:center;margin:0" id="ratingHint">
+        Bagaimana driver kamu? Ketuk bintang, lalu kirim.</p>
+      <div class="starRow" id="starRow"></div>
+      <div id="ratingErr" class="err"></div>
+      <button id="btnRate" class="btn btn-primary" type="button" disabled>Kirim penilaian</button>
+    </div>
+
+    <div class="card hidden" id="cancelCard">
+      <h2 style="margin-top:0">Batalkan pesanan</h2>
+      <p class="muted small" style="margin-top:0">Pilih alasan dulu, lalu ketuk tombol batal.</p>
+      <div id="cancelReasons"></div>
+      <div id="cancelErr" class="err"></div>
+      <button id="btnCancel" class="btn btn-danger" style="margin-top:14px" type="button" disabled>
+        Batalkan pesanan ini</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" aria-live="polite"></div>
+
+<div class="bottomBar">
+  <div class="bottomInner">
+    <button id="btnOrder" class="btn btn-primary hidden" type="button">Pesan</button>
+    <button id="btnNewOrder" class="btn btn-primary hidden" type="button">Pesan lagi</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/assets/js/config/firebase-auth.js"></script>
+<script src="/assets/js/core/api.js"></script>
+<script>
+var CFG={"service": "jastip", "title": "Jastip", "short": "Jastip", "sub": "Titip belanja di toko pilihanmu, diantar ke rumah.", "storageKey": "rj_jastip_order", "modes": ["dropoff"], "gpsMode": "dropoff", "modeLabels": {"dropoff": "alamat antar"}, "quoteHint": "Pasang pin alamat antar dulu, ongkir dari server akan muncul di sini.", "payHintCash": "Bayar tunai ke driver: harga barang sesuai struk + ongkir.", "payHintQris": "Setelah pesan, kamu dapat nominal QRIS persis yang harus dibayar.", "payNote": "Harga barang dibayar sesuai struk belanja, ditambah ongkir dari server.", "cashWhen": "ke driver setelah belanjaan sampai: harga barang sesuai struk + ongkir.", "dropoffLabel": "Alamat antar", "steps": [{"key": "searching_driver", "label": "Mencari driver"}, {"key": "driver_assigned", "label": "Driver menuju toko"}, {"key": "driver_arrived", "label": "Driver belanja di toko"}, {"key": "on_the_way", "label": "Driver mengantar ke kamu"}, {"key": "completed", "label": "Selesai"}], "statusHead": {"driver_assigned": "Driver ditemukan! Driver menuju toko.", "driver_arrived": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "arrived_pickup": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "shopping": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "on_the_way": "Belanjaan dalam perjalanan ke kamu.", "delivering": "Belanjaan dalam perjalanan ke kamu.", "completed": "Pesanan selesai. Terima kasih!"}, "quickMsgs": ["Barang yang tidak ada, kabari saya ya.", "Ikuti patokan alamat yang saya tulis ya.", "Ditunggu, terima kasih."]};
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rp(n){return 'Rp '+Math.max(0,Math.round(Number(n)||0)).toLocaleString('id-ID')}
+function unwrap(res){return (res&&res.data!==undefined)?res.data:(res||{})}
+function num(v){var n=Number(String(v==null?'':v).replace(/[^0-9]/g,''));return isFinite(n)?n:0}
+function offlineMsg(){
+  return navigator.onLine===false
+    ? 'Kamu sedang offline. Periksa internetmu lalu coba lagi.'
+    : 'Koneksi bermasalah. Periksa internetmu lalu coba lagi.';
+}
+function errText(e,fallback){
+  if(navigator.onLine===false)return offlineMsg();
+  return (e&&e.message)?e.message:(fallback||offlineMsg());
+}
+
+/* Alasan batal resmi dari server (order-cancel) — jangan diubah, sama halaman motor. */
+var CANCEL_REASONS=[
+  'Salah menentukan titik jemput atau tujuan',
+  'Waktu tunggu driver terlalu lama',
+  'Ingin mengubah detail pesanan atau metode bayar',
+  'Perubahan rencana mendadak'
+];
+var ICON_PIN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
+  +'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/>'
+  +'<circle cx="12" cy="10" r="3"/></svg>';
+var ICON_STAR='<svg viewBox="0 0 24 24" aria-hidden="true">'
+  +'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.8z"/></svg>';
+
+var state={
+  user:null, view:'auth', mode:CFG.modes[0],
+  pickup:null, dropoff:null, /* {lat,lng} */
+  quote:null, /* {fare,distanceKm} dari server */
+  paymentMethod:'cash',
+  ordering:false, quoting:false,
+  orderId:'', order:null, pollTimer:null,
+  cancelReason:'', cancelling:false,
+  rating:0, rated:false, ratingBusy:false,
+  chatBusy:false, lastChatKey:'', paySig:''
+};
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show')},3200);
+}
+function showErr(id,msg){
+  var e=$(id);
+  if(msg){e.textContent=msg;e.classList.add('show')}
+  else{e.textContent='';e.classList.remove('show')}
+}
+function isTerminal(){
+  var s=state.order&&state.order.status;
+  return s==='completed'||s==='cancelled';
+}
+
+/* ---------- Tampilan ---------- */
+function showView(view){
+  state.view=view;
+  $('authWait').classList.toggle('hidden',view!=='auth');
+  $('loginView').classList.toggle('hidden',view!=='login');
+  $('mainView').classList.toggle('hidden',view!=='main');
+  $('statusView').classList.toggle('hidden',view!=='status');
+  $('btnOrder').classList.toggle('hidden',view!=='main');
+  $('btnNewOrder').classList.toggle('hidden',view!=='status'||!isTerminal());
+  if(view==='main'){
+    $('pageTitle').textContent=CFG.title;
+    $('pageSub').textContent=CFG.sub;
+    initMap();
+    updateOrderButton();
+  }
+  if(view==='status'){
+    $('pageTitle').textContent='Pesanan Kamu';
+    $('pageSub').textContent=CFG.title+' · ReangJek';
+  }
+  window.scrollTo(0,0);
+}
+
+/* ---------- Peta Leaflet + tile OpenStreetMap ---------- */
+var map=null, markers={}, routeLine=null;
+function pinIcon(kind,label){
+  return L.divIcon({
+    className:'pinIcon',
+    html:'<div class="pinDot '+(kind==='pickup'?'pinPickup':'pinDropoff')
+      +'"><span>'+label+'</span></div>',
+    iconSize:[34,34], iconAnchor:[17,32]
+  });
+}
+function initMap(){
+  if(map){setTimeout(function(){map.invalidateSize()},60);return}
+  if(typeof L==='undefined'){
+    showErr('mapErr','Peta gagal dimuat (internet?). Kamu tetap bisa cari alamat '
+      +'atau pakai GPS untuk memasang titik.');
+    return;
+  }
+  map=L.map('map',{zoomControl:true}).setView([-6.3275,108.3249],14);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'© OpenStreetMap contributors'
+  }).addTo(map);
+  map.on('click',function(ev){
+    setPoint(state.mode,ev.latlng.lat,ev.latlng.lng,null);
+  });
+  setTimeout(function(){map.invalidateSize()},60);
+}
+function drawPins(){
+  if(!map)return;
+  ['pickup','dropoff'].forEach(function(kind){
+    var p=state[kind];
+    if(p){
+      if(markers[kind])markers[kind].setLatLng([p.lat,p.lng]);
+      else markers[kind]=L.marker([p.lat,p.lng],
+        {icon:pinIcon(kind,kind==='pickup'?'J':'T')}).addTo(map);
+    }else if(markers[kind]){
+      map.removeLayer(markers[kind]);markers[kind]=null;
+    }
+  });
+  if(routeLine){map.removeLayer(routeLine);routeLine=null}
+  if(state.pickup&&state.dropoff){
+    routeLine=L.polyline(
+      [[state.pickup.lat,state.pickup.lng],[state.dropoff.lat,state.dropoff.lng]],
+      {color:'#075E63',weight:4,dashArray:'8 8'}).addTo(map);
+    map.fitBounds(routeLine.getBounds(),{padding:[36,36]});
+  }
+}
+function modeLabel(mode){return CFG.modeLabels[mode]||mode}
+function setMode(mode){
+  if(CFG.modes.indexOf(mode)===-1)return;
+  state.mode=mode;
+  CFG.modes.forEach(function(m){
+    var b=$(m==='pickup'?'modePickup':'modeDropoff');
+    if(b)b.classList.toggle('on',m===mode);
+  });
+  $('searchModeLabel').textContent=modeLabel(mode);
+  $('mapHint').innerHTML='Ketuk peta untuk pasang titik <b>'+esc(modeLabel(mode))
+    +'</b> (pin '+(mode==='pickup'?'hijau':'merah')+').';
+}
+function coordText(p){
+  return 'Titik di peta ('+p.lat.toFixed(5)+', '+p.lng.toFixed(5)+')';
+}
+function setPoint(kind,lat,lng,address){
+  lat=Number(lat);lng=Number(lng);
+  if(!isFinite(lat)||!isFinite(lng))return;
+  state[kind]={lat:lat,lng:lng};
+  var input=$(kind+'Address');
+  if(input){
+    if(address){input.value=address;input.dataset.auto=''}
+    else if(!input.value.trim()||input.dataset.auto==='1'){
+      input.value=coordText(state[kind]);
+      input.dataset.auto='1';
+      reverseGeocode(kind,lat,lng);
+    }
+  }
+  drawPins();
+  if(CFG.modes.length>1){
+    if(kind==='pickup'&&!state.dropoff)setMode('dropoff');
+    else if(kind==='dropoff'&&!state.pickup)setMode('pickup');
+  }
+  fetchQuote();
+  updateOrderButton();
+}
+async function reverseGeocode(kind,lat,lng){
+  /* Alamat otomatis dari server; kalau gagal, tulisan koordinat tetap dipakai
+     dan pengguna bisa mengetik alamat sendiri. */
+  try{
+    var res=await window.ReangApi.get('/api/maps/geocode?lat='
+      +encodeURIComponent(lat)+'&lng='+encodeURIComponent(lng));
+    var data=unwrap(res);
+    var addr=data.address||data.shortName||'';
+    var input=$(kind+'Address');
+    var cur=state[kind];
+    if(addr&&cur&&cur.lat===lat&&cur.lng===lng&&input&&input.dataset.auto==='1'){
+      input.value=addr;
+    }
+  }catch(e){/* diam: alamat koordinat/manual tetap jalan */}
+}
+
+/* GPS: paket = titik jemput, jastip/belanja = alamat antar (CFG.gpsMode). */
+function useGps(){
+  if(!navigator.geolocation){
+    toast('HP ini tidak mendukung GPS. Ketuk peta atau cari alamat saja.');
+    return;
+  }
+  var btn=$('btnGps');btn.disabled=true;
+  var old=btn.innerHTML;btn.textContent='Mencari lokasi GPS…';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    btn.disabled=false;btn.innerHTML=old;
+    setPoint(CFG.gpsMode,pos.coords.latitude,pos.coords.longitude,null);
+    if(map)map.setView([pos.coords.latitude,pos.coords.longitude],16);
+    toast('Titik '+modeLabel(CFG.gpsMode)+' dipasang dari GPS kamu.');
+  },function(){
+    btn.disabled=false;btn.innerHTML=old;
+    toast('GPS tidak bisa dipakai. Izinkan lokasi di browser, atau ketuk peta saja.');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+}
+
+/* Cari alamat */
+async function doSearch(){
+  var q=$('searchInput').value.trim();
+  showErr('searchErr','');
+  if(q.length<2){
+    showErr('searchErr','Ketik nama tempat atau alamat dulu, minimal 2 huruf.');
+    return;
+  }
+  var btn=$('btnSearch');btn.disabled=true;btn.textContent='Mencari…';
+  try{
+    var res=await window.ReangApi.get('/api/maps/geocode?q='+encodeURIComponent(q));
+    var data=unwrap(res);
+    var results=Array.isArray(data.results)?data.results
+      :(Array.isArray(data)?data:[]);
+    renderSearchResults(results);
+  }catch(e){
+    $('searchResults').innerHTML='';
+    showErr('searchErr',errText(e,'Pencarian alamat gagal. Coba lagi, atau ketuk peta.'));
+  }finally{
+    btn.disabled=false;btn.textContent='Cari';
+  }
+}
+function renderSearchResults(results){
+  var box=$('searchResults');
+  if(!results.length){
+    box.innerHTML='<p class="muted small">Tidak ketemu. Coba kata lain, '
+      +'atau ketuk langsung di peta.</p>';
+    return;
+  }
+  box.innerHTML=results.slice(0,10).map(function(r,i){
+    return '<button type="button" class="resultBtn" data-idx="'+i+'">'
+      +'<b>'+esc(r.name||r.shortName||r.address||'Tempat')+'</b>'
+      +esc(r.address||'')+'</button>';
+  }).join('');
+  box.querySelectorAll('[data-idx]').forEach(function(b){
+    b.onclick=function(){
+      var r=results[Number(b.dataset.idx)];
+      if(!r)return;
+      var addr=r.address
+        ? ((r.name&&r.address.indexOf(r.name)===-1)?r.name+', '+r.address:r.address)
+        : (r.name||'');
+      var kind=state.mode;
+      setPoint(kind,r.lat,r.lng,addr);
+      if(map)map.setView([Number(r.lat),Number(r.lng)],16);
+      box.innerHTML='';
+      toast('Titik '+modeLabel(kind)+' dipasang.');
+    };
+  });
+}
+
+/* ---------- Ongkir dari server ----------
+   Kontrak tahap 4: POST /api/customer/ride-quote
+   {service, pickupLat,pickupLng,dropoffLat,dropoffLng, packageSize, packageWeightKg}
+   Balasan data.quote {fare,distanceKm} atau data.quotes[service]. Dua bentuk ditangani.
+   Bila quote gagal: tampil "ongkir dihitung server saat pesan" dan pesan tetap bisa jalan. */
+function parseQuote(data){
+  if(!data||typeof data!=='object')return null;
+  var q=null;
+  if(data.quote&&typeof data.quote==='object')q=data.quote;
+  else if(data.quotes&&typeof data.quotes==='object'){
+    q=data.quotes[CFG.service];
+    if(q==null&&Array.isArray(data.quotes)){
+      for(var i=0;i<data.quotes.length;i++){
+        var o=data.quotes[i];
+        if(o&&(o.service===CFG.service||o.serviceType===CFG.service)){q=o;break}
+      }
+    }
+  }
+  if(q==null&&(data.fare!=null||data.price!=null))q=data;
+  if(q==null)return null;
+  if(typeof q==='number')q={fare:q};
+  var fare=(q.fare!=null?q.fare:(q.price!=null?q.price
+    :(q.ongkir!=null?q.ongkir:q.amount)));
+  if(fare==null||!isFinite(Number(fare)))return null;
+  var dist=(q.distanceKm!=null?q.distanceKm:data.distanceKm);
+  return {fare:Number(fare),
+    distanceKm:(dist!=null&&isFinite(Number(dist)))?Number(dist):null};
+}
+var quoteSeq=0, quoteTimer=null;
+function fetchQuote(){
+  clearTimeout(quoteTimer);
+  quoteTimer=setTimeout(doFetchQuote,350);
+}
+async function doFetchQuote(){
+  var payload=PAGE.quotePayload();
+  if(!payload){
+    state.quote=null;state.quoting=false;
+    $('quoteState').textContent=CFG.quoteHint;
+    $('quoteDist').textContent='';
+    showErr('quoteErr','');
+    updateOrderButton();
+    return;
+  }
+  var seq=++quoteSeq;
+  state.quoting=true;
+  $('quoteState').innerHTML='<span class="spin"></span>Menghitung ongkir dari server…';
+  showErr('quoteErr','');
+  updateOrderButton();
+  try{
+    var res=await window.ReangApi.post('/api/customer/ride-quote',payload);
+    if(seq!==quoteSeq)return;
+    state.quote=parseQuote(unwrap(res));
+    renderQuote();
+  }catch(e){
+    if(seq!==quoteSeq)return;
+    state.quote=null;
+    renderQuote();
+  }finally{
+    if(seq===quoteSeq){state.quoting=false;updateOrderButton()}
+  }
+}
+function renderQuote(){
+  if(state.quote){
+    $('quoteState').innerHTML='Ongkir dari server: <span class="price" '
+      +'style="font-size:20px">'+rp(state.quote.fare)+'</span>';
+    var d=state.quote.distanceKm;
+    $('quoteDist').textContent=(d!=null)
+      ? 'Jarak sekitar '+d.toFixed(1).replace('.',',')+' km. Ongkir final dari server saat pesan.'
+      : 'Ongkir final dari server saat pesan.';
+  }else{
+    $('quoteState').textContent='Belum bisa dihitung sekarang — ongkir dihitung server saat pesan.';
+    $('quoteDist').textContent='';
+  }
+}
+function updateOrderButton(){
+  var btn=$('btnOrder');
+  if(state.ordering){btn.disabled=true;btn.textContent='Mengirim pesanan…';return}
+  btn.disabled=false;
+  var label=PAGE.orderLabel();
+  if(label){btn.textContent=label;return}
+  btn.textContent='Pesan '+CFG.short
+    +(state.quote?(' · ongkir '+rp(state.quote.fare)):'');
+}
+
+/* ---------- Bayar & pesan ---------- */
+function setPayment(method){
+  state.paymentMethod=method;
+  $('payCash').classList.toggle('on',method==='cash');
+  $('payQris').classList.toggle('on',method==='qris');
+  $('payHint').textContent=method==='qris'?CFG.payHintQris:CFG.payHintCash;
+}
+async function submitOrder(){
+  if(state.ordering)return;
+  showErr('orderErr','');
+  if(!state.user){showView('login');return}
+  var problem=PAGE.validate();
+  if(problem){
+    showErr('orderErr',problem);
+    $('orderErr').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  var payload=PAGE.collect();
+  payload.paymentMethod=state.paymentMethod;
+  payload.notes=$('orderNotes').value.trim();
+  state.ordering=true;updateOrderButton();
+  try{
+    var res=await window.ReangApi.post('/api/customer/order-create',payload);
+    var data=unwrap(res);
+    var order=data.order||data;
+    var orderId=order.id||data.orderId||data.id||'';
+    if(!orderId)throw new Error('Server tidak memberi kode pesanan. Coba periksa pesananmu.');
+    state.orderId=orderId;
+    state.order=order;
+    state.rated=Boolean(order.customerRating);
+    state.paySig='';
+    try{localStorage.setItem(CFG.storageKey,orderId)}catch(e){}
+    showView('status');
+    renderStatus();
+    startPolling();
+    toast('Pesanan terkirim. Mencari driver…');
+  }catch(e){
+    showErr('orderErr',errText(e,'Pesanan belum terkirim. Coba lagi ya.'));
+  }finally{
+    state.ordering=false;updateOrderButton();
+  }
+}
+
+/* ---------- Status pesanan (polling 5 detik, pola motor) ---------- */
+function statusIndex(s){
+  var map2={arrived_pickup:'driver_arrived',shopping:'driver_arrived',
+    in_store:'driver_arrived',picked_up:'on_the_way',delivering:'on_the_way',
+    driver_to_store:'driver_assigned',driver_to_pickup:'driver_assigned'};
+  if(map2[s])s=map2[s];
+  for(var i=0;i<CFG.steps.length;i++){
+    if(CFG.steps[i].key===s)return i;
+  }
+  return 0;
+}
+function startPolling(){
+  stopPolling();
+  fetchStatus();
+  fetchChat();
+  state.pollTimer=setInterval(function(){fetchStatus();fetchChat()},5000);
+}
+function stopPolling(){
+  if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
+}
+async function fetchStatus(){
+  if(!state.orderId)return;
+  try{
+    var res=await window.ReangApi.get('/api/customer/order-list?orderId='
+      +encodeURIComponent(state.orderId));
+    var data=unwrap(res);
+    var order=data.order||null;
+    if(!order&&Array.isArray(data.orders)){
+      order=data.orders.filter(function(o){return o.id===state.orderId})[0]
+        ||data.orders[0]||null;
+    }
+    if(!order&&Array.isArray(data))order=data[0]||null;
+    if(!order&&(data.id||data.status))order=data;
+    if(order&&(order.id||order.status)){
+      if(order.serviceType&&order.serviceType!==CFG.service){
+        /* Pesanan tersimpan bukan layanan halaman ini: jangan tampilkan. */
+        try{localStorage.removeItem(CFG.storageKey)}catch(e){}
+        state.orderId='';state.order=null;stopPolling();
+        if(state.view==='status')showView('main');
+        return;
+      }
+      state.order=order;
+      if(order.customerRating)state.rated=true;
+      showErr('statusErr','');
+      renderStatus();
+      if(isTerminal())stopPolling();
+    }
+  }catch(e){
+    showErr('statusErr',navigator.onLine===false
+      ? 'Kamu offline. Status terakhir tetap ditampilkan; kami coba lagi otomatis.'
+      : 'Status gagal diperbarui. Kami coba lagi otomatis dalam 5 detik.');
+  }
+}
+function driverInfo(o){
+  var snap=o.driverSnapshot||{};
+  return {
+    name:o.driverName||snap.name||'',
+    plate:o.driverPlate||snap.plateNumber||snap.plate||'',
+    vehicle:o.driverVehicle||snap.vehicleType||snap.vehicle||'',
+    rating:(o.driverRating!=null?o.driverRating
+      :(snap.rating!=null?snap.rating:snap.avgRating))
+  };
+}
+function orderTotal(o){
+  var t=(o.total!=null?o.total:(o.totalAmount!=null?o.totalAmount:o.grandTotal));
+  return (t!=null&&isFinite(Number(t)))?Number(t):null;
+}
+function qrisPayAmount(o){
+  var v=null;
+  if(o.qrisPayAmount!=null)v=o.qrisPayAmount;
+  else if(o.qris&&o.qris.payAmount!=null)v=o.qris.payAmount;
+  else if(o.payAmount!=null)v=o.payAmount;
+  else if(o.qrisAmount!=null)v=o.qrisAmount;
+  return (v!=null&&isFinite(Number(v)))?Number(v):null;
+}
+function renderStatus(){
+  var o=state.order||{};
+  var s=o.status||'searching_driver';
+  $('statusCode').textContent=o.orderCode||o.code||'-';
+  var head='';
+  if(s==='searching_driver'){
+    head='<p style="margin:6px 0 0"><span class="spin"></span>'
+      +'<b>Mencari driver terdekat…</b></p>'
+      +'<p class="muted small" style="margin:4px 0 0">Tunggu sebentar ya. '
+      +'Halaman ini memperbarui sendiri.</p>';
+  }else if(s==='cancelled'){
+    head='<p style="margin:6px 0 0"><b>Pesanan dibatalkan.</b></p>'
+      +(o.cancelReason?'<p class="muted small" style="margin:4px 0 0">Alasan: '
+        +esc(o.cancelReason)+'</p>':'');
+  }else if(CFG.statusHead[s]){
+    head='<p style="margin:6px 0 0"><b>'+esc(CFG.statusHead[s])+'</b></p>';
+  }else{
+    head='<p style="margin:6px 0 0"><b>Status: '+esc(s)+'</b></p>';
+  }
+  $('statusHead').innerHTML=head;
+
+  var idx=statusIndex(s);
+  $('statusSteps').innerHTML=CFG.steps.map(function(step,i){
+    var cls=(s==='cancelled')?'':(i<idx?'done':(i===idx?'now':''));
+    var mark=(i<idx&&s!=='cancelled')?'✓':String(i+1);
+    return '<li class="'+cls+'"><span class="sdot">'+mark+'</span>'
+      +esc(step.label)+'</li>';
+  }).join('');
+
+  /* Kode terima paket (khusus paket, untuk pengirim) */
+  var code=o.deliveryCode||o.delivery_code||'';
+  var showCode=Boolean(code)&&CFG.service==='paket'&&s!=='cancelled';
+  $('codeCard').classList.toggle('hidden',!showCode);
+  if(showCode)$('deliveryCode').textContent=code;
+
+  renderDetail(o);
+
+  /* Driver */
+  var d=driverInfo(o);
+  var hasDriver=s!=='searching_driver'&&s!=='cancelled'
+    &&Boolean(d.name||d.plate||s==='driver_assigned'||s==='driver_arrived'
+      ||s==='on_the_way'||s==='completed');
+  $('driverCard').classList.toggle('hidden',!hasDriver);
+  if(hasDriver){
+    $('driverPlate').textContent=d.plate||'-';
+    $('driverName').textContent=d.name||'Driver ReangJek';
+    var meta=[];
+    if(d.vehicle)meta.push(d.vehicle);
+    if(d.rating!=null&&d.rating!=='')meta.push('★ '+d.rating);
+    $('driverMeta').textContent=meta.length?(' · '+meta.join(' · ')):'';
+  }
+
+  renderPayCard(o,s);
+
+  /* Chat hanya setelah driver ditemukan, sampai selesai */
+  var chatOn=hasDriver&&s!=='completed';
+  $('chatCard').classList.toggle('hidden',!chatOn);
+
+  /* Batal: saat mencari driver / driver baru menerima (server yang memutuskan) */
+  var canCancel=(s==='searching_driver'||s==='driver_assigned');
+  $('cancelCard').classList.toggle('hidden',!canCancel);
+
+  /* Rating setelah selesai, sekali saja */
+  $('ratingCard').classList.toggle('hidden',s!=='completed');
+  if(s==='completed')renderRating();
+
+  $('btnNewOrder').classList.toggle('hidden',!isTerminal());
+}
+function addrOf(o,flat,nested){
+  if(o[flat])return o[flat];
+  if(o[nested]&&o[nested].address)return o[nested].address;
+  return '';
+}
+function renderDetail(o){
+  var rows=[];
+  if(Array.isArray(o.items)&&o.items.length){
+    rows.push('<b>Daftar:</b><ul class="detailList">'
+      +o.items.map(function(it){
+        var line=esc(it.name||'Barang')+' × '+esc(it.qty||1);
+        if(it.note)line+=' <span class="muted">('+esc(it.note)+')</span>';
+        if(it.estimatedPrice!=null)line+=' <span class="muted">· estimasi '
+          +rp(it.estimatedPrice)+'</span>';
+        return '<li>'+line+'</li>';
+      }).join('')+'</ul>');
+  }
+  if(o.storeName)rows.push('<b>Toko tujuan:</b> '+esc(o.storeName));
+  if(o.maxBudget!=null&&Number(o.maxBudget)>0)
+    rows.push('<b>Batas harga belanja:</b> '+rp(o.maxBudget));
+  var pick=addrOf(o,'pickupAddress','pickup');
+  var drop=addrOf(o,'dropoffAddress','dropoff');
+  if(pick)rows.push('<b>Jemput:</b> '+esc(pick));
+  if(drop)rows.push('<b>'+esc(CFG.dropoffLabel)+':</b> '+esc(drop));
+  if(o.packageSize)rows.push('<b>Ukuran paket:</b> '+esc(o.packageSize)
+    +(o.packageWeightKg!=null?(' · '+esc(o.packageWeightKg)+' kg'):''));
+  if(o.packageDescription)rows.push('<b>Isi paket:</b> '+esc(o.packageDescription));
+  if(o.recipientName)rows.push('<b>Penerima:</b> '+esc(o.recipientName));
+  if(o.notes)rows.push('<b>Catatan:</b> '+esc(o.notes));
+  $('detailCard').classList.toggle('hidden',!rows.length);
+  $('detailBody').innerHTML=rows.map(function(r){
+    return '<p style="margin:8px 0">'+r+'</p>';
+  }).join('');
+}
+function renderPayCard(o,s){
+  var card=$('payCard');
+  if(s==='cancelled'){card.classList.add('hidden');card.innerHTML='';state.paySig='';return}
+  var total=orderTotal(o);
+  var pay=qrisPayAmount(o);
+  var isQris=(o.paymentMethod==='qris'||pay!=null);
+  var verified=(o.paymentStatus==='paid'||o.paymentStatus==='verified'
+    ||o.paymentStatus==='qris_verified'||o.paymentStatus==='paid_verified');
+  /* Jangan gambar ulang kalau tidak berubah, supaya isian klaim QRIS tidak hilang
+     saat polling 5 detik. */
+  var sig=[s,total,pay,isQris,verified,o.qrisUniqueCode||''].join('|');
+  if(sig===state.paySig&&card.innerHTML){card.classList.remove('hidden');return}
+  state.paySig=sig;
+  var html='<div class="totalRow"><span>Total dari server</span><b>'
+    +(total!=null&&total>0?rp(total):'-')+'</b></div>';
+  if(CFG.payNote)html+='<p class="muted small" style="margin:8px 0 0">'+esc(CFG.payNote)+'</p>';
+  if(isQris){
+    html+='<p style="text-align:center;margin:16px 0 0">Bayar QRIS sebesar nominal persis ini:</p>'
+      +'<div class="bigAmount">'+(pay!=null&&pay>0?rp(pay):'-')+'</div>'
+      +(o.qrisUniqueCode!=null
+        ? '<p style="text-align:center;margin:0">Sudah termasuk kode unik <b>'
+          +esc(o.qrisUniqueCode)+'</b>. Jangan dibulatkan.</p>':'')
+      +(verified
+        ? '<div class="oknotice">Pembayaran QRIS lunas. Terima kasih.</div>'
+        : '<div class="notice">Setelah bayar, isi nominal persis yang kamu bayar. '
+          +'Kalau cocok, <b>lunas otomatis</b> tanpa menunggu admin.</div>'
+          +'<input id="qrisClaimAmount" inputmode="numeric" placeholder="Nominal persis yang dibayar" '
+          +'style="margin-top:12px">'
+          +'<button type="button" id="btnQrisClaim" class="btn btn-primary" '
+          +'style="margin-top:12px">Saya sudah bayar</button>'
+          +'<p id="qrisClaimMsg" style="text-align:center;margin:10px 0 0"></p>');
+  }else{
+    html+='<p style="text-align:center;margin-top:14px">Bayar <b>tunai</b> '
+      +(total!=null&&total>0?('<b>'+rp(total)+'</b> '):'')
+      +esc(CFG.cashWhen)+'</p>';
+  }
+  card.innerHTML=html;
+  card.classList.remove('hidden');
+  var bc=document.getElementById('btnQrisClaim');
+  if(bc){bc.onclick=async function(){
+    var amt=num(document.getElementById('qrisClaimAmount').value);
+    var msg=document.getElementById('qrisClaimMsg');
+    if(!amt){msg.textContent='Isi nominal persis yang kamu bayar dulu ya.';return}
+    bc.disabled=true;bc.textContent='Memeriksa…';
+    try{
+      /* Kontrak tahap 4: POST /api/customer/qris-claim {orderId, paidAmount} */
+      await window.ReangApi.post('/api/customer/qris-claim',{
+        orderId:o.id||state.orderId, paidAmount:amt});
+      msg.innerHTML='<b>Pembayaran cocok, lunas otomatis.</b>';
+      bc.textContent='Sudah lunas';
+      fetchStatus();
+    }catch(e){
+      msg.textContent=errText(e,'Pembayaran belum bisa dicocokkan.');
+      bc.disabled=false;bc.textContent='Saya sudah bayar';
+    }
+  };}
+}
+
+/* ---------- Batal ---------- */
+function renderCancelReasons(){
+  $('cancelReasons').innerHTML=CANCEL_REASONS.map(function(r){
+    return '<button type="button" class="optbtn'
+      +(state.cancelReason===r?' on':'')+'" data-reason="'+esc(r)+'">'
+      +'<span>'+esc(r)+'</span></button>';
+  }).join('');
+  $('cancelReasons').querySelectorAll('[data-reason]').forEach(function(b){
+    b.onclick=function(){
+      state.cancelReason=b.dataset.reason;
+      renderCancelReasons();
+      $('btnCancel').disabled=false;
+      showErr('cancelErr','');
+    };
+  });
+}
+async function doCancel(){
+  if(state.cancelling||!state.orderId)return;
+  if(!state.cancelReason){
+    showErr('cancelErr','Pilih alasan pembatalan dulu ya.');
+    return;
+  }
+  state.cancelling=true;
+  var btn=$('btnCancel');btn.disabled=true;btn.textContent='Membatalkan…';
+  try{
+    await window.ReangApi.post('/api/customer/order-cancel',{
+      orderId:state.orderId,reason:state.cancelReason
+    });
+    toast('Pesanan dibatalkan.');
+    await fetchStatus();
+    if(!isTerminal()){
+      state.order=Object.assign({},state.order,
+        {status:'cancelled',cancelReason:state.cancelReason});
+      renderStatus();stopPolling();
+    }
+  }catch(e){
+    showErr('cancelErr',errText(e,'Pembatalan gagal. Coba lagi.'));
+  }finally{
+    state.cancelling=false;
+    btn.textContent='Batalkan pesanan ini';
+    btn.disabled=!state.cancelReason;
+  }
+}
+
+/* ---------- Chat (pola motor) ---------- */
+function renderQuick(){
+  $('quickRow').innerHTML=CFG.quickMsgs.map(function(m){
+    return '<button type="button" class="quickBtn" data-msg="'+esc(m)+'">'
+      +esc(m)+'</button>';
+  }).join('');
+  $('quickRow').querySelectorAll('[data-msg]').forEach(function(b){
+    b.onclick=function(){sendChat(b.dataset.msg)};
+  });
+}
+async function fetchChat(){
+  if(!state.orderId||$('chatCard').classList.contains('hidden'))return;
+  try{
+    var res=await window.ReangApi.get('/api/shared/chat?orderId='
+      +encodeURIComponent(state.orderId));
+    var data=unwrap(res);
+    var msgs=Array.isArray(data.messages)?data.messages:[];
+    var key=msgs.map(function(m){return m.id||''}).join(',');
+    if(key===state.lastChatKey)return;
+    state.lastChatKey=key;
+    renderChat(msgs);
+  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi 5 detik */}
+}
+function renderChat(msgs){
+  var box=$('chatBox');
+  if(!msgs.length){
+    box.innerHTML='<p class="muted small">Belum ada pesan. '
+      +'Sapa driver kamu di sini.</p>';
+    return;
+  }
+  var myUid=state.user&&state.user.uid;
+  box.innerHTML=msgs.map(function(m){
+    var mine=(myUid&&m.senderId===myUid)||m.senderRole==='customer';
+    return '<div class="bubble'+(mine?' me':'')+'">'
+      +'<span class="who">'+esc(mine?'Kamu':(m.senderName||'Driver'))+'</span>'
+      +esc(m.text||'')+'</div>';
+  }).join('')+'<div class="chatClear"></div>';
+  box.scrollTop=box.scrollHeight;
+}
+async function sendChat(text){
+  text=String(text||'').trim();
+  if(!text||state.chatBusy||!state.orderId)return;
+  state.chatBusy=true;
+  showErr('chatErr','');
+  var btn=$('btnChatSend');btn.disabled=true;
+  try{
+    await window.ReangApi.post('/api/shared/chat',
+      {orderId:state.orderId,text:text});
+    $('chatInput').value='';
+    state.lastChatKey='';
+    await fetchChat();
+  }catch(e){
+    showErr('chatErr',errText(e,'Pesan gagal terkirim. Coba lagi.'));
+  }finally{
+    state.chatBusy=false;btn.disabled=false;
+  }
+}
+
+/* ---------- Rating (pola motor) ---------- */
+function renderRating(){
+  var o=state.order||{};
+  if(state.rated||o.customerRating){
+    var stars=Number(o.customerRating)||state.rating;
+    $('ratingHint').textContent='Terima kasih! Penilaianmu'
+      +(stars?(' '+stars+' bintang'):'')+' sudah terkirim.';
+    $('starRow').innerHTML='';
+    $('btnRate').classList.add('hidden');
+    return;
+  }
+  $('btnRate').classList.remove('hidden');
+  $('starRow').innerHTML=[1,2,3,4,5].map(function(n){
+    return '<button type="button" class="starBtn'+(n<=state.rating?' on':'')
+      +'" data-star="'+n+'" aria-label="'+n+' bintang">'+ICON_STAR+'</button>';
+  }).join('');
+  $('starRow').querySelectorAll('[data-star]').forEach(function(b){
+    b.onclick=function(){
+      state.rating=Number(b.dataset.star);
+      renderRating();
+      $('btnRate').disabled=false;
+      $('btnRate').textContent='Kirim '+state.rating+' bintang';
+    };
+  });
+}
+async function doRate(){
+  if(state.ratingBusy||state.rated||!state.orderId||!state.rating)return;
+  state.ratingBusy=true;
+  var btn=$('btnRate');btn.disabled=true;btn.textContent='Mengirim…';
+  showErr('ratingErr','');
+  try{
+    await window.ReangApi.post('/api/customer/order-list',{
+      action:'rate_driver',orderId:state.orderId,rating:state.rating
+    });
+    state.rated=true;
+    state.order=Object.assign({},state.order,{customerRating:state.rating});
+    renderRating();
+    toast('Terima kasih atas penilaianmu.');
+  }catch(e){
+    showErr('ratingErr',errText(e,'Penilaian gagal terkirim. Coba lagi.'));
+    btn.disabled=false;
+    btn.textContent='Kirim '+state.rating+' bintang';
+  }finally{
+    state.ratingBusy=false;
+  }
+}
+
+/* ---------- Login (pola motor: Firebase email/Google) ---------- */
+function loginError(msg){showErr('loginErr',msg)}
+var resumed=false;
+function onAuth(user){
+  state.user=user||null;
+  if(!user){
+    stopPolling();
+    showView('login');
+    return;
+  }
+  if(state.view==='status')return;
+  /* Lanjutkan pesanan aktif setelah halaman dimuat ulang. */
+  var saved='';
+  try{saved=localStorage.getItem(CFG.storageKey)||''}catch(e){}
+  if(saved&&!resumed){
+    resumed=true;
+    state.orderId=saved;
+    state.order={status:'searching_driver'};
+    showView('status');
+    renderStatus();
+    startPolling();
+    return;
+  }
+  showView('main');
+}
+
+function initPage(){
+  CFG.modes.forEach(function(m){
+    var b=$(m==='pickup'?'modePickup':'modeDropoff');
+    if(b)b.onclick=function(){setMode(m)};
+  });
+  CFG.modes.forEach(function(m){var id=m+'Address';
+    var el=$(id);
+    if(el)el.addEventListener('input',function(){
+      this.dataset.auto='';updateOrderButton();
+    });
+  });
+  $('btnGps').onclick=useGps;
+  $('btnSearch').onclick=doSearch;
+  $('searchInput').addEventListener('keydown',function(ev){
+    if(ev.key==='Enter'){ev.preventDefault();doSearch()}
+  });
+  $('payCash').onclick=function(){setPayment('cash')};
+  $('payQris').onclick=function(){setPayment('qris')};
+  $('btnOrder').onclick=submitOrder;
+  $('btnCancel').onclick=doCancel;
+  $('btnChatSend').onclick=function(){sendChat($('chatInput').value)};
+  $('chatInput').addEventListener('keydown',function(ev){
+    if(ev.key==='Enter'){ev.preventDefault();sendChat($('chatInput').value)}
+  });
+  $('btnRate').onclick=doRate;
+  $('btnNewOrder').onclick=function(){
+    stopPolling();
+    state.orderId='';state.order=null;state.cancelReason='';
+    state.rating=0;state.rated=false;state.lastChatKey='';state.paySig='';
+    try{localStorage.removeItem(CFG.storageKey)}catch(e){}
+    $('btnCancel').disabled=true;
+    renderCancelReasons();
+    showView('main');
+    fetchQuote();
+  };
+  $('btnLogin').onclick=async function(){
+    showErr('loginErr','');
+    try{
+      await window.ReangAuth.auth.signInWithEmailAndPassword(
+        $('email').value.trim(),$('password').value);
+    }catch(e){loginError('Email atau kata sandi salah. Periksa lagi.')}
+  };
+  $('btnGoogle').onclick=async function(){
+    showErr('loginErr','');
+    try{
+      var provider=new firebase.auth.GoogleAuthProvider();
+      await window.ReangAuth.auth.signInWithPopup(provider);
+    }catch(e){
+      loginError('Masuk Google gagal. Buka halaman ini langsung di Chrome, '
+        +'atau pakai email dan kata sandi.');
+    }
+  };
+  renderCancelReasons();
+  renderQuick();
+  setMode(state.mode);
+  if(PAGE.init)PAGE.init();
+  updateOrderButton();
+  try{
+    firebase.auth().onAuthStateChanged(onAuth);
+  }catch(e){
+    showView('login');
+    loginError('Login gagal dimuat. Periksa internetmu lalu muat ulang halaman.');
+  }
+  window.addEventListener('offline',function(){toast('Kamu sedang offline.')});
+}
+
+
+function itemRows(){return Array.prototype.slice.call(
+  document.querySelectorAll('#itemsBox .itemRow'))}
+function readItems(){
+  return itemRows().map(function(row){
+    function v(f){var el=row.querySelector('[data-field="'+f+'"]');
+      return el?el.value.trim():''}
+    return {name:v('name'),qty:Math.max(1,num(v('qty'))||1),
+      note:v('note'),estimatedPrice:num(v('estimatedPrice'))};
+  }).filter(function(it){return it.name});
+}
+function wireRemove(row){
+  var b=row.querySelector('.removeBtn');
+  b.onclick=function(){
+    if(itemRows().length<=1){
+      row.querySelectorAll('input').forEach(function(i){i.value=''});
+      if(PAGE.onItemsChange)PAGE.onItemsChange();
+      updateOrderButton();
+      return;
+    }
+    row.remove();
+    if(PAGE.onItemsChange)PAGE.onItemsChange();
+    updateOrderButton();
+  };
+}
+
+var PAGE={
+  init:function(){
+    addItemRow();addItemRow();
+    $('btnAddItem').onclick=function(){addItemRow()};
+    ['storeName','maxBudget'].forEach(function(id){
+      $(id).addEventListener('input',updateOrderButton);
+    });
+  },
+  onItemsChange:function(){},
+  orderLabel:function(){
+    if(!readItems().length)return 'Isi daftar belanja dulu';
+    if(!$('storeName').value.trim())return 'Isi toko tujuan dulu';
+    if(!state.dropoff)return 'Pasang pin alamat antar dulu';
+    return '';
+  },
+  validate:function(){
+    if(!readItems().length)return 'Isi minimal 1 barang yang mau dititip belanja.';
+    if(!$('storeName').value.trim())return 'Isi toko tujuannya dulu ya.';
+    if(!state.dropoff)return 'Pasang pin alamat antar di peta dulu ya.';
+    if(!$('dropoffAddress').value.trim())return 'Isi alamat antar dulu ya.';
+    return '';
+  },
+  quotePayload:function(){
+    if(!state.dropoff)return null;
+    /* Toko tujuan bebas (tanpa pin), jadi titik jemput tidak dikirim;
+       server menghitung ongkir, gagal pun ongkir dihitung server saat pesan. */
+    return {service:'jastip',
+      pickupLat:state.dropoff.lat,pickupLng:state.dropoff.lng,dropoffLat:state.dropoff.lat,dropoffLng:state.dropoff.lng};
+  },
+  collect:function(){
+    return {
+      serviceType:'jastip',
+      items:readItems().map(function(it){
+        return {name:it.name,qty:it.qty,note:it.note};
+      }),
+      storeName:$('storeName').value.trim(),
+      maxBudget:num($('maxBudget').value),
+      dropoffAddress:$('dropoffAddress').value.trim(),
+      pickupLat:state.dropoff.lat,pickupLng:state.dropoff.lng,
+      dropoffLat:state.dropoff.lat,
+      dropoffLng:state.dropoff.lng
+    };
+  }
+};
+function addItemRow(){
+  if(itemRows().length>=20){toast('Maksimal 20 barang ya.');return}
+  var row=document.createElement('div');
+  row.className='itemRow';
+  row.innerHTML='<label style="margin-top:0">Nama barang</label>'
+    +'<input data-field="name" type="text" maxlength="120" '
+    +'placeholder="Contoh: beras 5 kg">'
+    +'<div class="itemGrid"><div class="qtyBox">'
+    +'<label>Jumlah</label>'
+    +'<input data-field="qty" type="number" min="1" max="99" value="1">'
+    +'</div><div class="grow">'
+    +'<label>Catatan barang (boleh kosong)</label>'
+    +'<input data-field="note" type="text" maxlength="120" '
+    +'placeholder="Contoh: merek apa saja, yang paling murah">'
+    +'</div></div>'
+    +'<button type="button" class="removeBtn">Hapus barang ini</button>';
+  $('itemsBox').appendChild(row);
+  wireRemove(row);
+  row.querySelectorAll('input').forEach(function(i){
+    i.addEventListener('input',updateOrderButton);
+  });
+  updateOrderButton();
+}
+
+initPage();
+</script>
+</body>
+</html>

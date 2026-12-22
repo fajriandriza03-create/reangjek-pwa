@@ -87,6 +87,15 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
 .chatSendRow{display:flex;gap:10px;margin-top:10px}
 .chatSendRow input{flex:1;min-width:0}
 .chatSendRow .btn{width:auto;min-width:104px;flex:none}
+.svcHead{display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:22px;font-weight:900;color:var(--brand)}
+.svcHead svg.ic{width:30px;height:30px}
+.itemList{margin:8px 0 0;padding-left:22px}
+.itemList li{margin:4px 0}
+#codeRow{margin-bottom:10px}
+#codeRow label{margin:0 0 6px}
+#deliveryCodeInput{min-height:64px;font-size:28px;font-weight:800;
+  text-align:center;letter-spacing:8px}
 .histRow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;
   border-top:1px solid var(--line)}
 .histRow:first-of-type{border-top:0}
@@ -161,9 +170,10 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
         </div>
         <p style="margin:14px 0 0">Pelanggan: <b id="activeCustomer">-</b></p>
         <div class="addrLine"><span class="addrDot dotPickup"></span>
-          <div><b>Jemput</b><br><span id="activePickup">-</span></div></div>
+          <div><b id="activePickupLabel">Jemput</b><br><span id="activePickup">-</span></div></div>
         <div class="addrLine"><span class="addrDot dotDropoff"></span>
-          <div><b>Tujuan</b><br><span id="activeDropoff">-</span></div></div>
+          <div><b id="activeDropoffLabel">Tujuan</b><br><span id="activeDropoff">-</span></div></div>
+        <div id="activeDetail"></div>
         <div class="totalRow">
           <span class="muted">Cara bayar</span><b id="activePay">-</b></div>
         <div class="totalRow">
@@ -206,6 +216,11 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
 
 <div class="bottomBar">
   <div class="bottomInner">
+    <div id="codeRow" class="hidden">
+      <label for="deliveryCodeInput">Kode terima dari penerima (6 angka)</label>
+      <input id="deliveryCodeInput" type="text" inputmode="numeric"
+        autocomplete="one-time-code" maxlength="6" placeholder="______">
+    </div>
     <button id="btnStage" class="btn btn-primary btn-big hidden" type="button">
       Sudah sampai</button>
     <button id="btnToggle" class="btn btn-primary btn-big hidden" type="button" disabled>
@@ -245,24 +260,63 @@ var QUICK_MSGS=[
 ];
 var SERVICE_LABEL={
   reangbike:'Motor',reangride:'Motor',reangcar:'Mobil',
-  reangfood:'Makanan',reangexpress:'Paket',reangjastip:'Titip belanja',
+  reangfood:'Makanan',reangexpress:'Paket',reangjastip:'Jastip',
   reangmart:'Belanja',reangbelanja:'Belanja'
 };
+/* Ikon Tabler (inline SVG, stroke) per jenis layanan tahap 4. */
+var SERVICE_ICON={
+  jastip:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  belanja:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="17" cy="19" r="2"/><path d="M3 3h2l2.6 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>',
+  paket:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5"/><path d="M12 12v9"/><path d="M12 12L4 7.5"/></svg>'
+};
+function kindOf(o){
+  if(!o)return null;
+  if(o.serviceKind)return o.serviceKind;
+  if(o.serviceType==='reangjastip')return 'jastip';
+  if(o.serviceType==='reangbelanja')return 'belanja';
+  if(o.serviceType==='reangexpress')return 'paket';
+  return null;
+}
 var STATUS_LABEL={
   driver_assigned:'Menuju titik jemput',
   driver_arrived:'Sudah sampai di titik jemput',
   arrived_pickup:'Sudah sampai di titik jemput',
-  shopping_in_progress:'Sedang belanja titipan',
+  shopping_in_progress:'Sedang belanja',
+  picked_up:'Paket sudah diambil',
   on_the_way:'Dalam perjalanan',
   completed:'Selesai',cancelled:'Dibatalkan'
 };
-/* Satu tombol tahap berikutnya per status aktif. */
-var STAGE_NEXT={
-  driver_assigned:{next:'driver_arrived',label:'Sudah sampai'},
-  driver_arrived:{next:'on_the_way',label:'Mulai perjalanan'},
-  arrived_pickup:{next:'on_the_way',label:'Mulai perjalanan'},
-  on_the_way:{next:'completed',label:'Selesai'}
-};
+/* Satu tombol tahap berikutnya, sesuai jenis layanan (tanpa loncat):
+   jastip/belanja: diterima -> sampai toko -> belanja -> antar -> selesai
+   paket: diterima -> paket diambil -> antar -> selesai (kode terima)
+   motor/makanan: jalur lama. */
+function stageFor(o){
+  if(!o)return null;
+  var kind=kindOf(o);
+  if(kind==='jastip'||kind==='belanja'){
+    return {
+      driver_assigned:{next:'driver_arrived',label:'Sudah sampai di toko'},
+      driver_arrived:{next:'shopping_in_progress',label:'Mulai belanja'},
+      shopping_in_progress:{next:'on_the_way',label:'Mulai antar'},
+      on_the_way:{next:'completed',label:'Selesai'}
+    }[o.status]||null;
+  }
+  if(kind==='paket'){
+    return {
+      driver_assigned:{next:'picked_up',label:'Paket sudah diambil'},
+      picked_up:{next:'on_the_way',label:'Mulai antar'},
+      driver_arrived:{next:'on_the_way',label:'Mulai antar'},
+      on_the_way:{next:'completed',label:'Selesai'}
+    }[o.status]||null;
+  }
+  return {
+    driver_assigned:{next:'driver_arrived',label:'Sudah sampai'},
+    driver_arrived:{next:'on_the_way',label:'Mulai perjalanan'},
+    arrived_pickup:{next:'on_the_way',label:'Mulai perjalanan'},
+    shopping_in_progress:{next:'on_the_way',label:'Mulai antar'},
+    on_the_way:{next:'completed',label:'Selesai'}
+  }[o.status]||null;
+}
 
 var state={
   user:null, view:'auth',
@@ -282,11 +336,13 @@ function toast(msg){
 /* ---------- Hitungan uang (mengikuti rumus server) ---------- */
 function commissionOf(o){
   if(o.appCommissionAmount!=null)return Math.max(0,Number(o.appCommissionAmount)||0);
-  return Math.round((Number(o.totalAmount)||0)*0.15);
+  var base=kindOf(o)?(Number(o.deliveryFee)||Number(o.totalAmount)||0):(Number(o.totalAmount)||0);
+  return Math.round(base*0.15);
 }
 function netOf(o){
   if(o.driverNetEarning!=null)return Math.max(0,Number(o.driverNetEarning)||0);
-  return Math.max(0,(Number(o.totalAmount)||0)-commissionOf(o));
+  var base=kindOf(o)?(Number(o.deliveryFee)||Number(o.totalAmount)||0):(Number(o.totalAmount)||0);
+  return Math.max(0,base-commissionOf(o));
 }
 function timeMs(v){
   if(v==null)return 0;
@@ -322,7 +378,7 @@ function showView(view){
   $('loginView').classList.toggle('hidden',view!=='login');
   $('mainView').classList.toggle('hidden',view!=='main');
   $('btnToggle').classList.toggle('hidden',view!=='main');
-  if(view!=='main')$('btnStage').classList.add('hidden');
+  if(view!=='main'){$('btnStage').classList.add('hidden');$('codeRow').classList.add('hidden')}
   window.scrollTo(0,0);
 }
 function renderAll(){
@@ -386,27 +442,46 @@ function renderOffers(){
   if(state.activeOrder||!offers.length){area.innerHTML='';return}
   area.innerHTML=offers.map(function(o){
     var net=netOf(o);
+    var kind=kindOf(o);
     var dist=(o.pickupDistKm!=null&&isFinite(Number(o.pickupDistKm)))
       ? Number(o.pickupDistKm).toFixed(1).replace('.',',')+' km dari kamu'
       : 'jarak jemput tidak diketahui';
     var tripKm=(o.distanceKm!=null&&isFinite(Number(o.distanceKm)))
       ? ' · perjalanan '+Number(o.distanceKm).toFixed(1).replace('.',',')+' km' : '';
     var pay=o.paymentMethod==='qris'?'QRIS':'Tunai';
+    /* Tawaran tahap 4 hanya ringkasan: rincian belanjaan/alamat rinci
+       baru tampil setelah diterima (server juga tidak mengirimnya). */
+    var summary='';
+    if(kind==='paket'){
+      summary='Paket '+(o.packageSize||'-')
+        +(o.weightKg?' · '+String(o.weightKg).replace('.',',')+' kg':'');
+    }else if(kind){
+      summary=(o.itemCount!=null?o.itemCount:0)+' item belanjaan';
+    }
+    var pickupLabel=kind==='paket'?'Jemput paket':(kind?'Toko':'Jemput');
+    var dropoffLabel=kind==='paket'?'Antar ke penerima':(kind?'Antar ke':'Tujuan');
+    var pickupArea=o.pickupArea||(o.pickup&&o.pickup.address)||'-';
+    var dropoffArea=o.dropoffArea||(o.dropoff&&o.dropoff.address)||'-';
+    var totalRow=(o.totalAmount!=null)
+      ? '<div class="totalRow"><span class="muted">Total tarif pelanggan</span>'
+        +'<b>'+rp(o.totalAmount)+'</b></div>'
+      : '<div class="totalRow"><span class="muted">Ongkir</span>'
+        +'<b>'+rp(o.deliveryFee)+'</b></div>';
     return '<div class="card offerCard" data-offer="'+esc(o.id)+'">'
       +'<p class="muted small" style="text-align:center;margin:0">'
       +'Tawaran order · penghasilan bersih kamu</p>'
       +'<div class="offerNet">'+rp(net)+'</div>'
-      +'<p style="text-align:center;margin:0"><b>'
-      +esc(SERVICE_LABEL[o.serviceType]||o.serviceType||'Order')+'</b>'
-      +' · '+esc(dist)+esc(tripKm)+'</p>'
+      +'<div class="svcHead">'+(kind?SERVICE_ICON[kind]:'')
+      +'<span>'+esc(SERVICE_LABEL[o.serviceType]||o.serviceType||'Order')+'</span></div>'
+      +'<p style="text-align:center;margin:4px 0 0">'
+      +esc(dist)+esc(tripKm)+(summary?' · '+esc(summary):'')+'</p>'
       +'<div class="addrLine"><span class="addrDot dotPickup"></span>'
-      +'<div><b>Jemput</b><br>'+esc(areaText(o.pickup&&o.pickup.address))+'</div></div>'
+      +'<div><b>'+pickupLabel+'</b><br>'+esc(areaText(pickupArea))+'</div></div>'
       +'<div class="addrLine"><span class="addrDot dotDropoff"></span>'
-      +'<div><b>Tujuan</b><br>'+esc(areaText(o.dropoff&&o.dropoff.address))+'</div></div>'
+      +'<div><b>'+dropoffLabel+'</b><br>'+esc(areaText(dropoffArea))+'</div></div>'
       +'<div class="totalRow"><span class="muted">Cara bayar pelanggan</span>'
       +'<b>'+pay+'</b></div>'
-      +'<div class="totalRow"><span class="muted">Total tarif pelanggan</span>'
-      +'<b>'+rp(o.totalAmount)+'</b></div>'
+      +totalRow
       +'<div class="countBar"><div class="countFill" data-countfill="'+esc(o.id)
       +'" style="width:100%"></div></div>'
       +'<p class="muted small" style="text-align:center;margin:6px 0 0" '
@@ -483,8 +558,14 @@ function renderActive(){
     $('activeCode').textContent=o.orderCode?('· '+o.orderCode):'';
     $('activeNet').textContent=rp(netOf(o));
     $('activeCustomer').textContent=firstName(o.customerName);
+    var kind=kindOf(o);
+    $('activePickupLabel').textContent=
+      kind==='paket'?'Jemput paket':(kind?'Toko':'Jemput');
+    $('activeDropoffLabel').textContent=
+      kind==='paket'?'Antar ke penerima':(kind?'Antar ke':'Tujuan');
     $('activePickup').textContent=(o.pickup&&o.pickup.address)||'-';
     $('activeDropoff').textContent=(o.dropoff&&o.dropoff.address)||'-';
+    $('activeDetail').innerHTML=activeDetailHtml(o,kind);
     $('activePay').textContent=o.paymentMethod==='qris'
       ? 'QRIS (dicek pemilik)' : 'Tunai dari pelanggan';
     $('activeTotal').textContent=rp(o.totalAmount);
@@ -501,6 +582,7 @@ function renderActive(){
     }
   }else{
     $('btnStage').classList.add('hidden');
+    $('codeRow').classList.add('hidden');
     var d=state.driver||{};
     idle.classList.remove('hidden');
     idle.innerHTML=d.isOnline
@@ -512,10 +594,51 @@ function renderActive(){
   }
   updateToggleButton();
 }
+/* Rincian setelah diterima: daftar belanjaan / toko / penerima paket.
+   Nomor HP tidak pernah ada di data ini (server membuangnya). */
+function activeDetailHtml(o,kind){
+  if(!kind)return '';
+  var html='';
+  if(kind==='jastip'||kind==='belanja'){
+    if(o.storeName)html+='<div class="totalRow"><span class="muted">Toko</span>'
+      +'<b>'+esc(o.storeName)+'</b></div>';
+    var items=Array.isArray(o.items)?o.items:[];
+    if(items.length){
+      html+='<p style="margin:12px 0 0"><b>Daftar belanjaan</b></p>'
+        +'<ul class="itemList">'+items.map(function(it){
+          return '<li>'+esc(it.name||'-')
+            +(it.qty&&Number(it.qty)>1?' × '+esc(it.qty):'')+'</li>';
+        }).join('')+'</ul>';
+    }
+    if(kind==='jastip'&&o.shoppingBudgetMax!=null){
+      html+='<div class="totalRow"><span class="muted">Batas harga belanja</span>'
+        +'<b>'+rp(o.shoppingBudgetMax)+'</b></div>';
+    }
+    if(kind==='belanja'&&o.estimatedItemsTotal!=null){
+      html+='<div class="totalRow"><span class="muted">Estimasi harga barang</span>'
+        +'<b>'+rp(o.estimatedItemsTotal)+'</b></div>';
+    }
+  }
+  if(kind==='paket'){
+    if(o.recipientName)html+='<div class="totalRow"><span class="muted">Penerima</span>'
+      +'<b>'+esc(o.recipientName)+'</b></div>';
+    var size=o.packageSize||(o.packageMeta&&o.packageMeta.packageSize)||'-';
+    var kg=o.weightKg||(o.packageMeta&&(o.packageMeta.weightKg||o.packageMeta.actualKg));
+    html+='<div class="totalRow"><span class="muted">Paket</span><b>'
+      +esc(size)+(kg?' · '+esc(String(kg).replace('.',','))+' kg':'')+'</b></div>';
+    if(o.packageDescription)html+='<p class="muted small" style="margin:8px 0 0">'
+      +'Isi paket: '+esc(o.packageDescription)+'</p>';
+    if(o.status==='on_the_way')html+='<p class="muted small" style="margin:8px 0 0">'
+      +'Minta kode terima 6 angka ke penerima, lalu isi di bawah untuk menyelesaikan.</p>';
+  }
+  return html;
+}
 function updateStageButton(){
   var btn=$('btnStage');
   var o=state.activeOrder;
-  var stage=o&&STAGE_NEXT[o.status];
+  var stage=stageFor(o);
+  var needCode=!!(o&&kindOf(o)==='paket'&&stage&&stage.next==='completed');
+  $('codeRow').classList.toggle('hidden',!needCode);
   if(!o||!stage){
     btn.classList.add('hidden');
     return;
@@ -530,18 +653,26 @@ function updateStageButton(){
 $('btnStage').onclick=async function(){
   var o=state.activeOrder;
   if(!o||state.stageBusy)return;
-  var stage=STAGE_NEXT[o.status];
+  var stage=stageFor(o);
   if(!stage)return;
-  if(stage.next==='completed'
+  var needCode=kindOf(o)==='paket'&&stage.next==='completed';
+  var code=needCode?$('deliveryCodeInput').value.replace(/\D/g,''):'';
+  if(needCode&&code.length!==6){
+    showErr('stageErr','Isi kode terima 6 angka dari penerima dulu.');
+    $('deliveryCodeInput').focus();
+    return;
+  }
+  if(stage.next==='completed'&&!needCode
       &&!window.confirm('Selesaikan order ini? Pastikan pelanggan sudah sampai tujuan.')){
     return;
   }
   state.stageBusy=true;updateStageButton();
   showErr('stageErr','');
   try{
-    await window.ReangApi.post('/api/driver/orders',{
-      action:'update_status',orderId:o.id,nextStatus:stage.next
-    });
+    var payload={action:'update_status',orderId:o.id,nextStatus:stage.next};
+    if(needCode)payload.deliveryCode=code;
+    await window.ReangApi.post('/api/driver/orders',payload);
+    if(needCode)$('deliveryCodeInput').value='';
     if(stage.next==='completed'){
       toast('Order selesai. Penghasilanmu bertambah.');
       state.activeOrder=null;state.lastChatOrderId='';

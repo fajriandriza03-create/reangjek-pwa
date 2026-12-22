@@ -177,46 +177,6 @@
     .service-label { font-size: 12px; font-weight: 700; color: var(--text-main); }
     .service-desc { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
 
-    /* Promo Carousel */
-    .promo-track {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-    }
-    .promo-track::-webkit-scrollbar { display: none; }
-    .promo-banner {
-      min-width: 86%;
-      scroll-snap-align: start;
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      color: #fff;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-    }
-    .promo-1 { background: #047857; }
-    .promo-2 { background: #047857; }
-    .promo-3 { background: #047857; }
-    .promo-badge {
-      display: inline-block; font-size: 10px; font-weight: 800;
-      background: rgba(255,255,255,0.22); padding: 3px 8px;
-      border-radius: 999px; margin-bottom: 8px;
-    }
-    .promo-banner h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
-    .promo-banner p { font-size: 12px; opacity: 0.92; line-height: 1.4; }
-    .promo-dots {
-      display: flex; justify-content: center; gap: 6px; margin-top: 8px;
-    }
-    .promo-dot {
-      width: 6px; height: 6px; border-radius: 999px; background: #cbd5e1;
-      transition: width 0.2s ease, background 0.2s ease;
-    }
-    .promo-dot.active { width: 18px; background: var(--primary); }
-
     /* Info Pembayaran */
     .info-strip {
       background: var(--surface);
@@ -485,7 +445,7 @@
 <a class='mg-tile' href='/paket'><span class='box'><img data-mangga='delivery' alt='ReangDelivery'></span>ReangDelivery</a>
 <a class='mg-tile' href='/belanja'><span class='box'><img data-mangga='mart' alt='ReangMart'></span>ReangMart</a>
 </nav>
-<section class='mg-promo'><img data-mangga='promo' alt='Promo Indramayu diskon 50 persen'></section>
+<section class='mg-iklan' aria-label='Iklan promo ReangJek'><div class='mg-iklan-track' id='mgIklanTrack'><a class='mg-iklan-slide' href='/motor' aria-label='Promo pengguna baru diskon 50 persen perjalanan pertama'><img data-mangga='promo' alt='Promo pengguna baru diskon 50 persen perjalanan pertama' loading='lazy'></a><a class='mg-iklan-slide' data-kunci='1' href='/makanan' aria-label='Promo kuliner Indramayu diskon sampai 50 persen kode REANGMAKAN'><img data-mangga='promoMakan' alt='Promo kuliner Indramayu diskon sampai 50 persen kode REANGMAKAN' loading='lazy'></a><a class='mg-iklan-slide' href='/paket' aria-label='Promo kirim paket diskon 30 persen kode REANGKIRIM'><img data-mangga='promoKirim' alt='Promo kirim paket diskon 30 persen kode REANGKIRIM' loading='lazy'></a><a class='mg-iklan-slide' href='/jastip' aria-label='Promo jastip diskon ongkir 50 persen kode REANGJASTIP'><img data-mangga='promoJastip' alt='Promo jastip diskon ongkir 50 persen kode REANGJASTIP' loading='lazy'></a><a class='mg-iklan-slide' href='/belanja' aria-label='Promo ReangMart diskon sampai 40 persen kode REANGMARTCEPAT'><img data-mangga='promoMart' alt='Promo ReangMart diskon sampai 40 persen kode REANGMARTCEPAT' loading='lazy'></a><a class='mg-iklan-slide' href='/motor?kendaraan=mobil' aria-label='Promo ReangCar diskon 50 persen kode REANGCARNEW'><img data-mangga='promoCar' alt='Promo ReangCar diskon 50 persen kode REANGCARNEW' loading='lazy'></a></div><div class='mg-iklan-dots' id='mgIklanDots'></div></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Kuliner Khas Indramayu Terlaris</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
 <a class='mg-card' href='/makanan'><img data-mangga='kuliner1' alt='Nasi Lengko'><div class='in'><b>Nasi Lengko Ibu Sunari</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8 (1.2 km)</div><span class='price'>Rp 12.000</span><br><span class='mg-badge'>Diskon 20%</span></div></a>
 <a class='mg-card' href='/makanan'><img data-mangga='kuliner2' alt='Pedesan Entog'><div class='in'><b>Pedesan Entog Bang Doel</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9 (2.4 km)</div><span class='price'>Rp 25.000</span><br><span class='mg-badge'>Promo Free Ongkir</span></div></a>
@@ -1853,5 +1813,57 @@
   pasang(); new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script></body>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script><script>
+/* Carousel iklan beranda: geser otomatis, swipe, titik penanda. */
+(function(){
+  var track=document.getElementById('mgIklanTrack');
+  var dotsBox=document.getElementById('mgIklanDots');
+  if(!track||!dotsBox)return;
+  var slides=track.children.length, idx=0, timer=null, sentuh=false;
+  for(var i=0;i<slides;i++){
+    var d=document.createElement('button');
+    d.type='button'; d.className='mg-iklan-dot'+(i===0?' aktif':'');
+    d.setAttribute('aria-label','Iklan '+(i+1));
+    (function(n){d.addEventListener('click',function(){ke(n);mulai();});})(i);
+    dotsBox.appendChild(d);
+  }
+  function lebar(){return track.clientWidth+12;}
+  function tandai(){
+    for(var j=0;j<dotsBox.children.length;j++)
+      dotsBox.children[j].classList.toggle('aktif',j===idx);
+  }
+  function ke(n){
+    idx=((n%slides)+slides)%slides;
+    track.scrollTo({left:idx*lebar(),behavior:'smooth'});
+    tandai();
+  }
+  function mulai(){
+    berhenti();
+    if(sentuh||document.hidden)return;
+    timer=setInterval(function(){ke(idx+1);},4000);
+  }
+  function berhenti(){if(timer){clearInterval(timer);timer=null;}}
+  var gulirTimer=null;
+  track.addEventListener('scroll',function(){
+    clearTimeout(gulirTimer);
+    gulirTimer=setTimeout(function(){
+      idx=Math.max(0,Math.min(slides-1,Math.round(track.scrollLeft/lebar())));
+      tandai();
+    },80);
+  },{passive:true});
+  ['touchstart','pointerdown'].forEach(function(ev){
+    track.addEventListener(ev,function(){sentuh=true;berhenti();},{passive:true});
+  });
+  ['touchend','touchcancel','pointerup','pointercancel'].forEach(function(ev){
+    track.addEventListener(ev,function(){sentuh=false;mulai();},{passive:true});
+  });
+  track.addEventListener('mouseenter',berhenti);
+  track.addEventListener('mouseleave',mulai);
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)berhenti();else mulai();
+  });
+  mulai();
+})();
+</script>
+</body>
 </html>

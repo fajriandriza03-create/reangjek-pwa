@@ -86,6 +86,31 @@ textarea{min-height:76px;resize:vertical}
 #toast.show{display:block}
 svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Gaya visual Yuti: peta rute, kartu tarif hijau, metode bayar berbingkai, tombol hijau besar */
+:root{--yuti-green:#0a7a43;--yuti-green-dark:#075E63;--yuti-soft:#e7f7ee;--radius:20px}
+body{background:linear-gradient(180deg,#eef7f1 0,#F7F8F7 240px)}
+.card{border-radius:20px;border-color:#e3ece6;box-shadow:0 4px 18px rgba(7,94,99,.07);padding:18px}
+h1{letter-spacing:-.02em}
+.mapWrap{border-radius:20px;box-shadow:0 6px 20px rgba(7,94,99,.12);border:0}
+.mapMark{left:auto;right:10px;top:auto;bottom:12px;background:rgba(255,255,255,.94);color:var(--yuti-green-dark);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.optbtn{border-radius:18px;padding:16px;border-color:#dfe9e2;background:#fff}
+.optbtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark);box-shadow:inset 0 0 0 1px var(--yuti-green)}
+.optbtn .price,.optbtn b:last-child{font-size:20px;color:var(--yuti-green-dark)}
+.paybtn{flex-direction:column;min-height:76px;border-radius:18px;border-color:#dfe9e2;padding:12px 6px;font-size:16px;line-height:1.25}
+.paybtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark);box-shadow:inset 0 0 0 1px var(--yuti-green)}
+.modeBtn{border-radius:18px}
+.modeBtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark)}
+.btn{border-radius:18px}
+.btn-primary{background:linear-gradient(180deg,#0d8a4c,var(--yuti-green));box-shadow:0 8px 20px rgba(10,122,67,.30);font-size:18px;min-height:60px}
+.btn-primary:active{background:var(--yuti-green-dark)}
+.bottomBar{background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(7,94,99,.10);border-top:0}
+input,textarea,select{border-radius:14px;background:#f8faf9;border-color:#dfe9e2}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);border-color:var(--yuti-green);background:#fff}
+.chip{background:var(--yuti-soft);color:var(--yuti-green-dark)}
+.price{color:var(--yuti-green-dark)}
+.bigAmount{color:var(--yuti-green-dark)}
+.totalRow{font-size:17px}
 </style>
 </head>
 <body>

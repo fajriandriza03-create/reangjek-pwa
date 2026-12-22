@@ -541,18 +541,17 @@
 </head>
 <body class='cp-home'>
 <div id="rjSplash" role="img" aria-label="ReangJek, Andalan Warga Indramayu" title="Ketuk untuk lewati"><img id="rjSplashImg" alt="ReangJek — Andalan Warga Indramayu"></div>
-<script src="/assets/splash-img.js"></script>
+<script src="/assets/splash-img.js?v=84"></script>
 <script>
 (function(){
   var el=document.getElementById('rjSplash'); if(!el) return;
-  try{ if(sessionStorage.getItem('rj_splash_seen')){ el.remove(); return; } sessionStorage.setItem('rj_splash_seen','1'); }catch(_){}
+  try{ sessionStorage.removeItem('rj_splash_seen'); }catch(_){}
   var img=document.getElementById('rjSplashImg');
   if(window.RJ_SPLASH_IMG) img.src=window.RJ_SPLASH_IMG;
   var done=false;
   function hide(){ if(done) return; done=true; el.classList.add('hide'); setTimeout(function(){ el.remove(); },400); }
   el.addEventListener('click',hide);
-  setTimeout(hide,1800);
-  window.addEventListener('load',function(){ setTimeout(hide,900); },{once:true});
+  setTimeout(hide,2500);
 })();
 </script>
 

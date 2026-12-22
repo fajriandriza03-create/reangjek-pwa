@@ -81,7 +81,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
   display:flex;align-items:center;justify-content:center;gap:8px}
 .modeBtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
 .modeBtn .dot{width:16px;height:16px;border-radius:50%;flex:none}
-.dotPickup{background:#1a9e54}.dotDropoff{background:#d64545}
+.dotPickup{background:#2563eb}.dotDropoff{background:#d64545}
 .mapWrap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 #map{height:320px;width:100%;background:#e8eeea;z-index:0}
 .mapMark{position:absolute;left:10px;top:10px;z-index:600;background:rgba(255,255,255,.88);
@@ -92,7 +92,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
   border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);
   display:flex;align-items:center;justify-content:center}
 .pinDot span{transform:rotate(45deg);color:#fff;font-weight:900;font-size:15px}
-.pinPickup{background:#1a9e54}.pinDropoff{background:#d64545}
+.pinPickup{background:#2563eb}.pinDropoff{background:#d64545}
 .resultBtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
   border-radius:14px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
 .resultBtn b{display:block;font-size:16px}
@@ -154,6 +154,39 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
 .price{color:var(--yuti-green-dark)}
 .bigAmount{color:var(--yuti-green-dark)}
 .totalRow{font-size:17px}
+
+/* Desain Yuti v2: peta besar di atas, kartu tarif + pembayaran seperti desain pemilik */
+.wrap{max-width:560px;padding:0 0 150px}
+header{padding:14px 20px 10px;background:#fff}
+h1{font-size:21px;margin:0}
+.sub{font-size:14px}
+.card{margin:14px 16px 0}
+#mainView>.mapWrap{margin:0;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(7,94,99,.14)}
+#map{height:44vh;min-height:330px;max-height:460px}
+.mapMark{right:12px;bottom:26px;font-size:14px;padding:5px 12px}
+.routeNote{margin:10px 20px 0;color:var(--muted);font-size:14px}
+.addrCard{margin-top:10px;padding:14px 16px}
+.modeRow{gap:8px}.modeBtn{min-height:48px;font-size:16px;border-radius:14px}
+#mapHint{font-size:13px}
+#btnGps{min-height:50px;font-size:15px}
+.addrCard label{margin:12px 0 5px;font-size:14px}
+.addrCard textarea{min-height:50px;height:50px;padding:11px 14px 11px 34px;border-radius:14px;position:relative}
+#pickupAddress{box-shadow:inset 4px 0 0 #2563eb}
+#dropoffAddress{box-shadow:inset 4px 0 0 #d64545}
+#quoteCard{padding:16px}
+#quoteCard h2{font-size:17px;margin-bottom:4px}
+.optbtn{min-height:86px;border-radius:18px;padding:16px 18px}
+.optbtn.on{background:#e9f8ef;border:2px solid #0a9e4f}
+.optbtn b{font-size:19px;color:#075E63}
+.optbtn .price{font-size:25px!important;font-weight:900;color:#075E63;white-space:nowrap}
+.payTitle{text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#3d4a44;margin-top:20px}
+.paybtn{flex-direction:row;justify-content:flex-start;text-align:left;min-height:72px;padding:12px 14px}
+.paybtn span{display:block;line-height:1.2}
+.paybtn small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:3px}
+.paybtn.on{border-color:#0a9e4f;background:#e9f8ef}
+.bottomBar{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+#btnOrder{min-height:64px;font-size:19px;border-radius:18px;background:linear-gradient(180deg,#0d9a50,#078544)}
+#loginView,#authWait,#statusView .card{margin-left:16px;margin-right:16px}
 </style>
 </head>
 <body>
@@ -179,7 +212,12 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
 
   <!-- Pilih titik + tarif -->
   <section id="mainView" class="hidden">
-    <div class="card">
+      <div class="mapWrap">
+        <div id="map" aria-label="Peta Indramayu"></div>
+        <div class="mapMark">ReangjekMaps</div>
+      </div>
+    <p class="routeNote">Peta menampilkan rute perjalanan dari penjemputan ke tujuan.</p>
+    <div class="card addrCard">
       <div class="modeRow" role="group" aria-label="Pilih titik yang mau dipasang">
         <button id="modePickup" class="modeBtn on" type="button">
           <span class="dot dotPickup"></span> Jemput</button>
@@ -187,7 +225,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
           <span class="dot dotDropoff"></span> Tujuan</button>
       </div>
       <p class="muted small" id="mapHint" style="margin:10px 0 0">
-        Ketuk peta untuk pasang titik <b>jemput</b> (pin hijau).</p>
+        Ketuk peta untuk pasang titik <b>jemput</b> (pin biru).</p>
       <div class="mapWrap">
         <div id="map" aria-label="Peta Indramayu"></div>
         <div class="mapMark">ReangJek</div>
@@ -226,15 +264,15 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
       <div id="quoteDist" class="muted small" style="margin-top:10px"></div>
       <div id="quoteErr" class="err"></div>
 
-      <label>Cara bayar</label>
+      <label class="payTitle">Metode Pembayaran</label>
       <div class="payrow">
         <button id="payCash" class="paybtn on" type="button">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
-          Tunai</button>
+          <span>Tunai<small>Bayar ke Driver</small></span></button>
         <button id="payQris" class="paybtn" type="button">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg>
-          QRIS</button>
-        <button id="payTransfer" class="paybtn" type="button">Transfer SeaBank</button>
+          <span>QRIS<small>Scan &amp; Validasi</small></span></button>
+        <button id="payTransfer" class="paybtn" type="button"><span>Transfer SeaBank<small>Wajib bukti</small></span></button>
       </div>
       <p class="muted small" id="payHint">Bayar tunai ke driver setelah sampai tujuan.</p>
 
@@ -451,7 +489,7 @@ function drawPins(){
   if(state.pickup&&state.dropoff){
     routeLine=L.polyline(
       [[state.pickup.lat,state.pickup.lng],[state.dropoff.lat,state.dropoff.lng]],
-      {color:'#075E63',weight:4,dashArray:'8 8'}).addTo(map);
+      {color:'#0a9e4f',weight:6,opacity:.95}).addTo(map);
     map.fitBounds(routeLine.getBounds(),{padding:[36,36]});
   }
 }
@@ -461,7 +499,7 @@ function setMode(mode){
   $('modeDropoff').classList.toggle('on',mode==='dropoff');
   $('searchModeLabel').textContent=mode==='pickup'?'jemput':'tujuan';
   $('mapHint').innerHTML=mode==='pickup'
-    ? 'Ketuk peta untuk pasang titik <b>jemput</b> (pin hijau).'
+    ? 'Ketuk peta untuk pasang titik <b>jemput</b> (pin biru).'
     : 'Ketuk peta untuk pasang titik <b>tujuan</b> (pin merah).';
 }
 $('modePickup').onclick=function(){setMode('pickup')};
@@ -655,8 +693,8 @@ function renderQuote(){
   }
   $('quoteState').textContent='Tarif resmi dari server:';
   var defs=[
-    {type:'reangbike',label:'Motor',icon:ICON_MOTOR,desc:'Cepat, untuk 1 penumpang'},
-    {type:'reangcar',label:'Mobil',icon:ICON_CAR,desc:'Nyaman, muat lebih banyak'}
+    {type:'reangbike',label:'ReangRide Motor',icon:ICON_MOTOR,desc:'Cepat, untuk 1 penumpang'},
+    {type:'reangcar',label:'ReangRide Mobil',icon:ICON_CAR,desc:'Nyaman, muat lebih banyak'}
   ];
   box.innerHTML=defs.map(function(d){
     var fare=state.quote.options[d.type];
@@ -664,7 +702,7 @@ function renderQuote(){
     return '<button type="button" class="optbtn'+(on?' on':'')+'" data-svc="'+d.type+'"'
       +(fare==null?' disabled':'')+'>'
       +'<span class="row" style="align-items:center">'+d.icon
-      +'<span><b>'+d.label+'</b><br><span class="muted small">'+d.desc+'</span></span></span>'
+      +'<span><b>'+d.label+'</b><br><span class="muted small">'+(state.quote.distanceKm!=null&&isFinite(state.quote.distanceKm)?'Jarak: '+Number(state.quote.distanceKm).toFixed(1).replace('.',',')+' km':d.desc)+'</span></span></span>'
       +'<span class="price" style="font-size:19px">'
       +(fare==null?'Tidak tersedia':rp(fare))+'</span></button>';
   }).join('');
@@ -696,8 +734,7 @@ function updateOrderButton(){
   var fare=selectedFare();
   if(fare==null){btn.disabled=true;btn.textContent='Tarif belum tersedia';return}
   btn.disabled=false;
-  btn.textContent='Pesan '+(state.serviceType==='reangcar'?'Mobil':'Motor')
-    +' · '+rp(fare);
+  btn.textContent='Pesan ReangRide Sekarang';
 }
 
 /* ---------- Bayar & pesan ---------- */

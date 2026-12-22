@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesan Makanan — ReangJek</title>
+<style>
+:root{
+  --brand:#075E63; --brand-dark:#05494d; --bg:#F7F8F7; --card:#fff;
+  --ink:#17211D; --muted:#5c6b64; --line:#e2e8e4; --warn:#b7791f;
+  --bad:#8a1f1f; --bad-bg:#fdecec; --ok-bg:#e7f2ee; --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 20px 220px}
+header{padding:8px 0 4px}
+h1{font-size:28px;margin:0 0 4px}
+h2{font-size:21px;margin:22px 0 8px}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:14px}
+.hidden{display:none!important}
+.muted{color:var(--muted)} .small{font-size:14px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.grow{flex:1;min-width:0}
+.avatar{width:52px;height:52px;border-radius:14px;background:var(--ok-bg);color:var(--brand);
+  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
+.thumb{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none;background:var(--ok-bg)}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--ok-bg);
+  color:var(--brand);font-size:13px;font-weight:700}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.warn{background:#fdf3e0;color:var(--warn)}
+.price{font-weight:800;color:var(--brand)}
+.strike{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:14px}
+button{font-family:inherit}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:800;
+  cursor:pointer;padding:12px 16px;background:#fff;color:var(--brand)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:active{background:var(--brand-dark)}
+.btn-ghost{border:2px solid var(--brand)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.tapcard{width:100%;text-align:left;cursor:pointer;font-size:16px;color:var(--ink)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;
+  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+.err{display:none;background:var(--bad-bg);color:var(--bad);border-radius:12px;
+  padding:12px;margin-top:12px}
+.err.show{display:block}
+.notice{background:#fdf3e0;color:#6d4c10;border-radius:12px;padding:12px;margin-top:14px}
+.empty{text-align:center;color:var(--muted);padding:28px 16px}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,248,247,.97);
+  border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:20}
+.bottomInner{max-width:560px;margin:0 auto}
+.btnrow{display:flex;gap:10px;margin-top:10px}
+.btnrow .btn{flex:1}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:52px;height:52px;border-radius:14px;border:2px solid var(--brand);
+  background:#fff;color:var(--brand);font-size:24px;font-weight:800;cursor:pointer;flex:none}
+.stepper button[disabled]{opacity:.4}
+.stepper .qty{min-width:34px;text-align:center;font-size:19px;font-weight:800}
+.payrow{display:flex;gap:10px;margin-top:8px}
+.paybtn{flex:1;min-height:64px;border:2px solid var(--line);border-radius:16px;background:#fff;
+  font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.paybtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
+.sheetWrap{position:fixed;inset:0;background:rgba(23,33,29,.45);z-index:30;
+  display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;
+  border-radius:22px 22px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom))}
+.optbtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
+  border-radius:14px;background:#fff;font-size:16px;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
+.optbtn.on{border-color:var(--brand);background:var(--ok-bg);font-weight:700}
+.optbtn[disabled]{opacity:.45;cursor:not-allowed}
+.bigCode{font-size:34px;font-weight:900;letter-spacing:1px;text-align:center;color:var(--brand)}
+.bigAmount{font-size:38px;font-weight:900;text-align:center;color:var(--brand);margin:6px 0}
+.totalRow{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+#toast{position:fixed;left:20px;right:20px;bottom:190px;z-index:40;max-width:520px;
+  margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;
+  text-align:center;display:none}
+#toast.show{display:block}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="pageTitle">Pesan Makanan</h1>
+    <p class="sub" id="pageSub">Pilih restoran yang sedang buka di Indramayu.</p>
+  </header>
+
+  <!-- Daftar restoran -->
+  <section id="listView">
+    <div id="listState" class="card empty" aria-live="polite">Memuat restoran…</div>
+    <div id="restoList"></div>
+  </section>
+
+  <!-- Menu satu restoran -->
+  <section id="menuView" class="hidden">
+    <div id="restoHead"></div>
+    <div id="cartConflict" class="notice hidden"></div>
+    <div id="menuState" class="card empty hidden" aria-live="polite"></div>
+    <div id="menuList"></div>
+  </section>
+
+  <!-- Keranjang + checkout -->
+  <section id="cartView" class="hidden">
+    <h2>Keranjangmu</h2>
+    <div id="cartList"></div>
+    <div class="card">
+      <div class="totalRow"><span>Perkiraan harga makanan</span>
+        <b id="cartSubtotal">Rp 0</b></div>
+      <p class="muted small" style="margin-bottom:0">Ini baru perkiraan. Ongkos kirim dan
+        total akhir dihitung server setelah kamu pesan, jadi bisa sedikit berbeda.</p>
+    </div>
+
+    <div class="card">
+      <label for="dropoffAddress">Alamat antar (wajib)</label>
+      <textarea id="dropoffAddress" maxlength="250"
+        placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
+      <label for="orderNotes">Catatan untuk restoran (boleh kosong)</label>
+      <input id="orderNotes" type="text" maxlength="300" placeholder="Contoh: tidak pedas">
+      <label>Cara bayar</label>
+      <div class="payrow">
+        <button id="payCash" class="paybtn on" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
+          Tunai</button>
+        <button id="payQris" class="paybtn" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg>
+          QRIS</button>
+      </div>
+      <p class="muted small" id="payHint">Bayar tunai ke driver saat makanan sampai.</p>
+      <div id="checkoutErr" class="err" aria-live="polite"></div>
+    </div>
+
+    <section id="loginView" class="card hidden">
+      <p style="margin-top:0"><b>Masuk dulu untuk pesan.</b>
+        Lihat menu boleh tanpa masuk, tapi pesanan perlu akun supaya restoran dan
+        driver tahu pesanan ini milikmu.</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com">
+      <label for="password">Kata sandi</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandimu">
+      <div id="loginErr" class="err"></div>
+      <button id="btnLogin" class="btn btn-primary" style="margin-top:16px">Masuk</button>
+      <button id="btnGoogle" class="btn btn-ghost" style="margin-top:10px">Masuk dengan Google</button>
+    </section>
+    <p id="loggedInNote" class="muted small hidden" style="text-align:center;margin-top:14px">
+      Sudah masuk. Kamu bisa langsung pesan.</p>
+  </section>
+
+  <!-- Hasil pesanan -->
+  <section id="resultView" class="hidden">
+    <div class="card" style="text-align:center">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:44px;height:44px;color:var(--brand)"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>
+      <p style="margin:8px 0 0">Pesananmu sudah masuk. Kode pesanan:</p>
+      <div class="bigCode" id="resultCode">-</div>
+      <p class="muted" id="resultResto"></p>
+    </div>
+    <div class="card" id="resultPay"></div>
+    <p class="muted small" style="text-align:center">Simpan kode pesanan ini.
+      Restoran akan menyiapkan makananmu, lalu driver mengantar ke alamatmu.</p>
+  </section>
+</div>
+
+<div id="toast" aria-live="polite"></div>
+
+<!-- Tombol besar selalu di bawah, mudah dijangkau jempol -->
+<div class="bottomBar">
+  <div class="bottomInner">
+    <button id="btnCartBar" class="btn btn-primary hidden">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg>
+      <span id="cartBarText">Lihat keranjang</span>
+    </button>
+    <div id="menuBar" class="btnrow hidden" style="margin-top:0">
+      <button id="btnBackList" class="btn btn-ghost">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></svg>
+        Restoran lain</button>
+    </div>
+    <div id="cartBar" class="hidden">
+      <button id="btnOrder" class="btn btn-primary">Pesan sekarang</button>
+      <div class="btnrow">
+        <button id="btnBackMenu" class="btn btn-ghost">Kembali ke menu</button>
+      </div>
+    </div>
+    <div id="resultBar" class="hidden">
+      <button id="btnDone" class="btn btn-primary">Kembali ke daftar restoran</button>
+    </div>
+    <div id="listBar" class="hidden">
+      <button id="btnRetryList" class="btn btn-primary">Coba muat lagi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pilihan variasi -->
+<div id="sheetWrap" class="sheetWrap hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h2 id="sheetTitle" style="margin-top:0">Menu</h2>
+    <p class="muted" id="sheetDesc" style="margin-top:0"></p>
+    <div id="sheetGroups"></div>
+    <div id="sheetErr" class="err" aria-live="polite"></div>
+    <div class="row" style="align-items:center;margin-top:18px">
+      <div class="grow"><b>Jumlah</b></div>
+      <div class="stepper">
+        <button id="sheetMinus" type="button" aria-label="Kurangi jumlah">−</button>
+        <span class="qty" id="sheetQty">1</span>
+        <button id="sheetPlus" type="button" aria-label="Tambah jumlah">+</button>
+      </div>
+    </div>
+    <button id="btnAddCart" class="btn btn-primary" style="margin-top:16px">Tambah ke keranjang</button>
+    <button id="btnCloseSheet" class="btn btn-ghost" style="margin-top:10px">Batal</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/assets/js/config/firebase-auth.js"></script>
+<script src="/assets/js/core/api.js"></script>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function rp(n){return 'Rp '+Math.max(0,Math.round(Number(n)||0)).toLocaleString('id-ID')}
+function basePrice(m){return (m.promoPrice>0&&m.promoPrice<m.price)?m.promoPrice:m.price}
+
+var state={
+  view:'list', restaurants:[], resto:null, menus:[], groups:{},
+  cart:[], cartRestoId:'', cartRestoName:'',
+  user:null, paymentMethod:'cash', ordering:false,
+  sheetMenu:null, sheetQty:1, sheetChosen:{} /* varId -> [optionLabel] */
+};
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show')},3200);
+}
+function offlineMsg(){
+  return navigator.onLine===false
+    ? 'Kamu sedang offline. Periksa internetmu lalu coba lagi.'
+    : 'Koneksi bermasalah. Periksa internetmu lalu coba lagi.';
+}
+
+/* Katalog publik: pakai fetch biasa supaya tamu tanpa login tetap bisa lihat. */
+async function catalogGet(path){
+  var res=await fetch(path,{headers:{'Accept':'application/json'}});
+  var body=null;
+  try{body=await res.json()}catch(e){}
+  if(!res.ok||!body||body.ok===false){
+    var err=new Error((body&&body.message)||'Katalog gagal dimuat.');
+    err.status=res.status;
+    throw err;
+  }
+  return body.data||{};
+}
+
+/* ---------- Tampilan & tombol bawah ---------- */
+function showView(view){
+  state.view=view;
+  $('listView').classList.toggle('hidden',view!=='list');
+  $('menuView').classList.toggle('hidden',view!=='menu');
+  $('cartView').classList.toggle('hidden',view!=='cart');
+  $('resultView').classList.toggle('hidden',view!=='result');
+  $('menuBar').classList.toggle('hidden',view!=='menu');
+  $('cartBar').classList.toggle('hidden',view!=='cart');
+  $('resultBar').classList.toggle('hidden',view!=='result');
+  if(view!=='list')$('listBar').classList.add('hidden');
+  updateCartBar();
+  window.scrollTo(0,0);
+}
+function cartCount(){return state.cart.reduce(function(a,i){return a+i.qty},0)}
+function cartEstimate(){return state.cart.reduce(function(a,i){return a+i.qty*i.unitPrice},0)}
+function updateCartBar(){
+  var show=state.cart.length>0&&(state.view==='list'||state.view==='menu');
+  $('btnCartBar').classList.toggle('hidden',!show);
+  if(show){
+    $('cartBarText').textContent='Keranjang ('+cartCount()+') · perkiraan '+rp(cartEstimate());
+  }
+  /* Di halaman menu, tombol keranjang di atas tombol kembali. */
+  $('menuBar').style.marginTop=show?'10px':'0';
+}
+
+/* ---------- Daftar restoran ---------- */
+async function loadRestaurants(){
+  $('listState').classList.remove('hidden');
+  $('listState').textContent='Memuat restoran…';
+  $('listBar').classList.add('hidden');
+  try{
+    var data=await catalogGet('/api/shared/catalog');
+    state.restaurants=Array.isArray(data.restaurants)?data.restaurants:[];
+    renderRestaurants();
+  }catch(e){
+    $('restoList').innerHTML='';
+    $('listState').classList.remove('hidden');
+    $('listState').textContent=offlineMsg();
+    $('listBar').classList.remove('hidden');
+  }
+}
+function renderRestaurants(){
+  if(!state.restaurants.length){
+    $('listState').classList.remove('hidden');
+    $('listState').textContent='Belum ada restoran yang buka saat ini. Coba lagi nanti ya.';
+    $('restoList').innerHTML='';
+    return;
+  }
+  $('listState').classList.add('hidden');
+  $('restoList').innerHTML=state.restaurants.map(function(r){
+    var meta=[];
+    if(r.rating!=null)meta.push('★ '+esc(r.rating));
+    if(r.openHours)meta.push(esc(r.openHours));
+    if(r.categories&&r.categories.length)meta.push(esc(r.categories.slice(0,3).join(', ')));
+    return '<button type="button" class="card tapcard" data-resto="'+esc(r.id)+'">'
+      +'<span class="row"><span class="avatar">'+esc((r.name||'?').charAt(0).toUpperCase())+'</span>'
+      +'<span class="grow"><b>'+esc(r.name)+'</b> <span class="chip">Buka</span>'
+      +(meta.length?'<br><span class="muted small">'+meta.join(' · ')+'</span>':'')
+      +(r.address?'<br><span class="muted small">'+esc(r.address)+'</span>':'')
+      +'</span></span></button>';
+  }).join('');
+  $('restoList').querySelectorAll('[data-resto]').forEach(function(b){
+    b.onclick=function(){openResto(b.dataset.resto)};
+  });
+}
+
+/* ---------- Menu satu restoran ---------- */
+async function openResto(restoId){
+  showView('menu');
+  $('pageTitle').textContent='Menu';
+  $('pageSub').textContent='Memuat menu…';
+  $('restoHead').innerHTML='';
+  $('menuList').innerHTML='';
+  $('cartConflict').classList.add('hidden');
+  $('menuState').classList.remove('hidden');
+  $('menuState').textContent='Memuat menu…';
+  try{
+    var data=await catalogGet('/api/shared/catalog?restoId='+encodeURIComponent(restoId));
+    state.resto=data.restaurant||null;
+    state.menus=Array.isArray(data.menus)?data.menus:[];
+    state.groups={};
+    (Array.isArray(data.variationGroups)?data.variationGroups:[]).forEach(function(g){
+      state.groups[g.varId]=g;
+    });
+    renderMenu();
+  }catch(e){
+    $('pageSub').textContent='';
+    $('menuState').classList.remove('hidden');
+    $('menuState').textContent=(e&&e.status===404)
+      ? 'Restoran ini tidak ditemukan atau sudah tidak tersedia.'
+      : offlineMsg();
+  }
+}
+function renderMenu(){
+  var r=state.resto||{};
+  $('pageTitle').textContent=r.name||'Menu';
+  $('pageSub').textContent=[r.openHours,r.address].filter(Boolean).join(' · ');
+  var head='';
+  if(r.isOpen===false){
+    head='<div class="notice"><b>Restoran sedang tutup.</b> '
+      +'Kamu masih bisa lihat menu, tapi belum bisa pesan. Coba lagi saat sudah buka'
+      +(r.openHours?' ('+esc(r.openHours)+')':'')+'.</div>';
+  }
+  $('restoHead').innerHTML=head;
+  renderConflict();
+
+  if(!state.menus.length){
+    $('menuState').classList.remove('hidden');
+    $('menuState').textContent='Restoran ini belum punya menu.';
+    $('menuList').innerHTML='';
+    updateCartBar();
+    return;
+  }
+  $('menuState').classList.add('hidden');
+
+  /* Kelompokkan per kategori: urutan kategori resto dulu, sisanya abjad. */
+  var order=(r.categories||[]).slice();
+  state.menus.forEach(function(m){
+    var c=m.category||'Lainnya';
+    if(order.indexOf(c)===-1)order.push(c);
+  });
+  var html='';
+  order.forEach(function(cat){
+    var items=state.menus.filter(function(m){return (m.category||'Lainnya')===cat});
+    if(!items.length)return;
+    html+='<h2>'+esc(cat)+'</h2>'+items.map(menuCard).join('');
+  });
+  $('menuList').innerHTML=html;
+  $('menuList').querySelectorAll('[data-menu]').forEach(function(b){
+    b.onclick=function(){
+      var m=state.menus.find(function(x){return x.menuId===b.dataset.menu});
+      if(m)tapMenu(m);
+    };
+  });
+  $('menuList').querySelectorAll('img.thumb').forEach(function(img){
+    img.onerror=function(){img.remove()};
+  });
+  updateCartBar();
+}
+function menuCard(m){
+  var habis=m.isAvailable===false;
+  var tutup=state.resto&&state.resto.isOpen===false;
+  var price=basePrice(m);
+  var priceHtml='<span class="price">'+rp(price)+'</span>'
+    +(m.promoPrice>0&&m.promoPrice<m.price
+      ? ' <span class="strike">'+rp(m.price)+'</span> <span class="chip">Promo</span>':'');
+  var img=(typeof m.imageUrl==='string'&&m.imageUrl.indexOf('https://')===0)
+    ? '<img class="thumb" src="'+esc(m.imageUrl)+'" alt="'+esc(m.name)+'" loading="lazy">'
+    : '<span class="avatar">'+esc((m.name||'?').charAt(0).toUpperCase())+'</span>';
+  return '<div class="card"><div class="row">'+img
+    +'<div class="grow"><b>'+esc(m.name)+'</b>'
+    +(habis?' <span class="chip bad">Habis</span>':'')
+    +(m.desc?'<div class="muted small">'+esc(m.desc)+'</div>':'')
+    +'<div style="margin-top:4px">'+priceHtml+'</div></div></div>'
+    +'<button type="button" class="btn '+(habis||tutup?'btn-ghost':'btn-primary')+'" '
+    +'style="margin-top:12px" data-menu="'+esc(m.menuId)+'"'
+    +((habis||tutup)?' disabled':'')+'>'
+    +(habis?'Menu habis':tutup?'Restoran tutup':'+ Tambah')+'</button></div>';
+}
+function renderConflict(){
+  var box=$('cartConflict');
+  if(state.cart.length&&state.resto&&state.cartRestoId!==state.resto.id){
+    box.classList.remove('hidden');
+    box.innerHTML='Keranjangmu masih berisi menu dari <b>'+esc(state.cartRestoName||'restoran lain')
+      +'</b>. Satu pesanan hanya untuk satu restoran.'
+      +'<button type="button" id="btnClearCart" class="btn btn-ghost" style="margin-top:10px">'
+      +'Kosongkan keranjang</button>';
+    $('btnClearCart').onclick=function(){
+      state.cart=[];state.cartRestoId='';state.cartRestoName='';
+      renderConflict();updateCartBar();toast('Keranjang dikosongkan.');
+    };
+  }else{
+    box.classList.add('hidden');box.innerHTML='';
+  }
+}
+function cartBlockedByOtherResto(){
+  return state.cart.length>0&&state.resto&&state.cartRestoId!==state.resto.id;
+}
+
+/* ---------- Pilihan variasi ---------- */
+function tapMenu(menu){
+  if(cartBlockedByOtherResto()){
+    renderConflict();
+    toast('Kosongkan dulu keranjang dari restoran lain.');
+    window.scrollTo(0,0);
+    return;
+  }
+  var groups=(menu.variationIds||[])
+    .map(function(id){return state.groups[id]}).filter(Boolean);
+  if(!groups.length){
+    addToCart(menu,[],1);
+    return;
+  }
+  state.sheetMenu=menu;state.sheetQty=1;state.sheetChosen={};
+  $('sheetTitle').textContent=menu.name;
+  $('sheetDesc').textContent=menu.desc||'';
+  $('sheetErr').classList.remove('show');
+  renderSheet();
+  $('sheetWrap').classList.remove('hidden');
+}
+function sheetUnitPrice(){
+  var menu=state.sheetMenu;if(!menu)return 0;
+  var total=basePrice(menu);
+  Object.keys(state.sheetChosen).forEach(function(varId){
+    var g=state.groups[varId];if(!g)return;
+    (state.sheetChosen[varId]||[]).forEach(function(label){
+      var opt=(g.options||[]).find(function(o){return o.label===label});
+      if(opt)total+=Math.max(0,Number(opt.extraPrice)||0);
+    });
+  });
+  return total;
+}
+function renderSheet(){
+  var menu=state.sheetMenu;
+  var groups=(menu.variationIds||[])
+    .map(function(id){return state.groups[id]}).filter(Boolean);
+  $('sheetGroups').innerHTML=groups.map(function(g){
+    var chosen=state.sheetChosen[g.varId]||[];
+    var rule=g.required
+      ? 'Wajib pilih '+(g.minChoose===g.maxChoose?g.minChoose:g.minChoose+'–'+g.maxChoose)
+      : (g.maxChoose>1?'Boleh pilih sampai '+g.maxChoose:'Boleh pilih satu');
+    return '<h2 style="margin-top:18px">'+esc(g.groupName)
+      +' <span class="chip '+(g.required?'warn':'')+'">'+esc(rule)+'</span></h2>'
+      +(g.options||[]).map(function(o){
+        var habis=o.isAvailable===false;
+        var on=chosen.indexOf(o.label)!==-1;
+        var penuh=!on&&chosen.length>=g.maxChoose&&g.maxChoose>1;
+        return '<button type="button" class="optbtn'+(on?' on':'')+'" '
+          +'data-var="'+esc(g.varId)+'" data-label="'+esc(o.label)+'"'
+          +((habis||penuh)?' disabled':'')+'>'
+          +'<span>'+esc(o.label)+(habis?' <span class="chip bad">Habis</span>':'')+'</span>'
+          +'<span class="price">'+(o.extraPrice>0?'+'+rp(o.extraPrice):'Gratis')+'</span>'
+          +'</button>';
+      }).join('');
+  }).join('');
+  $('sheetGroups').querySelectorAll('[data-var]').forEach(function(b){
+    b.onclick=function(){toggleOption(b.dataset.var,b.dataset.label)};
+  });
+  $('sheetQty').textContent=state.sheetQty;
+  $('sheetMinus').disabled=state.sheetQty<=1;
+  $('btnAddCart').textContent='Tambah ke keranjang · '+rp(sheetUnitPrice()*state.sheetQty);
+}
+function toggleOption(varId,label){
+  var g=state.groups[varId];if(!g)return;
+  var chosen=(state.sheetChosen[varId]||[]).slice();
+  var idx=chosen.indexOf(label);
+  if(idx!==-1){
+    chosen.splice(idx,1);
+  }else if(g.maxChoose<=1){
+    chosen=[label]; /* pilih satu: pilihan baru menggantikan yang lama */
+  }else if(chosen.length<g.maxChoose){
+    chosen.push(label);
+  }else{
+    toast('Maksimal pilih '+g.maxChoose+' untuk '+g.groupName+'.');
+    return;
+  }
+  state.sheetChosen[varId]=chosen;
+  $('sheetErr').classList.remove('show');
+  renderSheet();
+}
+$('sheetMinus').onclick=function(){
+  if(state.sheetQty>1){state.sheetQty--;renderSheet()}
+};
+$('sheetPlus').onclick=function(){
+  if(state.sheetQty<99){state.sheetQty++;renderSheet()}
+};
+$('btnCloseSheet').onclick=function(){$('sheetWrap').classList.add('hidden')};
+$('btnAddCart').onclick=function(){
+  var menu=state.sheetMenu;if(!menu)return;
+  var groups=(menu.variationIds||[])
+    .map(function(id){return state.groups[id]}).filter(Boolean);
+  var variations=[];
+  for(var i=0;i<groups.length;i++){
+    var g=groups[i];
+    var chosen=state.sheetChosen[g.varId]||[];
+    if(chosen.length<g.minChoose){
+      var e=$('sheetErr');
+      e.textContent='Pilih dulu '+g.groupName+' (minimal '+g.minChoose+').';
+      e.classList.add('show');
+      return;
+    }
+    if(chosen.length>g.maxChoose){
+      var e2=$('sheetErr');
+      e2.textContent=g.groupName+' maksimal '+g.maxChoose+' pilihan.';
+      e2.classList.add('show');
+      return;
+    }
+    chosen.forEach(function(label){
+      var opt=(g.options||[]).find(function(o){return o.label===label});
+      variations.push({varId:g.varId,groupName:g.groupName,optionLabel:label,
+        extraPrice:opt?Math.max(0,Number(opt.extraPrice)||0):0});
+    });
+  }
+  $('sheetWrap').classList.add('hidden');
+  addToCart(menu,variations,state.sheetQty);
+};
+
+/* ---------- Keranjang ---------- */
+function addToCart(menu,variations,qty){
+  var unit=basePrice(menu)+variations.reduce(function(a,v){return a+v.extraPrice},0);
+  var key=menu.menuId+'|'+variations.map(function(v){return v.varId+':'+v.optionLabel}).sort().join(',');
+  var existing=state.cart.find(function(i){return i.key===key});
+  if(existing){
+    existing.qty=Math.min(99,existing.qty+qty);
+  }else{
+    state.cart.push({key:key,menuId:menu.menuId,name:menu.name,qty:qty,
+      unitPrice:unit,variations:variations});
+  }
+  state.cartRestoId=state.resto?state.resto.id:'';
+  state.cartRestoName=state.resto?state.resto.name:'';
+  updateCartBar();
+  toast(menu.name+' masuk keranjang.');
+}
+function renderCart(){
+  if(!state.cart.length){
+    $('cartList').innerHTML='<div class="card empty">Keranjangmu masih kosong.</div>';
+  }else{
+    $('cartList').innerHTML=state.cart.map(function(item,idx){
+      var vars=item.variations.map(function(v){
+        return esc(v.groupName)+': '+esc(v.optionLabel);
+      }).join(' · ');
+      return '<div class="card"><div class="row"><div class="grow"><b>'+esc(item.name)+'</b>'
+        +(vars?'<div class="muted small">'+vars+'</div>':'')
+        +'<div class="price">'+rp(item.unitPrice*item.qty)
+        +' <span class="muted small">('+rp(item.unitPrice)+' / porsi)</span></div></div></div>'
+        +'<div class="row" style="align-items:center;margin-top:12px">'
+        +'<div class="stepper"><button type="button" data-dec="'+idx+'" aria-label="Kurangi">−</button>'
+        +'<span class="qty">'+item.qty+'</span>'
+        +'<button type="button" data-inc="'+idx+'" aria-label="Tambah">+</button></div>'
+        +'<div class="grow"></div>'
+        +'<button type="button" class="btn btn-ghost" style="width:auto;min-width:110px" '
+        +'data-del="'+idx+'">Hapus</button></div></div>';
+    }).join('');
+  }
+  $('cartSubtotal').textContent=rp(cartEstimate());
+  $('cartList').querySelectorAll('[data-inc]').forEach(function(b){
+    b.onclick=function(){
+      var i=state.cart[Number(b.dataset.inc)];
+      if(i&&i.qty<99)i.qty++;
+      renderCart();updateCartBar();
+    };
+  });
+  $('cartList').querySelectorAll('[data-dec]').forEach(function(b){
+    b.onclick=function(){
+      var idx=Number(b.dataset.dec);
+      if(state.cart[idx]&&state.cart[idx].qty>1)state.cart[idx].qty--;
+      else state.cart.splice(idx,1);
+      renderCart();updateCartBar();
+    };
+  });
+  $('cartList').querySelectorAll('[data-del]').forEach(function(b){
+    b.onclick=function(){
+      state.cart.splice(Number(b.dataset.del),1);
+      renderCart();updateCartBar();
+    };
+  });
+  updateOrderButton();
+}
+function updateOrderButton(){
+  var btn=$('btnOrder');
+  if(state.ordering){btn.disabled=true;btn.textContent='Mengirim pesanan…';return}
+  if(!state.cart.length){btn.disabled=true;btn.textContent='Keranjang masih kosong';return}
+  if(!state.user){btn.disabled=true;btn.textContent='Masuk dulu untuk pesan';return}
+  btn.disabled=false;
+  btn.textContent='Pesan sekarang · perkiraan '+rp(cartEstimate());
+}
+
+/* ---------- Bayar & checkout ---------- */
+function setPayment(method){
+  state.paymentMethod=method;
+  $('payCash').classList.toggle('on',method==='cash');
+  $('payQris').classList.toggle('on',method==='qris');
+  $('payHint').textContent=method==='qris'
+    ? 'Setelah pesan, kamu dapat nominal QRIS persis yang harus dibayar.'
+    : 'Bayar tunai ke driver saat makanan sampai.';
+}
+$('payCash').onclick=function(){setPayment('cash')};
+$('payQris').onclick=function(){setPayment('qris')};
+
+function checkoutError(msg){
+  var e=$('checkoutErr');e.textContent=msg;e.classList.add('show');
+}
+async function submitOrder(){
+  if(state.ordering)return;
+  $('checkoutErr').classList.remove('show');
+  if(!state.cart.length){checkoutError('Keranjangmu masih kosong.');return}
+  if(!state.resto||state.cartRestoId!==state.resto.id){
+    checkoutError('Data restoran berubah. Kembali ke menu lalu coba lagi.');return;
+  }
+  if(state.resto.isOpen===false){
+    checkoutError('Restoran sedang tutup, belum bisa menerima pesanan.');return;
+  }
+  var address=$('dropoffAddress').value.trim();
+  if(address.length<8){
+    checkoutError('Isi alamat antar yang jelas dulu ya, supaya driver mudah menemukan rumahmu.');
+    $('dropoffAddress').focus();
+    return;
+  }
+  if(!state.user){
+    checkoutError('Masuk dulu untuk pesan.');
+    $('loginView').scrollIntoView({behavior:'smooth'});
+    return;
+  }
+  state.ordering=true;updateOrderButton();
+  try{
+    var res=await window.ReangApi.post('/api/customer/order-create',{
+      serviceType:'reangfood',
+      restoId:state.resto.id,
+      pickup:{address:state.resto.address||state.resto.name,
+        lat:state.resto.lat,lng:state.resto.lng},
+      dropoff:{address:address,lat:null,lng:null},
+      items:state.cart.map(function(i){
+        return {menuId:i.menuId,qty:i.qty,
+          variations:i.variations.map(function(v){
+            return {varId:v.varId,optionLabel:v.optionLabel};
+          })};
+      }),
+      paymentMethod:state.paymentMethod,
+      notes:$('orderNotes').value.trim()
+    });
+    var data=(res&&res.data)||{};
+    var order=data.order||data;
+    state.cart=[];state.cartRestoId='';state.cartRestoName='';
+    showResult(order);
+  }catch(e){
+    checkoutError((e&&e.message&&navigator.onLine!==false)
+      ? e.message
+      : offlineMsg()+' Pesananmu belum terkirim, keranjang masih aman.');
+  }finally{
+    state.ordering=false;updateOrderButton();
+  }
+}
+$('btnOrder').onclick=submitOrder;
+
+/* ---------- Hasil ---------- */
+function formatDeadline(v){
+  var ms=null;
+  if(v==null)return '';
+  if(typeof v==='number')ms=v;
+  else if(typeof v==='string'){var t=Date.parse(v);if(!isNaN(t))ms=t}
+  else if(typeof v==='object'){
+    if(v._seconds!=null)ms=Number(v._seconds)*1000;
+    else if(v.seconds!=null)ms=Number(v.seconds)*1000;
+  }
+  if(ms==null||!isFinite(ms))return '';
+  return new Date(ms).toLocaleString('id-ID',
+    {hour:'2-digit',minute:'2-digit',day:'numeric',month:'long'});
+}
+function showResult(order){
+  $('pageTitle').textContent='Pesanan Masuk';
+  $('pageSub').textContent='';
+  $('resultCode').textContent=order.orderCode||'-';
+  $('resultResto').textContent=state.resto?('dari '+state.resto.name):'';
+  var total=Number(order.totalAmount);
+  var html='<div class="totalRow"><span>Total dari server (termasuk ongkir)</span>'
+    +'<b>'+(isFinite(total)?rp(total):'-')+'</b></div>';
+  if(state.paymentMethod==='qris'||order.qrisPayAmount!=null){
+    var pay=Number(order.qrisPayAmount);
+    var deadline=formatDeadline(order.qrisExpiresAt);
+    html+='<p style="text-align:center;margin:16px 0 0">Bayar QRIS sebesar nominal persis ini:</p>'
+      +'<div class="bigAmount">'+(isFinite(pay)?rp(pay):'-')+'</div>'
+      +(order.qrisUniqueCode!=null
+        ? '<p style="text-align:center;margin:0">Sudah termasuk kode unik <b>'
+          +esc(order.qrisUniqueCode)+'</b>. Jangan dibulatkan, supaya pembayaranmu mudah dicek.</p>':'')
+      +(deadline
+        ? '<p style="text-align:center" class="muted">Bayar sebelum <b>'+esc(deadline)+'</b>.</p>':'')
+      +'<div class="notice">Setelah bayar, pembayaranmu <b>menunggu dicek pemilik</b>. '
+      +'Belum dianggap lunas sampai dicek. Simpan bukti bayarmu.</div>';
+  }else{
+    html+='<p style="text-align:center;margin-top:14px">Bayar <b>tunai</b> sebesar total di atas '
+      +'ke driver saat makanan sampai. Siapkan uang pas kalau bisa.</p>';
+  }
+  $('resultPay').innerHTML=html;
+  showView('result');
+}
+
+/* ---------- Navigasi bawah ---------- */
+$('btnCartBar').onclick=function(){
+  $('pageTitle').textContent='Checkout';
+  $('pageSub').textContent=state.cartRestoName?('Pesanan dari '+state.cartRestoName):'';
+  renderCart();
+  showView('cart');
+};
+$('btnBackList').onclick=function(){
+  $('pageTitle').textContent='Pesan Makanan';
+  $('pageSub').textContent='Pilih restoran yang sedang buka di Indramayu.';
+  showView('list');
+  loadRestaurants();
+};
+$('btnBackMenu').onclick=function(){
+  if(state.resto){
+    $('pageTitle').textContent=state.resto.name||'Menu';
+    $('pageSub').textContent=[state.resto.openHours,state.resto.address]
+      .filter(Boolean).join(' · ');
+  }
+  showView('menu');
+};
+$('btnDone').onclick=function(){
+  $('pageTitle').textContent='Pesan Makanan';
+  $('pageSub').textContent='Pilih restoran yang sedang buka di Indramayu.';
+  $('dropoffAddress').value='';$('orderNotes').value='';
+  setPayment('cash');
+  showView('list');
+  loadRestaurants();
+};
+$('btnRetryList').onclick=loadRestaurants;
+window.addEventListener('offline',function(){toast('Kamu sedang offline.')});
+
+/* Login — pola sama dengan halaman bantuan: email + Google popup saja.
+   Katalog tetap bisa dilihat tamu; login hanya mengunci tombol pesan. */
+function loginError(msg){var e=$('loginErr');e.textContent=msg;e.classList.add('show')}
+$('btnLogin').onclick=async function(){
+  $('loginErr').classList.remove('show');
+  try{await window.ReangAuth.auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}
+  catch(e){loginError('Email atau kata sandi salah. Periksa lagi.')}
+};
+$('btnGoogle').onclick=async function(){
+  $('loginErr').classList.remove('show');
+  try{
+    var provider=new firebase.auth.GoogleAuthProvider();
+    await window.ReangAuth.auth.signInWithPopup(provider);
+  }catch(e){loginError('Masuk Google gagal. Buka halaman ini langsung di Chrome, atau pakai email dan kata sandi.')}
+};
+function onAuth(user){
+  state.user=user||null;
+  $('loginView').classList.toggle('hidden',Boolean(user));
+  $('loggedInNote').classList.toggle('hidden',!user);
+  updateOrderButton();
+}
+try{
+  firebase.auth().onAuthStateChanged(onAuth);
+}catch(e){
+  /* Script login gagal dimuat (mis. offline): katalog tetap jalan,
+     tombol pesan tetap terkunci sampai login bisa dimuat. */
+  onAuth(null);
+}
+
+loadRestaurants();
+</script>
+</body>
+</html>

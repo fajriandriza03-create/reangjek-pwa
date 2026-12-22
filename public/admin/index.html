@@ -410,6 +410,7 @@
           <button type="button" class="menu-row" data-open="keuangan:laporan"><span class="menu-text"><b>Pendapatan per hari</b><small>Uang masuk dan bagian ReangJek</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:pencairan"><span class="menu-text"><b>Pencairan saldo driver</b><small>Driver minta saldonya ditransfer</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:bukti"><span class="menu-text"><b>Bukti pembayaran</b><small>Foto bukti bayar dari pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-open="keuangan:qris"><span class="menu-text"><b>Verifikasi QRIS</b><small>Cocokkan nominal unik dari mutasi</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:promo"><span class="menu-text"><b>Promo</b><small>Kode promo untuk pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:buat-promo"><span class="menu-text"><b>Buat promo baru</b><small>Bikin kode potongan harga</small></span><span class="chev" aria-hidden="true">›</span></button>
           </div>
@@ -435,6 +436,13 @@
           <div class="sub-head"><h2>Bukti pembayaran</h2><p>Lihat fotonya dan pastikan uangnya benar-benar masuk sebelum menyetujui.</p></div>
           <div class="sub-body">
             <div id="proofsList"><div class="empty loading">Memuat…</div></div>
+            <button class="btn btn-ghost refresh-btn" data-refresh="keuangan">Muat ulang data</button>
+          </div>
+        </div>
+        <div class="subpage" id="sub-keuangan-qris">
+          <div class="sub-head"><h2>Verifikasi QRIS</h2><p>Cocokkan nominal persis di kartu dengan mutasi rekeningmu. Kalau uangnya sudah masuk, ketuk tombol hijau.</p></div>
+          <div class="sub-body">
+            <div id="qrisList"><div class="empty loading">Memuat…</div></div>
             <button class="btn btn-ghost refresh-btn" data-refresh="keuangan">Muat ulang data</button>
           </div>
         </div>
@@ -937,7 +945,35 @@
           (svc ? '<h2 style="margin-top:14px">Per layanan</h2>' + svc : '<div class="empty">Belum ada order selesai di tanggal ini.</div>');
       }
 
+      async function loadQris() {
+        var box = document.getElementById('qrisList');
+        try {
+          var res = await window.ReangApi.get('/api/admin/qris-verify');
+          var orders = (res.data && res.data.qrisOrders) || [];
+          box.innerHTML = orders.length ? orders.map(function (o) {
+            return '<div class="row"><div class="main">' +
+              '<div class="meta">Nominal yang harus masuk persis:</div>' +
+              '<div style="font-size:32px;font-weight:900;line-height:1.2;margin-top:2px">' + rupiah(o.qrisPayAmount) + '</div>' +
+              '<div class="meta">Total belanja ' + rupiah(o.totalAmount) + ' + kode unik ' + esc(o.qrisUniqueCode) + '</div>' +
+              '<div class="title" style="margin-top:10px">' + esc(o.orderCode || o.orderId) + ' • ' + esc(o.customerName || '-') + '</div>' +
+              '<div class="meta">' + (o.storeName ? esc(o.storeName) + ' • ' : '') + esc(serviceLabel(o.serviceType)) + '</div>' +
+              '<div class="meta">Order masuk ' + esc(fmtDate(o.createdAt)) +
+                (o.expired
+                  ? ' • <span class="badge red">Sudah kedaluwarsa</span> cek mutasi baik-baik'
+                  : (o.qrisExpiresAt ? ' • berlaku sampai ' + esc(fmtDate(o.qrisExpiresAt)) : '')) +
+              '</div>' +
+              '<div class="actions">' +
+                '<button class="btn btn-primary" style="flex:1 1 100%" data-qris="mark_paid" data-id="' + esc(o.orderId) + '" data-amount="' + esc(o.qrisPayAmount) + '" data-code="' + esc(o.orderCode || o.orderId) + '">Uang masuk, tandai lunas</button>' +
+                '<button class="btn btn-danger" style="flex:1 1 100%" data-qris="reject" data-id="' + esc(o.orderId) + '" data-amount="' + esc(o.qrisPayAmount) + '" data-code="' + esc(o.orderCode || o.orderId) + '">Tolak</button>' +
+              '</div></div></div>';
+          }).join('') : '<div class="empty">Tidak ada pembayaran QRIS menunggu.<span>Pembayaran QRIS baru akan muncul di sini untuk dicocokkan dengan mutasi.</span></div>';
+        } catch (err) {
+          box.innerHTML = '<div class="empty">Daftar QRIS belum bisa dimuat.<span>Periksa internet, lalu ketuk Muat ulang data.</span></div>';
+        }
+      }
+
       async function loadFinance() {
+        await loadQris();
         await loadFinanceReport();
         await loadPromos();
         var res = await window.ReangApi.get('/api/admin/finance');
@@ -1299,6 +1335,20 @@
             btn.disabled = true;
             await window.ReangApi.post('/api/admin/orders', { orderId: btn.dataset.id, action: btn.dataset.proof });
             showOk('Status pembayaran diperbarui.');
+            await loadTab('keuangan', true);
+          } else if (btn.dataset.qris) {
+            var qrisPayload = { orderId: btn.dataset.id, action: btn.dataset.qris };
+            if (btn.dataset.qris === 'mark_paid') {
+              if (!window.confirm('Pastikan uang ' + rupiah(btn.dataset.amount) + ' untuk order ' + btn.dataset.code + ' sudah benar-benar masuk di mutasi. Tandai lunas?')) return;
+            } else {
+              var qrisReason = window.prompt('Alasan menolak pembayaran QRIS order ' + btn.dataset.code + ' (wajib):');
+              if (qrisReason === null) return;
+              if (!qrisReason.trim()) { showError('Alasan penolakan wajib diisi.'); return; }
+              qrisPayload.reason = qrisReason.trim();
+            }
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/qris-verify', qrisPayload);
+            showOk(btn.dataset.qris === 'mark_paid' ? 'Pembayaran QRIS ditandai lunas.' : 'Pembayaran QRIS ditolak.');
             await loadTab('keuangan', true);
           }
         } catch (err) {

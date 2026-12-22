@@ -4,6 +4,7 @@ const loaderMap = {
   "orders": () => require("../lib/api-handlers/customer/order-create"),
   "customer/order-cancel": () => require("../lib/api-handlers/customer/order-cancel"),
   "customer/order-list": () => require("../lib/api-handlers/customer/order-list"),
+  "customer/notifications": () => require("../lib/api-handlers/customer/notifications"),
   "customer/nearby-drivers": () => require("../lib/api-handlers/customer/nearby-drivers"),
   "customer/payment-proof": () => require("../lib/api-handlers/customer/payment-proof"),
   "customer/support-sos": () => require("../lib/api-handlers/customer/support-sos"),
@@ -17,6 +18,7 @@ const loaderMap = {
   "resto/menu-crud": () => require("../lib/api-handlers/resto/menu-crud"),
   "resto/orders": () => require("../lib/api-handlers/resto/orders"),
   "resto/store-finance": () => require("../lib/api-handlers/resto/store-finance"),
+  "shared/catalog": () => require("../lib/api-handlers/shared/catalog"),
   "shared/chat": () => require("../lib/api-handlers/shared/chat"),
   "shared/config": () => require("../lib/api-handlers/shared/config"),
   "shared/ai-cs": () => require("../lib/api-handlers/shared/ai-cs"),
@@ -32,6 +34,7 @@ const loaderMap = {
   "admin/reports": () => require("../lib/api-handlers/admin/reports"),
   "admin/finance-report": () => require("../lib/api-handlers/admin/finance-report"),
   "admin/promos": () => require("../lib/api-handlers/admin/promos"),
+  "admin/qris-verify": () => require("../lib/api-handlers/admin/qris-verify"),
   "admin/activity-logs": () => require("../lib/api-handlers/admin/activity-logs")
 };
 

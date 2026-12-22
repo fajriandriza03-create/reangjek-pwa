@@ -1995,9 +1995,9 @@
   setInterval(syncBadgeNow, 800);
 })();
 </script>
-<a id="csAiBubble" href="/bantuan/index.html" aria-label="Tanya CS AI ReangJek, bisa digeser" style="position:fixed;right:16px;bottom:96px;z-index:9999;width:62px;height:62px;border-radius:50%;background:#075E63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;box-shadow:0 8px 24px rgba(7,94,99,.45);font-family:inherit;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none">
+<a id="csAiBubble" href="/bantuan/index.html" aria-label="Tanya CS AI ReangJek, bisa digeser" style="position:fixed;right:16px;bottom:96px;z-index:9999;width:62px;height:62px;border-radius:50%;background:#075E63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;box-shadow:0 8px 24px rgba(7,94,99,.45);font-family:inherit;touch-action:none;cursor:grab;position:fixed;user-select:none;-webkit-user-select:none">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
-  <span style="font-size:11px;font-weight:800;line-height:1">CS AI</span>
+  <span style="font-size:11px;font-weight:800;line-height:1">CS AI</span><span id="csAiBadge" style="display:none;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;line-height:22px;text-align:center;border:2px solid #fff">0</span>
 </a>
 <script>
 (function(){
@@ -2013,6 +2013,21 @@
   function end(){if(!drag)return;drag=false;if(moved){var r=b.getBoundingClientRect();try{localStorage.setItem('csAiBubblePos',JSON.stringify({x:r.left,y:r.top}));}catch(e){}}}
   b.addEventListener('pointerup',end);b.addEventListener('pointercancel',end);
   b.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false;}});
+})();
+</script>
+<script>
+(function(){
+  var badge=document.getElementById('csAiBadge'); if(!badge) return;
+  function show(n){ if(n>0){badge.textContent=n>99?'99+':String(n);badge.style.display='block';}else{badge.style.display='none';} }
+  async function cek(){
+    try{
+      if(!window.ReangApi||!window.ReangApi.get) return;
+      var res=await window.ReangApi.get('/api/customer/notifications');
+      var list=Array.isArray(res&&res.notifications)?res.notifications:(res&&res.data&&Array.isArray(res.data.notifications)?res.data.notifications:[]);
+      show(list.filter(function(x){return x&&!x.read&&!x.isRead;}).length);
+    }catch(e){}
+  }
+  cek(); setInterval(cek,30000);
 })();
 </script>
 </body>

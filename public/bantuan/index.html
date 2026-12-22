@@ -56,21 +56,11 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
 <div class="wrap">
   <header>
     <h1>Bantuan ReangJek</h1>
-    <p class="sub">Tanya CS kami soal tarif, cara pesan, pembayaran, dan status pesananmu.</p>
+    <p class="sub">Tanya CS kami soal ReangJek, tarif, cara pesan, dan pembayaran. Tanpa masuk pun bisa. Masuk untuk tanya ordermu sendiri.</p>
   </header>
 
-  <section id="loginView" class="card hidden">
-    <p style="margin-top:0">Masuk dulu supaya CS bisa melihat status pesananmu sendiri.</p>
-    <label for="email">Email</label>
-    <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com">
-    <label for="password">Kata sandi</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandimu">
-    <div id="loginErr" class="err"></div>
-    <button id="btnLogin" class="btn btn-primary" style="margin-top:16px">Masuk</button>
-    <button id="btnGoogle" class="btn btn-ghost">Masuk dengan Google</button>
-  </section>
 
-  <section id="appView" class="hidden">
+  <section id="appView">
     <div class="quick" id="quickRow">
       <button data-q="Berapa tarif motor?">Berapa tarif motor?</button>
       <button data-q="Bagaimana cara pesan makanan?">Cara pesan makanan</button>
@@ -83,9 +73,20 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
     <p class="note">CS ini dibantu AI dan hanya menjawab dari info resmi ReangJek.
       Jangan kirim nomor HP, kata sandi, atau kode OTP di sini.</p>
   </section>
+
+  <section id="loginView" class="card hidden">
+    <p style="margin-top:0"><strong>Masuk untuk tanya ordermu.</strong> Pertanyaan umum tentang ReangJek bisa ditanyakan di atas tanpa masuk.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com">
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandimu">
+    <div id="loginErr" class="err"></div>
+    <button id="btnLogin" class="btn btn-primary" style="margin-top:16px">Masuk</button>
+    <button id="btnGoogle" class="btn btn-ghost">Masuk dengan Google</button>
+  </section>
 </div>
 
-<div id="bottomBar" class="bottomBar hidden">
+<div id="bottomBar" class="bottomBar">
   <div class="bottomInner">
     <div class="askRow">
       <input id="askText" type="text" maxlength="600" placeholder="Tulis pertanyaanmu…" aria-label="Pertanyaan">
@@ -118,16 +119,21 @@ function bubble(text,cls){
   return d;
 }
 var busy=false;
+var currentUser=null;
 async function ask(q){
   q=(q||'').trim(); if(!q||busy) return;
   busy=true; $('btnAsk').disabled=true;
   bubble(q,'me'); $('askText').value='';
   var wait=bubble('CS sedang mengetik…','sys');
   try{
-    var res=await window.ReangApi.post('/api/shared/ai-cs',{pertanyaan:q});
+    var res=await window.ReangApi.post('/api/shared/ai-cs',{pertanyaan:q},currentUser?{}:{public:true});
     var data=(res&&res.data)||{};
     wait.remove();
     bubble(data.jawaban||'Maaf, CS belum bisa menjawab. Tekan tombol "Hubungi pemilik".');
+    if(data.perluLogin){
+      bubble('Masuk untuk tanya ordermu, lewat formulir masuk di halaman ini.','sys');
+      $('loginView').scrollIntoView({behavior:'smooth',block:'center'});
+    }
     if(data.eskalasi){
       bubble('Kalau masih belum terbantu, tekan tombol "Hubungi pemilik" di bawah.','sys');
     }
@@ -163,15 +169,18 @@ $('btnGoogle').onclick=async function(){
   }catch(e){loginError('Masuk Google gagal. Buka halaman ini langsung di Chrome, atau pakai email dan kata sandi.')}
 };
 firebase.auth().onAuthStateChanged(function(user){
+  currentUser=user||null;
+  // Chat selalu tampil: tamu boleh tanya umum, yang masuk bisa tanya order.
+  $('appView').classList.remove('hidden');
+  $('bottomBar').classList.remove('hidden');
   if(!user){
     $('loginView').classList.remove('hidden');
-    $('appView').classList.add('hidden');
-    $('bottomBar').classList.add('hidden');
+    if(!$('chatLog').children.length){
+      bubble('Halo, saya CS ReangJek. Tanya apa saja tentang ReangJek di sini, tanpa masuk pun bisa. Masuk untuk tanya ordermu sendiri.');
+    }
     return;
   }
   $('loginView').classList.add('hidden');
-  $('appView').classList.remove('hidden');
-  $('bottomBar').classList.remove('hidden');
   if(!$('chatLog').children.length){
     bubble('Halo, saya CS ReangJek. Mau tanya apa hari ini? Pilih pertanyaan cepat di atas atau tulis sendiri di bawah.');
   }

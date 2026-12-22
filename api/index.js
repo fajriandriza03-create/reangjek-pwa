@@ -8,6 +8,7 @@ const loaderMap = {
   "customer/notifications": () => require("../lib/api-handlers/customer/notifications"),
   "customer/nearby-drivers": () => require("../lib/api-handlers/customer/nearby-drivers"),
   "customer/payment-proof": () => require("../lib/api-handlers/customer/payment-proof"),
+  "customer/qris-claim": () => require("../lib/api-handlers/customer/qris-claim"),
   "customer/support-sos": () => require("../lib/api-handlers/customer/support-sos"),
   "driver/extra-fee": () => require("../lib/api-handlers/driver/extra-fee"),
   "driver/orders": () => require("../lib/api-handlers/driver/orders"),

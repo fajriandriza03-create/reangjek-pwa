@@ -727,13 +727,32 @@ function showResult(order){
           +esc(order.qrisUniqueCode)+'</b>. Jangan dibulatkan, supaya pembayaranmu mudah dicek.</p>':'')
       +(deadline
         ? '<p style="text-align:center" class="muted">Bayar sebelum <b>'+esc(deadline)+'</b>.</p>':'')
-      +'<div class="notice">Setelah bayar, pembayaranmu <b>menunggu dicek pemilik</b>. '
-      +'Belum dianggap lunas sampai dicek. Simpan bukti bayarmu.</div>';
++'<div class="notice">Setelah bayar, isi nominal persis yang kamu bayar lalu tekan tombol di bawah. '
+      +'Kalau cocok, pesananmu <b>lunas otomatis</b> tanpa menunggu admin.</div>'
+      +'<label style="display:block;margin:14px 0 6px;font-weight:700">Nominal yang kamu bayar</label>'
+      +'<input id="qrisClaimAmount" inputmode="numeric" placeholder="Contoh: '+(isFinite(pay)?pay:'')+'" '
+      +'style="width:100%;min-height:56px;font-size:18px;padding:12px;border:2px solid #cbd5d1;border-radius:14px;box-sizing:border-box">'
+      +'<button type="button" id="btnQrisClaim" style="width:100%;min-height:56px;margin-top:12px;border:0;border-radius:16px;'
+      +'background:#075E63;color:#fff;font-size:17px;font-weight:800">Saya sudah bayar</button>'
+      +'<p id="qrisClaimMsg" style="text-align:center;margin:10px 0 0"></p>';
   }else{
     html+='<p style="text-align:center;margin-top:14px">Bayar <b>tunai</b> sebesar total di atas '
       +'ke driver saat makanan sampai. Siapkan uang pas kalau bisa.</p>';
   }
   $('resultPay').innerHTML=html;
+  var bc=document.getElementById('btnQrisClaim');
+  if(bc){bc.onclick=async function(){
+    var amt=Number(String(document.getElementById('qrisClaimAmount').value).replace(/[^0-9]/g,''));
+    var msg=document.getElementById('qrisClaimMsg');
+    if(!amt){msg.textContent='Isi nominal persis yang kamu bayar dulu ya.';return}
+    bc.disabled=true;bc.textContent='Memeriksa…';
+    try{
+      await window.ReangApi.post('/api/customer/qris-claim',{orderId:order.id||order.orderId,amount:amt,
+        idempotencyKey:'claim-'+(order.id||order.orderId)+'-'+amt});
+      msg.innerHTML='<b>Pembayaran cocok, pesananmu lunas otomatis.</b> Restoran boleh menyiapkan.';
+      bc.textContent='Sudah lunas';
+    }catch(e){msg.textContent=(e&&e.message)||'Pembayaran belum bisa dicocokkan.';bc.disabled=false;bc.textContent='Saya sudah bayar';}
+  };}
   showView('result');
 }
 

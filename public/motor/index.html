@@ -871,17 +871,34 @@ function renderPayCard(o,s){
       +(o.qrisUniqueCode!=null
         ? '<p style="text-align:center;margin:0">Sudah termasuk kode unik <b>'
           +esc(o.qrisUniqueCode)+'</b>. Jangan dibulatkan.</p>':'')
-      +(verified
+      +(verified||o.paymentStatus==='paid_verified'
         ? '<div class="notice" style="background:var(--ok-bg);color:var(--brand)">'
-          +'Pembayaran QRIS sudah dicek pemilik. Terima kasih.</div>'
-        : '<div class="notice">Setelah bayar, pembayaranmu <b>menunggu dicek pemilik</b>. '
-          +'<b>Belum lunas</b> sampai dicek. Simpan bukti bayarmu.</div>');
+          +'Pembayaran QRIS lunas. Terima kasih.</div>'
+        : '<div class="notice">Setelah bayar, isi nominal persis yang kamu bayar. '
+          +'Kalau cocok, <b>lunas otomatis</b> tanpa menunggu admin.</div>'
+          +'<input id="qrisClaimAmount" inputmode="numeric" placeholder="Nominal persis yang dibayar" '
+          +'style="width:100%;min-height:56px;font-size:18px;padding:12px;border:2px solid #cbd5d1;border-radius:14px;box-sizing:border-box;margin-top:12px">'
+          +'<button type="button" id="btnQrisClaim" style="width:100%;min-height:56px;margin-top:12px;border:0;border-radius:16px;'
+          +'background:#075E63;color:#fff;font-size:17px;font-weight:800">Saya sudah bayar</button>'
+          +'<p id="qrisClaimMsg" style="text-align:center;margin:10px 0 0"></p>');
   }else{
     html+='<p style="text-align:center;margin-top:14px">Bayar <b>tunai</b> '
       +(isFinite(total)&&total>0?('<b>'+rp(total)+'</b> '):'')
       +'ke driver setelah sampai tujuan.</p>';
   }
   card.innerHTML=html;
+  var bc=document.getElementById('btnQrisClaim');
+  if(bc){bc.onclick=async function(){
+    var amt=Number(String(document.getElementById('qrisClaimAmount').value).replace(/[^0-9]/g,''));
+    var msg=document.getElementById('qrisClaimMsg');
+    if(!amt){msg.textContent='Isi nominal persis yang kamu bayar dulu ya.';return}
+    bc.disabled=true;bc.textContent='Memeriksa…';
+    try{
+      await window.ReangApi.post('/api/customer/qris-claim',{orderId:o.id||o.orderId||state.orderId,amount:amt,
+        idempotencyKey:'claim-'+(o.id||o.orderId||state.orderId)+'-'+amt});
+      msg.innerHTML='<b>Pembayaran cocok, lunas otomatis.</b>';bc.textContent='Sudah lunas';
+    }catch(e){msg.textContent=(e&&e.message)||'Pembayaran belum bisa dicocokkan.';bc.disabled=false;bc.textContent='Saya sudah bayar';}
+  };}
   card.classList.remove('hidden');
 }
 

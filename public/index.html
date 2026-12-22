@@ -2030,5 +2030,19 @@
   cek(); setInterval(cek,30000);
 })();
 </script>
-</body>
+<script>
+(function(){
+  function pasang(){
+    document.querySelectorAll('div,p,span').forEach(function(el){
+      if(el.children.length===0 && /Hubungi Admin jika gambar belum tampil/.test(el.textContent||'')){
+        el.innerHTML='<img src="" data-qris-img="1" alt="QRIS JAJANIN - RESTAURANTS" style="display:block;width:min(280px,80vw);margin:0 auto;border-radius:16px">'
+          +'<div style="margin-top:8px;font-weight:700">JAJANIN - RESTAURANTS</div>'
+          +'<div style="color:#b91c1c;font-weight:800">Batas bayar 5 menit sejak kode dibuat</div>';
+      }
+    });
+  }
+  pasang(); new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script></body>
 </html>

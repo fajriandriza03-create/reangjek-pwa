@@ -680,7 +680,7 @@ function setPayment(method){
   $('payCash').classList.toggle('on',method==='cash');
   $('payQris').classList.toggle('on',method==='qris');
   $('payHint').textContent=method==='qris'
-    ? 'Setelah pesan, kamu dapat nominal QRIS persis yang harus dibayar.'
+    ? 'Setelah pesan, kamu dapat nominal QRIS persis yang harus dibayar dalam 5 menit.'
     : 'Bayar tunai ke driver setelah sampai tujuan.';
 }
 $('payCash').onclick=function(){setPayment('cash')};
@@ -868,6 +868,9 @@ function renderPayCard(o,s){
       ||o.paymentStatus==='qris_verified');
     html+='<p style="text-align:center;margin:16px 0 0">Bayar QRIS sebesar nominal persis ini:</p>'
       +'<div class="bigAmount">'+(isFinite(pay)&&pay>0?rp(pay):'-')+'</div>'
+      +'<img src="" data-qris-img="1" alt="QRIS JAJANIN - RESTAURANTS" style="display:block;width:min(280px,80vw);margin:14px auto;border-radius:16px;border:1px solid #e2e8e4">'
+      +'<p style="text-align:center;margin:0">Scan QRIS <b>JAJANIN - RESTAURANTS</b>, bayar nominal persis di atas.</p>'
+      +'<p id="qrisCountdown" data-qris-expires="'+esc(o.qrisExpiresAt||'')+'" style="text-align:center;font-size:22px;font-weight:800;color:#b91c1c;margin:10px 0 0">Batas bayar 5:00</p>'
       +(o.qrisUniqueCode!=null
         ? '<p style="text-align:center;margin:0">Sudah termasuk kode unik <b>'
           +esc(o.qrisUniqueCode)+'</b>. Jangan dibulatkan.</p>':'')
@@ -1121,5 +1124,24 @@ try{
 }
 window.addEventListener('offline',function(){toast('Kamu sedang offline.')});
 </script>
-</body>
+<script>
+(function(){
+  function parseExp(v){ if(!v) return 0; var n=Number(v); if(isFinite(n)&&n>0) return n<1e12?n*1000:n;
+    var t=Date.parse(v); return isFinite(t)?t:0; }
+  function tick(){
+    document.querySelectorAll('[data-qris-expires]').forEach(function(el){
+      var exp=parseExp(el.getAttribute('data-qris-expires'));
+      if(!exp){ el.textContent='Batas bayar 5 menit sejak kode dibuat'; return; }
+      var sisa=Math.floor((exp-Date.now())/1000);
+      if(sisa<=0){ el.textContent='Kode kedaluwarsa, buat pesanan/kode baru';
+        var b=document.getElementById('btnQrisClaim'); if(b){b.disabled=true;b.textContent='Kode kedaluwarsa';}
+        return; }
+      var m=Math.floor(sisa/60), d=sisa%60;
+      el.textContent='Batas bayar '+m+':'+(d<10?'0':'')+d;
+    });
+  }
+  tick(); setInterval(tick,1000);
+})();
+</script>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script></body>
 </html>

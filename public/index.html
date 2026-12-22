@@ -44,32 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Splash Screen */
-    #splashScreen {
-      position: fixed;
-      inset: 0;
-      max-width: 480px;
-      margin: 0 auto;
-      background: #047857;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      animation: splashAutoHide 0.15s ease 0.05s forwards;
-    }
-    @keyframes splashAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } } #splashScreen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-logo {
-      width: 84px; height: 84px; border-radius: 26px;
-      background: rgba(255,255,255,0.16);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 38px; margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
-      border: 1.5px solid rgba(255,255,255,0.3);
-    }
-    .splash-title { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; }
-    .splash-sub { font-size: 11px; letter-spacing: 2px; opacity: 0.9; margin-top: 6px; font-weight: 600; }
 
     /* Header Hijau Melengkung */
     .top-header {
@@ -515,7 +489,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_START -->
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#036a71">
 <style id="rjBottomFullscreenFixStyle">
   html, body {
     margin: 0 !important;
@@ -559,47 +533,29 @@
 </style>
 <!-- RJ_BOTTOM_FULLSCREEN_FIX_END -->
 
-<style id="rjSplashRefinedStyle">
-  #splashScreen, .splash-screen, [id*="splash"], [class*="splash-"] {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 28px 24px;
-    gap: 14px;
-  }
-  .rj-splash-brand-title {
-    display: none !important;
-  }
-  .rj-splash-tagline-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px 18px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.36);
-    color: #ffffff;
-    font-size: 16px;
-    font-weight: 800;
-    letter-spacing: 0.35px;
-    line-height: 1.3;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-    margin-top: 4px;
-  }
-  .rj-splash-subcopy {
-    max-width: 310px;
-    margin: 2px auto 0;
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 12.5px;
-    font-weight: 500;
-    line-height: 1.55;
-    letter-spacing: 0.15px;
-  }
+<link rel='stylesheet' href='/assets/mangga.css'><style id="rjSplashStyle">
+#rjSplash{position:fixed;inset:0;z-index:2147483647;background:#036a71;display:flex;align-items:center;justify-content:center;transition:opacity .35s ease,visibility .35s ease;cursor:pointer}
+#rjSplash img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#rjSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 </style>
-<link rel='stylesheet' href='/assets/mangga.css'></head>
+</head>
 <body class='cp-home'>
+<div id="rjSplash" role="img" aria-label="ReangJek, Andalan Warga Indramayu" title="Ketuk untuk lewati"><img id="rjSplashImg" alt="ReangJek — Andalan Warga Indramayu"></div>
+<script src="/assets/splash-img.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('rjSplash'); if(!el) return;
+  try{ if(sessionStorage.getItem('rj_splash_seen')){ el.remove(); return; } sessionStorage.setItem('rj_splash_seen','1'); }catch(_){}
+  var img=document.getElementById('rjSplashImg');
+  if(window.RJ_SPLASH_IMG) img.src=window.RJ_SPLASH_IMG;
+  var done=false;
+  function hide(){ if(done) return; done=true; el.classList.add('hide'); setTimeout(function(){ el.remove(); },400); }
+  el.addEventListener('click',hide);
+  setTimeout(hide,1800);
+  window.addEventListener('load',function(){ setTimeout(hide,900); },{once:true});
+})();
+</script>
+
 <header class='mg-head'><img class='latar' data-mangga='latar' alt=''><div class='mg-head-in'>
 <div class='mg-brandrow'><div class='mg-brand'>ReangJek <span class='mg-mango'>🥭</span></div><a class='mg-bell' href='/pesanan' aria-label='Notifikasi dan pesanan'>🔔<i></i></a></div>
 <div class='mg-hello'>Halo, Andri!</div>
@@ -653,23 +609,6 @@
 <section class='mg-sec'><div class='mg-sechead'><h2>Butuh Bantuan? ReangCare 24/7</h2></div><div class='mg-help'><a href='/bantuan'><b>❓ Pusat Bantuan</b><small>Solusi cepat masalahmu</small></a><a href='/bantuan'><b>📞 Hubungi Kami</b><small>Layanan pelanggan 24 jam</small></a></div></section>
 <footer class='mg-foot'><img data-mangga='logo' alt='Logo ReangJek' style='width:230px;margin:0 auto 14px'><h3>Dari Indramayu, Untuk Indramayu</h3><p>Bangga Produk Lokal • Kamu sudah sampai di akhir beranda</p><button class='mg-btn' type='button' onclick='window.scrollTo({top:0,behavior:"smooth"})'>↑ Kembali ke Atas</button><div class='dummy'>Tampilan dengan data contoh • ReangJek • Bangga Produk Indramayu</div></footer>
 </main>
-<!-- RJ_CUSTOM_SPLASH_START -->
-<div id="rjCustomSplash" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:linear-gradient(165deg,#047857 0%,#065f46 65%,#064e3b 100%);opacity:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#ffffff;transition:opacity 0.35s ease, visibility 0.35s ease;">
-  <div style="width:142px;height:142px;border-radius:34px;background:#065f46;border:3px solid rgba(250,204,21,0.45);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 38px rgba(0,0,0,0.28);overflow:hidden;margin-bottom:22px;">
-    <img src="/assets/icons/icon-512x512.png" alt="REANG-JEK" style="width:100%;height:100%;object-fit:cover;transform:scale(1.12);" />
-  </div>
-  <div style="display:inline-flex;align-items:center;justify-content:center;padding:9px 20px;border-radius:999px;background:rgba(250,204,21,0.16);border:1.5px solid rgba(250,204,21,0.55);font-size:17px;font-weight:800;color:#fde047;letter-spacing:0.4px;line-height:1.25;box-shadow:0 8px 20px rgba(0,0,0,0.18);">
-    Andalan Warga Indramayu
-  </div>
-  <div style="margin-top:14px;max-width:290px;font-size:13px;font-weight:500;line-height:1.55;color:#ecfdf5;letter-spacing:0.15px;">
-    Ojek Motor, Kuliner Lokal &amp; Kirim Paket Cepat &bull; Hemat &bull; Terpercaya
-  </div>
-  <div style="position:absolute;bottom:34px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:8px;">
-    <div style="width:36px;height:4px;border-radius:999px;background:#facc15;"></div>
-    <div style="font-size:11px;font-weight:600;color:#a7f3d0;letter-spacing:0.6px;">31 KECAMATAN KABUPATEN INDRAMAYU</div>
-  </div>
-</div>
-<!-- RJ_CUSTOM_SPLASH_END -->
 
 <script>try { localStorage.removeItem('rj_last_active_order'); localStorage.removeItem('rj_express_resi_history'); } catch(_) {}</script>
 
@@ -866,11 +805,6 @@
 
   <!-- 1. Script Interaksi UI Instan (Tidak Pernah Terblokir Jaringan / SDK) -->
   <script>
-    setTimeout(() => {
-      const s = document.getElementById('splashScreen');
-      if (s) s.classList.add('hide');
-    }, 800);
-
     window.rjState = {
       currentUserProfile: null,
       pendingTargetUrl: '/profil',
@@ -1759,103 +1693,8 @@
 
 
 
-<script id="RJ_CLEAN_SPLASH_ON_RELOGIN">
-(function () {
-  function hideSplashNow() {
-    const splash = document.getElementById("splashScreen");
-    if (splash) {
-      splash.classList.add("hide");
-      splash.style.opacity = "0";
-      splash.style.visibility = "hidden";
-      splash.style.pointerEvents = "none";
-      splash.style.display = "none";
-    }
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    setTimeout(hideSplashNow, 150);
-  });
-  window.addEventListener("load", function () {
-    setTimeout(hideSplashNow, 150);
-    const btn = document.getElementById("btnGoogleModalLogin");
-    if (btn) btn.disabled = false;
-  });
-})();
-</script>
 
 
-<script id="rjSplashRefinedScript">
-(function refineSplashTypography() {
-  function applySplashLayout() {
-    const splash = document.getElementById("splashScreen") || document.querySelector(".splash-screen, [id*='splash' i], [class*='splash' i]");
-    if (!splash) return;
-
-    splash.querySelectorAll("h1, h2, .brand-name, .splash-title, .app-title").forEach((el) => {
-      const txt = (el.textContent || "").trim().toLowerCase();
-      if (txt === "reang-jek" || txt === "reang jek" || txt === "reangjek") {
-        el.classList.add("rj-splash-brand-title");
-        el.style.display = "none";
-      }
-    });
-
-    const allTextNodes = Array.from(splash.querySelectorAll("p, span, div, h3, strong"));
-    allTextNodes.forEach((el) => {
-      if (el.children.length > 0) return;
-      const t = (el.textContent || "").trim();
-      if (/andalan warga indramayu/i.test(t)) {
-        el.className = "rj-splash-tagline-pill";
-        el.textContent = "Andalan Warga Indramayu";
-      } else if (/ojek motor.*kuliner lokal/i.test(t) || /hemat.*terpercaya/i.test(t)) {
-        el.className = "rj-splash-subcopy";
-      }
-    });
-
-    // Jika teks "Andalan Warga Indramayu" belum ada di dalam splash, buat agar tetap menonjol
-    const hasTagline = Array.from(splash.querySelectorAll("*")).some((n) => /andalan warga indramayu/i.test((n.textContent || "").trim()));
-    if (!hasTagline) {
-      const imgOrBox = splash.querySelector("img, .splash-logo, .logo-box") || splash.firstElementChild;
-      const pill = document.createElement("div");
-      pill.className = "rj-splash-tagline-pill";
-      pill.textContent = "Andalan Warga Indramayu";
-      if (imgOrBox && imgOrBox.insertAdjacentElement) {
-        imgOrBox.insertAdjacentElement("afterend", pill);
-      } else {
-        splash.appendChild(pill);
-      }
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", applySplashLayout);
-  } else {
-    applySplashLayout();
-  }
-  setTimeout(applySplashLayout, 150);
-})();
-</script>
-<script id="rjUnstickSplashScript">
-(function ensureSplashDismissesCleanly() {
-  let dismissed = false;
-
-  function hideSplashNow() {
-    if (dismissed) return;
-    const splash = document.getElementById("rjCustomSplash");
-    if (!splash) return;
-    dismissed = true;
-    splash.style.opacity = "0";
-    splash.style.visibility = "hidden";
-    splash.style.pointerEvents = "none";
-    setTimeout(() => {
-      if (splash && splash.parentNode) {
-        splash.style.display = "none";
-      }
-    }, 380);
-  }
-
-  // Biarkan splash tampil sebentar lalu tutup otomatis agar tidak pernah stuck
-  setTimeout(hideSplashNow, 1100);
-  window.addEventListener("load", () => setTimeout(hideSplashNow, 650), { once: true });
-})();
-</script>
 <script id="rjUnifiedAktivitasBadgeScript">
 (function initFixedAktivitasBadge() {
   const SEEN_KEY = "rj_seen_activity_items_v1";

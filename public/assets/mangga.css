@@ -44,10 +44,10 @@ body.cp-home{display:block}.app-container{display:none!important}
 .rj-install[hidden]{display:none}.rj-install img{width:38px;height:38px;border-radius:10px}.rj-install-txt{flex:1}.rj-install-txt b,.rj-install-txt span{display:block}.rj-install-txt span{color:var(--mut);font-size:12.5px}
 .rj-install-btn{background:var(--teal);color:#fff;border:0;border-radius:99px;padding:12px 16px;font-weight:800;min-height:44px}.rj-install-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px}
 /* halaman dalam */
-.mg-pagehead{position:relative;overflow:hidden;background:linear-gradient(105deg,#047b8c,#0aa6a6 60%,#57b978);color:#fff;padding:20px 20px 28px}
-.mg-pagehead:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0,rgba(255,255,255,.18) 0 36px,transparent 37px);background-size:96px 96px;opacity:.5}
-.mg-pagehead .latar{position:absolute;right:-90px;bottom:-30px;width:320px;opacity:.75}
-.mg-pagehead-in{position:relative;z-index:2;max-width:560px;margin:auto}.mg-pagehead h1{font-size:31px;margin:0 0 6px}.mg-pagehead p{margin:0;opacity:.94}
+.mg-pagehead{position:relative;overflow:hidden;background:linear-gradient(100deg,#045f73 0%,#078794 42%,#3fae8d 74%,#c9b84a 100%);color:#fff;padding:20px 20px 28px}
+.mg-pagehead:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(3,74,90,.55) 0%,rgba(3,74,90,.28) 46%,rgba(3,74,90,0) 72%);pointer-events:none}
+.mg-pagehead .latar{position:absolute;right:0;bottom:0;height:100%;width:auto;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 72px);mask-image:linear-gradient(90deg,transparent 0,#000 72px)}
+.mg-pagehead-in{position:relative;z-index:2;max-width:560px;margin:auto}.mg-pagehead h1{font-size:31px;margin:0 0 6px;text-shadow:0 2px 10px rgba(0,55,68,.45)}.mg-pagehead p{margin:0;opacity:.94}
 .mg-seg{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.82);border-radius:15px;padding:5px;margin-top:20px;color:#5d7078;font-weight:700;text-align:center}
 .mg-seg span{padding:12px 4px;border-radius:11px}.mg-seg .on{background:var(--teal);color:#fff}
 .mg-sheet{max-width:560px;margin:-14px auto 0;position:relative;z-index:3;padding:0 20px}
@@ -69,7 +69,6 @@ body.cp-home{display:block}.app-container{display:none!important}
 .mg-profile{display:flex;gap:14px;align-items:center}.mg-ava-wrap{position:relative;width:104px;height:104px;flex:none;display:grid;place-items:center}.mg-profile .mg-ava{width:60px;height:60px;font-size:24px}.mg-ava-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 8px 14px rgba(0,55,68,.35))}
 .mg-profile-head{border-radius:0 0 26px 26px;box-shadow:0 14px 30px rgba(4,90,100,.28),inset 0 -1px 0 rgba(255,255,255,.35)}
 .mg-profile-head:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:3px;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,193,28,.9),transparent);z-index:2}
-.mg-profile-head .latar{right:-130px;bottom:-46px;width:300px;opacity:.5}
 .mg-profile-txt{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-shadow:0 1px 8px rgba(0,55,68,.45)}
 .mg-profile-nama{font-size:clamp(20px,5.6vw,24px);font-weight:800;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mg-profile-email{font-size:13.5px;line-height:1.3;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.95}

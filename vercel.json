@@ -3,6 +3,31 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/driver/home",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/home.html",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/index",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/dashboard",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/dashboard.html",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
       "source": "/driver/:path*",
       "destination": "/driver",
       "permanent": false

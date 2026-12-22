@@ -1,0 +1,20 @@
+Pemberitahuan pihak ketiga — ReangJek
+
+Ikon garis pada halaman admin restoran mengikuti sistem ikon Tabler Icons
+(grid 24x24, garis 2px, ujung membulat).
+
+Tabler Icons — lisensi MIT
+Copyright (c) 2020-2024 Paweł Kuna
+Sumber: https://github.com/tabler/tabler-icons
+
+MIT License: izin memakai, menyalin, mengubah, menggabungkan, menerbitkan,
+mendistribusikan, mensublisensikan, dan/atau menjual salinan perangkat lunak
+ini diberikan secara gratis, dengan syarat pemberitahuan hak cipta dan izin
+ini disertakan dalam semua salinan atau bagian substansial perangkat lunak.
+Perangkat lunak disediakan "apa adanya" tanpa jaminan apa pun.
+
+Font: Plus Jakarta Sans (SIL Open Font License 1.1), dipakai lewat tumpukan
+font sistem bila berkas font belum di-host sendiri.
+Suara order baru dibuat di perangkat dengan Web Audio API, bukan nada pihak lain.
+Foto menu: tidak ada foto contoh; menu tampil dengan inisial sampai foto asli
+merchant diunggah.

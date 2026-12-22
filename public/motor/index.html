@@ -385,13 +385,6 @@ var QUICK_MSGS=[
   'Ikuti patokan yang saya tulis ya.',
   'Ditunggu, terima kasih.'
 ];
-var ICON_MOTOR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
-  +'<circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/>'
-  +'<path d="M5 17h4l3-6h4l3 6"/><path d="M12 11l-2-4H7"/><path d="M16 11l-1-4h3"/></svg>';
-var ICON_CAR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
-  +'<path d="M4 16l1.5-6A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 16"/>'
-  +'<path d="M3 16h18v4h-2.5M3 20h2.5"/><circle cx="7.5" cy="20" r="1.6"/>'
-  +'<circle cx="16.5" cy="20" r="1.6"/><path d="M9.1 20h5.8"/></svg>';
 var ICON_PIN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
   +'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/>'
   +'<circle cx="12" cy="10" r="3"/></svg>';
@@ -693,15 +686,15 @@ function renderQuote(){
   }
   $('quoteState').textContent='Tarif resmi dari server:';
   var defs=[
-    {type:'reangbike',label:'ReangRide Motor',icon:ICON_MOTOR,desc:'Cepat, untuk 1 penumpang'},
-    {type:'reangcar',label:'ReangRide Mobil',icon:ICON_CAR,desc:'Nyaman, muat lebih banyak'}
+    {type:'reangbike',label:'ReangRide Motor',img:'ojek',desc:'Cepat, untuk 1 penumpang'},
+    {type:'reangcar',label:'ReangRide Mobil',img:'mobilhemat',desc:'Nyaman, muat lebih banyak'}
   ];
   box.innerHTML=defs.map(function(d){
     var fare=state.quote.options[d.type];
     var on=state.serviceType===d.type;
     return '<button type="button" class="optbtn'+(on?' on':'')+'" data-svc="'+d.type+'"'
       +(fare==null?' disabled':'')+'>'
-      +'<span class="row" style="align-items:center">'+d.icon
+      +'<span class="row" style="align-items:center"><img data-layanan="'+d.img+'" alt="" width="84" height="56" style="width:84px;height:56px;object-fit:contain;flex:0 0 auto">'
       +'<span><b>'+d.label+'</b><br><span class="muted small">'+(state.quote.distanceKm!=null&&isFinite(state.quote.distanceKm)?'Jarak: '+Number(state.quote.distanceKm).toFixed(1).replace('.',',')+' km':d.desc)+'</span></span></span>'
       +'<span class="price" style="font-size:19px">'
       +(fare==null?'Tidak tersedia':rp(fare))+'</span></button>';
@@ -1306,5 +1299,5 @@ window.renderTransferHtml=function(o){
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
 })();
 </script>
-<script src='/assets/customer-premium.js'></script></body>
+<script src='/assets/layanan-img.js'></script><script src='/assets/customer-premium.js'></script></body>
 </html>

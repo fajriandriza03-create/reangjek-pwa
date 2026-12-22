@@ -33,16 +33,15 @@ body.cp-home .app-container{display:none!important}
 .cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
 .cp-tile{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:16px 4px 14px;text-align:center;color:var(--txt);text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
 .cp-tile:active{transform:scale(.96)}
-.cp-tile img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 7px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.cp-tile img{width:96px;height:74px;max-width:100%;object-fit:contain;display:block;margin:0 auto 7px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
 .cp-banner{margin-top:20px;background:linear-gradient(110deg,#007a4d,#00b578);border-radius:22px;padding:20px;color:#fff;display:flex;align-items:center;gap:14px;overflow:hidden}
 .cp-banner b{font-size:22px;display:block;line-height:1.2}
 .cp-banner span{display:block;opacity:.93;margin-top:5px;font-size:13.5px;line-height:1.4}
-.cp-banner img{width:92px;height:92px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.cp-banner img{width:126px;height:88px;max-width:42%;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
 .cp-last{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
 .cp-last b{font-size:18px}
 .cp-last p{color:var(--mut);margin:7px 0 14px;line-height:1.45}
 .cp-last a{display:inline-block;background:var(--grn);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:14px;min-height:48px;box-sizing:border-box}
-.cp-credit{color:#5f7a6e;font-size:11px;text-align:center;margin:22px 0 4px;line-height:1.5}
 .cp-tab{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(10,21,18,.98);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
 .cp-tab a{color:var(--mut);text-decoration:none;text-align:center;font-size:12px;font-weight:700;min-width:66px;min-height:48px}
 .cp-tab a.on{color:var(--grn2)}.cp-tab svg{width:26px;height:26px;display:block;margin:0 auto 3px}
@@ -58,4 +57,4 @@ body.cp-home .app-container{display:none!important}
 #rjPwaInstallBanner img{width:38px!important;height:38px!important}
 #rjPwaInstallBanner div{color:var(--txt)!important}
 #rjPwaInstallBanner div div:last-child{color:var(--mut)!important}
-@media(max-width:360px){.cp-tile img{width:62px;height:62px}.cp-saldo .amt{font-size:30px}.cp-banner img{width:72px;height:72px}}
+@media(max-width:360px){.cp-tile img{width:80px;height:62px}.cp-saldo .amt{font-size:30px}.cp-banner img{width:96px;height:68px}}

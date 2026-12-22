@@ -1,6 +1,6 @@
 
 (function(){
-  // Isi ilustrasi layanan 3D (Microsoft Fluent Emoji, MIT)
+  // Isi aset 2D layanan ReangJek (buatan Yuti + troli contact sheet koordinator)
   function isiGambar(){
     if(!window.RJ_LAYANAN_IMG) return;
     document.querySelectorAll('img[data-layanan]').forEach(function(i){
@@ -9,6 +9,7 @@
     });
   }
   isiGambar();
+  new MutationObserver(isiGambar).observe(document.body,{childList:true,subtree:true});
   // Tombol Masuk/Profil di beranda premium
   function sudahMasuk(){
     return !!((window.rjState&&window.rjState.currentUserProfile)||(window.firebase&&firebase.auth&&firebase.auth().currentUser));

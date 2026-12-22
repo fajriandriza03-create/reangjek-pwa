@@ -326,6 +326,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
       width: 100%; max-width: 480px;
+      max-height: 92dvh; overflow-y: auto;
       background: var(--surface);
       border-top-left-radius: 26px;
       border-top-right-radius: 26px;
@@ -414,6 +415,28 @@
       color: var(--text-sub); border-radius: 14px;
       padding: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
     }
+
+    /* Masuk akun test dengan email (khusus @reangjek.test) */
+    .test-login { margin-top: 16px; }
+    .test-login-label {
+      font-size: 12px; font-weight: 800; color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .test-login input {
+      width: 100%; box-sizing: border-box;
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 10px;
+      font-size: 16px; color: var(--text-main); background: #ffffff;
+    }
+    .btn-email-login {
+      width: 100%; min-height: 56px;
+      background: var(--primary); color: #ffffff;
+      border: none; border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px; font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-email-login:disabled { opacity: 0.6; cursor: not-allowed; }
   
     /* Modern Polished Header Override */
     .hero, .hero-header, header.top-hero {
@@ -778,6 +801,13 @@
         <span>Pesan Langsung Lewat WhatsApp</span>
       </button>
 
+      <div class="test-login">
+        <div class="test-login-label">Masuk akun test (email)</div>
+        <input type="email" id="testEmailInput" placeholder="penumpang@reangjek.test" autocomplete="email" inputmode="email" />
+        <input type="password" id="testPasswordInput" placeholder="Kata sandi akun test" autocomplete="current-password" />
+        <button type="button" id="btnEmailLogin" class="btn-email-login" onclick="window.triggerEmailLogin()">Masuk dengan Email</button>
+      </div>
+
       <button type="button" id="btnCloseModal" class="btn-cancel-modal" onclick="window.closeLoginModal()">Nanti Saja, Lihat-lihat Dulu</button>
     </div>
   </div>
@@ -874,6 +904,49 @@
       } catch (err) {
         btn.disabled = false;
         window.showModalAlert(err?.message || 'Login Google dibatalkan atau gagal.', 'error');
+      }
+    };
+
+    // Masuk akun test dengan email + kata sandi (khusus @reangjek.test).
+    // Batasan domain ini hanya di tampilan; keamanan tetap dari Firebase Auth
+    // dan pemeriksaan role di server, sama seperti login Google.
+    window.isTestEmail = function(email) {
+      return /^[^\s@]+@reangjek\.test$/i.test(String(email || '').trim());
+    };
+
+    window.triggerEmailLogin = async function() {
+      const emailEl = document.getElementById('testEmailInput');
+      const passEl = document.getElementById('testPasswordInput');
+      const btn = document.getElementById('btnEmailLogin');
+      const email = (emailEl.value || '').trim().toLowerCase();
+      const password = passEl.value || '';
+      if (!window.isTestEmail(email)) {
+        window.showModalAlert('Login email ini khusus akun test @reangjek.test. Untuk akun biasa, masuk dengan Google ya.', 'error');
+        return;
+      }
+      if (!password) {
+        window.showModalAlert('Kata sandinya belum diisi.', 'error');
+        return;
+      }
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        window.showModalAlert('Login belum siap atau koneksi terputus. Periksa internet lalu coba lagi.', 'error');
+        return;
+      }
+      btn.disabled = true;
+      window.showModalAlert('Memeriksa akun test...', 'info');
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, password);
+        passEl.value = '';
+        // Alur berikutnya sama seperti login Google: onAuthStateChanged
+        // mengambil sesi + role dari server lalu mengarahkan halaman.
+      } catch (err) {
+        passEl.value = '';
+        btn.disabled = false;
+        const code = err && err.code ? String(err.code) : '';
+        let msg = 'Gagal masuk. Periksa email dan kata sandi akun test, lalu coba lagi.';
+        if (code === 'auth/network-request-failed') msg = 'Koneksi terputus. Periksa internet lalu coba lagi.';
+        else if (code === 'auth/too-many-requests') msg = 'Terlalu sering mencoba. Tunggu sebentar lalu coba lagi.';
+        window.showModalAlert(msg, 'error');
       }
     };
 

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bantuan — CS ReangJek</title>
+<style>
+:root{
+  --brand:#075E63; --brand-dark:#05494d; --bg:#F7F8F7; --card:#fff;
+  --ink:#17211D; --muted:#5c6b64; --line:#e2e8e4; --warn:#b7791f;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:20px 20px 190px}
+header{padding:8px 0 4px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-top:16px}
+.hidden{display:none!important}
+label{display:block;font-weight:700;margin:12px 0 6px}
+input{width:100%;min-height:52px;padding:12px 14px;font-size:16px;
+  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:800;
+  cursor:pointer;padding:12px 16px}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:active{background:var(--brand-dark)}
+.btn-ghost{background:#fff;color:var(--brand);border:2px solid var(--brand);margin-top:10px}
+.err{display:none;background:#fdecec;color:#8a1f1f;border-radius:12px;padding:12px;margin-top:12px}
+.err.show{display:block}
+#chatLog{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.bubble{max-width:88%;padding:12px 14px;border-radius:18px;background:#fff;
+  border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.bubble.me{align-self:flex-end;background:var(--brand);color:#fff;border-color:var(--brand)}
+.bubble.sys{align-self:center;background:#eef4f1;color:var(--muted);font-size:14px;text-align:center}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick button{min-height:48px;padding:10px 14px;border-radius:999px;border:1px solid var(--brand);
+  background:#fff;color:var(--brand);font-size:15px;font-weight:700;cursor:pointer}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,248,247,.97);
+  border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+.bottomInner{max-width:560px;margin:0 auto}
+.askRow{display:flex;gap:8px}
+.askRow input{flex:1}
+.askRow .btn{width:auto;min-width:96px}
+.ownerBtn{margin-top:10px;background:#fff;color:var(--warn);border:2px solid var(--warn)}
+.note{color:var(--muted);font-size:14px;margin-top:10px;text-align:center}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Bantuan ReangJek</h1>
+    <p class="sub">Tanya CS kami soal tarif, cara pesan, pembayaran, dan status pesananmu.</p>
+  </header>
+
+  <section id="loginView" class="card hidden">
+    <p style="margin-top:0">Masuk dulu supaya CS bisa melihat status pesananmu sendiri.</p>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com">
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandimu">
+    <div id="loginErr" class="err"></div>
+    <button id="btnLogin" class="btn btn-primary" style="margin-top:16px">Masuk</button>
+    <button id="btnGoogle" class="btn btn-ghost">Masuk dengan Google</button>
+  </section>
+
+  <section id="appView" class="hidden">
+    <div class="quick" id="quickRow">
+      <button data-q="Berapa tarif motor?">Berapa tarif motor?</button>
+      <button data-q="Bagaimana cara pesan makanan?">Cara pesan makanan</button>
+      <button data-q="Bagaimana cara bayar QRIS?">Cara bayar QRIS</button>
+      <button data-q="Status pesanan saya sampai mana?">Status pesanan saya</button>
+      <button data-q="Driver belum dapat, bagaimana?">Driver belum dapat</button>
+      <button data-q="Saya mau daftar jadi mitra">Daftar jadi mitra</button>
+    </div>
+    <div id="chatLog" aria-live="polite"></div>
+    <p class="note">CS ini dibantu AI dan hanya menjawab dari info resmi ReangJek.
+      Jangan kirim nomor HP, kata sandi, atau kode OTP di sini.</p>
+  </section>
+</div>
+
+<div id="bottomBar" class="bottomBar hidden">
+  <div class="bottomInner">
+    <div class="askRow">
+      <input id="askText" type="text" maxlength="600" placeholder="Tulis pertanyaanmu…" aria-label="Pertanyaan">
+      <button id="btnAsk" class="btn btn-primary">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M10 14l11 -11"/><path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"/></svg>
+        Kirim
+      </button>
+    </div>
+    <button id="btnOwner" class="btn ownerBtn">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M12 3c7.2 0 9 1.8 9 9s-1.8 9 -9 9s-9 -1.8 -9 -9s1.8 -9 9 -9z"/></svg>
+      Hubungi pemilik
+    </button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/assets/js/config/firebase-auth.js"></script>
+<script src="/assets/js/core/api.js"></script>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bubble(text,cls){
+  var d=document.createElement('div');
+  d.className='bubble'+(cls?' '+cls:'');
+  d.textContent=text;
+  $('chatLog').appendChild(d);
+  window.scrollTo(0,document.body.scrollHeight);
+  return d;
+}
+var busy=false;
+async function ask(q){
+  q=(q||'').trim(); if(!q||busy) return;
+  busy=true; $('btnAsk').disabled=true;
+  bubble(q,'me'); $('askText').value='';
+  var wait=bubble('CS sedang mengetik…','sys');
+  try{
+    var res=await window.ReangApi.post('/api/shared/ai-cs',{pertanyaan:q});
+    var data=(res&&res.data)||{};
+    wait.remove();
+    bubble(data.jawaban||'Maaf, CS belum bisa menjawab. Tekan tombol "Hubungi pemilik".');
+    if(data.eskalasi){
+      bubble('Kalau masih belum terbantu, tekan tombol "Hubungi pemilik" di bawah.','sys');
+    }
+  }catch(e){
+    wait.remove();
+    bubble('Koneksi bermasalah. Periksa internetmu lalu coba lagi, atau tekan tombol "Hubungi pemilik".');
+  }finally{
+    busy=false; $('btnAsk').disabled=false;
+  }
+}
+$('btnAsk').onclick=function(){ask($('askText').value)};
+$('askText').addEventListener('keydown',function(e){if(e.key==='Enter')ask($('askText').value)});
+document.querySelectorAll('#quickRow button').forEach(function(b){
+  b.onclick=function(){ask(b.dataset.q)};
+});
+$('btnOwner').onclick=function(){
+  bubble('Baik, keluhanmu akan diteruskan ke pemilik ReangJek. Ceritakan di sini nomor pesanan (kalau ada) dan kejadiannya, tanpa nomor HP. Pemilik juga bisa dihubungi lewat nomor WhatsApp bantuan resmi bila sudah diatur di aplikasi.','sys');
+  $('askText').focus();
+};
+
+/* Login — pola sama dengan halaman resto: email + Google popup saja. */
+function loginError(msg){var e=$('loginErr');e.textContent=msg;e.classList.add('show')}
+$('btnLogin').onclick=async function(){
+  $('loginErr').classList.remove('show');
+  try{await window.ReangAuth.auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}
+  catch(e){loginError('Email atau kata sandi salah. Periksa lagi.')}
+};
+$('btnGoogle').onclick=async function(){
+  $('loginErr').classList.remove('show');
+  try{
+    var provider=new firebase.auth.GoogleAuthProvider();
+    await window.ReangAuth.auth.signInWithPopup(provider);
+  }catch(e){loginError('Masuk Google gagal. Buka halaman ini langsung di Chrome, atau pakai email dan kata sandi.')}
+};
+firebase.auth().onAuthStateChanged(function(user){
+  if(!user){
+    $('loginView').classList.remove('hidden');
+    $('appView').classList.add('hidden');
+    $('bottomBar').classList.add('hidden');
+    return;
+  }
+  $('loginView').classList.add('hidden');
+  $('appView').classList.remove('hidden');
+  $('bottomBar').classList.remove('hidden');
+  if(!$('chatLog').children.length){
+    bubble('Halo, saya CS ReangJek. Mau tanya apa hari ini? Pilih pertanyaan cepat di atas atau tulis sendiri di bawah.');
+  }
+});
+</script>
+</body>
+</html>

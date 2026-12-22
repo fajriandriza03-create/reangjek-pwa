@@ -18,3 +18,5 @@ font sistem bila berkas font belum di-host sendiri.
 Suara order baru dibuat di perangkat dengan Web Audio API, bukan nada pihak lain.
 Foto menu: tidak ada foto contoh; menu tampil dengan inisial sampai foto asli
 merchant diunggah.
+
+Ikon pada halaman bantuan (/bantuan) juga mengikuti Tabler Icons MIT di atas.

@@ -199,7 +199,7 @@ $('btnOwner').onclick=function(){
   $('askText').focus();
 };
 
-$('btnMinimize').onclick=function(){document.body.classList.add('minimized')};
+$('btnMinimize').onclick=function(){if(history.length>1){history.back()}else{location.href='/'}setTimeout(function(){if(location.pathname.indexOf('/bantuan')===0)location.href='/'},600)};
 $('miniBubble').onclick=function(){document.body.classList.remove('minimized');window.scrollTo(0,document.body.scrollHeight)};
 $('btnClose').onclick=function(){location.href='/'};
 

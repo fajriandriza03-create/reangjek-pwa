@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/driver/:path*",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/customer/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

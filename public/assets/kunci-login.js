@@ -112,8 +112,6 @@
       var nama = pengguna ? namaAkun() : '';
       hello.textContent = nama ? 'Halo, ' + nama + '!' : 'Halo, Warga Indramayu!';
     }
-    var btn = document.getElementById('mgBtnMasuk');
-    if (btn) btn.textContent = pengguna ? 'Profile Saya' : 'Masuk / Daftar';
     /* Saldo/point/voucher dummy hanya tampil bila sudah login. */
     document.querySelectorAll('.mg-wallet-val').forEach(function (el) {
       el.textContent = pengguna ? (el.getAttribute('data-dummy') || '') : 'Terkunci';

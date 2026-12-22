@@ -288,129 +288,43 @@
     .nav-btn.active { color: var(--primary); font-weight: 800; }
     .nav-btn span.nav-ico { font-size: 19px; }
 
-    /* Modal Masuk & Daftar + WhatsApp */
-    .modal-backdrop {
-      position: fixed; inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
-      width: 100%; max-width: 480px;
-      max-height: 92dvh; overflow-y: auto;
-      background: var(--surface);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      padding: 20px 20px 26px;
-      animation: slideUp 0.22s ease;
-    }
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-    .modal-handle {
-      width: 42px; height: 4px; border-radius: 999px;
-      background: #cbd5e1; margin: 0 auto 14px;
-    }
-    .modal-badge {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      background: var(--primary-light); color: var(--primary-dark);
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-
-    /* Tab Masuk / Daftar */
-    .auth-tabs {
-      display: grid; grid-template-columns: 1fr 1fr;
-      background: #f1f5f9; border-radius: 12px; padding: 4px;
-      margin-bottom: 14px;
-    }
-    .auth-tab {
-      border: none; background: transparent;
-      padding: 9px; border-radius: 9px;
-      font-size: 13px; font-weight: 700; color: var(--text-sub);
-      cursor: pointer;
-    }
-    .auth-tab.active {
-      background: #ffffff; color: var(--text-main);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    }
-
-    .modal-title { font-size: 18px; font-weight: 800; color: var(--text-main); }
-    .modal-desc { font-size: 12.5px; color: var(--text-sub); line-height: 1.5; margin-top: 5px; }
-    .modal-alert {
-      display: none; margin-top: 12px; padding: 10px 12px;
-      border-radius: 12px; font-size: 12px; font-weight: 600;
-    }
-    .modal-alert.info { display: block; background: #eff6ff; color: #1d4ed8; }
-    .modal-alert.error { display: block; background: #fef2f2; color: #b91c1c; }
-
-    .btn-google-full {
-      width: 100%; margin-top: 16px;
-      background: #0f172a; color: #ffffff;
-      border: none; border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 14px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
-    }
-    .btn-google-full:disabled { opacity: 0.6; cursor: not-allowed; }
-    .g-badge {
-      width: 22px; height: 22px; border-radius: 50%;
-      background: #fff; color: #0f172a;
-      font-weight: 900; font-size: 13px;
-      display: inline-flex; align-items: center; justify-content: center;
-    }
-
-    .divider-or {
-      display: flex; align-items: center; gap: 10px;
-      margin: 14px 0; font-size: 11px; font-weight: 700; color: var(--text-muted);
-    }
-    .divider-or::before, .divider-or::after {
-      content: ""; flex: 1; height: 1px; background: var(--border);
-    }
-
-    .btn-wa-direct {
-      width: 100%;
-      background: #16a34a; color: #ffffff;
-      border: none; border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 13.5px; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.24);
-    }
-    .btn-cancel-modal {
-      width: 100%; margin-top: 10px;
-      background: transparent; border: 1px solid var(--border);
-      color: var(--text-sub); border-radius: 14px;
-      padding: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-    }
-
-    /* Masuk akun test dengan email (khusus @reangjek.test) */
-    .test-login { margin-top: 16px; }
-    .test-login-label {
-      font-size: 12px; font-weight: 800; color: var(--text-sub);
-      margin-bottom: 8px;
-    }
-    .test-login input {
-      width: 100%; box-sizing: border-box;
-      border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px 16px; margin-bottom: 10px;
-      font-size: 16px; color: var(--text-main); background: #ffffff;
-    }
-    .btn-email-login {
-      width: 100%; min-height: 56px;
-      background: var(--primary); color: #ffffff;
-      border: none; border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 15px; font-weight: 800;
-      cursor: pointer;
-    }
-    .btn-email-login:disabled { opacity: 0.6; cursor: not-allowed; }
+    /* Login tema mangga: latar teal batik, tugu, kartu putih */
+    .modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;overflow-y:auto;
+      background:
+        radial-gradient(circle at 15% 8%,rgba(255,193,7,.20),transparent 34%),
+        radial-gradient(circle at 88% 22%,rgba(255,255,255,.14),transparent 30%),
+        repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,255,255,.055) 26px 28px,transparent 28px 54px),
+        linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%);}
+    .modal-backdrop.open{display:block}
+    .modal-sheet{width:100%;max-width:480px;margin:0 auto;padding:18px 18px 30px;animation:loginNaik .25s ease}
+    @keyframes loginNaik{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    .login-hero{display:block;width:min(88%,360px);margin:2px auto 4px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
+    .login-card{background:#fff;border-radius:28px;padding:26px 22px 22px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
+    .modal-title{font-size:25px;line-height:1.2;font-weight:900;color:#083f4d;text-align:center;letter-spacing:-.4px}
+    .modal-desc{font-size:14.5px;color:#5b6b72;line-height:1.55;margin-top:9px;text-align:center}
+    .modal-alert{display:none;margin-top:14px;padding:11px 13px;border-radius:12px;font-size:12.5px;font-weight:700;text-align:center}
+    .modal-alert.info{display:block;background:#eff6ff;color:#1d4ed8}
+    .modal-alert.error{display:block;background:#fef2f2;color:#b91c1c}
+    .btn-google-full{width:100%;min-height:58px;margin-top:20px;background:#fff;color:#17211d;border:1.5px solid #d7e0e4;border-radius:15px;padding:13px 16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:11px;cursor:pointer;box-shadow:0 5px 16px rgba(8,63,77,.08)}
+    .btn-google-full:disabled,.btn-daftar-baru:disabled,.btn-wa-direct:disabled,.btn-email-login:disabled{opacity:.55;cursor:not-allowed}
+    .btn-daftar-baru{width:100%;min-height:58px;margin-top:12px;background:linear-gradient(90deg,#06707c,#07949b);color:#fff;border:none;border-radius:15px;padding:13px 16px;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 10px 22px rgba(6,112,124,.30)}
+    .login-email-toggle{display:block;margin:14px auto 0;background:none;border:none;color:#06707c;font-size:13.5px;font-weight:800;cursor:pointer;text-decoration:underline}
+    .email-login{margin-top:16px}
+    .email-login[hidden]{display:none}
+    .email-login label{display:block;font-size:12.5px;font-weight:800;color:#40565e;margin:0 0 7px}
+    .email-login input{width:100%;box-sizing:border-box;border:1.5px solid #d7e0e4;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:16px;color:#17211d;background:#fff}
+    .btn-email-login{width:100%;min-height:56px;background:#f5a800;color:#3d2b00;border:none;border-radius:15px;padding:14px 16px;font-size:15.5px;font-weight:900;cursor:pointer}
+    .divider-or{display:flex;align-items:center;gap:12px;margin:20px 0 14px;font-size:13px;font-weight:600;color:#7a8a91}
+    .divider-or::before,.divider-or::after{content:"";flex:1;height:1px;background:#dfe7ea}
+    .btn-wa-direct{width:100%;min-height:66px;background:linear-gradient(90deg,#19b85c,#25d366);color:#fff;border:none;border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:13px;cursor:pointer;box-shadow:0 10px 22px rgba(25,184,92,.32);text-align:left}
+    .btn-wa-direct b{display:block;font-size:16.5px;font-weight:900}
+    .btn-wa-direct small{display:block;font-size:12.5px;font-weight:600;margin-top:2px}
+    .wa-belum{margin-top:9px;font-size:12px;font-weight:700;color:#8a6d00;text-align:center}
+    .wa-belum[hidden]{display:none}
+    .login-syarat{margin-top:20px;font-size:12.5px;line-height:1.6;color:#5b6b72;text-align:center}
+    .login-syarat b{color:#06707c}
+    .login-bangga{margin-top:12px;font-size:12.5px;font-weight:700;color:#7a8a91;text-align:center}
+    .btn-cancel-modal{display:block;margin:14px auto 0;background:none;border:none;color:#5b6b72;padding:10px;font-size:13.5px;font-weight:800;cursor:pointer}
   
     /* Modern Polished Header Override */
     .hero, .hero-header, header.top-hero {
@@ -556,14 +470,14 @@
 </script>
 
 <header class='mg-head'><img class='latar' data-mangga='latar' alt=''><div class='mg-head-in'>
-<div class='mg-brandrow'><div class='mg-brand'>ReangJek <span class='mg-mango'>🥭</span></div><a class='mg-bell' href='/pesanan' aria-label='Notifikasi dan pesanan'>🔔<i></i></a></div>
+<div class='mg-brandrow'><div class='mg-brand'><img class='mg-brand-logo' data-mangga='logo' alt=''>ReangJek</div><a class='mg-bell' href='/pesanan' aria-label='Notifikasi dan pesanan'><svg class='mg-bell-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z'/><path d='M10 20a2.2 2.2 0 0 0 4 0'/></svg><i></i></a></div>
 <div class='mg-hello'>Halo, Andri!</div>
 <div class='mg-addr'><img data-mangga='pin' alt='' class='mg-pin'> Jl. Jenderal Sudirman, Indramayu</div>
-<a class='mg-search' href='/motor'><span>🔎</span> Mau ke mana hari ini?</a>
+<a class='mg-search' href='/motor'><svg class='mg-cari-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.8-3.8'/></svg>Mau ke mana hari ini?</a>
 <button type='button' id='mgBtnMasuk' onclick='window.mgAuth&&window.mgAuth()' style='margin-top:14px;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.65);border-radius:99px;padding:10px 18px;font-weight:800'>Masuk / Daftar</button>
 </div></header>
 <main class='mg-main'>
-<section class='mg-wallet'><div><small>👛 Saldo</small><b>Rp 150.000</b></div><div><small>⭐ Point</small><b>2.450</b></div><div><small>🎟 Voucher</small><b>3 Tiket</b></div></section>
+<section class='mg-wallet'><div><small><img class='mg-wallet-ikon' data-mangga='isisaldo' alt=''>Saldo</small><b>Rp 150.000</b></div><div><small><img class='mg-wallet-ikon' data-mangga='koin' alt=''>Point</small><b>2.450</b></div><div><small><img class='mg-wallet-ikon' data-mangga='voucher' alt=''>Voucher</small><b>3 Tiket</b></div></section>
 <nav class='mg-grid'>
 <a class='mg-tile' href='/motor'><span class='box'><img data-mangga='ride' alt='ReangRide'></span>ReangRide</a>
 <a class='mg-tile' href='/motor?kendaraan=mobil'><span class='box'><img data-mangga='car' alt='ReangCar'></span>ReangCar</a>
@@ -574,21 +488,21 @@
 </nav>
 <section class='mg-promo'><img data-mangga='promo' alt='Promo Indramayu diskon 50 persen'></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Kuliner Khas Indramayu Terlaris</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner1' alt='Nasi Lengko'><div class='in'><b>Nasi Lengko Ibu Sunari</b><div class='rate'>⭐ 4.8 (1.2 km)</div><span class='price'>Rp 12.000</span><br><span class='mg-badge'>Diskon 20%</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner2' alt='Pedesan Entog'><div class='in'><b>Pedesan Entog Bang Doel</b><div class='rate'>⭐ 4.9 (2.4 km)</div><span class='price'>Rp 25.000</span><br><span class='mg-badge'>Promo Free Ongkir</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner3' alt='Pindang Gombyang'><div class='in'><b>Pindang Gombyang Karangsong</b><div class='rate'>⭐ 4.7 (3.1 km)</div><span class='price'>Rp 35.000</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='kuliner1' alt='Nasi Lengko'><div class='in'><b>Nasi Lengko Ibu Sunari</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8 (1.2 km)</div><span class='price'>Rp 12.000</span><br><span class='mg-badge'>Diskon 20%</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='kuliner2' alt='Pedesan Entog'><div class='in'><b>Pedesan Entog Bang Doel</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9 (2.4 km)</div><span class='price'>Rp 25.000</span><br><span class='mg-badge'>Promo Free Ongkir</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='kuliner3' alt='Pindang Gombyang'><div class='in'><b>Pindang Gombyang Karangsong</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7 (3.1 km)</div><span class='price'>Rp 35.000</span></div></a>
 </div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>ReangMisi - Tantangan Berhadiah</h2></div><div class='mg-misi'><h3>🏅 Selesaikan Misi, Dapat Voucher!</h3><div class='in'><b>2/3 Perjalanan ReangRide</b><div class='mg-bar'><i></i></div><div style='display:flex;justify-content:space-between;align-items:center;gap:10px'><span>Hadiah: Voucher Diskon Rp 15.000</span><button class='mg-btn' type='button' onclick="alert('ReangMisi SEGERA hadir.')">Ambil Hadiah</button></div></div></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>ReangMisi - Tantangan Berhadiah</h2></div><div class='mg-misi'><h3><img class='mg-misi-ikon' data-mangga='koin' alt=''>Selesaikan Misi, Dapat Voucher!</h3><div class='in'><b>2/3 Perjalanan ReangRide</b><div class='mg-bar'><i></i></div><div style='display:flex;justify-content:space-between;align-items:center;gap:10px'><span>Hadiah: Voucher Diskon Rp 15.000</span><button class='mg-btn' type='button' onclick="alert('ReangMisi SEGERA hadir.')">Ambil Hadiah</button></div></div></div></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Belanja Hemat di ReangMart</h2><a href='/belanja'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/belanja'><img data-mangga='martitem1' alt='Mangga Gedong Gincu'><div class='in'><b>Mangga Gedong Gincu (1 kg)</b><div class='rate'>⭐ 4.9</div><span class='price'>Rp 22.000</span><br><span class='mg-badge'>Diskon 15%</span></div></a>
-<a class='mg-card' href='/belanja'><img data-mangga='martitem2' alt='Kerupuk Kulit Ikan'><div class='in'><b>Kerupuk Kulit Ikan Karangsong</b><div class='rate'>⭐ 4.8</div><span class='price'>Rp 14.000</span></div></a>
-<a class='mg-card' href='/belanja'><img data-mangga='martitem3' alt='Beras Cianjur'><div class='in'><b>Beras Cianjur Indramayu (5 kg)</b><div class='rate'>⭐ 4.7</div><span class='price'>Rp 68.000</span></div></a>
+<a class='mg-card' href='/belanja'><img data-mangga='martitem1' alt='Mangga Gedong Gincu'><div class='in'><b>Mangga Gedong Gincu (1 kg)</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9</div><span class='price'>Rp 22.000</span><br><span class='mg-badge'>Diskon 15%</span></div></a>
+<a class='mg-card' href='/belanja'><img data-mangga='martitem2' alt='Kerupuk Kulit Ikan'><div class='in'><b>Kerupuk Kulit Ikan Karangsong</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8</div><span class='price'>Rp 14.000</span></div></a>
+<a class='mg-card' href='/belanja'><img data-mangga='martitem3' alt='Beras Cianjur'><div class='in'><b>Beras Cianjur Indramayu (5 kg)</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7</div><span class='price'>Rp 68.000</span></div></a>
 </div></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Info &amp; Wisata Indramayu</h2></div><div class='mg-wide'><h3>Jalan-Jalan ke Pantai Karangsong</h3><p>Pake ReangCar hemat s.d. 30% dengan kode <b style='color:#ffd54f'>REANGWISATA</b></p><a class='mg-btn' href='/motor?kendaraan=mobil'>Cek Promo</a></div></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Promo Merchant Terdekat</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/makanan'><img data-mangga='merchant1' alt='Oleh-Oleh Mangga'><div class='in'><b>Oleh-Oleh Mangga Ibu Ida</b><div class='rate'>⭐ 4.9 • 1.5 km</div><span class='mg-badge'>Diskon 25% Semua Produk</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='merchant2' alt='Es Cuing Mangga'><div class='in'><b>Es Cuing &amp; Dawet Mangga Paoman</b><div class='rate'>⭐ 4.8 • 0.8 km</div><span class='mg-badge'>Voucher Rp 5.000</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='merchant3' alt='Sate Blengong'><div class='in'><b>Sate Blengong H. Darma</b><div class='rate'>⭐ 4.7 • 2.1 km</div><span class='mg-badge'>Promo Free Ongkir</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='merchant1' alt='Oleh-Oleh Mangga'><div class='in'><b>Oleh-Oleh Mangga Ibu Ida</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9 • 1.5 km</div><span class='mg-badge'>Diskon 25% Semua Produk</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='merchant2' alt='Es Cuing Mangga'><div class='in'><b>Es Cuing &amp; Dawet Mangga Paoman</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8 • 0.8 km</div><span class='mg-badge'>Voucher Rp 5.000</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='merchant3' alt='Sate Blengong'><div class='in'><b>Sate Blengong H. Darma</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7 • 2.1 km</div><span class='mg-badge'>Promo Free Ongkir</span></div></a>
 </div></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Aktivitas Terakhir Kamu</h2></div>
 <div class='mg-act'><span class='ico'><img data-mangga='ride' alt=''></span><div class='grow'><b>ReangRide • Ke Stasiun Jatibarang</b><small>12 Mar, 08:30 • Selesai • Kang Jaka • Rp 18.000</small></div><a class='mg-btn' href='/motor'>Pesan Lagi</a></div>
@@ -605,7 +519,7 @@
 </div>
 </section>
 <section class='mg-sec'><div class='mg-sechead'><h2>ReangPeduli - Donasi &amp; Komunitas</h2></div><div class='mg-wide'><h3>Donasi Nelayan Karangsong &amp; Mangrove</h3><p>Bantu lestarikan pesisir Indramayu bersama ReangJek</p><button class='mg-btn' type='button' onclick="alert('ReangPeduli SEGERA hadir.')">Donasi Sekarang</button></div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>Butuh Bantuan? ReangCare 24/7</h2></div><div class='mg-help'><a href='/bantuan'><b>❓ Pusat Bantuan</b><small>Solusi cepat masalahmu</small></a><a href='/bantuan'><b>📞 Hubungi Kami</b><small>Layanan pelanggan 24 jam</small></a></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Butuh Bantuan? ReangCare 24/7</h2></div><div class='mg-help'><a href='/bantuan'><b><img class='mg-help-ikon' data-mangga='bantuan' alt=''>Pusat Bantuan</b><small>Solusi cepat masalahmu</small></a><a href='/bantuan'><b><svg class='mg-help-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/></svg>Hubungi Kami</b><small>Layanan pelanggan 24 jam</small></a></div></section>
 <footer class='mg-foot'><img data-mangga='logo' alt='Logo ReangJek' style='width:230px;margin:0 auto 14px'><h3>Dari Indramayu, Untuk Indramayu</h3><p>Bangga Produk Lokal • Kamu sudah sampai di akhir beranda</p><button class='mg-btn' type='button' onclick='window.scrollTo({top:0,behavior:"smooth"})'>↑ Kembali ke Atas</button><div class='dummy'>Tampilan dengan data contoh • ReangJek • Bangga Produk Indramayu</div></footer>
 </main>
 
@@ -760,45 +674,38 @@
     </nav>
   </div>
 
-  <!-- Modal Masuk / Daftar + Pesan Langsung Lewat WhatsApp -->
+  <!-- Login tema mangga -->
   <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) window.closeLoginModal()">
     <div class="modal-sheet">
-      <div class="modal-handle"></div>
-      <span class="modal-badge" id="modalServiceBadge">Layanan ReangJek</span>
-
-      <!-- Pilihan Tab Masuk / Daftar -->
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabLogin" onclick="window.switchAuthTab('login')">Masuk Akun</button>
-        <button type="button" class="auth-tab" id="tabRegister" onclick="window.switchAuthTab('register')">Daftar Baru</button>
+      <img class="login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
+      <div class="login-card">
+        <h3 class="modal-title" id="modalAuthTitle">Selamat Datang di ReangJek!</h3>
+        <p class="modal-desc" id="modalAuthDesc">Masuk atau daftar untuk mulai perjalananmu di Indramayu</p>
+        <div id="modalAuthAlert" class="modal-alert"></div>
+        <button type="button" id="btnGoogleModalLogin" class="btn-google-full" onclick="window.triggerGoogleLogin()">
+          <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span id="btnGoogleLabel">Masuk dengan Google</span>
+        </button>
+        <button type="button" class="btn-daftar-baru" onclick="window.bukaDaftarEmail()">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 21c.8-3.8 3.8-6 7.5-6 1.5 0 2.9.4 4 1.1M18 14v7M14.5 17.5h7"/></svg>
+          Daftar Akun Baru
+        </button>
+        <button type="button" class="login-email-toggle" onclick="window.bukaMasukEmail()">Sudah punya akun? Masuk dengan email</button>
+        <div class="email-login" id="emailLoginBox" hidden>
+          <label for="testEmailInput">Email</label>
+          <input type="email" id="testEmailInput" placeholder="nama@email.com" autocomplete="email" inputmode="email" />
+          <label for="testPasswordInput">Kata sandi</label>
+          <input type="password" id="testPasswordInput" placeholder="Minimal 6 karakter" autocomplete="current-password" />
+          <button type="button" id="btnEmailLogin" class="btn-email-login" onclick="window.triggerEmailLogin()">Masuk dengan Email</button>
+        </div>
+        <div class="divider-or">atau langsung pesan cepat lewat</div>
+        <button type="button" id="btnWhatsAppDirect" class="btn-wa-direct" onclick="window.triggerWhatsAppDirect()" disabled>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span><b>Pesan Langsung via WhatsApp</b><small>Tanpa ribet, langsung chat admin ReangJek!</small></span>
+        </button>
+        <p class="wa-belum" id="waBelumAktif">Belum aktif: nomor WhatsApp admin belum diatur.</p>
+        <p class="login-syarat">Dengan masuk, Anda menyetujui <b>Syarat &amp; Ketentuan</b> dan <b>Kebijakan Privasi</b> ReangJek.</p>
+        <p class="login-bangga">Bangga Produk Indramayu</p>
+        <button type="button" id="btnCloseModal" class="btn-cancel-modal" onclick="window.closeLoginModal()">Nanti saja, lihat-lihat dulu</button>
       </div>
-
-      <h3 class="modal-title" id="modalAuthTitle">Masuk ke ReangJek</h3>
-      <p class="modal-desc" id="modalAuthDesc">
-        Masuk menggunakan <strong>Akun Google</strong> Anda untuk memesan layanan dan melacak driver langsung di peta.
-      </p>
-
-      <div id="modalAuthAlert" class="modal-alert"></div>
-
-      <button type="button" id="btnGoogleModalLogin" class="btn-google-full" onclick="window.triggerGoogleLogin()">
-        <span class="g-badge">G</span>
-        <span id="btnGoogleLabel">Masuk dengan Akun Google</span>
-      </button>
-
-      <div class="divider-or">ATAU ORDER CEPAT</div>
-
-      <button type="button" id="btnWhatsAppDirect" class="btn-wa-direct" onclick="window.triggerWhatsAppDirect()">
-        <span>💬</span>
-        <span>Pesan Langsung Lewat WhatsApp</span>
-      </button>
-
-      <div class="test-login">
-        <div class="test-login-label">Masuk akun test (email)</div>
-        <input type="email" id="testEmailInput" placeholder="penumpang@reangjek.test" autocomplete="email" inputmode="email" />
-        <input type="password" id="testPasswordInput" placeholder="Kata sandi akun test" autocomplete="current-password" />
-        <button type="button" id="btnEmailLogin" class="btn-email-login" onclick="window.triggerEmailLogin()">Masuk dengan Email</button>
-      </div>
-
-      <button type="button" id="btnCloseModal" class="btn-cancel-modal" onclick="window.closeLoginModal()">Nanti Saja, Lihat-lihat Dulu</button>
     </div>
   </div>
 
@@ -811,15 +718,34 @@
       adminWhatsappNumber: ''
     };
 
+    window.authMode = 'login';
     window.switchAuthTab = function(mode) {
       const isReg = mode === 'register';
-      document.getElementById('tabLogin').classList.toggle('active', !isReg);
-      document.getElementById('tabRegister').classList.toggle('active', isReg);
-      document.getElementById('modalAuthTitle').textContent = isReg ? 'Daftar Akun Pelanggan Baru' : 'Masuk ke ReangJek';
-      document.getElementById('modalAuthDesc').innerHTML = isReg
-        ? 'Daftar cepat 1 klik memakai <strong>Akun Google</strong>, lalu lengkapi Nama, No. WhatsApp, dan Alamat pengantaran Anda.'
-        : 'Masuk menggunakan <strong>Akun Google</strong> Anda untuk memesan layanan dan melacak driver langsung di peta.';
-      document.getElementById('btnGoogleLabel').textContent = isReg ? 'Daftar dengan Akun Google' : 'Masuk dengan Akun Google';
+      window.authMode = isReg ? 'register' : 'login';
+      document.getElementById('modalAuthTitle').textContent = isReg ? 'Daftar Akun Baru' : 'Selamat Datang di ReangJek!';
+      document.getElementById('modalAuthDesc').textContent = isReg
+        ? 'Buat akun untuk mulai perjalananmu di Indramayu'
+        : 'Masuk atau daftar untuk mulai perjalananmu di Indramayu';
+      document.getElementById('btnGoogleLabel').textContent = isReg ? 'Daftar dengan Google' : 'Masuk dengan Google';
+      document.getElementById('btnEmailLogin').textContent = isReg ? 'Daftar dengan Email' : 'Masuk dengan Email';
+      document.getElementById('testPasswordInput').autocomplete = isReg ? 'new-password' : 'current-password';
+    };
+    window.bukaDaftarEmail = function() {
+      window.switchAuthTab('register');
+      document.getElementById('emailLoginBox').hidden = false;
+      document.getElementById('testEmailInput').focus();
+    };
+    window.bukaMasukEmail = function() {
+      window.switchAuthTab('login');
+      document.getElementById('emailLoginBox').hidden = false;
+      document.getElementById('testEmailInput').focus();
+    };
+    window.rjRefreshWaBtn = function() {
+      const btn = document.getElementById('btnWhatsAppDirect');
+      const note = document.getElementById('waBelumAktif');
+      const aktif = !!(window.rjState && window.rjState.adminWhatsappNumber);
+      if (btn) btn.disabled = !aktif;
+      if (note) note.hidden = aktif;
     };
 
     window.openLoginModal = function(targetUrl, label) {
@@ -831,12 +757,14 @@
     }
     window.rjState.pendingTargetUrl = targetUrl || '/profil';
     window.rjState.pendingServiceLabel = label || 'Layanan ReangJek';
-    document.getElementById('modalServiceBadge').textContent = 'Layanan: ' + window.rjState.pendingServiceLabel;
     const alertEl = document.getElementById('modalAuthAlert');
     alertEl.className = 'modal-alert';
     alertEl.textContent = '';
     window.switchAuthTab('login');
+    document.getElementById('emailLoginBox').hidden = true;
+    window.rjRefreshWaBtn();
     document.getElementById('loginModal').classList.add('open');
+    document.getElementById('loginModal').scrollTop = 0;
   };
 
     window.closeLoginModal = function() {
@@ -861,7 +789,7 @@
 
     window.triggerWhatsAppDirect = function() {
       if (!window.rjState.adminWhatsappNumber) {
-        window.showModalAlert('Nomor WhatsApp admin belum diatur. Silakan masuk dengan Akun Google untuk memesan.', 'error');
+        window.showModalAlert('Pesan via WhatsApp belum aktif: nomor admin belum diatur. Silakan masuk dulu untuk memesan.', 'error');
         return;
       }
       const label = window.rjState.pendingServiceLabel || 'Layanan ReangJek';
@@ -892,25 +820,22 @@
       }
     };
 
-    // Masuk akun test dengan email + kata sandi (khusus @reangjek.test).
-    // Batasan domain ini hanya di tampilan; keamanan tetap dari Firebase Auth
-    // dan pemeriksaan role di server, sama seperti login Google.
-    window.isTestEmail = function(email) {
-      return /^[^\s@]+@reangjek\.test$/i.test(String(email || '').trim());
-    };
-
+    // Masuk/daftar email + kata sandi (akun test @reangjek.test juga jalan).
+    // Keamanan dari Firebase Auth dan pemeriksaan role di server, sama
+    // seperti login Google; sesi diteruskan onAuthStateChanged.
     window.triggerEmailLogin = async function() {
       const emailEl = document.getElementById('testEmailInput');
       const passEl = document.getElementById('testPasswordInput');
       const btn = document.getElementById('btnEmailLogin');
       const email = (emailEl.value || '').trim().toLowerCase();
       const password = passEl.value || '';
-      if (!window.isTestEmail(email)) {
-        window.showModalAlert('Login email ini khusus akun test @reangjek.test. Untuk akun biasa, masuk dengan Google ya.', 'error');
+      const isReg = window.authMode === 'register';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        window.showModalAlert('Alamat emailnya belum benar.', 'error');
         return;
       }
-      if (!password) {
-        window.showModalAlert('Kata sandinya belum diisi.', 'error');
+      if (password.length < 6) {
+        window.showModalAlert('Kata sandi minimal 6 karakter.', 'error');
         return;
       }
       if (typeof firebase === 'undefined' || !firebase.auth) {
@@ -918,18 +843,19 @@
         return;
       }
       btn.disabled = true;
-      window.showModalAlert('Memeriksa akun test...', 'info');
+      window.showModalAlert(isReg ? 'Membuat akun...' : 'Memeriksa akun...', 'info');
       try {
-        await firebase.auth().signInWithEmailAndPassword(email, password);
+        if (isReg) await firebase.auth().createUserWithEmailAndPassword(email, password);
+        else await firebase.auth().signInWithEmailAndPassword(email, password);
         passEl.value = '';
-        // Alur berikutnya sama seperti login Google: onAuthStateChanged
-        // mengambil sesi + role dari server lalu mengarahkan halaman.
       } catch (err) {
         passEl.value = '';
         btn.disabled = false;
         const code = err && err.code ? String(err.code) : '';
-        let msg = 'Gagal masuk. Periksa email dan kata sandi akun test, lalu coba lagi.';
-        if (code === 'auth/network-request-failed') msg = 'Koneksi terputus. Periksa internet lalu coba lagi.';
+        let msg = isReg ? 'Gagal daftar. Coba lagi ya.' : 'Gagal masuk. Periksa email dan kata sandi, lalu coba lagi.';
+        if (code === 'auth/email-already-in-use') msg = 'Email sudah terdaftar. Masuk saja dengan email itu.';
+        else if (code === 'auth/weak-password') msg = 'Kata sandi terlalu lemah, pakai minimal 6 karakter.';
+        else if (code === 'auth/network-request-failed') msg = 'Koneksi terputus. Periksa internet lalu coba lagi.';
         else if (code === 'auth/too-many-requests') msg = 'Terlalu sering mencoba. Tunggu sebentar lalu coba lagi.';
         window.showModalAlert(msg, 'error');
       }
@@ -975,6 +901,7 @@
           const rawWa = cfg?.data?.adminWhatsapp || cfg?.data?.whatsapp || cfg?.data?.csPhone;
           if (rawWa) {
             window.rjState.adminWhatsappNumber = String(rawWa).replace(/\D/g, '').replace(/^0/, '62');
+            if (window.rjRefreshWaBtn) window.rjRefreshWaBtn();
           }
         }
       } catch (_) {}

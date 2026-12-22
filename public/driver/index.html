@@ -96,6 +96,9 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
 #codeRow label{margin:0 0 6px}
 #deliveryCodeInput{min-height:64px;font-size:28px;font-weight:800;
   text-align:center;letter-spacing:8px}
+.receiptImg{display:block;max-width:100%;border-radius:14px;border:1px solid var(--line);margin:10px auto}
+.fileInput{width:100%;min-height:60px;padding:12px;border:2px dashed var(--brand);border-radius:14px;background:#fff;font-size:16px}
+.oknotice{background:var(--ok-bg);color:var(--brand);border-radius:12px;padding:12px;margin-top:14px}
 .histRow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;
   border-top:1px solid var(--line)}
 .histRow:first-of-type{border-top:0}
@@ -177,10 +180,12 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
         <div class="totalRow">
           <span class="muted">Cara bayar</span><b id="activePay">-</b></div>
         <div class="totalRow">
-          <span class="muted">Total tarif pelanggan</span><b id="activeTotal">-</b></div>
+          <span class="muted" id="activeTotalLabel">Total tarif pelanggan</span><b id="activeTotal">-</b></div>
         <p class="muted small hidden" id="activeNotes" style="margin-bottom:0"></p>
         <div id="stageErr" class="err"></div>
       </div>
+
+      <div class="card hidden" id="receiptCard"></div>
 
       <div class="card" id="chatCard">
         <h2 style="margin-top:0">
@@ -277,11 +282,61 @@ function kindOf(o){
   if(o.serviceType==='reangexpress')return 'paket';
   return null;
 }
+
+/* ---------- Talangan: batas, struk, total akhir ----------
+   Field server dibaca toleran dua nama (kontrak: maxBudget,
+   receiptTotal, receiptStatus, deliveryFee). */
+function firstNum(o,names){
+  for(var i=0;i<names.length;i++){
+    var v=o[names[i]];
+    if(v!=null&&v!==''&&isFinite(Number(v)))return Number(v);
+  }
+  return null;
+}
+function batasOf(o){
+  return firstNum(o,['maxBudget','shoppingBudgetMax','budgetLimit',
+    'batasHarga','maxShoppingAmount']);
+}
+function receiptTotalOf(o){
+  return firstNum(o,['receiptTotal','receiptAmount','strukTotal',
+    'actualGoodsTotal','goodsTotal']);
+}
+function receiptState(o){
+  var st=String(o.receiptStatus||o.strukStatus||'').toLowerCase();
+  if(/reject|tolak|denied/.test(st))return 'rejected';
+  if(/approv|confirm|accept|setuju|verified/.test(st)
+      ||o.receiptApproved===true||o.receiptConfirmed===true)return 'approved';
+  if(/wait|pending|need|menunggu|await/.test(st))return 'waiting';
+  var total=receiptTotalOf(o);
+  if(total==null||total<=0)return 'none';
+  var batas=batasOf(o);
+  if(batas!=null&&batas>0&&total>batas)return 'waiting';
+  return 'approved';
+}
+function finalTotalOf(o){
+  if(receiptState(o)!=='approved')return null;
+  var ong=firstNum(o,['deliveryFee','ongkir','fare']);
+  var struk=receiptTotalOf(o);
+  if(ong!=null&&struk!=null)return ong+struk;
+  var t=firstNum(o,['finalTotal','grandTotal','totalAmount']);
+  return (t!=null&&t>0)?t:null;
+}
+function payLabelOf(o){
+  if(o.paymentMethod==='qris')return 'QRIS saat antar';
+  if(o.paymentMethod==='transfer')return 'Transfer SeaBank saat antar (cek admin)';
+  return 'Tunai saat antar';
+}
+function isPaid(o){
+  return ['paid','verified','qris_verified','paid_verified']
+    .indexOf(o.paymentStatus)!==-1;
+}
 var STATUS_LABEL={
   driver_assigned:'Menuju titik jemput',
   driver_arrived:'Sudah sampai di titik jemput',
   arrived_pickup:'Sudah sampai di titik jemput',
   shopping_in_progress:'Sedang belanja',
+  awaiting_receipt_approval:'Menunggu persetujuan pelanggan',
+  receipt_rejected:'Struk ditolak pelanggan',
   picked_up:'Paket sudah diambil',
   on_the_way:'Dalam perjalanan',
   completed:'Selesai',cancelled:'Dibatalkan'
@@ -324,7 +379,8 @@ var state={
   pollTimer:null, countTimer:null, chatTimer:null,
   offerFirstSeen:{}, offerExpired:{}, knownOfferIds:{},
   toggling:false, acting:{}, stageBusy:false, chatBusy:false,
-  lastChatKey:'', lastChatOrderId:'', audioCtx:null
+  lastChatKey:'', lastChatOrderId:'', audioCtx:null,
+  receiptSig:'', receiptPhotoData:'', receiptBusy:false, receiptTotalDraft:''
 };
 var toastTimer=null;
 function toast(msg){
@@ -448,7 +504,7 @@ function renderOffers(){
       : 'jarak jemput tidak diketahui';
     var tripKm=(o.distanceKm!=null&&isFinite(Number(o.distanceKm)))
       ? ' · perjalanan '+Number(o.distanceKm).toFixed(1).replace('.',',')+' km' : '';
-    var pay=o.paymentMethod==='qris'?'QRIS':o.paymentMethod==='transfer'?'Transfer (sudah disetujui admin)':'Tunai';
+    var pay=payLabelOf(o);
     /* Tawaran tahap 4 hanya ringkasan: rincian belanjaan/alamat rinci
        baru tampil setelah diterima (server juga tidak mengirimnya). */
     var summary='';
@@ -462,7 +518,17 @@ function renderOffers(){
     var dropoffLabel=kind==='paket'?'Antar ke penerima':(kind?'Antar ke':'Tujuan');
     var pickupArea=o.pickupArea||(o.pickup&&o.pickup.address)||'-';
     var dropoffArea=o.dropoffArea||(o.dropoff&&o.dropoff.address)||'-';
-    var totalRow=(o.totalAmount!=null)
+    var batas=batasOf(o);
+    var batasRow=((kind==='jastip'||kind==='belanja')&&batas!=null&&batas>0)
+      ? '<div class="totalRow"><span class="muted">Batas harga talangan '
+        +'(kamu talangi dulu)</span><b>'+rp(batas)+'</b></div>'
+      : '';
+    var totalRow=(kind==='jastip'||kind==='belanja')
+      ? '<div class="totalRow"><span class="muted">Ongkir (pasti)</span>'
+        +'<b>'+rp(o.deliveryFee)+'</b></div>'
+        +'<p class="muted small" style="margin:6px 0 0">Pelanggan bayar '
+        +'ongkir + sesuai struk saat antar.</p>'
+      : (o.totalAmount!=null)
       ? '<div class="totalRow"><span class="muted">Total tarif pelanggan</span>'
         +'<b>'+rp(o.totalAmount)+'</b></div>'
       : '<div class="totalRow"><span class="muted">Ongkir</span>'
@@ -481,6 +547,7 @@ function renderOffers(){
       +'<div><b>'+dropoffLabel+'</b><br>'+esc(areaText(dropoffArea))+'</div></div>'
       +'<div class="totalRow"><span class="muted">Cara bayar pelanggan</span>'
       +'<b>'+pay+'</b></div>'
+      +batasRow
       +totalRow
       +'<div class="countBar"><div class="countFill" data-countfill="'+esc(o.id)
       +'" style="width:100%"></div></div>'
@@ -566,9 +633,15 @@ function renderActive(){
     $('activePickup').textContent=(o.pickup&&o.pickup.address)||'-';
     $('activeDropoff').textContent=(o.dropoff&&o.dropoff.address)||'-';
     $('activeDetail').innerHTML=activeDetailHtml(o,kind);
-    $('activePay').textContent=o.paymentMethod==='qris'
-      ? 'QRIS (dicek pemilik)' : 'Tunai dari pelanggan';
-    $('activeTotal').textContent=rp(o.totalAmount);
+    $('activePay').textContent=payLabelOf(o);
+    if(kind==='jastip'||kind==='belanja'){
+      $('activeTotalLabel').textContent='Ongkir (pasti)';
+      $('activeTotal').textContent=rp(o.deliveryFee);
+    }else{
+      $('activeTotalLabel').textContent='Total tarif pelanggan';
+      $('activeTotal').textContent=rp(o.totalAmount);
+    }
+    renderReceiptCard(o,kind);
     var notes=$('activeNotes');
     if(o.notes){
       notes.textContent='Catatan pelanggan: '+o.notes;
@@ -581,6 +654,8 @@ function renderActive(){
       fetchChat();
     }
   }else{
+    $('receiptCard').classList.add('hidden');
+    state.receiptSig='';state.receiptPhotoData='';
     $('btnStage').classList.add('hidden');
     $('codeRow').classList.add('hidden');
     var d=state.driver||{};
@@ -610,13 +685,25 @@ function activeDetailHtml(o,kind){
             +(it.qty&&Number(it.qty)>1?' × '+esc(it.qty):'')+'</li>';
         }).join('')+'</ul>';
     }
-    if(kind==='jastip'&&o.shoppingBudgetMax!=null){
-      html+='<div class="totalRow"><span class="muted">Batas harga belanja</span>'
-        +'<b>'+rp(o.shoppingBudgetMax)+'</b></div>';
+    var batas=batasOf(o);
+    if(batas!=null&&batas>0){
+      html+='<div class="totalRow"><span class="muted">Batas harga talangan '
+        +'(kamu talangi dulu)</span><b>'+rp(batas)+'</b></div>';
     }
     if(kind==='belanja'&&o.estimatedItemsTotal!=null){
       html+='<div class="totalRow"><span class="muted">Estimasi harga barang</span>'
         +'<b>'+rp(o.estimatedItemsTotal)+'</b></div>';
+    }
+    var struk=receiptTotalOf(o);
+    if(struk!=null&&struk>0){
+      html+='<div class="totalRow"><span class="muted">Total struk</span>'
+        +'<b>'+rp(struk)+'</b></div>';
+    }
+    var finalTotal=finalTotalOf(o);
+    if(finalTotal!=null){
+      html+='<div class="totalRow"><span><b>Diterima saat antar '
+        +'(ongkir + struk)</b></span><b class="price" '
+        +'style="font-size:20px">'+rp(finalTotal)+'</b></div>';
     }
   }
   if(kind==='paket'){
@@ -633,6 +720,168 @@ function activeDetailHtml(o,kind){
   }
   return html;
 }
+
+/* Kartu struk: driver di toko unggah foto struk + totalnya.
+   Foto dikompres di HP sampai sekitar 300KB, ada pratinjau. */
+function compressPhoto(file){
+  return new Promise(function(resolve,reject){
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){
+      URL.revokeObjectURL(url);
+      var scale=Math.min(1,1200/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*scale));
+      c.height=Math.max(1,Math.round(img.height*scale));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var q=0.82,out=c.toDataURL('image/jpeg',q);
+      /* dataURL ~4/3 ukuran biner: 400rb karakter ≈ 300KB */
+      while(out.length>400000&&q>0.3){
+        q-=0.1;out=c.toDataURL('image/jpeg',q);
+      }
+      resolve(out);
+    };
+    img.onerror=reject;img.src=url;
+  });
+}
+function renderReceiptCard(o,kind){
+  var card=$('receiptCard');
+  var show=(kind==='jastip'||kind==='belanja')
+    &&['driver_arrived','shopping_in_progress','on_the_way',
+       'awaiting_receipt_approval','receipt_rejected']
+      .indexOf(o.status)!==-1;
+  if(!show){
+    card.classList.add('hidden');card.innerHTML='';state.receiptSig='';
+    return;
+  }
+  var rs=receiptState(o),struk=receiptTotalOf(o),batas=batasOf(o);
+  var finalTotal=finalTotalOf(o);
+  var sig=[o.id,o.status,rs,struk,batas,finalTotal,o.paymentMethod||'',
+    o.paymentStatus||''].join('|');
+  if(sig===state.receiptSig&&card.innerHTML){
+    card.classList.remove('hidden');return;
+  }
+  state.receiptSig=sig;
+  var html='<h2 style="margin-top:0">'
+    +'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" '
+    +'style="vertical-align:-4px"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/>'
+    +'<path d="M9 8h6M9 12h6"/></svg> Struk belanja</h2>';
+  if(rs==='approved'){
+    html+='<div class="oknotice" style="margin-top:0">Struk diterima'
+      +(struk!=null?(' — total struk <b>'+rp(struk)+'</b>'):'')+'.'
+      +(finalTotal!=null
+        ? ' Pelanggan bayar <b>'+rp(finalTotal)+'</b> saat antar '
+          +'(ongkir + struk).' : '')
+      +'</div>';
+    if(o.status==='on_the_way'){
+      if(o.paymentMethod==='cash'||!o.paymentMethod){
+        html+='<p style="margin:12px 0 0">Terima uang tunai '
+          +(finalTotal!=null?('<b>'+rp(finalTotal)+'</b> '):'')
+          +'dari pelanggan, lalu ketuk tombol besar '
+          +'<b>Sudah terima uang</b> di bawah.</p>';
+      }else if(isPaid(o)){
+        html+='<div class="oknotice">Pembayaran pelanggan sudah lunas.</div>';
+      }else if(o.paymentMethod==='qris'){
+        html+='<div class="notice">Pelanggan bayar QRIS di HP-nya '
+          +'saat antar. Tunggu sampai lunas sebelum menyelesaikan.</div>';
+      }else if(o.paymentMethod==='transfer'){
+        html+='<div class="notice">Pelanggan transfer SeaBank dan '
+          +'unggah bukti. Menunggu cek admin sebelum lunas.</div>';
+      }
+    }
+  }else if(rs==='waiting'){
+    html+='<div class="notice" style="margin-top:0"><b>Menunggu '
+      +'persetujuan pelanggan.</b> Total struk '
+      +(struk!=null?('<b>'+rp(struk)+'</b> '):'')
+      +'melebihi batas talangan '
+      +(batas!=null?('<b>'+rp(batas)+'</b>'):'')
+      +'. Tombol antar mati sampai pelanggan setuju.</div>';
+  }else{
+    if(rs==='rejected'){
+      html+='<div class="err show" style="margin-top:0">Pelanggan '
+        +'menolak struk sebelumnya. Kabari lewat chat, lalu kirim '
+        +'foto struk yang benar.</div>';
+    }
+    html+='<p class="muted" style="margin-top:0">Selesai belanja? '
+      +'Kamu talangi dulu di kasir, lalu foto struknya dan isi '
+      +'totalnya. Pelanggan bayar ongkir + sesuai struk saat antar.'
+      +(batas!=null&&batas>0
+        ? ' Batas talangan <b>'+rp(batas)+'</b>; kalau struk '
+          +'melebihi batas, pelanggan harus setuju dulu.' : '')
+      +'</p>'
+      +'<label for="receiptPhotoInput">Foto struk (wajib)</label>'
+      +'<input id="receiptPhotoInput" class="fileInput" type="file" '
+      +'accept="image/*">'
+      +'<img id="receiptPreview" class="receiptImg" '
+      +'alt="Pratinjau foto struk" style="display:none">'
+      +'<label for="receiptTotalInput">Total struk (Rp)</label>'
+      +'<input id="receiptTotalInput" type="text" inputmode="numeric" '
+      +'maxlength="12" placeholder="Contoh: 87500" '
+      +'value="'+esc(state.receiptTotalDraft)+'">'
+      +'<button type="button" id="btnReceiptSend" class="btn btn-primary" '
+      +'style="min-height:64px;margin-top:14px">Kirim foto struk</button>'
+      +'<p id="receiptMsg" style="text-align:center;margin:10px 0 0"></p>';
+  }
+  card.innerHTML=html;
+  card.classList.remove('hidden');
+  var fi=document.getElementById('receiptPhotoInput');
+  if(fi){
+    if(state.receiptPhotoData){
+      var pv0=document.getElementById('receiptPreview');
+      pv0.src=state.receiptPhotoData;pv0.style.display='block';
+    }
+    fi.onchange=async function(){
+      var f=fi.files&&fi.files[0];if(!f)return;
+      var msg=document.getElementById('receiptMsg');
+      try{
+        state.receiptPhotoData=await compressPhoto(f);
+        var pv=document.getElementById('receiptPreview');
+        pv.src=state.receiptPhotoData;pv.style.display='block';
+        if(msg)msg.textContent='Foto siap dikirim.';
+      }catch(e){
+        state.receiptPhotoData='';
+        if(msg)msg.textContent='Foto tidak bisa dibaca, coba foto lain.';
+      }
+    };
+  }
+  var ti=document.getElementById('receiptTotalInput');
+  if(ti)ti.oninput=function(){state.receiptTotalDraft=ti.value};
+  var btn=document.getElementById('btnReceiptSend');
+  if(btn)btn.onclick=async function(){
+    if(state.receiptBusy)return;
+    var msg=document.getElementById('receiptMsg');
+    var total=Number(String(
+      document.getElementById('receiptTotalInput').value)
+      .replace(/[^0-9]/g,''));
+    if(!state.receiptPhotoData){
+      msg.textContent='Foto struknya dulu ya, wajib.';return;
+    }
+    if(!total){msg.textContent='Isi total struknya dulu ya.';return}
+    state.receiptBusy=true;
+    btn.disabled=true;btn.textContent='Mengirim struk…';
+    try{
+      /* Kontrak: POST /api/driver/receipt
+         {orderId, receiptTotal, photoBase64} */
+      await window.ReangApi.post('/api/driver/receipt',{
+        orderId:o.id,
+        receiptTotal:total,
+        photoBase64:state.receiptPhotoData.replace(
+          /^data:image\/[a-z]+;base64,/,''),
+        photoDataUrl:state.receiptPhotoData
+      });
+      state.receiptPhotoData='';state.receiptTotalDraft='';
+      state.receiptSig='';
+      toast(batas!=null&&total>batas
+        ? 'Struk terkirim. Menunggu persetujuan pelanggan.'
+        : 'Struk terkirim. Silakan mulai antar.');
+      await fetchOrders();
+    }catch(e){
+      msg.textContent=errText(e,'Struk gagal terkirim. Coba lagi.');
+      btn.disabled=false;btn.textContent='Kirim foto struk';
+    }finally{
+      state.receiptBusy=false;
+    }
+  };
+}
 function updateStageButton(){
   var btn=$('btnStage');
   var o=state.activeOrder;
@@ -646,8 +895,34 @@ function updateStageButton(){
   btn.classList.remove('hidden');
   if(state.stageBusy){
     btn.disabled=true;btn.textContent='Mengirim…';
+    return;
+  }
+  var kind=kindOf(o);
+  /* Jastip/belanja: tombol antar mati sampai struk diterima pelanggan. */
+  if((kind==='jastip'||kind==='belanja')&&stage.next==='on_the_way'){
+    var rs=receiptState(o);
+    if(rs==='waiting'){
+      btn.disabled=true;
+      btn.textContent='Menunggu persetujuan pelanggan';
+      return;
+    }
+    if(rs!=='approved'){
+      btn.disabled=true;
+      btn.textContent=rs==='rejected'
+        ? 'Struk ditolak — kirim ulang dulu'
+        : 'Kirim foto struk dulu';
+      return;
+    }
+  }
+  btn.disabled=false;
+  /* Tunai saat antar: tombol selesai = sudah terima uang. */
+  if((kind==='jastip'||kind==='belanja')&&stage.next==='completed'
+      &&(o.paymentMethod==='cash'||!o.paymentMethod)){
+    var finalTotal=finalTotalOf(o);
+    btn.textContent='Sudah terima uang'
+      +(finalTotal!=null?(' '+rp(finalTotal)):'');
   }else{
-    btn.disabled=false;btn.textContent=stage.label;
+    btn.textContent=stage.label;
   }
 }
 $('btnStage').onclick=async function(){
@@ -662,9 +937,13 @@ $('btnStage').onclick=async function(){
     $('deliveryCodeInput').focus();
     return;
   }
-  if(stage.next==='completed'&&!needCode
-      &&!window.confirm('Selesaikan order ini? Pastikan pelanggan sudah sampai tujuan.')){
-    return;
+  if(stage.next==='completed'&&!needCode){
+    var k2=kindOf(o);
+    var confirmText=((k2==='jastip'||k2==='belanja')
+        &&(o.paymentMethod==='cash'||!o.paymentMethod))
+      ? 'Sudah terima uang tunai dari pelanggan? Order akan diselesaikan.'
+      : 'Selesaikan order ini? Pastikan pelanggan sudah sampai tujuan.';
+    if(!window.confirm(confirmText))return;
   }
   state.stageBusy=true;updateStageButton();
   showErr('stageErr','');

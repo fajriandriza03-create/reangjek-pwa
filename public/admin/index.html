@@ -410,7 +410,7 @@
           <button type="button" class="menu-row" data-open="keuangan:laporan"><span class="menu-text"><b>Pendapatan per hari</b><small>Uang masuk dan bagian ReangJek</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:pencairan"><span class="menu-text"><b>Pencairan saldo driver</b><small>Driver minta saldonya ditransfer</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:bukti"><span class="menu-text"><b>Bukti pembayaran</b><small>Foto bukti bayar dari pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
-          <button type="button" class="menu-row" data-open="keuangan:qris"><span class="menu-text"><b>Verifikasi QRIS &amp; Transfer</b><small>QRIS otomatis dicek, transfer SeaBank wajib kamu setujui</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-open="keuangan:qris"><span class="menu-text"><b>Verifikasi QRIS, Transfer &amp; Struk</b><small>QRIS otomatis dicek, transfer SeaBank wajib kamu setujui, struk talangan menunggu/anomali</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:promo"><span class="menu-text"><b>Promo</b><small>Kode promo untuk pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:buat-promo"><span class="menu-text"><b>Buat promo baru</b><small>Bikin kode potongan harga</small></span><span class="chev" aria-hidden="true">›</span></button>
           </div>
@@ -440,7 +440,7 @@
           </div>
         </div>
         <div class="subpage" id="sub-keuangan-qris">
-          <div class="sub-head"><h2>Verifikasi QRIS &amp; Transfer</h2><p>QRIS lunas otomatis, kamu hanya mengecek mutasi. Transfer SeaBank wajib kamu cek bukti + mutasi lalu setujui, pesanan baru jalan setelah itu.</p></div>
+          <div class="sub-head"><h2>Verifikasi QRIS, Transfer &amp; Struk</h2><p>QRIS lunas otomatis, kamu hanya mengecek mutasi. Transfer SeaBank wajib kamu cek bukti + mutasi lalu setujui. Struk talangan jastip/belanja yang menunggu persetujuan pelanggan atau anomali tampil di sini; foto struk hanya untuk kamu sebagai pemilik.</p></div>
           <div class="sub-body">
             <div id="qrisList"><div class="empty loading">Memuat…</div></div>
             <button class="btn btn-ghost refresh-btn" data-refresh="keuangan">Muat ulang data</button>
@@ -950,7 +950,32 @@
         try {
           var res = await window.ReangApi.get('/api/admin/qris-verify');
           var orders = (res.data && res.data.qrisOrders) || []; var autoPaid = (res.data && res.data.autoPaid) || []; var transferOrders = (res.data && res.data.transferOrders) || [];
-          box.innerHTML = (transferOrders.length ? '<h3 style="margin:4px 0 10px">Transfer SeaBank — wajib dicek &amp; disetujui</h3>' + transferOrders.map(function(o){
+          var receiptOrders = (res.data && (res.data.receiptOrders || res.data.receipts || res.data.strukOrders || res.data.receiptAnomalies || res.data.anomalyReceipts)) || [];
+          /* Struk talangan jastip/belanja: menunggu persetujuan pelanggan
+             / anomali. Panel ini hanya bisa dibuka super admin (pemilik),
+             jadi foto struk di sini tidak terlihat admin ops. */
+          var receiptHtml = receiptOrders.length ? '<h3 style="margin:4px 0 10px">Struk talangan — menunggu / anomali</h3>' + receiptOrders.map(function(o){
+              var struk = (o.receiptTotal != null ? o.receiptTotal : (o.receiptAmount != null ? o.receiptAmount : o.strukTotal));
+              var batas = (o.maxBudget != null ? o.maxBudget : (o.shoppingBudgetMax != null ? o.shoppingBudgetMax : (o.budgetLimit != null ? o.budgetLimit : o.batasHarga)));
+              var ongkir = (o.deliveryFee != null ? o.deliveryFee : o.ongkir);
+              var foto = o.receiptPhoto || o.receiptPhotoUrl || o.receiptPhotoDataUrl || '';
+              var st = String(o.receiptStatus || o.strukStatus || o.status || '').toLowerCase();
+              var anomali = Boolean(o.anomaly || o.receiptAnomaly || /anomal/.test(st));
+              var badge = anomali ? '<span class="badge red">Anomali, cek baik-baik</span>'
+                : /reject|tolak/.test(st) ? '<span class="badge red">Ditolak pelanggan</span>'
+                : /approv|setuju|confirm/.test(st) ? '<span class="badge">Disetujui pelanggan</span>'
+                : '<span class="badge amber">Menunggu persetujuan pelanggan</span>';
+              return '<div class="row"><div class="main">' +
+              '<div class="meta">Total struk:</div>' +
+              '<div style="font-size:32px;font-weight:900;line-height:1.2;margin-top:2px">' + rupiah(struk) + '</div>' +
+              '<div class="meta">Batas talangan ' + rupiah(batas) + ' • Ongkir ' + rupiah(ongkir) +
+                (struk != null && ongkir != null ? ' • Total akhir ' + rupiah(Number(struk) + Number(ongkir)) : '') + '</div>' +
+              '<div class="title" style="margin-top:10px">' + esc(o.orderCode || o.orderId || o.id || '-') + ' • ' + esc(o.customerName || '-') +
+                (o.driverName ? ' • Driver ' + esc(o.driverName) : '') + '</div>' +
+              '<div class="meta">' + (o.storeName ? esc(o.storeName) + ' • ' : '') + esc(serviceLabel(o.serviceType)) + ' ' + badge + '</div>' +
+              (foto ? '<img class="proof-img" alt="Foto struk talangan" src="' + esc(foto) + '" style="max-width:100%;border-radius:14px;margin-top:10px" />' : '<div class="meta">Foto struk tidak tersedia.</div>') +
+              '</div></div>'; }).join('') : '';
+          box.innerHTML = receiptHtml + (transferOrders.length ? '<h3 style="margin:4px 0 10px">Transfer SeaBank — wajib dicek &amp; disetujui</h3>' + transferOrders.map(function(o){
               return '<div class="row"><div class="main">' +
               '<div class="meta">Nominal transfer persis:</div>' +
               '<div style="font-size:32px;font-weight:900;line-height:1.2;margin-top:2px">' + rupiah(o.transferPayAmount) + '</div>' +

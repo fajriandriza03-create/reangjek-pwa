@@ -20,3 +20,6 @@ Foto menu: tidak ada foto contoh; menu tampil dengan inisial sampai foto asli
 merchant diunggah.
 
 Ikon pada halaman bantuan (/bantuan) juga mengikuti Tabler Icons MIT di atas.
+
+Leaflet 1.9.4 (peta /motor) — BSD 2-Clause, Copyright (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade. Dimuat dari CDN unpkg.
+Data peta © OpenStreetMap contributors, lisensi ODbL. Atribusi ditampilkan di peta.

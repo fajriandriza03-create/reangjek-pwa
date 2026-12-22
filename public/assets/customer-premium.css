@@ -1,6 +1,8 @@
 
-:root{--bg:#0a1512;--bg2:#0e1d18;--card:#14261f;--card2:#1a2f27;--line:#24443a;--txt:#f2f7f4;--mut:#9db8ad;--grn:#00b578;--grn2:#00d68f;--red:#ff5a5a}
-body{background:linear-gradient(180deg,#0d2019,#0a1512 320px)!important;color:var(--txt)!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;padding-bottom:92px!important}
+/* ReangJek customer premium — perbaikan beranda bertumpuk 2026-12-23 */
+:root{--bg:#0a1512;--card:#13241d;--card2:#182e25;--line:#234237;--txt:#f2f7f4;--mut:#9db8ad;--grn:#00b578;--grn2:#00d68f;--red:#ff5a5a}
+html,body{overflow-x:hidden!important;max-width:100%}
+body{background:linear-gradient(180deg,#0d2019,#0a1512 340px)!important;color:var(--txt)!important;font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif!important;padding-bottom:96px!important;margin:0!important}
 h1,h2,h3{color:var(--txt)!important}
 .card,section,.panel,.box,[class*=card]{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--txt)!important;border-radius:20px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important}
 input,textarea,select{background:#0d1f19!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:14px!important}
@@ -8,28 +10,52 @@ input::placeholder,textarea::placeholder{color:#7d968b!important}
 button,.btn{background:linear-gradient(90deg,var(--grn),var(--grn2))!important;color:#fff!important;border:0!important;border-radius:16px!important;font-weight:800!important}
 button[disabled]{opacity:.45}
 a{color:var(--grn2)}
-label,p,span,small{color:inherit}
-.cp-hero{max-width:560px;margin:0 auto;padding:18px 16px 4px}
-.cp-loc{font-size:20px;font-weight:800}.cp-loc b{color:var(--grn2)}
-.cp-sapa{color:var(--mut);margin:4px 0 16px}
-.cp-saldo{background:linear-gradient(120deg,#007a4d,#00b578 60%,#00d68f);border-radius:22px;padding:20px;color:#fff;box-shadow:0 16px 36px rgba(0,181,120,.35)}
-.cp-saldo .lbl{opacity:.9}.cp-saldo .amt{font-size:34px;font-weight:900;margin:4px 0}
-.cp-saldo .row{display:flex;gap:18px;border-top:1px solid rgba(255,255,255,.35);padding-top:12px;margin-top:12px;font-weight:700}
-.cp-topup{float:right;background:#fff!important;color:#007a4d!important;padding:10px 18px;border-radius:14px}
-.cp-h{font-size:20px;font-weight:900;margin:22px 0 12px}
-.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.cp-tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 6px 12px;text-align:center;color:var(--txt);text-decoration:none;font-weight:800}
-.cp-tile svg{width:64px;height:52px;display:block;margin:0 auto 8px}
-.cp-banner{margin-top:18px;background:linear-gradient(110deg,#007a4d,#00b578);border-radius:20px;padding:18px;color:#fff}
-.cp-banner b{font-size:22px}.cp-banner span{display:block;opacity:.92;margin-top:4px}
-.cp-last{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
-.cp-tab{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(10,21,18,.97);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}
-.cp-tab a{color:var(--mut);text-decoration:none;text-align:center;font-size:12px;font-weight:700;min-width:64px}
+/* Beranda: HANYA tampilan premium, sisa lama disembunyikan total */
+body.cp-home{display:block!important;justify-content:initial!important}
+body.cp-home .app-container{display:none!important}
+.cp-hero{width:100%;max-width:520px;margin:0 auto;padding:20px 18px 8px;box-sizing:border-box}
+.cp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cp-loc{font-size:20px;font-weight:800;line-height:1.25;display:flex;gap:7px;align-items:center}
+.cp-loc b{color:var(--grn2)}
+.cp-loc svg{flex:0 0 auto}
+.cp-icons{display:flex;gap:10px}
+.cp-iconbtn{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--txt);text-decoration:none}
+.cp-sapa{color:var(--mut);margin:5px 0 0 31px;font-size:15px}
+.cp-masukrow{display:flex;justify-content:flex-end;margin:12px 0 14px}
+.cp-masuk{background:var(--card)!important;border:1px solid var(--grn)!important;color:var(--grn2)!important;padding:11px 20px;border-radius:999px!important;font-size:14px;min-height:48px}
+.cp-saldo{position:relative;overflow:hidden;background:linear-gradient(120deg,#007a4d,#00b578 58%,#00c98a);border-radius:24px;padding:22px 20px;color:#fff;box-shadow:0 16px 36px rgba(0,181,120,.32)}
+.cp-saldo:after{content:'';position:absolute;right:-56px;top:-56px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.13)}
+.cp-saldo .lbl{opacity:.92;font-weight:600;position:relative;z-index:1}
+.cp-saldo .amt{font-size:36px;font-weight:900;margin:3px 0 2px;letter-spacing:.5px;position:relative;z-index:1}
+.cp-saldo .row{display:flex;gap:26px;border-top:1px solid rgba(255,255,255,.35);padding-top:13px;margin-top:14px;font-weight:700;position:relative;z-index:1;flex-wrap:wrap}
+.cp-topup{position:absolute;right:18px;top:34px;z-index:2;background:#fff!important;color:#007a4d!important;padding:12px 20px;border-radius:14px!important;font-size:15px;min-height:48px}
+.cp-h{font-size:20px;font-weight:900;margin:26px 0 14px}
+.cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.cp-tile{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:16px 4px 14px;text-align:center;color:var(--txt);text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
+.cp-tile:active{transform:scale(.96)}
+.cp-tile img{width:76px;height:76px;object-fit:contain;display:block;margin:0 auto 7px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.cp-banner{margin-top:20px;background:linear-gradient(110deg,#007a4d,#00b578);border-radius:22px;padding:20px;color:#fff;display:flex;align-items:center;gap:14px;overflow:hidden}
+.cp-banner b{font-size:22px;display:block;line-height:1.2}
+.cp-banner span{display:block;opacity:.93;margin-top:5px;font-size:13.5px;line-height:1.4}
+.cp-banner img{width:92px;height:92px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35))}
+.cp-last{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.cp-last b{font-size:18px}
+.cp-last p{color:var(--mut);margin:7px 0 14px;line-height:1.45}
+.cp-last a{display:inline-block;background:var(--grn);color:#fff;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:14px;min-height:48px;box-sizing:border-box}
+.cp-credit{color:#5f7a6e;font-size:11px;text-align:center;margin:22px 0 4px;line-height:1.5}
+.cp-tab{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:rgba(10,21,18,.98);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
+.cp-tab a{color:var(--mut);text-decoration:none;text-align:center;font-size:12px;font-weight:700;min-width:66px;min-height:48px}
 .cp-tab a.on{color:var(--grn2)}.cp-tab svg{width:26px;height:26px;display:block;margin:0 auto 3px}
 .cp-chip{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;margin:0 8px 10px 0;color:var(--txt);background:var(--card);font-weight:700;cursor:pointer}
 .cp-chip.on{background:var(--grn);color:#fff;border-color:var(--grn)}
-.cp-wrap{max-width:560px;margin:0 auto;padding:18px 16px}
+.cp-wrap{width:100%;max-width:560px;margin:0 auto;padding:18px 16px;box-sizing:border-box}
 .cp-menu{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .cp-menu a{display:flex;justify-content:space-between;padding:18px;color:var(--txt);text-decoration:none;border-bottom:1px solid var(--line);font-weight:700}
 .cp-soon{color:#ffd166;font-size:12px;font-weight:900}
 .leaflet-container{background:#0d1d24!important}
+/* Banner install kecil, gelap, di atas tab bawah */
+#rjPwaInstallBanner{left:16px!important;right:16px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important;background:#12261f!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:10px 12px!important;box-shadow:0 14px 32px rgba(0,0,0,.45)!important;z-index:9980!important;max-width:488px;margin:0 auto}
+#rjPwaInstallBanner img{width:38px!important;height:38px!important}
+#rjPwaInstallBanner div{color:var(--txt)!important}
+#rjPwaInstallBanner div div:last-child{color:var(--mut)!important}
+@media(max-width:360px){.cp-tile img{width:62px;height:62px}.cp-saldo .amt{font-size:30px}.cp-banner img{width:72px;height:72px}}

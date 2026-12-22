@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Profil Saya — ReangJek</title>
+<link rel='stylesheet' href='/assets/customer-premium.css'></head><body><div class='cp-wrap'>
+<a href='/' style='font-size:22px;text-decoration:none'>←</a><h1 style='display:inline;margin-left:12px'>Profil Saya</h1>
+<div class='cp-last'><h2 id='nama'>Tamu</h2><span class='cp-chip on'>Member ReangJek</span><p id='email' style='color:var(--mut)'></p></div>
+<div class='cp-saldo' style='margin:16px 0'><div class='lbl'>Saldo Dompet</div><div class='amt'>SEGERA</div><div class='row'><span>Poin SEGERA</span><span>Voucher SEGERA</span></div></div>
+<div class='cp-menu'>
+<a href='#' onclick="alert('Alamat tersimpan SEGERA');return false">📍 Alamat Tersimpan <span class='cp-soon'>SEGERA</span></a>
+<a href='/dompet'>💳 Metode Pembayaran</a>
+<a href='#' onclick="alert('Voucher SEGERA');return false">🎟 Voucher &amp; Promo Saya <span class='cp-soon'>SEGERA</span></a>
+<a href='#' onclick="alert('Keamanan akun mengikuti login Google/email.');return false">🛡 Keamanan Akun</a>
+<a href='/bantuan'>🎧 Pusat Bantuan</a></div>
+<button id='keluar' style='width:100%;padding:16px;margin-top:18px;background:transparent!important;border:1px solid var(--red)!important;color:var(--red)!important'>Keluar Akun</button></div>
+<script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
+<script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
+<script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
+<script>firebase.auth().onAuthStateChanged(function(u){if(u){document.getElementById('nama').textContent=u.displayName||'Pengguna ReangJek';document.getElementById('email').textContent=u.email||''}});
+document.getElementById('keluar').onclick=async function(){await firebase.auth().signOut();location.href='/'};</script><script src='/assets/customer-premium.js'></script></body></html>

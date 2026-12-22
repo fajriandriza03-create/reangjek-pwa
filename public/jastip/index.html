@@ -1100,7 +1100,7 @@ function renderPayCard(o,s){
           +'color:#b91c1c;margin:10px 0 0">Batas bayar 5:00</p>'
           +'<div class="notice">Setelah bayar, isi nominal persis yang '
           +'kamu bayar. Kalau cocok, <b>lunas otomatis</b> '
-          +'tanpa menunggu admin.</div>'
+          +'tanpa menunggu admin. <b>Foto bukti wajib diunggah.</b></div>'
           +'<input id="qrisClaimAmount" inputmode="numeric" '
           +'placeholder="Nominal persis yang dibayar" style="margin-top:12px">'
           +'<button type="button" id="btnQrisClaim" class="btn btn-primary" '
@@ -1126,7 +1126,7 @@ function renderPayCard(o,s){
     try{
       /* Kontrak: POST /api/customer/qris-claim {orderId, paidAmount} */
       await window.ReangApi.post('/api/customer/qris-claim',{
-        orderId:o.id||state.orderId,paidAmount:amt,amount:amt});
+        orderId:o.id||state.orderId,paidAmount:amt,amount:amt,proofDataUrl:window.__qrisProofData});
       msg.innerHTML='<b>Pembayaran cocok, lunas otomatis.</b>';
       bc.textContent='Sudah lunas';
       fetchStatus();
@@ -1540,6 +1540,43 @@ window.renderTransferHtml=function(o){
         msg.innerHTML='<b>Bukti terkirim, menunggu dicek admin.</b>';btn.textContent='Menunggu cek admin';}
       catch(e){msg.textContent=(e&&e.message)||'Gagal mengirim bukti.';btn.disabled=false;btn.textContent='Kirim bukti, cek admin';}
     };
+  }
+  new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
+})();
+</script>
+<script>
+(function(){
+  function compress(file){return new Promise(function(resolve,reject){
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){URL.revokeObjectURL(url);
+      var scale=Math.min(1,1000/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var q=0.8,out=c.toDataURL('image/jpeg',q);
+      while(out.length>400000&&q>0.35){q-=0.12;out=c.toDataURL('image/jpeg',q)}
+      resolve(out)};
+    img.onerror=reject;img.src=url;});}
+  function bind(){
+    var btn=document.getElementById('btnQrisClaim');
+    if(!btn||btn.dataset.qrisProofBound)return; btn.dataset.qrisProofBound='1';
+    var wrap=document.createElement('div');
+    wrap.innerHTML='<label style="display:block;text-align:left;font-weight:700;margin:12px 0 6px">Foto bukti pembayaran QRIS (wajib)</label>'
+      +'<input id="qrisProof" type="file" accept="image/*" style="width:100%;min-height:52px;padding:10px;border:2px dashed #075E63;border-radius:14px;box-sizing:border-box;background:#fff">'
+      +'<img id="qrisProofPreview" alt="Pratinjau bukti QRIS" style="display:none;max-width:100%;border-radius:14px;margin-top:10px">'
+      +'<p id="qrisProofNote" style="margin:8px 0 0;text-align:center">'+(window.__qrisProofData?'Bukti sudah dipilih, siap dikirim.':'Setelah bayar, unggah foto bukti. Tanpa bukti pembayaran tidak bisa diklaim.')+'</p>';
+    btn.parentNode.insertBefore(wrap,btn);
+    var fi=wrap.querySelector('#qrisProof');
+    fi.onchange=async function(){var f=fi.files&&fi.files[0];if(!f)return;
+      try{window.__qrisProofData=await compress(f);
+        var pv=wrap.querySelector('#qrisProofPreview');pv.src=window.__qrisProofData;pv.style.display='block';
+        wrap.querySelector('#qrisProofNote').textContent='Bukti sudah dipilih, siap dikirim.';}
+      catch(e){wrap.querySelector('#qrisProofNote').textContent='Foto tidak bisa dibaca, coba foto lain.'}};
+    btn.addEventListener('click',function(e){
+      if(!window.__qrisProofData){e.preventDefault();e.stopImmediatePropagation();
+        var msg=document.getElementById('qrisClaimMsg');
+        if(msg)msg.textContent='Unggah foto bukti pembayaran QRIS dulu, wajib ya.';
+        wrap.querySelector('#qrisProofNote').textContent='Unggah foto bukti pembayaran QRIS dulu, wajib ya.';}
+    },true);
   }
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
 })();

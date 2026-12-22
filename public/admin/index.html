@@ -990,6 +990,7 @@
               '<div style="font-size:32px;font-weight:900;line-height:1.2;margin-top:2px">' + rupiah(o.qrisPayAmount) + '</div>' +
               '<div class="title" style="margin-top:10px">' + esc(o.orderCode || o.orderId) + ' • ' + esc(o.customerName || '-') + '</div>' +
               (o.anomaly ? '<div class="meta"><span class="badge red">Anomali klaim, cek baik-baik</span></div>' : '') +
+              (o.proofDataUrl ? '<img class="proof-img" alt="Bukti pembayaran QRIS" src="' + esc(o.proofDataUrl) + '" style="max-width:100%;border-radius:14px;margin-top:10px" />' : '<div class="meta">Bukti tidak tersedia.</div>') +
               '<div class="actions"><button class="btn btn-danger" style="flex:1 1 100%" data-qris="revoke" data-id="' + esc(o.orderId) + '" data-code="' + esc(o.orderCode || o.orderId) + '">Mutasi tidak ada, batalkan lunas</button></div>' +
               '</div></div>'; }).join('') + '<h3 style="margin:18px 0 10px">Menunggu pembayaran</h3>' : '') +
             (orders.length ? orders.map(function (o) {

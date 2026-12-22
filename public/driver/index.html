@@ -448,7 +448,7 @@ function renderOffers(){
       : 'jarak jemput tidak diketahui';
     var tripKm=(o.distanceKm!=null&&isFinite(Number(o.distanceKm)))
       ? ' · perjalanan '+Number(o.distanceKm).toFixed(1).replace('.',',')+' km' : '';
-    var pay=o.paymentMethod==='qris'?'QRIS':'Tunai';
+    var pay=o.paymentMethod==='qris'?'QRIS':o.paymentMethod==='transfer'?'Transfer (sudah disetujui admin)':'Tunai';
     /* Tawaran tahap 4 hanya ringkasan: rincian belanjaan/alamat rinci
        baru tampil setelah diterima (server juga tidak mengirimnya). */
     var summary='';

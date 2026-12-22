@@ -134,6 +134,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
         <button id="payQris" class="paybtn" type="button">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg>
           QRIS</button>
+        <button id="payTransfer" class="paybtn" type="button">Transfer SeaBank</button>
       </div>
       <p class="muted small" id="payHint">Bayar tunai ke driver saat makanan sampai.</p>
       <div id="checkoutErr" class="err" aria-live="polite"></div>
@@ -635,13 +636,13 @@ function updateOrderButton(){
 function setPayment(method){
   state.paymentMethod=method;
   $('payCash').classList.toggle('on',method==='cash');
-  $('payQris').classList.toggle('on',method==='qris');
+  $('payQris').classList.toggle('on',method==='qris');var pt=$('payTransfer');if(pt)pt.classList.toggle('on',method==='transfer');
   $('payHint').textContent=method==='qris'
     ? 'Setelah pesan, kamu dapat nominal QRIS persis yang harus dibayar dalam 5 menit.'
     : 'Bayar tunai ke driver saat makanan sampai.';
 }
 $('payCash').onclick=function(){setPayment('cash')};
-$('payQris').onclick=function(){setPayment('qris')};
+$('payQris').onclick=function(){setPayment('qris')};var ptb=$('payTransfer');if(ptb)ptb.onclick=function(){setPayment('transfer')};
 
 function checkoutError(msg){
   var e=$('checkoutErr');e.textContent=msg;e.classList.add('show');
@@ -720,7 +721,7 @@ function showResult(order){
   var total=Number(order.totalAmount);
   var html='<div class="totalRow"><span>Total dari server (termasuk ongkir)</span>'
     +'<b>'+(isFinite(total)?rp(total):'-')+'</b></div>';
-  if(state.paymentMethod==='qris'||order.qrisPayAmount!=null){
+  if(state.paymentMethod==='transfer'||order.paymentMethod==='transfer'){html+=window.renderTransferHtml(order);}else if(state.paymentMethod==='qris'||order.qrisPayAmount!=null){
     var pay=Number(order.qrisPayAmount);
     var deadline=formatDeadline(order.qrisExpiresAt);
     html+='<p style="text-align:center;margin:16px 0 0">Bayar QRIS sebesar nominal persis ini:</p>'
@@ -841,5 +842,68 @@ loadRestaurants();
   tick(); setInterval(tick,1000);
 })();
 </script>
-<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script></body>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script>
+window.renderTransferHtml=function(o){
+  var pay=Number(o.transferPayAmount), esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var rp=function(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')};
+  var oid=o.id||o.orderId||'';
+  if(o.paymentStatus==='paid_verified')return '<div class="notice" style="background:#e6f4ea;color:#075E63;padding:14px;border-radius:14px;margin-top:14px"><b>Transfer disetujui admin, pesanan lunas.</b></div>';
+  if(o.paymentStatus==='awaiting_transfer_verification')return '<div class="notice" style="padding:14px;border-radius:14px;margin-top:14px;background:#fff7e0"><b>Bukti terkirim, menunggu dicek admin.</b><br>Pesanan jalan setelah disetujui.</div>';
+  return '<div id="transferBox" data-oid="'+esc(oid)+'" style="margin-top:14px;text-align:center">'
+   +'<p style="margin:0">Transfer <b>SeaBank</b> nominal persis ini (batas 5 menit):</p>'
+   +'<div style="font-size:32px;font-weight:900;margin:8px 0">'+(pay>0?rp(pay):'-')+'</div>'
+   +(o.transferUniqueCode!=null?'<p style="margin:0">Sudah termasuk kode unik <b>'+esc(o.transferUniqueCode)+'</b>. Jangan dibulatkan.</p>':'')
+   +'<div style="background:#f7f8f7;border:1px solid #e2e8e4;border-radius:16px;padding:16px;margin:14px 0">'
+   +'<div style="font-weight:800">SeaBank</div><div id="transferAcc" style="font-size:26px;font-weight:900;letter-spacing:1px">901989547063</div>'
+   +'<div>a.n. Andriza Fajri</div>'
+   +'<button type="button" id="btnCopyAcc" style="width:100%;min-height:52px;margin-top:12px;border:2px solid #075E63;border-radius:14px;background:#fff;color:#075E63;font-size:16px;font-weight:800">Salin nomor rekening</button></div>'
+   +(o.paymentStatus==='transfer_rejected'?'<p style="color:#b91c1c;font-weight:700">Transfer sebelumnya ditolak admin. Periksa mutasi/bukti, lalu kirim bukti yang benar.</p>':'')
+   +'<label style="display:block;text-align:left;font-weight:700;margin:12px 0 6px">Nominal yang kamu transfer</label>'
+   +'<input id="transferAmount" inputmode="numeric" placeholder="'+(pay>0?pay:'')+'" style="width:100%;min-height:56px;font-size:18px;padding:12px;border:2px solid #cbd5d1;border-radius:14px;box-sizing:border-box">'
+   +'<label style="display:block;text-align:left;font-weight:700;margin:12px 0 6px">Foto bukti transfer (wajib)</label>'
+   +'<input id="transferProof" type="file" accept="image/*" style="width:100%;min-height:52px;padding:10px;border:2px dashed #075E63;border-radius:14px;box-sizing:border-box;background:#fff">'
+   +'<img id="transferProofPreview" alt="Pratinjau bukti" style="display:none;max-width:100%;border-radius:14px;margin-top:10px">'
+   +'<button type="button" id="btnTransferClaim" style="width:100%;min-height:56px;margin-top:12px;border:0;border-radius:16px;background:#075E63;color:#fff;font-size:17px;font-weight:800">Kirim bukti, cek admin</button>'
+   +'<p id="transferMsg" style="margin:10px 0 0"></p></div>';
+};
+(function(){
+  function compress(file){return new Promise(function(resolve,reject){
+    var img=new Image(),url=URL.createObjectURL(file);
+    img.onload=function(){URL.revokeObjectURL(url);
+      var scale=Math.min(1,1000/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      var q=0.8,out=c.toDataURL('image/jpeg',q);
+      while(out.length>400000&&q>0.35){q-=0.12;out=c.toDataURL('image/jpeg',q)}
+      resolve(out)};
+    img.onerror=reject;img.src=url;});}
+  function bind(){
+    var box=document.getElementById('transferBox');
+    if(!box||box.dataset.bound)return; box.dataset.bound='1';
+    var proofData='';
+    var cp=document.getElementById('btnCopyAcc');
+    if(cp)cp.onclick=function(){var t='901989547063';
+      if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){cp.textContent='Nomor tersalin'});
+      else cp.textContent=t;};
+    var fi=document.getElementById('transferProof');
+    if(fi)fi.onchange=async function(){var f=fi.files&&fi.files[0];if(!f)return;
+      try{proofData=await compress(f);var pv=document.getElementById('transferProofPreview');
+        pv.src=proofData;pv.style.display='block';}
+      catch(e){document.getElementById('transferMsg').textContent='Foto tidak bisa dibaca, coba foto lain.'}};
+    var btn=document.getElementById('btnTransferClaim');
+    if(btn)btn.onclick=async function(){
+      var msg=document.getElementById('transferMsg');
+      var amt=Number(String(document.getElementById('transferAmount').value).replace(/[^0-9]/g,''));
+      if(!amt){msg.textContent='Isi nominal persis yang kamu transfer dulu ya.';return}
+      if(!proofData){msg.textContent='Unggah foto bukti transfer dulu, wajib ya.';return}
+      btn.disabled=true;btn.textContent='Mengirim bukti…';
+      try{await window.ReangApi.post('/api/customer/transfer-claim',{orderId:box.dataset.oid,amount:amt,proofDataUrl:proofData});
+        msg.innerHTML='<b>Bukti terkirim, menunggu dicek admin.</b>';btn.textContent='Menunggu cek admin';}
+      catch(e){msg.textContent=(e&&e.message)||'Gagal mengirim bukti.';btn.disabled=false;btn.textContent='Kirim bukti, cek admin';}
+    };
+  }
+  new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
+})();
+</script>
+</body>
 </html>

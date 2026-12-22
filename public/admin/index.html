@@ -410,7 +410,7 @@
           <button type="button" class="menu-row" data-open="keuangan:laporan"><span class="menu-text"><b>Pendapatan per hari</b><small>Uang masuk dan bagian ReangJek</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:pencairan"><span class="menu-text"><b>Pencairan saldo driver</b><small>Driver minta saldonya ditransfer</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:bukti"><span class="menu-text"><b>Bukti pembayaran</b><small>Foto bukti bayar dari pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
-          <button type="button" class="menu-row" data-open="keuangan:qris"><span class="menu-text"><b>Verifikasi QRIS</b><small>Pembayaran otomatis, kamu hanya mengecek</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-open="keuangan:qris"><span class="menu-text"><b>Verifikasi QRIS &amp; Transfer</b><small>QRIS otomatis dicek, transfer SeaBank wajib kamu setujui</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:promo"><span class="menu-text"><b>Promo</b><small>Kode promo untuk pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:buat-promo"><span class="menu-text"><b>Buat promo baru</b><small>Bikin kode potongan harga</small></span><span class="chev" aria-hidden="true">›</span></button>
           </div>
@@ -440,7 +440,7 @@
           </div>
         </div>
         <div class="subpage" id="sub-keuangan-qris">
-          <div class="sub-head"><h2>Verifikasi QRIS</h2><p>Pembayaran kode unik lunas otomatis saat nominal pelanggan cocok. Kamu hanya mengecek mutasi; kalau uangnya tidak ada, batalkan lunasnya.</p></div>
+          <div class="sub-head"><h2>Verifikasi QRIS &amp; Transfer</h2><p>QRIS lunas otomatis, kamu hanya mengecek mutasi. Transfer SeaBank wajib kamu cek bukti + mutasi lalu setujui, pesanan baru jalan setelah itu.</p></div>
           <div class="sub-body">
             <div id="qrisList"><div class="empty loading">Memuat…</div></div>
             <button class="btn btn-ghost refresh-btn" data-refresh="keuangan">Muat ulang data</button>
@@ -949,8 +949,17 @@
         var box = document.getElementById('qrisList');
         try {
           var res = await window.ReangApi.get('/api/admin/qris-verify');
-          var orders = (res.data && res.data.qrisOrders) || []; var autoPaid = (res.data && res.data.autoPaid) || [];
-          box.innerHTML = (autoPaid.length ? '<h3 style="margin:4px 0 10px">Lunas otomatis — cek mutasi</h3>' + autoPaid.map(function(o){
+          var orders = (res.data && res.data.qrisOrders) || []; var autoPaid = (res.data && res.data.autoPaid) || []; var transferOrders = (res.data && res.data.transferOrders) || [];
+          box.innerHTML = (transferOrders.length ? '<h3 style="margin:4px 0 10px">Transfer SeaBank — wajib dicek &amp; disetujui</h3>' + transferOrders.map(function(o){
+              return '<div class="row"><div class="main">' +
+              '<div class="meta">Nominal transfer persis:</div>' +
+              '<div style="font-size:32px;font-weight:900;line-height:1.2;margin-top:2px">' + rupiah(o.transferPayAmount) + '</div>' +
+              '<div class="meta">Total ' + rupiah(o.totalAmount) + ' + kode unik ' + esc(o.transferUniqueCode) + '</div>' +
+              '<div class="title" style="margin-top:10px">' + esc(o.orderCode || o.orderId) + ' • ' + esc(o.customerName || '-') + '</div>' +
+              (o.proofDataUrl ? '<img class="proof-img" alt="Bukti transfer" src="' + esc(o.proofDataUrl) + '" style="max-width:100%;border-radius:14px;margin-top:10px" />' : '<div class="meta">Bukti tidak tersedia.</div>') +
+              '<div class="actions"><button class="btn btn-primary" style="flex:1 1 100%" data-qris="transfer_approve" data-id="' + esc(o.orderId) + '" data-amount="' + esc(o.transferPayAmount) + '" data-code="' + esc(o.orderCode || o.orderId) + '">Bukti + mutasi cocok, setujui lunas</button>' +
+              '<button class="btn btn-danger" style="flex:1 1 100%" data-qris="transfer_reject" data-id="' + esc(o.orderId) + '" data-amount="' + esc(o.transferPayAmount) + '" data-code="' + esc(o.orderCode || o.orderId) + '">Tolak transfer</button></div>' +
+              '</div></div>'; }).join('') : '') + (autoPaid.length ? '<h3 style="margin:4px 0 10px">Lunas otomatis — cek mutasi</h3>' + autoPaid.map(function(o){
               return '<div class="row"><div class="main">' +
               '<div class="meta">Nominal masuk persis:</div>' +
               '<div style="font-size:32px;font-weight:900;line-height:1.2;margin-top:2px">' + rupiah(o.qrisPayAmount) + '</div>' +
@@ -1347,7 +1356,7 @@
           } else if (btn.dataset.qris) {
             var qrisPayload = { orderId: btn.dataset.id, action: btn.dataset.qris };
             if (btn.dataset.qris === 'revoke') { var rr = window.prompt('Alasan membatalkan lunas QRIS order ' + btn.dataset.code + ' (wajib):'); if (rr === null) return; if (!rr.trim()) { showError('Alasan wajib diisi.'); return; } qrisPayload.reason = rr.trim(); }
-            else if (btn.dataset.qris === 'mark_paid') {
+            else if (btn.dataset.qris === 'mark_paid' || btn.dataset.qris === 'transfer_approve') {
               if (!window.confirm('Pastikan uang ' + rupiah(btn.dataset.amount) + ' untuk order ' + btn.dataset.code + ' sudah benar-benar masuk di mutasi. Tandai lunas?')) return;
             } else {
               var qrisReason = window.prompt('Alasan menolak pembayaran QRIS order ' + btn.dataset.code + ' (wajib):');
@@ -1357,7 +1366,7 @@
             }
             btn.disabled = true;
             await window.ReangApi.post('/api/admin/qris-verify', qrisPayload);
-            showOk(btn.dataset.qris === 'mark_paid' ? 'Pembayaran QRIS ditandai lunas.' : btn.dataset.qris === 'revoke' ? 'Lunas QRIS dibatalkan.' : 'Pembayaran QRIS ditolak.');
+            showOk(btn.dataset.qris === 'transfer_approve' ? 'Transfer disetujui, pesanan lunas.' : btn.dataset.qris === 'transfer_reject' ? 'Transfer ditolak.' : btn.dataset.qris === 'mark_paid' ? 'Pembayaran QRIS ditandai lunas.' : btn.dataset.qris === 'revoke' ? 'Lunas QRIS dibatalkan.' : 'Pembayaran QRIS ditolak.');
             await loadTab('keuangan', true);
           }
         } catch (err) {

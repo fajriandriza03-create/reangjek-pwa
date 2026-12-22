@@ -646,7 +646,7 @@
 
     <!-- Search Bar -->
     <div class="search-wrapper">
-      <div class="search-bar" onclick="window.handleServiceClick('/customer/food-shop.html', 'Cari Makanan & Layanan')">
+      <div class="search-bar" onclick="window.handleServiceClick('/makanan/', 'Cari Makanan & Layanan')">
         <span class="icon">🔍</span>
         <span class="placeholder">Mau pesan makan, ojek, atau kirim paket?</span>
         <span class="tag">Indramayu</span>
@@ -661,37 +661,37 @@
       </div>
       <div class="services-card">
         <div class="services-grid">
-          <div class="service-item" onclick="window.handleServiceClick('/customer/transport.html?mode=bike', 'ReangBike (Ojek Motor)')">
+          <div class="service-item" onclick="window.handleServiceClick('/motor/', 'ReangBike (Ojek Motor)')">
             <div class="service-icon-box bg-bike">🛵</div>
             <div class="service-label">Motor</div>
             <div class="service-desc">Antar jemput cepat</div>
           </div>
 
-          <div class="service-item" onclick="window.handleServiceClick('/customer/food-shop.html?type=food', 'ReangFood (Kuliner)')">
+          <div class="service-item" onclick="window.handleServiceClick('/makanan/', 'ReangFood (Kuliner)')">
             <div class="service-icon-box bg-food">🍜</div>
             <div class="service-label">Makanan</div>
             <div class="service-desc">Kuliner favorit</div>
           </div>
 
-          <div class="service-item" onclick="window.handleServiceClick('/customer/car-transport.html', 'ReangCar (Taksi Mobil)')">
+          <div class="service-item" onclick="window.handleServiceClick('/motor/?kendaraan=mobil', 'ReangCar (Taksi Mobil)')">
             <div class="service-icon-box bg-car">🚗</div>
             <div class="service-label">Mobil</div>
             <div class="service-desc">Nyaman sekeluarga</div>
           </div>
 
-          <div class="service-item" onclick="window.handleServiceClick('/customer/jastip.html', 'ReangJastip')">
+          <div class="service-item" onclick="window.handleServiceClick('/jastip/', 'ReangJastip')">
             <div class="service-icon-box bg-jastip">🛍️</div>
             <div class="service-label">Jastip</div>
             <div class="service-desc">Titip beli apa saja</div>
           </div>
 
-          <div class="service-item" onclick="window.handleServiceClick('/customer/express.html', 'ReangExpress (Kirim Paket)')">
+          <div class="service-item" onclick="window.handleServiceClick('/paket/', 'ReangExpress (Kirim Paket)')">
             <div class="service-icon-box bg-express">📦</div>
             <div class="service-label">Express</div>
             <div class="service-desc">Kirim paket kilat</div>
           </div>
 
-          <div class="service-item" onclick="window.handleServiceClick('/customer/food-shop.html?type=mart', 'ReangMart (Belanja)')">
+          <div class="service-item" onclick="window.handleServiceClick('/belanja/', 'ReangMart (Belanja)')">
             <div class="service-icon-box bg-mart">🛒</div>
             <div class="service-label">Belanja</div>
             <div class="service-desc">Kebutuhan harian</div>
@@ -706,20 +706,20 @@
         <h2 class="section-title">Promo & Info Spesial</h2>
       </div>
       <div class="promo-track" id="promoTrack">
-        <div class="promo-banner promo-1" onclick="window.handleServiceClick('/customer/transport.html?mode=bike', 'ReangBike (Ojek Motor)')">
+        <div class="promo-banner promo-1" onclick="window.handleServiceClick('/motor/', 'ReangBike (Ojek Motor)')">
           <span class="promo-badge">TARIF HEMAT WARGA</span>
           <h3>Keliling Indramayu Makin Irit!</h3>
           <p>Antar jemput sekolah, pasar, dan kantor dengan tarif transparan berbasis RJ-Maps.</p>
         </div>
-        <div class="promo-banner promo-2" onclick="window.handleServiceClick('/customer/food-shop.html?type=food', 'ReangFood (Kuliner)')">
+        <div class="promo-banner promo-2" onclick="window.handleServiceClick('/makanan/', 'ReangFood (Kuliner)')">
           <span class="promo-badge">KULINER LOKAL</span>
           <h3>Jajan Enak Tanpa Keluar Rumah</h3>
           <p>Dukung UMKM & warung kuliner asli Indramayu, diantar hangat sampai depan pintu.</p>
         </div>
-        <div class="promo-banner promo-3" onclick="window.handleServiceClick('/customer/express.html', 'ReangExpress (Kirim Paket)')">
+        <div class="promo-banner promo-3" onclick="window.handleServiceClick('/paket/', 'ReangExpress (Kirim Paket)')">
           <span class="promo-badge">KIRIM SEHARI SAMPAI</span>
           <h3>Kirim Paket & Dokumen Antar Kecamatan</h3>
-          <p>Lacak posisi kurir secara langsung lewat peta dengan pembayaran Cash, TF, atau QRIS.</p>
+          <p>Lacak posisi kurir secara langsung lewat peta dengan pembayaran Tunai, QRIS, atau Transfer SeaBank.</p>
         </div>
       </div>
       <div class="promo-dots" id="promoDots">
@@ -735,7 +735,7 @@
         <div class="info-strip-icon">💳</div>
         <div>
           <h4>Pembayaran Praktis & Aman</h4>
-          <p>Bisa bayar <strong>Cash (Tunai)</strong> ke driver, <strong>Transfer Bank</strong>, atau <strong>QRIS Resmi ReangJek</strong>.</p>
+          <p><strong>Tunai</strong> ke driver, <strong>QRIS</strong> JAJANIN - RESTAURANTS nominal persis berkode unik otomatis batas 5 menit tanpa unggah bukti, atau <strong>Transfer SeaBank</strong> 901989547063 a.n. Andriza Fajri wajib unggah bukti dan dicek admin dulu.</p>
         </div>
       </div>
     </section>
@@ -744,7 +744,7 @@
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Mitra Kuliner & Belanja</h2>
-        <span class="section-link" onclick="window.handleServiceClick('/customer/food-shop.html?type=all', 'Semua Mitra Resto & Mart')">Lihat Semua</span>
+        <span class="section-link" onclick="window.handleServiceClick('/makanan/', 'Semua Mitra Resto & Mart')">Lihat Semua</span>
       </div>
       <div class="merchant-list" id="popularMixedMerchantList"></div>
     </section>
@@ -1995,7 +1995,7 @@
   setInterval(syncBadgeNow, 800);
 })();
 </script>
-<a id="csAiBubble" href="/bantuan/index.html" aria-label="Tanya CS AI ReangJek, bisa digeser" style="position:fixed;right:16px;bottom:96px;z-index:9999;width:62px;height:62px;border-radius:50%;background:#075E63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;box-shadow:0 8px 24px rgba(7,94,99,.45);font-family:inherit;touch-action:none;cursor:grab;position:fixed;user-select:none;-webkit-user-select:none">
+<a id="csAiBubble" href="/bantuan" aria-label="Tanya CS AI ReangJek, bisa digeser" style="position:fixed;right:16px;bottom:96px;z-index:9999;width:62px;height:62px;border-radius:50%;background:#075E63;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-decoration:none;box-shadow:0 8px 24px rgba(7,94,99,.45);font-family:inherit;touch-action:none;cursor:grab;position:fixed;user-select:none;-webkit-user-select:none">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9h8"/><path d="M8 13h6"/><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>
   <span style="font-size:11px;font-weight:800;line-height:1">CS AI</span><span id="csAiBadge" style="display:none;position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font-size:12px;font-weight:800;line-height:22px;text-align:center;border:2px solid #fff">0</span>
 </a>

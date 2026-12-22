@@ -1,12 +1,86 @@
 {
-  "version": 2,
-  "routes": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
     },
     {
-      "handle": "filesystem"
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|bantuan)/index.html",
+      "destination": "/:page",
+      "permanent": true
+    },
+    {
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|bantuan).html",
+      "destination": "/:page",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index.js"
+    },
+    {
+      "source": "/motor",
+      "destination": "/motor/index.html"
+    },
+    {
+      "source": "/makanan",
+      "destination": "/makanan/index.html"
+    },
+    {
+      "source": "/jastip",
+      "destination": "/jastip/index.html"
+    },
+    {
+      "source": "/belanja",
+      "destination": "/belanja/index.html"
+    },
+    {
+      "source": "/paket",
+      "destination": "/paket/index.html"
+    },
+    {
+      "source": "/driver",
+      "destination": "/driver/index.html"
+    },
+    {
+      "source": "/resto",
+      "destination": "/resto/index.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html"
+    },
+    {
+      "source": "/bantuan",
+      "destination": "/bantuan/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
+        }
+      ]
     }
   ]
 }

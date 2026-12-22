@@ -12,12 +12,11 @@
     if(sudahMasuk()){location.href='/profil';return;}
     if(window.openLoginModal)window.openLoginModal('/profil','Masuk / Daftar Akun');
   };
-  var btn=document.getElementById('mgBtnMasuk');
-  function segarkan(){if(btn)btn.textContent=sudahMasuk()?'Profile Saya':'Masuk / Daftar';}
-  segarkan();var n=0,iv=setInterval(function(){segarkan();if(++n>20)clearInterval(iv);},1000);
+  /* Teks tombol Masuk/Profile diatur kunci-login.js. */
   var keluar=document.getElementById('mgKeluar');
   if(keluar)keluar.onclick=async function(){
     try{if(window.firebase&&firebase.auth)await firebase.auth().signOut();}catch(e){}
+    try{localStorage.removeItem('rj_user_profile');}catch(e){}
     location.href='/';
   };
   var p=location.pathname.replace(/\/+$/,'')||'/';

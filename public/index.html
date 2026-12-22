@@ -471,17 +471,17 @@
 
 <header class='mg-head'><img class='latar' data-mangga='latar' alt=''><div class='mg-head-in'>
 <div class='mg-brandrow'><div class='mg-brand'><img class='mg-brand-logo' data-mangga='logo' alt=''>ReangJek</div><a class='mg-bell' href='/pesanan' aria-label='Notifikasi dan pesanan'><svg class='mg-bell-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z'/><path d='M10 20a2.2 2.2 0 0 0 4 0'/></svg><i></i></a></div>
-<div class='mg-hello'>Halo, Andri!</div>
+<div class='mg-hello' id='mgHello'>Halo, Warga Indramayu!</div>
 <div class='mg-addr'><img data-mangga='pin' alt='' class='mg-pin'> Jl. Jenderal Sudirman, Indramayu</div>
 <a class='mg-search' href='/motor'><svg class='mg-cari-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.8-3.8'/></svg>Mau ke mana hari ini?</a>
 <button type='button' id='mgBtnMasuk' onclick='window.mgAuth&&window.mgAuth()' style='margin-top:14px;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.65);border-radius:99px;padding:10px 18px;font-weight:800'>Masuk / Daftar</button>
 </div></header>
 <main class='mg-main'>
-<section class='mg-wallet'><div><small><img class='mg-wallet-ikon' data-mangga='isisaldo' alt=''>Saldo</small><b>Rp 150.000</b></div><div><small><img class='mg-wallet-ikon' data-mangga='koin' alt=''>Point</small><b>2.450</b></div><div><small><img class='mg-wallet-ikon' data-mangga='voucher' alt=''>Voucher</small><b>3 Tiket</b></div></section>
+<section class='mg-wallet'><div><small><img class='mg-wallet-ikon' data-mangga='isisaldo' alt=''>Saldo</small><b class='mg-wallet-val' data-dummy='Rp 150.000'>Terkunci</b></div><div><small><img class='mg-wallet-ikon' data-mangga='koin' alt=''>Point</small><b class='mg-wallet-val' data-dummy='2.450'>Terkunci</b></div><div><small><img class='mg-wallet-ikon' data-mangga='voucher' alt=''>Voucher</small><b class='mg-wallet-val' data-dummy='3 Tiket'>Terkunci</b></div></section>
 <nav class='mg-grid'>
 <a class='mg-tile' href='/motor'><span class='box'><img data-mangga='ride' alt='ReangRide'></span>ReangRide</a>
 <a class='mg-tile' href='/motor?kendaraan=mobil'><span class='box'><img data-mangga='car' alt='ReangCar'></span>ReangCar</a>
-<a class='mg-tile' href='/makanan'><span class='box'><img data-mangga='food' alt='ReangFood'></span>ReangFood</a>
+<a class='mg-tile' data-kunci='1' href='/makanan'><span class='box'><img data-mangga='food' alt='ReangFood'></span>ReangFood</a>
 <a class='mg-tile' href='/jastip'><span class='box'><img data-mangga='jastip' alt='ReangJastip'></span>ReangJastip</a>
 <a class='mg-tile' href='/paket'><span class='box'><img data-mangga='delivery' alt='ReangDelivery'></span>ReangDelivery</a>
 <a class='mg-tile' href='/belanja'><span class='box'><img data-mangga='mart' alt='ReangMart'></span>ReangMart</a>
@@ -504,7 +504,7 @@
 <a class='mg-card' href='/makanan'><img data-mangga='merchant2' alt='Es Cuing Mangga'><div class='in'><b>Es Cuing &amp; Dawet Mangga Paoman</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8 • 0.8 km</div><span class='mg-badge'>Voucher Rp 5.000</span></div></a>
 <a class='mg-card' href='/makanan'><img data-mangga='merchant3' alt='Sate Blengong'><div class='in'><b>Sate Blengong H. Darma</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7 • 2.1 km</div><span class='mg-badge'>Promo Free Ongkir</span></div></a>
 </div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>Aktivitas Terakhir Kamu</h2></div>
+<section class='mg-sec' id='mgAktivitas' hidden><div class='mg-sechead'><h2>Aktivitas Terakhir Kamu</h2></div>
 <div class='mg-act'><span class='ico'><img data-mangga='ride' alt=''></span><div class='grow'><b>ReangRide • Ke Stasiun Jatibarang</b><small>12 Mar, 08:30 • Selesai • Kang Jaka • Rp 18.000</small></div><a class='mg-btn' href='/motor'>Pesan Lagi</a></div>
 <div class='mg-act'><span class='ico'><img data-mangga='food' alt=''></span><div class='grow'><b>ReangFood • Nasi Lengko Ibu Sunari</b><small>10 Mar, 12:15 • Selesai • Kang Roni • Rp 12.000</small></div><a class='mg-btn' href='/makanan'>Pesan Lagi</a></div>
 <div id="rjPwaInstallBanner" class="rj-install" hidden>
@@ -1854,5 +1854,5 @@
   pasang(); new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script></body>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script></body>
 </html>

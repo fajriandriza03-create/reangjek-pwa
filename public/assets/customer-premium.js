@@ -1,6 +1,6 @@
 
 (function(){
-  // Isi aset 2D layanan ReangJek (buatan Yuti + troli contact sheet koordinator)
+  // Isi aset 2D layanan ReangJek (buatan Yuti + ojek/troli contact sheet koordinator)
   function isiGambar(){
     if(!window.RJ_LAYANAN_IMG) return;
     document.querySelectorAll('img[data-layanan]').forEach(function(i){
@@ -19,10 +19,31 @@
     if(window.openLoginModal) window.openLoginModal('/profil','Masuk / Daftar Akun');
   };
   var btn=document.getElementById('cpBtnMasuk'), sapa=document.getElementById('cpSapa');
+  function sapaanJam(){var h=new Date().getHours();return h<11?'Selamat Pagi':h<15?'Selamat Siang':h<19?'Selamat Sore':'Selamat Malam'}
+  var terakhirDimuat=false;
+  function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function muatTerakhir(){
+    var el=document.getElementById('cpLastBody');
+    if(!el||terakhirDimuat||!sudahMasuk()||!window.ReangApi) return;
+    terakhirDimuat=true;
+    window.ReangApi.get('/api/customer/order-list').then(function(r){
+      var all=(r&&(r.orders||r.data&&r.data.orders))||[];
+      if(!all.length) return;
+      var o=all[0], svc=String(o.service||o.type||'motor').toLowerCase();
+      var rute=(o.pickupAddress||o.from||o.restoName||'')+((o.dropoffAddress||o.to)?' \u2192 '+(o.dropoffAddress||o.to):'');
+      var st=String(o.status||'').toLowerCase();
+      var label=['selesai','completed'].indexOf(st)>=0?'Selesai':['dibatalkan','cancelled'].indexOf(st)>=0?'Dibatalkan':'Dalam proses';
+      var tgl=o.createdAt?new Date(o.createdAt):null;
+      var waktu=tgl&&!isNaN(tgl)?' \u2022 '+tgl.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+', '+tgl.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'';
+      var href={'motor':'/motor','mobil':'/motor?kendaraan=mobil','makanan':'/makanan','jastip':'/jastip','paket':'/paket','belanja':'/belanja'}[svc]||'/pesanan';
+      el.innerHTML="<div class='cp-last-row'><div class='cp-last-ico'><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><circle cx='5.5' cy='17' r='3.2'/><circle cx='18.5' cy='17' r='3.2'/><path d='M5.5 17h4l2.5-6h4l2.5 6M9 8h3l1.5 3'/></svg></div><div class='cp-last-main'><div class='cp-last-route'>"+esc(rute||'Pesanan '+svc)+"</div><div class='cp-last-status'>"+label+waktu+"</div></div><div class='cp-last-side'><div class='cp-last-price'>Rp "+Number(o.total||o.fare||0).toLocaleString('id-ID')+"</div><a class='cp-again' href='"+href+"'>Pesan Lagi</a></div></div>";
+    }).catch(function(){terakhirDimuat=false});
+  }
   function segarkan(){
     if(btn) btn.textContent=sudahMasuk()?'Profil Saya':'Masuk / Daftar';
     var u=window.rjState&&window.rjState.currentUserProfile;
-    if(sapa&&u&&u.name) sapa.textContent='Halo, '+String(u.name).split(' ')[0]+'!';
+    if(sapa) sapa.textContent='Halo, '+(u&&u.name?String(u.name).split(' ')[0]+', ':'')+sapaanJam()+'!';
+    muatTerakhir();
   }
   segarkan(); var n=0, iv=setInterval(function(){ segarkan(); if(++n>20) clearInterval(iv); },1000);
   // Tab bawah hanya di halaman utama, jangan menutupi tombol pesan layanan

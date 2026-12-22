@@ -1,17 +1,35 @@
-<!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Profil Saya — ReangJek</title>
-<link rel='stylesheet' href='/assets/customer-premium.css'></head><body><div class='cp-wrap'>
-<a href='/' style='font-size:22px;text-decoration:none'>←</a><h1 style='display:inline;margin-left:12px'>Profil Saya</h1>
-<div class='cp-last'><h2 id='nama'>Tamu</h2><span class='cp-chip on'>Member ReangJek</span><p id='email' style='color:var(--mut)'></p></div>
-<div class='cp-saldo' style='margin:16px 0'><div class='lbl'>Saldo Dompet</div><div class='amt'>SEGERA</div><div class='row'><span>Poin SEGERA</span><span>Voucher SEGERA</span></div></div>
-<div class='cp-menu'>
-<a href='#' onclick="alert('Alamat tersimpan SEGERA');return false">📍 Alamat Tersimpan <span class='cp-soon'>SEGERA</span></a>
-<a href='/dompet'>💳 Metode Pembayaran</a>
-<a href='#' onclick="alert('Voucher SEGERA');return false">🎟 Voucher &amp; Promo Saya <span class='cp-soon'>SEGERA</span></a>
-<a href='#' onclick="alert('Keamanan akun mengikuti login Google/email.');return false">🛡 Keamanan Akun</a>
-<a href='/bantuan'>🎧 Pusat Bantuan</a></div>
-<button id='keluar' style='width:100%;padding:16px;margin-top:18px;background:transparent!important;border:1px solid var(--red)!important;color:var(--red)!important'>Keluar Akun</button></div>
+<!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Profil — ReangJek</title>
+<link rel='stylesheet' href='/assets/mangga.css'></head><body>
+<header class='mg-pagehead'><img class='latar' data-mangga='tugu' alt=''><div class='mg-pagehead-in'><h1>Profil 🥭</h1>
+<div class='mg-profile'><span class='mg-ava' id='mgAva'>A</span><div><div style='font-size:28px;font-weight:800' id='mgNama'>Andri</div>
+<div id='mgKontak'>+62 812-3456-7890 • andri@email.com</div><div>Pelanggan Setia • Member Emas 🏅</div><span class='mg-chip' style='background:#fff'>✔ Verified</span></div></div>
+</div></header>
+<main class='mg-sheet'>
+<section class='mg-stats'><div><small>ReangPay</small><b>Rp 150.000</b></div><div><small>Poin Reang</small><b>2.450</b></div><div><small>Voucher</small><b>3 Tiket</b></div></section>
+<h2 class='mg-secttl'>Akun &amp; Keamanan</h2>
+<nav class='mg-menu'>
+<a href='#' onclick="alert('Ubah profil SEGERA.');return false"><span>✏️ Ubah Profil</span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('Alamat tersimpan SEGERA.');return false"><span>📍 Alamat Tersimpan<small>Jl. Jenderal Sudirman, Rumah, Kantor</small></span><span class='chev'>›</span></a>
+<a href='/dompet'><span>💳 Metode Pembayaran<small>ReangPay, Bank, Tunai</small></span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('Keamanan akun mengikuti login Google/email.');return false"><span>🛡 Keamanan Akun &amp; PIN</span><span class='chev'>›</span></a>
+</nav>
+<h2 class='mg-secttl'>Aktivitas &amp; Reward</h2>
+<nav class='mg-menu'>
+<a href='/pesanan'><span>🧾 Riwayat Transaksi</span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('ReangMisi SEGERA hadir.');return false"><span>🏆 Tantangan &amp; ReangMisi</span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('Promo dan kupon SEGERA hadir.');return false"><span>🎟 Promo &amp; Kupon Saya</span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('Undang teman SEGERA hadir.');return false"><span>🎁 Undang Teman &amp; Dapat Saldo</span><span class='chev'>›</span></a>
+</nav>
+<h2 class='mg-secttl'>Bantuan &amp; Informasi</h2>
+<nav class='mg-menu'>
+<a href='/bantuan'><span>🎧 Pusat Bantuan ReangCare</span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('Syarat dan ketentuan SEGERA.');return false"><span>📄 Syarat &amp; Ketentuan</span><span class='chev'>›</span></a>
+<a href='#' onclick="alert('ReangJek, dari Indramayu untuk Indramayu.');return false"><span>ℹ️ Tentang ReangJek</span><span class='chev'>›</span></a>
+<button type='button' id='mgKeluar' style='color:#d32f2f;font-weight:700'><span>↪ Keluar Akun</span></button>
+</nav>
+<p class='mg-muted' style='text-align:center'>ReangJek • Bangga Produk Indramayu<br><small>Data contoh</small></p></main>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
-<script>firebase.auth().onAuthStateChanged(function(u){if(u){document.getElementById('nama').textContent=u.displayName||'Pengguna ReangJek';document.getElementById('email').textContent=u.email||''}});
-document.getElementById('keluar').onclick=async function(){await firebase.auth().signOut();location.href='/'};</script><script src='/assets/customer-premium.js'></script></body></html>
+<script>firebase.auth().onAuthStateChanged(function(u){if(u){var n=u.displayName||'Pengguna ReangJek';document.getElementById('mgNama').textContent=n;document.getElementById('mgAva').textContent=n.charAt(0).toUpperCase();if(u.email)document.getElementById('mgKontak').textContent=u.email;}});</script>
+<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script></body></html>

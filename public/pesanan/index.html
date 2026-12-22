@@ -1,22 +1,24 @@
-<!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Riwayat Pesanan — ReangJek</title>
-<link rel='stylesheet' href='/assets/customer-premium.css'></head><body><div class='cp-wrap'>
-<a href='/' style='font-size:22px;text-decoration:none'>←</a><h1 style='display:inline;margin-left:12px'>Riwayat Pesanan</h1>
-<div style='margin:18px 0'><span class='cp-chip on' data-f='proses'>Dalam Proses</span><span class='cp-chip' data-f='selesai'>Selesai</span><span class='cp-chip' data-f='batal'>Dibatalkan</span></div>
-<div id='svc'></div><div id='list'><p>Memuat pesanan… Masuk dulu bila belum.</p></div></div>
+<!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Pesanan — ReangJek</title>
+<link rel='stylesheet' href='/assets/mangga.css'></head><body>
+<header class='mg-pagehead'><img class='latar' data-mangga='tugu' alt=''><div class='mg-pagehead-in'><h1>Pesanan 🥭</h1>
+<div class='mg-seg'><span class='on'>● Sedang Berjalan</span><span>Riwayat</span><span>Dibatalkan</span></div></div></header>
+<main class='mg-sheet'><section class='mg-panel'><h2>Pesanan Aktif</h2>
+<div class='mg-row'><b>🛵 ReangRide • Dalam Perjalanan</b><span class='mg-chip'>Driver menuju lokasimu</span></div>
+<div class='mg-driver' style='padding:14px 0'><span class='mg-ava'>J</span><div style='flex:1'><b>Kang Jaka S. • Honda Vario</b><div class='mg-muted'>E 4821 PK &nbsp; ⭐ 4.9</div></div><a class='mg-btn' href='/bantuan'>💬 Chat</a></div>
+<div class='mg-row'><span>🟢 <span class='mg-muted'>Lokasi Penjemputan:</span><br><b>Jl. Jenderal Sudirman No. 42 (Depan Tugu Mangga)</b></span></div>
+<div class='mg-row'><span>📍 <span class='mg-muted'>Tujuan:</span><br><b>Stasiun Jatibarang, Indramayu</b></span></div>
+<div class='mg-row'><span class='mg-muted'>Tiba dalam <b style='color:var(--ink)'>~7 menit</b></span><span>🥭</span></div>
+<div class='mg-row'><span>Total: <span class='mg-total'>Rp 16.000</span></span><span class='mg-muted'>Saldo ReangPay</span></div>
+</section>
+<h2 class='mg-secttl'>Riwayat Terakhir</h2>
+<section class='mg-panel'><div class='mg-row'><b>ReangFood • Nasi Lengko Ibu Sunari</b><b>Rp 24.000 <span class='mg-muted'>(1 item)</span></b></div>
+<p class='mg-muted'>Kemarin, 12:30 • Selesai</p><div class='mg-row'><span>1x Nasi Lengko Spesial Telur</span><span><a class='mg-btn' href='/makanan'>Pesan Lagi</a> <button class='mg-btn' type='button' onclick="alert('Rating SEGERA.')">Beri Rating ⭐ 5</button></span></div></section>
+<section class='mg-panel'><div class='mg-row'><b>ReangMart • Toko Buah Mangga Paoman</b><b>Rp 45.000</b></div>
+<p class='mg-muted'>10 Des • Selesai</p><div class='mg-row'><span>2 kg Mangga Gedong Gincu Indramayu</span><a class='mg-btn' href='/belanja'>Pesan Lagi</a></div></section>
+<section class='mg-panel'><div class='mg-row'><b>ReangCar • Perjalanan ke Pantai Karangsong</b><b>Rp 52.000</b></div>
+<p class='mg-muted'>08 Des • Selesai</p><div class='mg-row'><span>Pantai Karangsong, Indramayu</span><a class='mg-btn' href='/motor?kendaraan=mobil'>Pesan Lagi</a></div></section>
+<p class='mg-muted' style='text-align:center;font-size:12px'>Data contoh</p></main>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
-<script>
-var all=[],f='proses',svc='semua';
-var svcs=['semua','motor','makanan','jastip','paket','belanja'];
-document.getElementById('svc').innerHTML=svcs.map(function(s){return "<span class='cp-chip"+(s==='semua'?' on':'')+"' data-s='"+s+"'>"+s+"</span>"}).join('');
-function render(){var el=document.getElementById('list');
-var rows=all.filter(function(o){var st=String(o.status||'').toLowerCase();
-var ok=f==='proses'?['selesai','completed','dibatalkan','cancelled'].indexOf(st)<0:f==='selesai'?['selesai','completed'].indexOf(st)>=0:['dibatalkan','cancelled'].indexOf(st)>=0;
-return ok&&(svc==='semua'||String(o.service||o.type||'').indexOf(svc)>=0)});
-el.innerHTML=rows.length?rows.map(function(o){return "<div class='cp-last'><b>"+(o.service||o.type||'Pesanan')+"</b> • "+(o.status||'')+"<p style='color:var(--mut)'>"+(o.pickupAddress||o.from||'')+" → "+(o.dropoffAddress||o.to||'')+"</p><b>Rp "+Number(o.total||o.fare||0).toLocaleString('id-ID')+"</b> <a href='/resi?id="+(o.id||'')+"'>Lacak</a></div>"}).join(''):"<p>Belum ada pesanan di tab ini.</p>"}
-document.addEventListener('click',function(e){if(e.target.dataset.f){f=e.target.dataset.f;document.querySelectorAll('[data-f]').forEach(function(c){c.classList.toggle('on',c.dataset.f===f)});render()}
-if(e.target.dataset.s){svc=e.target.dataset.s;document.querySelectorAll('[data-s]').forEach(function(c){c.classList.toggle('on',c.dataset.s===svc)});render()}});
-firebase.auth().onAuthStateChanged(async function(u){if(!u){document.getElementById('list').innerHTML="<p>Masuk dulu di beranda untuk lihat pesanan.</p>";return}
-try{var r=await window.ReangApi.get('/api/customer/order-list');all=(r&&(r.orders||r.data&&r.data.orders))||[];render()}catch(e){document.getElementById('list').innerHTML='<p>Gagal memuat, coba lagi.</p>'}});
-</script><script src='/assets/customer-premium.js'></script></body></html>
+<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script></body></html>

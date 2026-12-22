@@ -598,17 +598,61 @@
     letter-spacing: 0.15px;
   }
 </style>
-<link rel='stylesheet' href='/assets/customer-premium.css'></head>
-<body class='cp-home'><div class='cp-hero' id='cpHero'>
-<div class='cp-top'><div class='cp-loc'><svg width='26' height='26' viewBox='0 0 24 24' fill='#00c853'><path d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/></svg><span>Indramayu, Jawa Barat</span><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#93a3b5' stroke-width='2.4' stroke-linecap='round'><path d='M6 9l6 6 6-6'/></svg></div>
-<div class='cp-icons'><a class='cp-iconbtn' href='/makanan' aria-label='Cari makanan dan layanan'><svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.8-3.8'/></svg></a><a class='cp-iconbtn cp-bell' href='/pesanan' aria-label='Pesanan dan notifikasi'><svg width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z'/><path d='M10 20a2.2 2.2 0 0 0 4 0'/></svg><i></i></a></div></div>
-<div class='cp-saparow'><div class='cp-sapa' id='cpSapa'>Halo, Selamat Pagi!</div><button type='button' class='cp-masuk' id='cpBtnMasuk' onclick='window.cpAuth&&window.cpAuth()'>Masuk / Daftar</button></div>
-<div class='cp-saldo'><div class='cp-saldo-top'><div><div class='lbl'>Saldo Dompet</div><div class='amt'>SEGERA</div></div><button type='button' class='cp-topup' onclick="alert('Top up saldo SEGERA, belum aktif.')"><span class='cp-plus'>+</span> Top Up</button></div><div class='row'><span><svg width='18' height='18' viewBox='0 0 24 24' fill='#fff'><path d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'/></svg> Poin: <b>SEGERA</b></span><i class='cp-dot'></i><span><svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2'><path d='M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2.5 2.5 0 0 0 0-5z'/><path d='M13 6v2M13 11v2M13 16v2'/></svg> Voucher: <b>SEGERA</b></span></div></div>
-<div class='cp-h'>Layanan Utama</div><div class='cp-grid'><a class='cp-tile' href='/motor'><img data-layanan='ojekberanda' alt='Ojek'><span>Ojek</span></a><a class='cp-tile' href='/motor?kendaraan=mobil'><img data-layanan='mobil' alt='Mobil'><span>Mobil</span></a><a class='cp-tile' href='/makanan'><img data-layanan='makanan' alt='Makanan'><span>Makanan</span></a><a class='cp-tile' href='/jastip'><img data-layanan='jastip' alt='Jastip'><span>Jastip</span></a><a class='cp-tile' href='/paket'><img data-layanan='paket' alt='Paket'><span>Paket</span></a><a class='cp-tile' href='/belanja'><img data-layanan='belanja' alt='Belanja'><span>Belanja</span></a></div>
-<div class='cp-banner'><div class='cp-banner-txt'><b>Diskon Ongkir 50%</b><span>Khusus orderan hari ini &bull; S&amp;K berlaku</span></div><img data-layanan='banner' alt='Kurir ReangJek'><button type='button' class='cp-klaim' onclick="alert('Promo SEGERA, belum aktif.')">Klaim</button></div>
-<div class='cp-last'><b class='cp-last-h'>Pesanan Terakhir</b><div id='cpLastBody'><p class='cp-last-empty'>Belum ada pesanan. Pesanan terakhirmu tampil di sini.</p></div></div>
+<link rel='stylesheet' href='/assets/mangga.css'></head>
+<body class='cp-home'>
+<header class='mg-head'><img class='latar' data-mangga='latar' alt=''><div class='mg-head-in'>
+<div class='mg-brandrow'><div class='mg-brand'>ReangJek <span class='mg-mango'>🥭</span></div><a class='mg-bell' href='/pesanan' aria-label='Notifikasi dan pesanan'>🔔<i></i></a></div>
+<div class='mg-hello'>Halo, Andri!</div>
+<div class='mg-addr'>📍 Jl. Jenderal Sudirman, Indramayu</div>
+<a class='mg-search' href='/motor'><span>🔎</span> Mau ke mana hari ini?</a>
+<button type='button' id='mgBtnMasuk' onclick='window.mgAuth&&window.mgAuth()' style='margin-top:14px;background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.65);border-radius:99px;padding:10px 18px;font-weight:800'>Masuk / Daftar</button>
+</div></header>
+<main class='mg-main'>
+<section class='mg-wallet'><div><small>👛 Saldo</small><b>Rp 150.000</b></div><div><small>⭐ Point</small><b>2.450</b></div><div><small>🎟 Voucher</small><b>3 Tiket</b></div></section>
+<nav class='mg-grid'>
+<a class='mg-tile' href='/motor'><span class='box'><img data-mangga='ride' alt='ReangRide'></span>ReangRide</a>
+<a class='mg-tile' href='/motor?kendaraan=mobil'><span class='box'><img data-mangga='car' alt='ReangCar'></span>ReangCar</a>
+<a class='mg-tile' href='/makanan'><span class='box'><img data-mangga='food' alt='ReangFood'></span>ReangFood</a>
+<a class='mg-tile' href='/jastip'><span class='box'><img data-mangga='jastip' alt='ReangJastip'></span>ReangJastip</a>
+<a class='mg-tile' href='/paket'><span class='box'><img data-mangga='delivery' alt='ReangDelivery'></span>ReangDelivery</a>
+<a class='mg-tile' href='/belanja'><span class='box'><img data-mangga='mart' alt='ReangMart'></span>ReangMart</a>
+</nav>
+<section class='mg-promo'><img data-mangga='promo' alt='Promo Indramayu diskon 50 persen'></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Kuliner Khas Indramayu Terlaris</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
+<a class='mg-card' href='/makanan'><img data-mangga='kuliner1' alt='Nasi Lengko'><div class='in'><b>Nasi Lengko Ibu Sunari</b><div class='rate'>⭐ 4.8 (1.2 km)</div><span class='price'>Rp 12.000</span><br><span class='mg-badge'>Diskon 20%</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='kuliner2' alt='Pedesan Entog'><div class='in'><b>Pedesan Entog Bang Doel</b><div class='rate'>⭐ 4.9 (2.4 km)</div><span class='price'>Rp 25.000</span><br><span class='mg-badge'>Promo Free Ongkir</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='kuliner3' alt='Pindang Gombyang'><div class='in'><b>Pindang Gombyang Karangsong</b><div class='rate'>⭐ 4.7 (3.1 km)</div><span class='price'>Rp 35.000</span></div></a>
+</div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>ReangMisi - Tantangan Berhadiah</h2></div><div class='mg-misi'><h3>🏅 Selesaikan Misi, Dapat Voucher!</h3><div class='in'><b>2/3 Perjalanan ReangRide</b><div class='mg-bar'><i></i></div><div style='display:flex;justify-content:space-between;align-items:center;gap:10px'><span>Hadiah: Voucher Diskon Rp 15.000</span><button class='mg-btn' type='button' onclick="alert('ReangMisi SEGERA hadir.')">Ambil Hadiah</button></div></div></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Belanja Hemat di ReangMart</h2><a href='/belanja'>Lihat Semua ›</a></div><div class='mg-cards'>
+<a class='mg-card' href='/belanja'><img data-mangga='martitem1' alt='Mangga Gedong Gincu'><div class='in'><b>Mangga Gedong Gincu (1 kg)</b><div class='rate'>⭐ 4.9</div><span class='price'>Rp 22.000</span><br><span class='mg-badge'>Diskon 15%</span></div></a>
+<a class='mg-card' href='/belanja'><img data-mangga='martitem2' alt='Kerupuk Kulit Ikan'><div class='in'><b>Kerupuk Kulit Ikan Karangsong</b><div class='rate'>⭐ 4.8</div><span class='price'>Rp 14.000</span></div></a>
+<a class='mg-card' href='/belanja'><img data-mangga='martitem3' alt='Beras Cianjur'><div class='in'><b>Beras Cianjur Indramayu (5 kg)</b><div class='rate'>⭐ 4.7</div><span class='price'>Rp 68.000</span></div></a>
+</div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Info &amp; Wisata Indramayu</h2></div><div class='mg-wide'><h3>Jalan-Jalan ke Pantai Karangsong</h3><p>Pake ReangCar hemat s.d. 30% dengan kode <b style='color:#ffd54f'>REANGWISATA</b></p><a class='mg-btn' href='/motor?kendaraan=mobil'>Cek Promo</a></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Promo Merchant Terdekat</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
+<a class='mg-card' href='/makanan'><img data-mangga='merchant1' alt='Oleh-Oleh Mangga'><div class='in'><b>Oleh-Oleh Mangga Ibu Ida</b><div class='rate'>⭐ 4.9 • 1.5 km</div><span class='mg-badge'>Diskon 25% Semua Produk</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='merchant2' alt='Es Cuing Mangga'><div class='in'><b>Es Cuing &amp; Dawet Mangga Paoman</b><div class='rate'>⭐ 4.8 • 0.8 km</div><span class='mg-badge'>Voucher Rp 5.000</span></div></a>
+<a class='mg-card' href='/makanan'><img data-mangga='merchant3' alt='Sate Blengong'><div class='in'><b>Sate Blengong H. Darma</b><div class='rate'>⭐ 4.7 • 2.1 km</div><span class='mg-badge'>Promo Free Ongkir</span></div></a>
+</div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Aktivitas Terakhir Kamu</h2></div>
+<div class='mg-act'><span class='ico'><img data-mangga='ride' alt=''></span><div class='grow'><b>ReangRide • Ke Stasiun Jatibarang</b><small>12 Mar, 08:30 • Selesai • Kang Jaka • Rp 18.000</small></div><a class='mg-btn' href='/motor'>Pesan Lagi</a></div>
+<div class='mg-act'><span class='ico'><img data-mangga='food' alt=''></span><div class='grow'><b>ReangFood • Nasi Lengko Ibu Sunari</b><small>10 Mar, 12:15 • Selesai • Kang Roni • Rp 12.000</small></div><a class='mg-btn' href='/makanan'>Pesan Lagi</a></div>
+<div id="rjPwaInstallBanner" class="rj-install" hidden>
+  <img src="/assets/icons/icon-192x192.png" alt="REANG-JEK" />
+  <div class="rj-install-txt">
+    <b>Install Aplikasi REANG-JEK</b>
+    <span>Pasang di layar utama HP untuk akses cepat &amp; layar penuh.</span>
+  </div>
+  <button id="rjBtnInstallPwa" type="button" class="rj-install-btn">Install</button>
+  <button id="rjBtnClosePwa" type="button" class="rj-install-close" aria-label="Tutup banner install">&times;</button>
 </div>
-
+</div>
+</section>
+<section class='mg-sec'><div class='mg-sechead'><h2>ReangPeduli - Donasi &amp; Komunitas</h2></div><div class='mg-wide'><h3>Donasi Nelayan Karangsong &amp; Mangrove</h3><p>Bantu lestarikan pesisir Indramayu bersama ReangJek</p><button class='mg-btn' type='button' onclick="alert('ReangPeduli SEGERA hadir.')">Donasi Sekarang</button></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Butuh Bantuan? ReangCare 24/7</h2></div><div class='mg-help'><a href='/bantuan'><b>❓ Pusat Bantuan</b><small>Solusi cepat masalahmu</small></a><a href='/bantuan'><b>📞 Hubungi Kami</b><small>Layanan pelanggan 24 jam</small></a></div></section>
+<footer class='mg-foot'><img data-mangga='logo' alt='Logo ReangJek' style='width:230px;margin:0 auto 14px'><h3>Dari Indramayu, Untuk Indramayu</h3><p>Bangga Produk Lokal • Kamu sudah sampai di akhir beranda</p><button class='mg-btn' type='button' onclick='window.scrollTo({top:0,behavior:"smooth"})'>↑ Kembali ke Atas</button><div class='dummy'>Tampilan dengan data contoh • ReangJek • Bangga Produk Indramayu</div></footer>
+</main>
 <!-- RJ_CUSTOM_SPLASH_START -->
 <div id="rjCustomSplash" style="position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:linear-gradient(165deg,#047857 0%,#065f46 65%,#064e3b 100%);opacity:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;color:#ffffff;transition:opacity 0.35s ease, visibility 0.35s ease;">
   <div style="width:142px;height:142px;border-radius:34px;background:#065f46;border:3px solid rgba(250,204,21,0.45);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 38px rgba(0,0,0,0.28);overflow:hidden;margin-bottom:22px;">
@@ -1161,17 +1205,6 @@
 
 
 <!-- PWA_AUTO_INSTALL_BANNER_START -->
-<div id="rjPwaInstallBanner" style="display:none;position:fixed;left:12px;right:12px;bottom:76px;z-index:9999;background:#ffffff;border:1.5px solid #047857;border-radius:16px;padding:12px 14px;box-shadow:0 12px 28px rgba(0,0,0,0.18);align-items:center;gap:12px;font-family:inherit;">
-  <img src="/assets/icons/icon-192x192.png" alt="REANG-JEK" style="width:46px;height:46px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid #d1fae5;" />
-  <div style="flex:1;min-width:0;">
-    <div style="font-weight:700;font-size:14px;color:#064e3b;line-height:1.25;">Install Aplikasi REANG-JEK</div>
-    <div style="font-size:12px;color:#4b5563;line-height:1.3;margin-top:2px;">Pasang di layar utama HP untuk akses cepat & layar penuh.</div>
-  </div>
-  <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-    <button id="rjBtnInstallPwa" type="button" style="background:#047857;color:#ffffff;border:none;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;">Install</button>
-    <button id="rjBtnClosePwa" type="button" aria-label="Tutup" style="background:#f3f4f6;color:#6b7280;border:none;border-radius:8px;width:28px;height:28px;font-size:14px;font-weight:700;cursor:pointer;">✕</button>
-  </div>
-</div>
 <script>
   (function initReangjekAutoInstallPrompt() {
     let deferredPrompt = null;
@@ -1189,7 +1222,7 @@
 
     let installAllowed = false;
     function showInstallBanner() {
-      if (banner && !dismissedThisTab && installAllowed) banner.style.display = 'flex';
+      if (banner && !dismissedThisTab && installAllowed) banner.hidden = false;
     }
     function allowInstallBanner() { installAllowed = true; showInstallBanner(); }
     window.addEventListener('scroll', function onScrollInstall() {
@@ -1197,7 +1230,7 @@
     }, { passive: true });
 
     function hideInstallBanner() {
-      if (banner) banner.style.display = 'none';
+      if (banner) banner.hidden = true;
     }
 
     // 1. Jika browser menembakkan beforeinstallprompt, simpan prompt-nya & tampilkan banner
@@ -2057,5 +2090,5 @@
   pasang(); new MutationObserver(pasang).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script src='/assets/layanan-img.js'></script><script src='/assets/customer-premium.js'></script></body>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});</script><script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script></body>
 </html>

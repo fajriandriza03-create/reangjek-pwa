@@ -3,130 +3,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pesan Makanan — ReangJek</title>
+<title>ReangFood — ReangJek</title>
+<link rel="stylesheet" href="/assets/mangga.css">
 <style>
-:root{
-  --brand:#075E63; --brand-dark:#05494d; --bg:#F7F8F7; --card:#fff;
-  --ink:#17211D; --muted:#5c6b64; --line:#e2e8e4; --warn:#b7791f;
-  --bad:#8a1f1f; --bad-bg:#fdecec; --ok-bg:#e7f2ee; --radius:16px;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:16px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:20px 20px 220px}
-header{padding:8px 0 4px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:21px;margin:22px 0 8px}
-.sub{color:var(--muted);margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-top:14px}
-.hidden{display:none!important}
-.muted{color:var(--muted)} .small{font-size:14px}
-.row{display:flex;gap:12px;align-items:flex-start}
-.grow{flex:1;min-width:0}
-.avatar{width:52px;height:52px;border-radius:14px;background:var(--ok-bg);color:var(--brand);
-  display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;flex:none}
-.thumb{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:none;background:var(--ok-bg)}
-.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--ok-bg);
-  color:var(--brand);font-size:13px;font-weight:700}
-.chip.bad{background:var(--bad-bg);color:var(--bad)}
-.chip.warn{background:#fdf3e0;color:var(--warn)}
-.price{font-weight:800;color:var(--brand)}
-.strike{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:14px}
+:root{--teal:#0b6e6e;--teal2:#0e8388;--ink:#111827;--muted:#64748b;--line:#e2e8f0;--mango:#f59e0b;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 210px}
+header.rf-head{display:flex;align-items:center;gap:14px;padding:18px 0 12px;background:#fff}
+.rf-back{width:44px;height:44px;border:0;background:#fff;font-size:30px;line-height:1;cursor:pointer;color:#111;padding:0}
+h1{font-size:27px;margin:0;color:#111;letter-spacing:-.02em;flex:1}
+#pageSub{color:var(--muted);margin:2px 0 0;font-size:14px}
+.rf-logo{width:52px;height:52px;object-fit:contain;background:transparent}
+h2{font-size:21px;margin:26px 0 12px;letter-spacing:-.01em}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:14px}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:#e6f4f1;color:var(--teal);font-size:13px;font-weight:700}
+.chip.bad{background:#fdecec;color:#8a1f1f}.chip.warn{background:#fdf3e0;color:#b7791f}
+.price{font-weight:800;color:var(--ink)}.strike{text-decoration:line-through;color:var(--muted);font-weight:400;font-size:14px}
 button{font-family:inherit}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:800;
-  cursor:pointer;padding:12px 16px;background:#fff;color:var(--brand)}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-primary:active{background:var(--brand-dark)}
-.btn-ghost{border:2px solid var(--brand)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.tapcard{width:100%;text-align:left;cursor:pointer;font-size:16px;color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:56px;border:0;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;padding:12px 16px;background:#fff;color:var(--teal)}
+.btn-primary{background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff}
+.btn-ghost{border:2px solid var(--teal)}.btn[disabled]{opacity:.45;cursor:not-allowed}
 label{display:block;font-weight:700;margin:14px 0 6px}
-input,textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;
-  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
-  font-family:inherit}
+input,textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
 textarea{min-height:76px;resize:vertical}
-.err{display:none;background:var(--bad-bg);color:var(--bad);border-radius:12px;
-  padding:12px;margin-top:12px}
-.err.show{display:block}
+.err{display:none;background:#fdecec;color:#8a1f1f;border-radius:12px;padding:12px;margin-top:12px}.err.show{display:block}
 .notice{background:#fdf3e0;color:#6d4c10;border-radius:12px;padding:12px;margin-top:14px}
-.empty{text-align:center;color:var(--muted);padding:28px 16px}
-.bottomBar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,248,247,.97);
-  border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:20}
-.bottomInner{max-width:560px;margin:0 auto}
-.btnrow{display:flex;gap:10px;margin-top:10px}
-.btnrow .btn{flex:1}
-.stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:52px;height:52px;border-radius:14px;border:2px solid var(--brand);
-  background:#fff;color:var(--brand);font-size:24px;font-weight:800;cursor:pointer;flex:none}
-.stepper button[disabled]{opacity:.4}
+.empty{text-align:center;color:var(--muted);padding:24px 16px}
+.bottomBar{pointer-events:none;position:fixed;left:0;right:0;bottom:74px;background:rgba(255,255,255,.97);padding:10px 16px;z-index:20}
+.bottomInner{max-width:560px;margin:0 auto;pointer-events:auto}.btnrow{display:flex;gap:10px;margin-top:10px}.btnrow .btn{flex:1}
+.stepper{display:flex;align-items:center;gap:10px}.stepper button{width:52px;height:52px;border-radius:14px;border:2px solid var(--teal);background:#fff;color:var(--teal);font-size:24px;font-weight:800;cursor:pointer}
 .stepper .qty{min-width:34px;text-align:center;font-size:19px;font-weight:800}
-.payrow{display:flex;gap:10px;margin-top:8px}
-.paybtn{flex:1;min-height:64px;border:2px solid var(--line);border-radius:16px;background:#fff;
-  font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px}
-.paybtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
-.sheetWrap{position:fixed;inset:0;background:rgba(23,33,29,.45);z-index:30;
-  display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--bg);width:100%;max-width:560px;max-height:88vh;overflow:auto;
-  border-radius:22px 22px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom))}
-.optbtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
-  border-radius:14px;background:#fff;font-size:16px;color:var(--ink);cursor:pointer;
-  display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
-.optbtn.on{border-color:var(--brand);background:var(--ok-bg);font-weight:700}
-.optbtn[disabled]{opacity:.45;cursor:not-allowed}
-.bigCode{font-size:34px;font-weight:900;letter-spacing:1px;text-align:center;color:var(--brand)}
-.bigAmount{font-size:38px;font-weight:900;text-align:center;color:var(--brand);margin:6px 0}
+.payrow{display:flex;gap:10px;margin-top:8px}.paybtn{flex:1;min-height:64px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.paybtn.on{border-color:var(--teal);background:#e6f4f1;color:var(--teal)}
+.sheetWrap{position:fixed;inset:0;background:rgba(17,24,39,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(16px + env(safe-area-inset-bottom))}
+.optbtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;font-size:16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
+.optbtn.on{border-color:var(--teal);background:#e6f4f1;font-weight:700}.optbtn[disabled]{opacity:.45}
+.bigCode{font-size:34px;font-weight:900;text-align:center;color:var(--teal)}
+.bigAmount{font-size:38px;font-weight:900;text-align:center;color:var(--teal);margin:6px 0}
 .totalRow{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
-#toast{position:fixed;left:20px;right:20px;bottom:190px;z-index:40;max-width:520px;
-  margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;
-  text-align:center;display:none}
+#toast{position:fixed;left:16px;right:16px;bottom:190px;z-index:70;max-width:520px;margin:0 auto;background:#111827;color:#fff;border-radius:14px;padding:14px 16px;text-align:center;display:none}
 #toast.show{display:block}
-svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;flex:none}
-
-/* Gaya visual Yuti: peta rute, kartu tarif hijau, metode bayar berbingkai, tombol hijau besar */
-:root{--yuti-green:#0a7a43;--yuti-green-dark:#075E63;--yuti-soft:#e7f7ee;--radius:20px}
-body{background:linear-gradient(180deg,#eef7f1 0,#F7F8F7 240px)}
-.card{border-radius:20px;border-color:#e3ece6;box-shadow:0 4px 18px rgba(7,94,99,.07);padding:18px}
-h1{letter-spacing:-.02em}
-.mapWrap{border-radius:20px;box-shadow:0 6px 20px rgba(7,94,99,.12);border:0}
-.mapMark{left:auto;right:10px;top:auto;bottom:12px;background:rgba(255,255,255,.94);color:var(--yuti-green-dark);box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.optbtn{border-radius:18px;padding:16px;border-color:#dfe9e2;background:#fff}
-.optbtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark);box-shadow:inset 0 0 0 1px var(--yuti-green)}
-.optbtn .price,.optbtn b:last-child{font-size:20px;color:var(--yuti-green-dark)}
-.paybtn{flex-direction:column;min-height:76px;border-radius:18px;border-color:#dfe9e2;padding:12px 6px;font-size:16px;line-height:1.25}
-.paybtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark);box-shadow:inset 0 0 0 1px var(--yuti-green)}
-.modeBtn{border-radius:18px}
-.modeBtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark)}
-.btn{border-radius:18px}
-.btn-primary{background:linear-gradient(180deg,#0d8a4c,var(--yuti-green));box-shadow:0 8px 20px rgba(10,122,67,.30);font-size:18px;min-height:60px}
-.btn-primary:active{background:var(--yuti-green-dark)}
-.bottomBar{background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(7,94,99,.10);border-top:0}
-input,textarea,select{border-radius:14px;background:#f8faf9;border-color:#dfe9e2}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);border-color:var(--yuti-green);background:#fff}
-.chip{background:var(--yuti-soft);color:var(--yuti-green-dark)}
-.price{color:var(--yuti-green-dark)}
-.bigAmount{color:var(--yuti-green-dark)}
-.totalRow{font-size:17px}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row{display:flex;gap:12px;align-items:flex-start}.grow{flex:1;min-width:0}
+.thumb{width:84px;height:84px;border-radius:14px;object-fit:cover;flex:none;background:#e6f4f1;overflow:hidden}
+.rf-antar{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16px;cursor:pointer;box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.rf-antar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rf-search{margin-top:14px;position:relative}
+.rf-search input{min-height:58px;border-radius:14px;padding-left:48px;font-size:16px}
+.rf-search svg{position:absolute;left:16px;top:17px;color:var(--teal)}
+.rf-banner{margin-top:18px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.rf-banner::-webkit-scrollbar{display:none}
+.rf-banner a{flex:0 0 92%;scroll-snap-align:start;border-radius:18px;overflow:hidden;display:block}
+.rf-banner img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.rf-dots{text-align:center}.rf-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#cbd5e1;margin:0 3px}.rf-dots i.on{background:var(--teal);width:22px;border-radius:99px}
+.rf-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 8px;margin-top:20px}
+.rf-cat{border:0;background:#fff;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);padding:0}
+.rf-cat span{display:flex;align-items:center;justify-content:center;width:72px;height:72px;margin:0 auto 8px;border-radius:22px;background:#e6f4f1}
+.rf-cat svg{width:44px;height:44px}
+.rf-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.rf-scroll::-webkit-scrollbar{display:none}
+.rf-card{flex:0 0 68%;max-width:300px}
+.rf-card .art,.rf-mini .art{border-radius:16px;overflow:hidden;aspect-ratio:10/7;background:#e6f4f1}
+.rf-card h3,.rf-mini h3{margin:10px 0 4px;font-size:17px;line-height:1.3}
+.rf-rate{color:#334155;font-size:14px}.rf-rate b{color:var(--mango)}
+.rf-promo{color:var(--teal);font-weight:700;font-size:14px;margin-top:2px}
+.rf-mini{flex:0 0 42%;max-width:190px}
+.rf-add{margin-top:10px;width:100%;min-height:48px;border:2px solid var(--teal);border-radius:12px;background:#fff;color:var(--teal);font-size:16px;font-weight:800;cursor:pointer}
+.rf-chips{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.rf-chips::-webkit-scrollbar{display:none}
+.rf-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.rf-chip.on{border-color:var(--teal);background:#e6f4f1;color:var(--teal)}
+.rf-row{width:100%;display:flex;gap:14px;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer;font-size:16px;color:var(--ink)}
+.rf-row-art{width:104px;height:88px;border-radius:14px;overflow:hidden;flex:none}
+.rf-contoh{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;vertical-align:middle}
 </style>
-<link rel='stylesheet' href='/assets/customer-premium.css'></head>
+</head>
 <body>
 <div class="wrap">
-  <header>
-    <h1 id="pageTitle">Pesan Makanan</h1>
-    <p class="sub" id="pageSub">Pilih restoran yang sedang buka di Indramayu.</p>
+  <header class="rf-head">
+    <button class="rf-back" type="button" aria-label="Kembali" onclick="location.href='/'">←</button>
+    <div style="flex:1;min-width:0"><h1 id="pageTitle">ReangFood</h1><p id="pageSub"></p></div>
+    <img class="rf-logo" data-mangga="logo" alt="ReangJek">
   </header>
 
-  <!-- Daftar restoran -->
   <section id="listView">
+    <button class="rf-antar" id="btnAntar" type="button">
+      <svg class="ic" viewBox="0 0 24 24" style="color:#16a34a"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>Antar ke:</span><b id="antarText">Jl. Jenderal Sudirman No. 24, Indramayu</b><span>▾</span>
+    </button>
+    <div class="rf-search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="rfSearch" type="search" placeholder="Cari makanan, restoran, atau jajanan...">
+    </div>
+
+    <div class="rf-banner" id="rfBanner">
+      <a href="#promoKilat"><img data-mangga="promoMakan" alt="Promo kuliner Indramayu"></a>
+      <a href="#terpopuler"><img data-mangga="promo" alt="Promo pengguna baru"></a>
+      <a href="#semuaResto"><img data-mangga="promoMart" alt="Promo belanja hemat"></a>
+    </div>
+    <div class="rf-dots" id="rfDots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="rf-cats" id="rfCats"></div>
+
+    <h2 id="terpopuler">Restoran Terpopuler di Indramayu <span class="rf-contoh">DATA CONTOH</span></h2>
+    <div class="rf-scroll" id="dummyPopuler"></div>
+
+    <div class="rf-chips" id="rfFilters" style="margin-top:22px">
+      <button class="rf-chip on" data-filter="">🔥 Terlaris</button>
+      <button class="rf-chip" data-filter="promo">🏷 Promo</button>
+      <button class="rf-chip" data-filter="rating">★ Rating 4.5+</button>
+      <button class="rf-chip" data-filter="ongkir">🛵 Gratis Ongkir</button>
+      <button class="rf-chip" data-filter="terdekat">📍 Terdekat</button>
+    </div>
+
+    <h2 id="promoKilat">Promo Kilat &amp; Hemat Hari Ini <span class="rf-contoh">DATA CONTOH</span></h2>
+    <div class="rf-scroll" id="dummyPromo"></div>
+
+    <h2>Jajanan &amp; Minuman Segar <span class="rf-contoh">DATA CONTOH</span></h2>
+    <div class="rf-scroll" id="dummyJajanan"></div>
+
+    <h2>Menu Terlaris &amp; Rekomendasi Kuliner <span class="rf-contoh">DATA CONTOH</span></h2>
+    <div class="rf-scroll" id="dummyMenu"></div>
+
+    <h2 id="semuaResto">Semua Restoran di Indramayu</h2>
+    <div class="rf-chips" id="rfSort">
+      <button class="rf-chip on" data-sort="">Paling Sesuai ▾</button>
+      <button class="rf-chip" data-sort="nama">Terdekat</button>
+      <button class="rf-chip" data-sort="rating">Rating</button>
+      <button class="rf-chip" data-sort="nama2">Harga ▾</button>
+    </div>
     <div id="listState" class="card empty" aria-live="polite">Memuat restoran…</div>
     <div id="restoList"></div>
+    <p class="muted small" style="text-align:center;margin-top:18px">Menampilkan semua merchant kuliner di Indramayu yang sudah terdaftar. Kartu berlabel DATA CONTOH hanya contoh tampilan, belum bisa dipesan.</p>
   </section>
 
-  <!-- Menu satu restoran -->
   <section id="menuView" class="hidden">
     <div id="restoHead"></div>
     <div id="cartConflict" class="notice hidden"></div>
@@ -134,41 +146,29 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
     <div id="menuList"></div>
   </section>
 
-  <!-- Keranjang + checkout -->
   <section id="cartView" class="hidden">
     <h2>Keranjangmu</h2>
     <div id="cartList"></div>
     <div class="card">
-      <div class="totalRow"><span>Perkiraan harga makanan</span>
-        <b id="cartSubtotal">Rp 0</b></div>
-      <p class="muted small" style="margin-bottom:0">Ini baru perkiraan. Ongkos kirim dan
-        total akhir dihitung server setelah kamu pesan, jadi bisa sedikit berbeda.</p>
+      <div class="totalRow"><span>Perkiraan harga makanan</span><b id="cartSubtotal">Rp 0</b></div>
+      <p class="muted small" style="margin-bottom:0">Ini baru perkiraan. Ongkos kirim dan total akhir dihitung server setelah kamu pesan.</p>
     </div>
-
     <div class="card">
       <label for="dropoffAddress">Alamat antar (wajib)</label>
-      <textarea id="dropoffAddress" maxlength="250"
-        placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
+      <textarea id="dropoffAddress" maxlength="250" placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
       <label for="orderNotes">Catatan untuk restoran (boleh kosong)</label>
       <input id="orderNotes" type="text" maxlength="300" placeholder="Contoh: tidak pedas">
       <label>Cara bayar</label>
       <div class="payrow">
-        <button id="payCash" class="paybtn on" type="button">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
-          Tunai</button>
-        <button id="payQris" class="paybtn" type="button">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg>
-          QRIS</button>
+        <button id="payCash" class="paybtn on" type="button">Tunai</button>
+        <button id="payQris" class="paybtn" type="button">QRIS</button>
         <button id="payTransfer" class="paybtn" type="button">Transfer SeaBank</button>
       </div>
       <p class="muted small" id="payHint">Bayar tunai ke driver saat makanan sampai.</p>
       <div id="checkoutErr" class="err" aria-live="polite"></div>
     </div>
-
     <section id="loginView" class="card hidden">
-      <p style="margin-top:0"><b>Masuk dulu untuk pesan.</b>
-        Lihat menu boleh tanpa masuk, tapi pesanan perlu akun supaya restoran dan
-        driver tahu pesanan ini milikmu.</p>
+      <p style="margin-top:0"><b>Masuk dulu untuk pesan.</b> Lihat menu boleh tanpa masuk, tapi pesanan perlu akun.</p>
       <label for="email">Email</label>
       <input id="email" type="email" autocomplete="email" placeholder="email@contoh.com">
       <label for="password">Kata sandi</label>
@@ -177,54 +177,32 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
       <button id="btnLogin" class="btn btn-primary" style="margin-top:16px">Masuk</button>
       <button id="btnGoogle" class="btn btn-ghost" style="margin-top:10px">Masuk dengan Google</button>
     </section>
-    <p id="loggedInNote" class="muted small hidden" style="text-align:center;margin-top:14px">
-      Sudah masuk. Kamu bisa langsung pesan.</p>
+    <p id="loggedInNote" class="muted small hidden" style="text-align:center;margin-top:14px">Sudah masuk. Kamu bisa langsung pesan.</p>
   </section>
 
-  <!-- Hasil pesanan -->
   <section id="resultView" class="hidden">
     <div class="card" style="text-align:center">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:44px;height:44px;color:var(--brand)"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0"/><path d="M9 12l2 2l4 -4"/></svg>
       <p style="margin:8px 0 0">Pesananmu sudah masuk. Kode pesanan:</p>
       <div class="bigCode" id="resultCode">-</div>
       <p class="muted" id="resultResto"></p>
     </div>
     <div class="card" id="resultPay"></div>
-    <p class="muted small" style="text-align:center">Simpan kode pesanan ini.
-      Restoran akan menyiapkan makananmu, lalu driver mengantar ke alamatmu.</p>
+    <p class="muted small" style="text-align:center">Simpan kode pesanan ini. Restoran akan menyiapkan makananmu, lalu driver mengantar.</p>
   </section>
 </div>
 
 <div id="toast" aria-live="polite"></div>
-
-<!-- Tombol besar selalu di bawah, mudah dijangkau jempol -->
-<div class="bottomBar">
-  <div class="bottomInner">
-    <button id="btnCartBar" class="btn btn-primary hidden">
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M17 17h-11v-14h-2"/><path d="M6 5l14 1l-1 7h-13"/></svg>
-      <span id="cartBarText">Lihat keranjang</span>
-    </button>
-    <div id="menuBar" class="btnrow hidden" style="margin-top:0">
-      <button id="btnBackList" class="btn btn-ghost">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></svg>
-        Restoran lain</button>
-    </div>
-    <div id="cartBar" class="hidden">
-      <button id="btnOrder" class="btn btn-primary">Pesan sekarang</button>
-      <div class="btnrow">
-        <button id="btnBackMenu" class="btn btn-ghost">Kembali ke menu</button>
-      </div>
-    </div>
-    <div id="resultBar" class="hidden">
-      <button id="btnDone" class="btn btn-primary">Kembali ke daftar restoran</button>
-    </div>
-    <div id="listBar" class="hidden">
-      <button id="btnRetryList" class="btn btn-primary">Coba muat lagi</button>
-    </div>
+<div class="bottomBar"><div class="bottomInner">
+  <button id="btnCartBar" class="btn btn-primary hidden"><span id="cartBarText">Lihat keranjang</span></button>
+  <div id="menuBar" class="btnrow hidden" style="margin-top:0"><button id="btnBackList" class="btn btn-ghost">← Restoran lain</button></div>
+  <div id="cartBar" class="hidden">
+    <button id="btnOrder" class="btn btn-primary">Pesan sekarang</button>
+    <div class="btnrow"><button id="btnBackMenu" class="btn btn-ghost">Kembali ke menu</button></div>
   </div>
-</div>
+  <div id="resultBar" class="hidden"><button id="btnDone" class="btn btn-primary">Kembali ke daftar restoran</button></div>
+  <div id="listBar" class="hidden"><button id="btnRetryList" class="btn btn-primary">Coba muat lagi</button></div>
+</div></div>
 
-<!-- Pilihan variasi -->
 <div id="sheetWrap" class="sheetWrap hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet">
     <h2 id="sheetTitle" style="margin-top:0">Menu</h2>
@@ -244,6 +222,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
   </div>
 </div>
 
+<script src="/assets/mangga-img.js"></script>
+<script src="/assets/mangga.js"></script>
+
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="/assets/js/config/firebase-auth.js"></script>
@@ -259,7 +240,7 @@ var state={
   view:'list', restaurants:[], resto:null, menus:[], groups:{},
   cart:[], cartRestoId:'', cartRestoName:'',
   user:null, paymentMethod:'cash', ordering:false,
-  sheetMenu:null, sheetQty:1, sheetChosen:{} /* varId -> [optionLabel] */
+  sheetMenu:null, sheetQty:1, sheetChosen:{}, query:'', sort:'' /* varId -> [optionLabel] */
 };
 var toastTimer=null;
 function toast(msg){
@@ -328,25 +309,53 @@ async function loadRestaurants(){
     $('listBar').classList.remove('hidden');
   }
 }
+
+function foodArt(kind){
+  var bg={nasi:'#fef3c7',sate:'#ffedd5',seafood:'#cffafe',minuman:'#d1fae5',jajanan:'#fce7f3',oleh:'#fef9c3',mie:'#e0f2fe',ayam:'#ffedd5'}[kind]||'#e6f4f1';
+  var main='';
+  if(kind==='minuman'){main='<path d="M70 30h60l-7 78a10 10 0 0 1-10 9H87a10 10 0 0 1-10-9z" fill="#fff" stroke="#0b6e6e" stroke-width="5"/><path d="M74 58h52l-4 48H78z" fill="#f59e0b"/><path d="M108 14l-14 34" stroke="#0b6e6e" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="76" r="8" fill="#fff" opacity=".8"/><circle cx="108" cy="92" r="6" fill="#fff" opacity=".8"/>'}
+  else if(kind==='sate'){main='<ellipse cx="100" cy="92" rx="72" ry="30" fill="#fff" stroke="#0b6e6e" stroke-width="5"/><g stroke="#92400e" stroke-width="5" stroke-linecap="round"><path d="M45 108L120 34"/><path d="M70 114L145 40"/><path d="M95 118L168 48"/></g><g fill="#b45309"><rect x="82" y="58" width="24" height="17" rx="7" transform="rotate(-42 94 66)"/><rect x="104" y="78" width="24" height="17" rx="7" transform="rotate(-42 116 86)"/><rect x="118" y="50" width="24" height="17" rx="7" transform="rotate(-42 130 58)"/></g>'}
+  else if(kind==='seafood'){main='<ellipse cx="100" cy="88" rx="74" ry="34" fill="#fff" stroke="#0b6e6e" stroke-width="5"/><path d="M38 88c22-26 58-34 92-14l28-20c-4 24-4 44 0 68l-28-20c-34 20-70 12-92-14z" fill="#38bdf8" stroke="#0369a1" stroke-width="5"/><circle cx="66" cy="80" r="6" fill="#082f49"/><path d="M92 66c10 12 10 30 0 44" fill="none" stroke="#0369a1" stroke-width="5"/>'}
+  else if(kind==='oleh'){main='<rect x="48" y="58" width="104" height="66" rx="10" fill="#0e8388"/><rect x="92" y="58" width="16" height="66" fill="#fbbf24"/><path d="M100 58c-26 2-34-28-14-30 14-1 16 16 14 30zm0 0c26 2 34-28 14-30-14-1-16 16-14 30z" fill="#f59e0b" stroke="#b45309" stroke-width="4"/><ellipse cx="152" cy="112" rx="24" ry="18" fill="#fbbf24" transform="rotate(-24 152 112)"/>'}
+  else if(kind==='jajanan'){main='<ellipse cx="100" cy="96" rx="72" ry="28" fill="#fff" stroke="#0b6e6e" stroke-width="5"/><g fill="#f59e0b" stroke="#b45309" stroke-width="4"><circle cx="68" cy="78" r="20"/><circle cx="104" cy="68" r="22"/><circle cx="138" cy="80" r="19"/></g><path d="M58 70q10-8 20 0M94 58q10-8 20 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>'}
+  else{main='<path d="M28 72h144a72 48 0 0 1-144 0z" fill="#0e8388"/><ellipse cx="100" cy="72" rx="72" ry="16" fill="#fff" stroke="#0b6e6e" stroke-width="5"/><path d="M52 66q14-20 32-8M84 58q16-16 34-4M118 60q14-12 30 2" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="56" r="13" fill="#fff" stroke="#f59e0b" stroke-width="5"/><circle cx="100" cy="56" r="6" fill="#fbbf24"/><path d="M142 28l-24 34M158 34l-28 30" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>'}
+  return '<svg viewBox="0 0 200 140" role="img" aria-label="Ilustrasi makanan" style="width:100%;height:100%;display:block;background:'+bg+'">'+main+'</svg>';
+}
+function artKind(s){s=String(s||'').toLowerCase();
+  if(/seafood|ikan|udang|pindang/.test(s))return 'seafood';
+  if(/sate|blengong/.test(s))return 'sate';
+  if(/es |minum|jus|dawet|cuing|kopi|toast/.test(s))return 'minuman';
+  if(/oleh|kerupuk|camilan/.test(s))return 'oleh';
+  if(/jajan|martabak|goreng/.test(s))return 'jajanan';
+  if(/ayam|bebek|bakso/.test(s))return 'ayam';
+  return 'nasi';}
 function renderRestaurants(){
-  if(!state.restaurants.length){
+  var q=(state.query||'').toLowerCase();
+  var list=state.restaurants.filter(function(r){
+    return !q||String(r.name||'').toLowerCase().indexOf(q)>-1
+      ||String((r.categories||[]).join(' ')).toLowerCase().indexOf(q)>-1;});
+  if(state.sort==='rating')list=list.slice().sort(function(a,b){return (b.rating||0)-(a.rating||0)});
+  if(state.sort==='nama')list=list.slice().sort(function(a,b){return String(a.name).localeCompare(String(b.name))});
+  if(!list.length){
     $('listState').classList.remove('hidden');
-    $('listState').textContent='Belum ada restoran yang buka saat ini. Coba lagi nanti ya.';
+    $('listState').textContent=state.restaurants.length
+      ? 'Tidak ada restoran asli yang cocok. Coba kata lain.'
+      : 'Belum ada restoran asli yang buka. Bagian di atas data contoh untuk melihat tampilan.';
     $('restoList').innerHTML='';
     return;
   }
   $('listState').classList.add('hidden');
-  $('restoList').innerHTML=state.restaurants.map(function(r){
+  $('restoList').innerHTML=list.map(function(r){
     var meta=[];
     if(r.rating!=null)meta.push('★ '+esc(r.rating));
     if(r.openHours)meta.push(esc(r.openHours));
-    if(r.categories&&r.categories.length)meta.push(esc(r.categories.slice(0,3).join(', ')));
-    return '<button type="button" class="card tapcard" data-resto="'+esc(r.id)+'">'
-      +'<span class="row"><span class="avatar">'+esc((r.name||'?').charAt(0).toUpperCase())+'</span>'
+    return '<button type="button" class="rf-row" data-resto="'+esc(r.id)+'">'
+      +'<span class="rf-row-art">'+foodArt(artKind(r.name+' '+(r.categories||[]).join(' ')))+'</span>'
       +'<span class="grow"><b>'+esc(r.name)+'</b> <span class="chip">Buka</span>'
       +(meta.length?'<br><span class="muted small">'+meta.join(' · ')+'</span>':'')
+      +(r.categories&&r.categories.length?'<br><span class="muted small">'+esc(r.categories.slice(0,3).join(', '))+'</span>':'')
       +(r.address?'<br><span class="muted small">'+esc(r.address)+'</span>':'')
-      +'</span></span></button>';
+      +'</span></button>';
   }).join('');
   $('restoList').querySelectorAll('[data-resto]').forEach(function(b){
     b.onclick=function(){openResto(b.dataset.resto)};
@@ -435,14 +444,11 @@ function menuCard(m){
       ? ' <span class="strike">'+rp(m.price)+'</span> <span class="chip">Promo</span>':'');
   var img=(typeof m.imageUrl==='string'&&m.imageUrl.indexOf('https://')===0)
     ? '<img class="thumb" src="'+esc(m.imageUrl)+'" alt="'+esc(m.name)+'" loading="lazy">'
-    : '<span class="avatar">'+esc((m.name||'?').charAt(0).toUpperCase())+'</span>';
+    : '<span class="thumb rf-thumb-art">'+foodArt(artKind(m.name+' '+(m.category||'')))+'</span>';
   return '<div class="card"><div class="row">'+img
     +'<div class="grow"><b>'+esc(m.name)+'</b>'
     +(habis?' <span class="chip bad">Habis</span>':'')
-    +(m.desc?'<div class="muted small">'+esc(m.desc)+'</div>'
-      +'<img src="" data-qris-img="1" alt="QRIS JAJANIN - RESTAURANTS" style="display:block;width:min(280px,80vw);margin:14px auto;border-radius:16px;border:1px solid #e2e8e4">'
-      +'<p style="text-align:center;margin:0">Scan QRIS <b>JAJANIN - RESTAURANTS</b>, bayar nominal persis di atas.</p>'
-      +'<p id="qrisCountdown" data-qris-expires="'+esc(order.qrisExpiresAt||'')+'" style="text-align:center;font-size:22px;font-weight:800;color:#b91c1c;margin:10px 0 0">Batas bayar 5:00</p>':'')
+    +(m.desc?'<div class="muted small">'+esc(m.desc)+'</div>':'')
     +'<div style="margin-top:4px">'+priceHtml+'</div></div></div>'
     +'<button type="button" class="btn '+(habis||tutup?'btn-ghost':'btn-primary')+'" '
     +'style="margin-top:12px" data-menu="'+esc(m.menuId)+'"'
@@ -793,8 +799,8 @@ $('btnCartBar').onclick=function(){
   showView('cart');
 };
 $('btnBackList').onclick=function(){
-  $('pageTitle').textContent='Pesan Makanan';
-  $('pageSub').textContent='Pilih restoran yang sedang buka di Indramayu.';
+  $('pageTitle').textContent='ReangFood';
+  $('pageSub').textContent='';
   showView('list');
   loadRestaurants();
 };
@@ -807,8 +813,8 @@ $('btnBackMenu').onclick=function(){
   showView('menu');
 };
 $('btnDone').onclick=function(){
-  $('pageTitle').textContent='Pesan Makanan';
-  $('pageSub').textContent='Pilih restoran yang sedang buka di Indramayu.';
+  $('pageTitle').textContent='ReangFood';
+  $('pageSub').textContent='';
   $('dropoffAddress').value='';$('orderNotes').value='';
   setPayment('cash');
   showView('list');
@@ -967,5 +973,123 @@ window.renderTransferHtml=function(o){
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
 })();
 </script>
-<script src='/assets/customer-premium.js'></script><script src='/assets/kunci-login.js?v=87'></script></body>
+
+
+<script>
+(function(){
+  var CATS=[
+    ['Terdekat','<path d="M22 40s-13-10-13-19a13 13 0 0 1 26 0c0 9-13 19-13 19z" fill="#f59e0b"/><circle cx="22" cy="21" r="6" fill="#fff"/><path d="M18 17h8M22 13v8" stroke="#0b6e6e" stroke-width="2.5"/>',''],
+    ['Promo','<path d="M22 4l5 6 8-2-1 8 7 4-6 5 2 8-8-2-7 5-3-8-8 1 3-8-6-6 8-3z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><text x="22" y="29" text-anchor="middle" font-size="16" font-weight="800" fill="#92400e">%</text>','promo'],
+    ['Khas Indramayu','<ellipse cx="22" cy="28" rx="17" ry="8" fill="#0e8388"/><path d="M10 26q6-12 14-6M22 20q8-8 14 2" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="33" cy="14" rx="7" ry="9" fill="#fbbf24" transform="rotate(24 33 14)"/>','khas'],
+    ['Nasi & Mie','<path d="M6 22h32a16 12 0 0 1-32 0z" fill="#0e8388"/><path d="M12 20q5-7 10-2M22 18q6-6 11 0" stroke="#f59e0b" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M34 6l-9 12M40 9l-11 10" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>','nasi'],
+    ['Seafood','<path d="M4 24c7-9 19-12 30-5l7-7c-1 8-1 16 0 24l-7-7c-11 7-23 4-30-5z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/><circle cx="14" cy="21" r="2.5" fill="#082f49"/>','seafood'],
+    ['Jajanan','<path d="M12 18h20l-3 20H15z" fill="#f59e0b"/><g stroke="#b45309" stroke-width="3" stroke-linecap="round"><path d="M16 18l-3-10M22 18V6M28 18l4-10"/></g><circle cx="34" cy="30" r="6" fill="#b45309"/>','jajanan'],
+    ['Minuman','<path d="M13 10h20l-2 27a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#fff" stroke="#0b6e6e" stroke-width="2.5"/><path d="M15 20h16l-1.5 17h-13z" fill="#34d399"/><path d="M29 4l-6 12" stroke="#0b6e6e" stroke-width="3.5" stroke-linecap="round"/>','minuman'],
+    ['Oleh-Oleh','<rect x="8" y="18" width="28" height="20" rx="3" fill="#0e8388"/><rect x="19" y="18" width="6" height="20" fill="#fbbf24"/><path d="M22 18c-9 1-12-10-5-11 5 0 6 6 5 11zm0 0c9 1 12-10 5-11-5 0-6 6-5 11z" fill="#f59e0b"/><ellipse cx="37" cy="34" rx="7" ry="6" fill="#fbbf24"/>','oleh']
+  ];
+  $('rfCats').innerHTML=CATS.map(function(c){
+    return '<button type="button" class="rf-cat" data-cat="'+c[2]+'"><span><svg viewBox="0 0 44 44" aria-hidden="true">'+c[1]+'</svg></span>'+c[0]+'</button>';
+  }).join('');
+
+  var POP=[
+    ['Oleh-Oleh & Rumah Makan Mangga Ibu Ida','nasi','4.9 · 1.2 km · 15 mnt','Nasi Lengko, Olahan Mangga, Jajanan','Diskon 25% · Gratis Ongkir'],
+    ['Sate Blengong & Seafood Karangsong H. Darma','sate','4.8 · 2.1 km · 20 mnt','Seafood, Sate, Ikan Bakar','Potongan Rp 15.000'],
+    ['Es Cuing & Dawet Mangga Paoman','minuman','4.8 · 0.8 km · 12 mnt','Minuman, Es Dawet, Es Cuing','Diskon 20%'],
+    ['Warung Pindang Gombyang H. Dirman','seafood','4.9 · 2.3 km · 20 mnt','Khas Indramayu, Seafood','Diskon 25% Semua Menu'],
+    ['Nasi Lengko Paoman Ibu Yati','nasi','4.8 · 1.4 km · 15 mnt','Nasi Lengko, Sate','Voucher Rp 8.000']
+  ];
+  var PROMO=[
+    ['RM Seafood Pantai Karangsong Ib. Darma','seafood','4.8 · 3.2 km · 22 mnt','Seafood, Ikan Bakar','Diskon s.d. 35%'],
+    ['Ayam Goreng & Bakso Indramayu','ayam','4.7 · 1.1 km · 15 mnt','Ayam Goreng, Bakso','Promo Gratis Ongkir'],
+    ['Bebek & Ayam Bakar Cimanuk','ayam','4.8 · 2.0 km · 18 mnt','Bebek, Ayam Bakar','Voucher Rp 5.000']
+  ];
+  var JAJ=[
+    ['Es Cuing & Dawet Mangga Paoman','minuman','4.8 · 0.8 km','Rp 10.000'],
+    ['Martabak & Terang Bulan Mangga','jajanan','4.7 · 1.5 km','Rp 25.000'],
+    ['Kerupuk Kulit & Camilan Khas','oleh','4.9 · 1.2 km','Rp 12.000'],
+    ['Es Kelapa Muda Mangga','minuman','4.8 · 1.0 km','Rp 11.000']
+  ];
+  var MENU=[
+    ['Pindang Gombyang Mayung','seafood','Rp 32.000','Diskon 15% · Rp 27.200'],
+    ['Nasi Lengko Spesial','nasi','Rp 14.000',''],
+    ['Es Dawet Mangga Paoman','minuman','Rp 10.000',''],
+    ['Sate Blengong Karangsong','sate','Rp 22.000','']
+  ];
+  function card(d,mini){
+    return '<article class="'+(mini?'rf-mini':'rf-card')+'" data-search="'+esc((d[0]+' '+d[3]).toLowerCase())+'">'
+      +'<div class="art">'+foodArt(d[1])+'</div><h3>'+esc(d[0])+'</h3>'
+      +'<div class="rf-rate"><b>★</b> '+esc(d[2])+'</div>'
+      +(mini?'<div class="price">'+esc(d[3])+'</div>':'<div class="muted small">'+esc(d[3])+'</div>')
+      +(d[4]?'<div class="rf-promo">'+esc(d[4])+'</div>':'')
+      +(mini?'<button type="button" class="rf-add" data-dummy="1">+ Tambah</button>':'')
+      +'</article>';
+  }
+  $('dummyPopuler').innerHTML=POP.map(function(d){return card(d,false)}).join('');
+  $('dummyPromo').innerHTML=PROMO.map(function(d){return card(d,false)}).join('');
+  $('dummyJajanan').innerHTML=JAJ.map(function(d){return card(d,true)}).join('');
+  $('dummyMenu').innerHTML=MENU.map(function(d){return card(d,true)}).join('');
+  document.querySelectorAll('[data-dummy]').forEach(function(b){
+    b.onclick=function(){toast('Ini data contoh untuk melihat tampilan, belum bisa dipesan. Pilih restoran asli di bawah ya.');};
+  });
+
+  /* Antar ke: tersimpan di HP, tersinkron ke checkout */
+  var antar=localStorage.getItem('rj_antar')||'';
+  if(antar)$('antarText').textContent=antar;
+  if(antar&&!$('dropoffAddress').value)$('dropoffAddress').value=antar;
+  $('btnAntar').onclick=function(){
+    var v=prompt('Alamat antar ke mana?',antar||$('antarText').textContent);
+    if(v&&v.trim().length>=8){antar=v.trim();localStorage.setItem('rj_antar',antar);
+      $('antarText').textContent=antar;$('dropoffAddress').value=antar;}
+    else if(v)toast('Isi alamat yang jelas dulu ya.');
+  };
+
+  /* Cari: saring dummy + restoran asli */
+  $('rfSearch').addEventListener('input',function(){
+    state.query=this.value.trim();renderRestaurants();
+    var q=state.query.toLowerCase();
+    document.querySelectorAll('[data-search]').forEach(function(el){
+      el.style.display=(!q||el.dataset.search.indexOf(q)>-1)?'':'none';
+    });
+  });
+  $('rfCats').querySelectorAll('[data-cat]').forEach(function(b){
+    b.onclick=function(){
+      var map={promo:'promo',khas:'khas',nasi:'nasi',seafood:'seafood',jajanan:'jajanan',minuman:'minuman',oleh:'oleh'};
+      $('rfSearch').value=map[b.dataset.cat]||'';
+      $('rfSearch').dispatchEvent(new Event('input'));
+      document.getElementById('terpopuler').scrollIntoView({behavior:'smooth'});
+    };
+  });
+  $('rfFilters').querySelectorAll('[data-filter]').forEach(function(b){
+    b.onclick=function(){
+      $('rfFilters').querySelectorAll('.rf-chip').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      if(b.dataset.filter==='rating'){state.sort='rating';renderRestaurants();}
+      document.getElementById('promoKilat').scrollIntoView({behavior:'smooth'});
+    };
+  });
+  $('rfSort').querySelectorAll('[data-sort]').forEach(function(b){
+    b.onclick=function(){
+      $('rfSort').querySelectorAll('.rf-chip').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');
+      state.sort=b.dataset.sort==='rating'?'rating':(b.dataset.sort?'nama':'');
+      renderRestaurants();
+    };
+  });
+
+  /* Banner geser otomatis + swipe */
+  var banner=$('rfBanner'),dots=$('rfDots').children,idx=0,timer=null;
+  function go(i){idx=(i+3)%3;banner.scrollTo({left:idx*banner.clientWidth*0.94,behavior:'smooth'});
+    for(var j=0;j<dots.length;j++)dots[j].className=j===idx?'on':'';}
+  function auto(){clearInterval(timer);timer=setInterval(function(){go(idx+1)},4000);}
+  banner.addEventListener('scroll',function(){
+    var i=Math.round(banner.scrollLeft/(banner.clientWidth*0.94));
+    if(i!==idx&&i>=0&&i<3){idx=i;for(var j=0;j<dots.length;j++)dots[j].className=j===idx?'on':'';}
+  });
+  banner.addEventListener('touchstart',function(){clearInterval(timer)},{passive:true});
+  banner.addEventListener('touchend',auto,{passive:true});
+  auto();
+})();
+</script>
+<script src="/assets/kunci-login.js?v=87"></script>
+</body>
 </html>

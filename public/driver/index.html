@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mitra Driver — ReangJek</title>
+<title>ReangJek Driver</title>
 <meta name="theme-color" content="#07818c">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -92,7 +92,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
 .mapPin{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;
   justify-content:center;font-weight:900;color:#fff;border:2px solid #fff;
   box-shadow:0 4px 14px rgba(0,0,0,.6);font-size:16px}
-.pinA{background:#00c853}.pinB{background:#ff5252}.pinMe{background:#29b6f6}
+.pinA{background:#22b573}.pinB{background:#f59b23}.pinMe{background:#07818c}
 /* Tawaran */
 .offerCard{border:2px solid var(--accent);
   background:linear-gradient(165deg,#14301f,#12211c 55%);
@@ -247,15 +247,131 @@ input,textarea{background:#fff;color:var(--ink)}
 .dv-switch{margin-left:auto;width:48px;height:28px;border-radius:99px;background:#16a34a;position:relative;flex:none}
 .dv-switch:after{content:'';position:absolute;right:3px;top:3px;width:22px;height:22px;background:#fff;border-radius:50%}
 .dv-switch.off{background:#cbd5d1}.dv-switch.off:after{right:auto;left:3px}
+
+/* ===== Driver persis referensi (putih, judul teal, oranye) ===== */
+body{background:#eef3f3;font-size:14px}
+.wrap{max-width:480px;margin:0 auto;padding:0 0 96px;background:#f7fafa;min-height:100dvh;box-shadow:0 0 24px rgba(0,60,70,.08)}
+header{display:none}
+.card{border-radius:14px;padding:14px;margin:12px 14px 0}
+h2{font-size:16px}
+.btn{min-height:50px;border-radius:12px;font-size:15px}
+.btn-primary{background:linear-gradient(90deg,#07818c,#f59b23);color:#fff}
+.bottomBar{background:rgba(255,255,255,.98);border-top:1px solid var(--line);padding:10px 14px}
+.bottomInner{max-width:480px}
+.tabNav{background:#fff;box-shadow:0 -2px 12px rgba(0,60,70,.07)}
+.tabBtn{min-height:62px;font-size:11px;padding:7px 2px 6px;color:#7a8b90}
+.tabBtn svg.ic{width:24px;height:24px}
+.tabBtn.active{color:#07818c;border-top-color:#07818c}
+/* Beranda */
+.dv-top{background:#fff;padding:12px 14px 8px;display:flex;align-items:center;gap:10px}
+.dv-logo{line-height:1.05}
+.dv-logo b{font-size:23px;font-weight:900;letter-spacing:-.5px}
+.dv-logo .o{color:#f59b23}.dv-logo .t{color:#07818c}
+.dv-logo small{display:block;font-size:13px;color:#33474e;font-weight:600}
+.dv-topright{margin-left:auto;text-align:right}
+#btnToggle{border:0;cursor:pointer;border-radius:999px;padding:7px 8px 7px 14px;font-weight:900;font-size:13px;letter-spacing:.5px;display:inline-flex;align-items:center;gap:8px;min-height:36px;width:auto}
+#btnToggle .knob{width:24px;height:24px;border-radius:50%;background:#fff;flex:none}
+#btnToggle.on{background:#22b573;color:#fff}
+#btnToggle.off{background:#d7dee0;color:#5b6b70}
+#btnToggle[disabled]{opacity:.6}
+.dv-ready{font-size:11px;color:#5b6b70;margin-top:3px}
+.dv-avatar{width:44px;height:44px;border-radius:10px;flex:none;background:linear-gradient(145deg,#07818c,#f5b942);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900}
+.dv-stats{background:#fff;display:grid;grid-template-columns:1.35fr .8fr .8fr 1.1fr;padding:8px 14px 12px;border-bottom:1px solid var(--line)}
+.dv-stats>div{padding:0 10px;border-left:1px solid var(--line);min-width:0}
+.dv-stats>div:first-child{padding-left:0;border-left:0}
+.dv-stats span{display:block;font-size:11px;color:#43565c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv-stats b{font-size:16px;color:#12242b;white-space:nowrap}
+.dv-stats .star{color:#f5a623}
+.mapWrap{position:relative;margin:0;border:0;border-radius:0;overflow:hidden}
+#driverMap{height:calc(100dvh - 395px);min-height:300px;background:#e8efe9;z-index:1}
+.leaflet-container{background:#e8efe9}
+.leaflet-control-attribution{background:rgba(255,255,255,.8)!important;color:#6b7d82!important;font-size:9px!important}
+.leaflet-control-attribution a{color:#07818c!important}
+.mapWatermark{display:none}
+.dv-mapchip{position:absolute;right:12px;top:12px;z-index:600;background:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;color:#056b75;box-shadow:0 3px 12px rgba(0,0,0,.18);cursor:pointer}
+.dv-hot{position:absolute;z-index:500;pointer-events:none;color:#c46a1b;font-size:11px;font-weight:700;text-align:center;text-shadow:0 1px 0 #fff}
+.dv-mapbtns{position:absolute;right:12px;bottom:118px;z-index:600;display:flex;flex-direction:column;gap:10px}
+.dv-mapbtns button{width:44px;height:44px;border-radius:10px;border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.2);color:#056b75;font-size:19px;cursor:pointer}
+.dv-search{position:relative;z-index:700;margin:-104px 14px 0;background:rgba(255,255,255,.97);border-radius:16px;padding:16px;box-shadow:0 8px 26px rgba(0,60,70,.16)}
+.dv-search h3{margin:0;font-size:21px;color:#12242b}
+.dv-search p{margin:4px 0 0;color:#43565c;font-size:13px}
+.dv-tips{background:#eef4f4;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:12.5px;color:#33474e}
+.dv-conn{display:inline-block;background:#e2f4e8;color:#14713c;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-top:10px}
+.dv-searchbtns{display:flex;gap:10px;margin-top:12px}
+.dv-searchbtns button{flex:1;min-height:46px;border:1.5px solid #bcd8da;background:#fff;border-radius:10px;font-weight:800;font-size:14px;color:#12242b;cursor:pointer}
+#mainErr{margin:10px 14px 0}#pollNote{margin:6px 14px 0;font-size:12px}
+/* Tawaran & order aktif */
+#offerArea{padding:0 14px}
+.offerCard{border:0;background:#fff;border-radius:16px;box-shadow:0 8px 26px rgba(0,60,70,.16);padding:0;overflow:hidden;margin-top:-104px;position:relative;z-index:700}
+.offerCard>*{margin-left:16px;margin-right:16px}
+.svcBanner{margin:0!important;border-radius:0;background:linear-gradient(90deg,#056b75,#07818c 65%,#f59b23);padding:12px 16px}
+.svcBanner .svcName{font-size:16px;letter-spacing:.5px}
+.svcBanner .svcSub{font-size:12px}
+.offerNet{font-size:30px;color:#f08a1d}
+.countCircle{width:46px;height:46px;border-color:#f59b23;color:#f08a1d;font-size:14px}
+.newBadge{background:#fff3e0;color:#c46a1b;border-color:#f5c98a}
+.addrMain{font-size:15px}.addrKind{color:#07818c}
+.checkBox{background:#f2f7f7;border-color:var(--line)}
+.checkList li{font-size:14px}.checkList li::before{content:"✓";color:#16a34a}
+.talanganBox{background:#fff8ec;border-color:#f5c98a}
+.btnAccept{background:linear-gradient(90deg,#f59b23,#f08a1d)!important;color:#fff!important}
+.btnReject{border:0!important;background:#eef2f2!important;color:#d64545!important}
+.countBar{background:#e6eeee}.countFill{background:#f59b23}
+#activeView .card{margin-top:12px}
+.chip{background:#e6f4f1;color:#047857}
+.chatBox .bubble{background:#eef2f2;color:#12242b;border-radius:14px}
+.chatBox .bubble.me{background:#07818c;color:#fff}
+.quickBtn{border:1.5px solid #bcd8da;color:#056b75;min-height:40px;font-size:13px;background:#fff}
+.chatSendRow input{background:#fff}
+/* Kepala layar tab */
+.dv-head2{background:#fff;padding:14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.dv-head2 h2{margin:0;font-size:20px;color:#056b75}
+.dv-head2 .sp{margin-left:auto;text-align:right;line-height:1.1}
+.dv-head2 .sp b{font-size:15px}.dv-head2 .sp small{display:block;color:var(--muted);font-size:11px}
+.dv-tabs2{background:#fff;display:flex;border-bottom:1px solid var(--line)}
+.dv-tabs2 button{flex:1;background:none;border:0;padding:11px 4px;font-size:14px;font-weight:700;color:#43565c;cursor:pointer;border-bottom:3px solid transparent}
+.dv-tabs2 button.active{color:#056b75;border-bottom-color:#07818c}
+.dv-date{margin:12px 14px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:700;font-size:13px;display:inline-block}
+.chipRow{padding:10px 14px 2px;margin:0}
+.fChip{min-height:38px;padding:6px 16px;font-size:13px;background:#fff}
+.fChip.active{background:#07818c;color:#fff;border-color:#07818c}
+.fChip.svcActive{color:#056b75;border-color:#07818c;background:#e6f4f1}
+.dv-total{margin:12px 14px 0;font-weight:900;font-size:15px}
+#historyList .histRow,#walletTxList .histRow{border-top:1px solid var(--line)}
+.histRow{padding:12px 2px}
+.statCell{background:#eef4f4}.statCell b{color:#056b75;font-size:16px}
+/* Pendapatan */
+.walletHero{background:#fff!important;color:#12242b;border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,60,70,.06);margin:12px 14px 0;padding:16px}
+.walletSaldo{color:#056b75;font-size:32px}
+#walletSaldoLabel{color:#12242b!important;font-weight:800}
+#walletSaldoNote{color:var(--muted)!important}
+.walletActions{margin:12px 14px 0}
+.walletAct{background:#fff;min-height:64px;font-size:14px;color:#056b75;border-radius:14px}
+.walletAct .soon{color:#c46a1b}
+.svcGrid{margin:10px 14px 0;grid-template-columns:repeat(2,1fr)}
+.svcCell{background:#fff}
+#tab-dompet h2,#tab-profil h2{margin:18px 14px 0}
+/* Profil */
+#tab-profil .card{margin-top:12px}
+#profileName{font-size:19px!important}
+#profileRating{color:#f5a623!important}
+.switchRow{font-size:15px;min-height:58px;padding:12px 2px}
+.switch .track{background:#d7dee0}
+.switch input:checked + .track{background:#22b573}
+.btnLogout{background:#fff3f3;border:1.5px solid #f3c2c2;color:#d64545;margin:16px 14px 0;width:calc(100% - 28px)}
+/* Layar dv */
+.dv-screen{background:#f7fafa}
+.dv-head{padding:12px 14px}
+.dv-head b{font-size:19px}
+.dv-body{padding:12px 14px 96px}
+.dv-row{border-radius:14px;padding:12px}
+.dv-cta{border-radius:12px;min-height:52px}
+input,textarea{background:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <p class="brand"><span class="rj">Reang</span>Jek</p>
-    <h1>Mitra Driver</h1>
-    <p class="sub" id="pageSub">ReangJek Kabupaten Indramayu.</p>
-  </header>
+  <div class="dv-top" id="loginTop"><div class="dv-logo"><b><span class="t">Reang</span><span class="o">Jek</span></b><small>Driver</small></div></div>
 
   <!-- Masuk dulu -->
   <section id="loginView" class="card hidden">
@@ -274,31 +390,34 @@ input,textarea{background:#fff;color:var(--ink)}
   <section id="mainView" class="hidden">
   <!-- ===== TAB BERANDA ===== -->
   <div id="tab-beranda">
-    <div class="card">
-      <div class="row" style="align-items:center">
-        <div class="avatar" id="driverAvatar">D</div>
-        <div class="grow">
-          <b id="driverName" style="font-size:20px">Driver</b>
-          <div class="muted small" id="driverVehicle">-</div>
-          <div class="muted small" id="driverRating"></div>
-        </div>
-        <span id="onlineChip" class="chip off">OFFLINE</span>
+    <div class="dv-top">
+      <div class="dv-logo"><b><span class="t">Reang</span><span class="o">Jek</span></b><small>Driver</small></div>
+      <div class="dv-topright">
+        <button id="btnToggle" class="off" type="button" disabled>OFFLINE<span class="knob"></span></button>
+        <div class="dv-ready" id="readyNote">Ketuk untuk mulai terima pesanan</div>
       </div>
-      <div class="statRow">
-        <div class="statCell"><span class="muted small">Bersih hari ini</span>
-          <b id="todayNet">Rp 0</b></div>
-        <div class="statCell"><span class="muted small">Komisi hari ini</span>
-          <b id="todayCommission">Rp 0</b></div>
-        <div class="statCell"><span class="muted small">Order selesai</span>
-          <b id="todayCount">0</b></div>
-      </div>
-      <div id="mainErr" class="err"></div>
-      <p class="muted small" id="pollNote" style="margin-bottom:0" aria-live="polite"></p>
+      <div class="dv-avatar" id="driverAvatar">D</div>
     </div>
-
+    <div class="dv-stats">
+      <div><span>Pendapatan Hari Ini</span><b id="todayNet">Rp 0</b></div>
+      <div><span>Pekerjaan</span><b id="todayCount">0</b></div>
+      <div><span>Rating</span><b><span id="driverRatingVal">-</span> <span class="star">★</span></b></div>
+      <div><span>Dompet</span><b id="homeWallet">Rp 0</b></div>
+    </div>
+    <span class="hidden" id="driverName"></span><span class="hidden" id="driverVehicle"></span>
+    <span class="hidden" id="driverRating"></span><span class="hidden" id="todayCommission"></span>
+    <span class="hidden" id="onlineChip"></span>
+    <div id="mainErr" class="err"></div>
+    <p class="muted" id="pollNote" aria-live="polite"></p>
     <div class="mapWrap">
       <div id="driverMap" aria-label="Peta area layanan"></div>
-      <div class="mapWatermark"><span class="rj">Reang</span>Jek</div>
+      <button type="button" class="dv-mapchip" onclick="dvCenterMap()">Peta Orderan</button>
+      <div class="dv-hot" style="right:16%;top:26%">Area Ramai<br>Order</div>
+      <div class="dv-hot" style="left:12%;top:44%">Alun-Alun<br>Indramayu</div>
+      <div class="dv-mapbtns">
+        <button type="button" aria-label="Arah" onclick="dvCenterMap()">➤</button>
+        <button type="button" aria-label="Posisi saya" onclick="dvLocate()">◎</button>
+      </div>
     </div>
 
     <!-- Tawaran masuk -->
@@ -352,12 +471,13 @@ input,textarea{background:#fff;color:var(--ink)}
       </div>
     </section>
 
-    <div id="idleNote" class="card empty hidden"></div>
+    <div id="idleNote" class="dv-search hidden"></div>
   </div>
 
   <!-- ===== TAB RIWAYAT ===== -->
   <div id="tab-riwayat" class="hidden">
-    <h2 style="margin-top:14px">Riwayat Order</h2>
+    <div class="dv-head2"><h2>Riwayat Order</h2><div class="sp"><b><span class="t" style="color:#07818c">Reang</span><span style="color:#f59b23">Jek</span></b><small>Driver</small></div></div>
+    <div class="dv-date" id="histDate">Hari ini</div>
     <div class="chipRow" id="histStatusChips">
       <button type="button" class="fChip active" data-hstatus="all">Semua</button>
       <button type="button" class="fChip" data-hstatus="completed">Selesai</button>
@@ -372,7 +492,7 @@ input,textarea{background:#fff;color:var(--ink)}
       <button type="button" class="fChip" data-hsvc="belanja">Belanja</button>
     </div>
     <div class="card" style="border-top:4px solid var(--accent)">
-      <b style="font-size:19px">Ringkasan Riwayat (Bulan Ini)</b>
+      <b style="font-size:15px">Ringkasan Riwayat (Bulan Ini)</b>
       <div class="muted small">Dari riwayat yang dimuat server.</div>
       <div class="statRow">
         <div class="statCell"><span class="muted small">Total selesai</span>
@@ -390,7 +510,9 @@ input,textarea{background:#fff;color:var(--ink)}
 
   <!-- ===== TAB DOMPET ===== -->
   <div id="tab-dompet" class="hidden">
-    <h2 style="margin-top:14px">Pendapatan</h2>
+    <div class="dv-head2"><h2>Pendapatan</h2><div class="sp"><b><span style="color:#07818c">Reang</span><span style="color:#f59b23">Jek</span></b><small>Driver</small></div></div>
+    <div class="dv-tabs2"><button type="button" class="active">Harian</button><button type="button" onclick="toast('Ringkasan mingguan segera hadir')">Mingguan</button><button type="button" onclick="toast('Ringkasan bulanan segera hadir')">Bulanan</button></div>
+    <div class="dv-total" id="walletDate">Hari ini</div>
     <div class="walletHero">
       <div style="color:#d7ffe4" id="walletSaldoLabel">Saldo / penghasilan bersih tercatat</div>
       <div class="walletSaldo" id="walletSaldo">Rp 0</div>
@@ -398,7 +520,7 @@ input,textarea{background:#fff;color:var(--ink)}
         Dihitung dari riwayat order selesai yang dimuat server.</div>
     </div>
     <div class="walletActions">
-      <button type="button" class="walletAct" disabled>Tarik Dana
+      <button type="button" class="walletAct" disabled>Cairkan ke Rekening
         <span class="soon">SEGERA</span></button>
       <button type="button" class="walletAct" disabled>Top Up
         <span class="soon">SEGERA</span></button>
@@ -417,8 +539,8 @@ input,textarea{background:#fff;color:var(--ink)}
 
   <!-- ===== TAB PROFIL ===== -->
   <div id="tab-profil" class="hidden">
-    <h2 style="margin-top:14px">Profil Saya</h2>
-    <div class="card" style="border:2px solid var(--accent)">
+    <div class="dv-head2"><h2>Profil Saya</h2><div class="sp"><b><span style="color:#07818c">Reang</span><span style="color:#f59b23">Jek</span></b><small>Driver</small></div></div>
+    <div class="card">
       <div class="row" style="align-items:center">
         <div class="avatar" id="profileAvatar">D</div>
         <div class="grow">
@@ -437,8 +559,7 @@ input,textarea{background:#fff;color:var(--ink)}
       </div>
     </div>
     <h2>Layanan Aktif</h2>
-    <p class="muted" style="margin-top:0">Atur layanan yang ingin kamu terima.
-      Tawaran layanan yang mati tidak akan ditampilkan di HP ini.</p>
+    <p class="muted" style="margin:4px 14px 0">Aktifkan layanan yang ingin Anda terima:</p>
     <div class="card" id="svcToggleCard" style="margin-top:8px"></div>
     <div id="dvProfileMenu"></div>
     <button type="button" id="btnLogout" class="btn btnLogout btn-big"
@@ -458,8 +579,6 @@ input,textarea{background:#fff;color:var(--ink)}
     </div>
     <button id="btnStage" class="btn btn-primary btn-big hidden" type="button">
       Sudah sampai</button>
-    <button id="btnToggle" class="btn btn-primary btn-big hidden" type="button" disabled>
-      Memuat…</button>
   </div>
 </div>
 
@@ -753,7 +872,6 @@ function showView(view){
   $('loginView').classList.toggle('hidden',view!=='login');
   $('mainView').classList.toggle('hidden',view!=='main');
   $('tabNav').classList.toggle('hidden',view!=='main');
-  $('btnToggle').classList.toggle('hidden',view!=='main'||state.tab!=='beranda');
   if(view!=='main'){$('btnStage').classList.add('hidden');$('codeRow').classList.add('hidden')}
   if(view==='main')initMap();
   refreshBottomBar();
@@ -762,8 +880,7 @@ function showView(view){
 function refreshBottomBar(){
   var bar=document.querySelector('.bottomBar');
   if(!bar)return;
-  var any=!$('btnToggle').classList.contains('hidden')
-    ||!$('btnStage').classList.contains('hidden')
+  var any=!$('btnStage').classList.contains('hidden')
     ||!$('codeRow').classList.contains('hidden');
   bar.style.display=any?'':'none';
 }
@@ -775,7 +892,6 @@ function switchTab(tab){
   document.querySelectorAll('#tabNav .tabBtn').forEach(function(b){
     b.classList.toggle('active',b.dataset.tab===tab);
   });
-  $('btnToggle').classList.toggle('hidden',state.view!=='main'||tab!=='beranda');
   refreshBottomBar();
   if(tab==='beranda'&&state.map){
     setTimeout(function(){state.map.invalidateSize()},60);
@@ -813,6 +929,8 @@ function renderHead(){
   });
   var net=doneToday.reduce(function(a,o){return a+netOf(o)},0);
   var comm=doneToday.reduce(function(a,o){return a+commissionOf(o)},0);
+  $('driverRatingVal').textContent=(d.rating!=null&&d.rating!=='')?d.rating:'-';
+  $('homeWallet').textContent=rp(walletBalance().amount);
   $('todayNet').textContent=rp(net);
   $('todayCommission').textContent=rp(comm);
   $('todayCount').textContent=String(doneToday.length);
@@ -821,20 +939,20 @@ function updateToggleButton(){
   var btn=$('btnToggle');
   var d=state.driver||{};
   if(state.toggling){
-    btn.disabled=true;btn.textContent='Mengubah status…';
-    btn.className='btn btn-primary btn-big';
+    btn.disabled=true;btn.className='off';
+    btn.innerHTML='…<span class="knob"></span>';
     return;
   }
   btn.disabled=false;
   if(d.isOnline){
-    btn.textContent='Berhenti terima order';
-    btn.className='btn btn-stop btn-big';
+    btn.className='on';
+    btn.innerHTML='ONLINE<span class="knob"></span>';
+    $('readyNote').textContent='Siap Menerima Pesanan';
   }else{
-    btn.textContent='Mulai terima order';
-    btn.className='btn btn-primary btn-big';
+    btn.className='off';
+    btn.innerHTML='<span class="knob"></span>OFFLINE';
+    $('readyNote').textContent='Ketuk untuk mulai terima pesanan';
   }
-  if(state.activeOrder)btn.style.marginTop='10px';
-  else btn.style.marginTop='0';
   refreshBottomBar();
 }
 
@@ -849,8 +967,8 @@ function renderOffers(){
   var offers=visibleOffers();
   var mapEl=$('driverMap');
   if(mapEl){
-    var h=(offers.length&&!state.activeOrder)?'190px'
-      :(state.activeOrder?'220px':'300px');
+    var h=(offers.length&&!state.activeOrder)?'240px'
+      :(state.activeOrder?'260px':'');
     if(mapEl.style.height!==h){
       mapEl.style.height=h;
       if(state.map)setTimeout(function(){state.map.invalidateSize()},60);
@@ -1068,10 +1186,14 @@ function renderActive(){
     idle.classList.remove('hidden');
     idle.innerHTML=d.isOnline
       ? (visibleOffers().length
-          ? 'Ada tawaran di atas. Terima atau lewati sebelum waktunya habis.'
-          : '<span class="spin"></span>Menunggu order masuk… '
-            +'Halaman ini memeriksa sendiri tiap 7 detik.')
-      : 'Kamu belum aktif. Ketuk tombol besar di bawah untuk mulai terima order.';
+          ? '<h3>Ada Pesanan Masuk</h3><p>Terima atau tolak sebelum waktunya habis.</p>'
+          : '<h3>Mencari Pesanan…</h3><p>Menunggu orderan masuk di sekitar Anda.</p>'
+            +'<div class="dv-tips"><b>Tips:</b> Dekati area ramai (Alun-Alun Indramayu) untuk mendapat orderan lebih cepat.</div>'
+            +'<span class="dv-conn">✓ Koneksi Bagus • GPS Akurat</span>'
+            +'<div class="dv-searchbtns"><button type="button" onclick="toast(\'Tujuan Saya segera hadir\')">Tujuan Saya</button>'
+            +'<button type="button" onclick="dvCenterMap()">Peta Sibuk</button></div>')
+      : '<h3>Kamu Sedang Offline</h3><p>Ketuk tombol OFFLINE di atas untuk mulai menerima pesanan.</p>'
+        +'<div class="dv-tips"><b>Tips:</b> Dekati area ramai (Alun-Alun Indramayu) untuk mendapat orderan lebih cepat.</div>';
   }
   updateToggleButton();
 }
@@ -1373,6 +1495,9 @@ $('btnStage').onclick=async function(){
 };
 
 function renderHistory(){
+  var tgl=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+  var hd=$('histDate');if(hd)hd.textContent=tgl;
+  var wd=$('walletDate');if(wd)wd.textContent=tgl;
   var doneMonth=state.history.filter(function(o){
     return o.status==='completed'&&isThisMonth(o);
   });
@@ -1508,7 +1633,7 @@ function buildSvcToggles(){
   });
 }
 
-/* ---------- Peta gelap OSM + CARTO ----------
+/* ---------- Peta OpenStreetMap terang ----------
    Pin A/B hanya untuk order AKTIF (sudah diterima). Tawaran yang
    belum diterima tidak dipin persis demi privasi pelanggan. */
 function coordOf(point,latNames,lngNames,holder){
@@ -1533,9 +1658,9 @@ function initMap(){
   try{
     state.map=L.map('driverMap',{zoomControl:false,attributionControl:true})
       .setView([-6.327,108.324],12); /* Kabupaten Indramayu */
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:19,
-      attribution:'© OpenStreetMap contributors © CARTO'
+      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(state.map);
     state.mapLayer=L.layerGroup().addTo(state.map);
     setTimeout(function(){if(state.map)state.map.invalidateSize()},80);
@@ -1550,6 +1675,16 @@ function initMap(){
       }).catch(function(){});
     }
   }catch(e){state.map=null}
+}
+function dvCenterMap(){
+  if(state.map)state.map.setView([-6.327,108.324],13);
+}
+function dvLocate(){
+  gpsOnce().then(function(g){
+    if(g){state.myGps=g;state.mapSig='';updateMap();
+      if(state.map)state.map.setView([g.lat,g.lng],15);}
+    else toast('Lokasi belum bisa diambil. Periksa izin GPS.');
+  });
 }
 function updateMap(){
   if(!state.map||!state.mapLayer)return;
@@ -1569,7 +1704,7 @@ function updateMap(){
   if(a){L.marker(a,{icon:pinIcon('A','pinA')}).addTo(state.mapLayer);pts.push(a)}
   if(b){L.marker(b,{icon:pinIcon('B','pinB')}).addTo(state.mapLayer);pts.push(b)}
   if(a&&b){
-    L.polyline([a,b],{color:'#00e676',weight:5,opacity:.9})
+    L.polyline([a,b],{color:'#07818c',weight:5,opacity:.9})
       .addTo(state.mapLayer);
   }
   if(pts.length>1)state.map.fitBounds(pts,{padding:[36,36]});

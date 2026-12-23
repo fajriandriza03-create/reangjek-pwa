@@ -724,11 +724,11 @@ body.dv-dummy #tab-beranda .dv-mapbtns{bottom:352px}
         <g transform="translate(188 82) rotate(24)"><rect x="-7" y="-14" width="14" height="28" rx="6" fill="#5b6b72"/><rect x="-5" y="-8" width="10" height="9" rx="2" fill="#cfe0e6"/><rect x="-5" y="3" width="10" height="7" rx="2" fill="#9fb4bc"/></g>
         <g><path d="M118 84c-9 0-15 6.4-15 14 0 10 15 24 15 24s15-14 15-24c0-7.6-6-14-15-14z" fill="#22b573"/><text x="118" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">A</text></g>
         <g><path d="M252 26c-9 0-15 6.4-15 14 0 10 15 24 15 24s15-14 15-24c0-7.6-6-14-15-14z" fill="#f59b23"/><text x="252" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">B</text></g>
-        <text x="16" y="90" font-size="11" fill="#33474e">Jl. Jenderal</text>
-        <text x="30" y="104" font-size="11" fill="#33474e">Sudirman</text>
-        <text x="272" y="42" font-size="11.5" fill="#33474e">Alun-Alun</text>
-        <text x="272" y="56" font-size="11.5" fill="#33474e">Indramayu</text>
-        <text x="238" y="82" font-size="8.5" fill="#7a8b91" transform="rotate(14 238 82)">Jl. Letnan Jenderal S. Parman</text>
+        <text id="dtMapA1" x="16" y="90" font-size="11" fill="#33474e">Jl. Jenderal</text>
+        <text id="dtMapA2" x="30" y="104" font-size="11" fill="#33474e">Sudirman</text>
+        <text id="dtMapB1" x="272" y="42" font-size="11.5" fill="#33474e">Alun-Alun</text>
+        <text id="dtMapB2" x="272" y="56" font-size="11.5" fill="#33474e">Indramayu</text>
+        <text id="dtMapRoad" x="238" y="82" font-size="8.5" fill="#7a8b91" transform="rotate(14 238 82)">Jl. Letnan Jenderal S. Parman</text>
       </svg>
     </div>
     <div class="dt-card dt-pass">
@@ -1798,12 +1798,23 @@ var RW_DUMMY=[
   {svc:'ReangRide',time:'06:30',code:'#RJ-261223-001',from:'RSUD Indramayu',to:'Terminal Indramayu',who:'Maya Putri • Tunai',price:'Rp 20.000'}
 ];
 
-/* Detail dummy persis referensi untuk kartu pertama; kartu contoh lain
-   memakai data kartunya sendiri. */
-RW_DUMMY[0].detail={dateLabel:'Rabu, 23 Des 2026',start:'13:45',end:'13:58',durMin:13,
-  passName:'Andi Wijaya',passRating:'4.9',givenRating:5,distKm:2.8,
-  fare:16000,tip:3500,platform:0,platformNote:'Rp 0 (Diskon)',total:19500,net:17900,
-  netNote:'Setelah pendukatan Biaya Platform 10%'};
+/* Detail dummy LENGKAP untuk ketujuh kartu, gaya persis referensi.
+   Angka tiap kartu konsisten: tarif + tip = total kartu. */
+var RW_DETAIL_DUMMY=[
+ {end:'13:58',durMin:13,passRating:'4.9',givenRating:5,distKm:2.8,fare:16000,tip:3500,platform:0,platformNote:'Rp 0 (Diskon)',total:19500,net:17900,mapA:['Jl. Jenderal','Sudirman'],mapB:['Alun-Alun','Indramayu'],mapRoad:'Jl. Letnan Jenderal S. Parman'},
+ {end:'12:39',durMin:24,passRating:'5.0',givenRating:5,distKm:5.6,fare:21000,tip:3000,platform:0,platformNote:'Rp 0 (Diskon)',total:24000,net:21900,mapA:['Stasiun','Jatibarang'],mapB:['Pasar Baru','Indramayu'],mapRoad:'Jl. Raya Jatibarang'},
+ {end:'10:44',durMin:14,passRating:'4.8',givenRating:5,distKm:3.1,fare:14500,tip:1500,platform:0,platformNote:'Rp 0 (Diskon)',total:16000,net:14550,mapA:['Jl. Letjen','Suprapto'],mapB:['RSUD','Indramayu'],mapRoad:'Jl. Letjen Suprapto'},
+ {end:'09:31',durMin:16,passRating:'4.9',givenRating:5,distKm:4.2,fare:19500,tip:2500,platform:0,platformNote:'Rp 0 (Diskon)',total:22000,net:20050,mapA:['Perumahan','Indramayu Indah'],mapB:['Kantor Bupati','Indramayu'],mapRoad:'Jl. Soekarno Hatta'},
+ {end:'08:27',durMin:17,passRating:'4.7',givenRating:5,distKm:4.0,fare:19000,tip:2500,platform:0,platformNote:'Rp 0 (Diskon)',total:21500,net:19600,mapA:['Terminal','Indramayu'],mapB:['Jl. Jenderal','Sudirman'],mapRoad:'Jl. Jenderal Sudirman'},
+ {end:'07:28',durMin:23,passRating:'4.8',givenRating:5,distKm:5.4,fare:18000,tip:2000,platform:0,platformNote:'Rp 0 (Diskon)',total:20000,net:18200,mapA:['Alun-Alun','Indramayu'],mapB:['Stasiun','Jatibarang'],mapRoad:'Jl. Raya Jatibarang'},
+ {end:'06:45',durMin:15,passRating:'5.0',givenRating:5,distKm:3.6,fare:17500,tip:2500,platform:0,platformNote:'Rp 0 (Diskon)',total:20000,net:18250,mapA:['RSUD','Indramayu'],mapB:['Terminal','Indramayu'],mapRoad:'Jl. Jenderal Sudirman'}
+];
+RW_DUMMY.forEach(function(c,i){
+  var d=RW_DETAIL_DUMMY[i];
+  c.detail=Object.assign({dateLabel:'Rabu, 23 Des 2026',start:c.time,
+    passName:String(c.who).split(' • ')[0],
+    netNote:'Setelah pendukatan Biaya Platform 10%'},d);
+});
 var RW_ROWS=[];
 function dtFmtTime(ms){return ms?new Date(ms).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace('.',':'):''}
 function dtRow(label,val,total){return '<div class="dt-row'+(total?' total':'')+'"><span>'+esc(label)+'</span><b>'+esc(val)+'</b></div>'}
@@ -1830,6 +1841,10 @@ function rwOpenDetail(idx){
   $('dtFromTitle').textContent='Titik Jemput'+(start?' ('+start+')':'');
   $('dtToTitle').textContent='Titik Antar'+(end?' ('+end+')':'');
   $('dtFrom').textContent=c.from; $('dtTo').textContent=c.to;
+  var ma=d.mapA||['',''], mb=d.mapB||['',''];
+  $('dtMapA1').textContent=ma[0]||''; $('dtMapA2').textContent=ma[1]||'';
+  $('dtMapB1').textContent=mb[0]||''; $('dtMapB2').textContent=mb[1]||'';
+  $('dtMapRoad').textContent=d.mapRoad||'';
   $('dtDist').textContent=d.distKm!=null?String(d.distKm).replace('.',',')+' km':'-';
   if(c.dummy&&d.distKm!=null)$('dtDist').textContent=d.distKm+' km';
   $('dtTime').textContent=d.durMin!=null?d.durMin+' menit':'-';

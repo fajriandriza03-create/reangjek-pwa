@@ -2531,6 +2531,7 @@ function onAuth(user){
   state.user=user||null;
   if(!user){
     stopPolling();
+    try{localStorage.removeItem('rj_user_profile')}catch(e){}
     showView('login');
     return;
   }
@@ -2563,6 +2564,7 @@ document.querySelectorAll('#histStatusChips .rw-chip').forEach(function(b){
 try{buildSvcToggles()}catch(e){}
 $('btnLogout').onclick=async function(){
   if(!window.confirm('Keluar dari akun driver ini?'))return;
+  var btn=$('btnLogout');btn.disabled=true;
   try{
     if(window.ReangAuth&&window.ReangAuth.auth
         &&window.ReangAuth.auth.signOut){
@@ -2570,8 +2572,14 @@ $('btnLogout').onclick=async function(){
     }else{
       await firebase.auth().signOut();
     }
-    toast('Kamu sudah keluar.');
+    /* Bersihkan profil tersimpan supaya halaman customer tidak lagi
+       menampilkan akun driver, lalu ganti riwayat ke login Driver
+       (tombol kembali tidak membawa ke profil customer). */
+    try{localStorage.removeItem('rj_user_profile')}catch(e){}
+    try{stopPolling()}catch(e){}
+    window.location.replace('/driver');
   }catch(e){
+    btn.disabled=false;
     toast('Gagal keluar. Periksa internetmu lalu coba lagi.');
   }
 };

@@ -1,4 +1,4 @@
-const CACHE_NAME = "reangjek-pwa-v130";
+const CACHE_NAME = "reangjek-pwa-v131";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();

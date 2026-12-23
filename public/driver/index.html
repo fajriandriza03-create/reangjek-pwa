@@ -924,7 +924,7 @@ body.dv-dummy #tab-beranda .dv-mapbtns{bottom:352px}
 <button type="button" class="tabBtn" data-tab="riwayat">
       <svg class="ic" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.4 5H3l2.2-3.2A9.5 9.5 0 1 1 12 21.5a9.5 9.5 0 0 1-6.7-2.8l1.4-1.4A7.5 7.5 0 1 0 12 4zm-1 3v6l5 3 1-1.7-4-2.3V7z" transform="scale(.92) translate(1,1)"/></svg>
       Riwayat</button>
-<button type="button" class="tabBtn" data-tab="pesan" onclick="dvOpen('pesan')"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1zm3 6.5A1.6 1.6 0 1 0 7 7.3a1.6 1.6 0 0 0 0 3.2zm5 0a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zm5 0a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/></svg>Pesan</button>
+<button type="button" class="tabBtn" data-tab="pesan"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1zm3 6.5A1.6 1.6 0 1 0 7 7.3a1.6 1.6 0 0 0 0 3.2zm5 0a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2zm5 0a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2z"/></svg>Pesan</button>
 <button type="button" class="tabBtn" data-tab="profil">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
       Profil</button></div>
@@ -1219,6 +1219,13 @@ function refreshBottomBar(){
   bar.style.display=any?'':'none';
 }
 function switchTab(tab){
+  /* Pesan bukan tab-<div> biasa: isinya layar dv-pesan. Tanpa cabang ini
+     switchTab('pesan') menyembunyikan semua tab dan layar jadi blank. */
+  if(tab==='pesan'){
+    if(typeof dvOpen==='function'){dvOpen('pesan');return}
+    tab='beranda';
+  }
+  if(typeof dvClose==='function')dvClose();
   state.tab=tab;
   document.body.classList.toggle('beranda-aktif',tab==='beranda');
   ['beranda','riwayat','dompet','profil'].forEach(function(t){

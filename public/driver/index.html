@@ -238,6 +238,16 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
     <button id="btnGoogle" class="btn btn-ghost" style="margin-top:10px">Masuk dengan Google</button>
   </section>
   <div id="authWait" class="card empty" aria-live="polite">Memeriksa login…</div>
+  <script>
+  window.__dvAuthTimer=setTimeout(function(){
+    var w=document.getElementById('authWait');
+    if(!w||w.classList.contains('hidden'))return;
+    w.innerHTML='<b>Pemeriksaan login terlalu lama.</b><br>Periksa internetmu, lalu coba lagi atau masuk ulang.'
+      +'<div style="display:flex;gap:10px;margin-top:16px">'
+      +'<button onclick="location.reload()" style="flex:1;padding:16px;border:0;border-radius:14px;background:#0f766e;color:#fff;font-size:16px;font-weight:700">Coba Lagi</button>'
+      +'<button onclick="document.getElementById(\'authWait\').classList.add(\'hidden\');document.getElementById(\'loginView\').classList.remove(\'hidden\')" style="flex:1;padding:16px;border:2px solid #0f766e;border-radius:14px;background:#fff;color:#0f766e;font-size:16px;font-weight:700">Masuk Ulang</button></div>';
+  },8000);
+  </script>
 
   <section id="mainView" class="hidden">
   <!-- ===== TAB BERANDA ===== -->
@@ -452,7 +462,6 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
       <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
       Profil</button></div>
 </nav>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="/assets/js/config/firebase-auth.js"></script>
@@ -1533,7 +1542,16 @@ function pinIcon(letter,cls){
     html:'<div class="mapPin '+cls+'">'+letter+'</div>'});
 }
 function initMap(){
-  if(state.map||typeof L==='undefined')return;
+  if(state.map)return;
+  if(typeof L==='undefined'){
+    if(!window.__leafletLoading){window.__leafletLoading=true;
+      var sc=document.createElement('script');
+      sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      sc.onload=function(){window.__leafletLoading=false;initMap()};
+      sc.onerror=function(){window.__leafletLoading=false};
+      document.head.appendChild(sc);}
+    return;
+  }
   try{
     state.map=L.map('driverMap',{zoomControl:false,attributionControl:true})
       .setView([-6.327,108.324],12); /* Kabupaten Indramayu */
@@ -1813,6 +1831,7 @@ $('btnGoogle').onclick=async function(){
   }
 };
 function onAuth(user){
+  clearTimeout(window.__dvAuthTimer);
   state.user=user||null;
   if(!user){
     stopPolling();
@@ -1821,6 +1840,17 @@ function onAuth(user){
   }
   showView('main');
   startPolling();
+}
+try{
+  firebase.auth().onAuthStateChanged(onAuth,function(){
+    clearTimeout(window.__dvAuthTimer);
+    showView('login');
+    loginError('Login gagal dimuat. Periksa internetmu lalu coba lagi.');
+  });
+}catch(e){
+  clearTimeout(window.__dvAuthTimer);
+  showView('login');
+  loginError('Login gagal dimuat. Periksa internetmu lalu muat ulang halaman.');
 }
 document.querySelectorAll('#tabNav .tabBtn').forEach(function(b){
   b.onclick=function(){switchTab(b.dataset.tab)};
@@ -1859,12 +1889,6 @@ $('btnLogout').onclick=async function(){
   }
 };
 renderQuick();
-try{
-  firebase.auth().onAuthStateChanged(onAuth);
-}catch(e){
-  showView('login');
-  loginError('Login gagal dimuat. Periksa internetmu lalu muat ulang halaman.');
-}
 window.addEventListener('offline',function(){toast('Kamu sedang offline.')});
 </script>
 <div class="dv-screen" id="dv-pesan"><div class="dv-head"><button onclick="dvClose()" aria-label="Kembali">←</button><div><b>Pesan</b><small><span class="t">Reang</span><span class="o">Jek</span> Driver</small></div></div><div class="dv-body"><div class="dv-tabs2" style="margin:-12px -14px 0"><button type="button" class="active">Chat</button><button type="button" onclick="dvOpen('notif')">Notifikasi</button></div>

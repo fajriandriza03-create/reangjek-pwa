@@ -3,197 +3,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pesan Motor &amp; Mobil — ReangJek</title>
+<title>ReangBike — ReangJek</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-:root{
-  --brand:#075E63; --brand-dark:#05494d; --bg:#F7F8F7; --card:#fff;
-  --ink:#17211D; --muted:#5c6b64; --line:#e2e8e4; --warn:#b7791f;
-  --bad:#8a1f1f; --bad-bg:#fdecec; --ok-bg:#e7f2ee; --radius:16px;
-}
+:root{--teal:#08707a;--teal2:#0a8a94;--teal-dark:#065a63;--ink:#14232b;--muted:#5d6d75;
+--line:#dfe7ea;--soft:#e8f6f7;--gold:#f5b921;--orange:#f97316;--green:#16a34a;--bad:#b42318;--bad-bg:#fdecec}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:16px;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:20px 20px 220px}
-header{padding:8px 0 4px}
-h1{font-size:28px;margin:0 0 4px}
-h2{font-size:21px;margin:22px 0 8px}
-.sub{color:var(--muted);margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:16px;margin-top:14px}
+body{margin:0;background:#eef3f4;color:var(--ink);
+ font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 30px rgba(6,90,99,.10)}
+header{position:sticky;top:0;z-index:900;background:linear-gradient(90deg,var(--teal-dark),var(--teal2));
+ color:#fff;display:flex;align-items:center;gap:14px;padding:14px 18px}
+header .back{color:#fff;text-decoration:none;font-size:28px;line-height:1;font-weight:800;padding:4px 2px}
+header h1{font-size:24px;margin:0;flex:1;letter-spacing:-.01em}
+header .logo{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;flex:none}
+header .logo img{width:40px;height:40px;object-fit:contain}
 .hidden{display:none!important}
 .muted{color:var(--muted)} .small{font-size:14px}
-.row{display:flex;gap:12px;align-items:flex-start}
-.grow{flex:1;min-width:0}
-.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--ok-bg);
-  color:var(--brand);font-size:13px;font-weight:700}
-.chip.bad{background:var(--bad-bg);color:var(--bad)}
-.chip.warn{background:#fdf3e0;color:var(--warn)}
-.price{font-weight:800;color:var(--brand)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 16px 0;
+ box-shadow:0 4px 16px rgba(6,90,99,.06)}
+h2{font-size:19px;margin:20px 0 10px}
 button{font-family:inherit}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  min-height:56px;border:0;border-radius:16px;font-size:17px;font-weight:800;
-  cursor:pointer;padding:12px 16px;background:#fff;color:var(--brand)}
-.btn-primary{background:var(--brand);color:#fff}
-.btn-primary:active{background:var(--brand-dark)}
-.btn-ghost{border:2px solid var(--brand)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;
+ border-radius:16px;font-size:16px;font-weight:800;cursor:pointer;padding:12px 16px;background:#fff;color:var(--teal)}
+.btn-primary{background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff}
+.btn-ghost{border:2px solid var(--teal)}
 .btn-danger{border:2px solid var(--bad);color:var(--bad)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
 label{display:block;font-weight:700;margin:14px 0 6px}
-input,textarea{width:100%;min-height:52px;padding:12px 14px;font-size:16px;
-  border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
-  font-family:inherit}
-textarea{min-height:64px;resize:vertical}
-.err{display:none;background:var(--bad-bg);color:var(--bad);border-radius:12px;
-  padding:12px;margin-top:12px}
+input,textarea{width:100%;min-height:50px;padding:11px 14px;font-size:16px;border:1px solid var(--line);
+ border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
+textarea{resize:none}
+.err{display:none;background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:12px;margin-top:12px}
 .err.show{display:block}
-.notice{background:#fdf3e0;color:#6d4c10;border-radius:12px;padding:12px;margin-top:14px}
 .empty{text-align:center;color:var(--muted);padding:28px 16px}
-.bottomBar{position:fixed;left:0;right:0;bottom:0;background:rgba(247,248,247,.97);
-  border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom));z-index:1000}
-.bottomInner{max-width:560px;margin:0 auto}
-.btnrow{display:flex;gap:10px;margin-top:10px}
-.btnrow .btn{flex:1}
-.payrow{display:flex;gap:10px;margin-top:8px}
-.paybtn{flex:1;min-height:64px;border:2px solid var(--line);border-radius:16px;background:#fff;
-  font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px}
-.paybtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
-.optbtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
-  border-radius:14px;background:#fff;font-size:16px;color:var(--ink);cursor:pointer;
-  display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}
-.optbtn.on{border-color:var(--brand);background:var(--ok-bg);font-weight:700}
-.optbtn[disabled]{opacity:.45;cursor:not-allowed}
-.bigAmount{font-size:38px;font-weight:900;text-align:center;color:var(--brand);margin:6px 0}
-.bigPlate{font-size:40px;font-weight:900;letter-spacing:2px;text-align:center;color:var(--brand);margin:4px 0}
-.totalRow{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
-#toast{position:fixed;left:20px;right:20px;bottom:190px;z-index:1100;max-width:520px;
-  margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;
-  text-align:center;display:none}
-#toast.show{display:block}
-svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--teal);font-size:13px;font-weight:700}
+.price{font-weight:900;color:var(--teal)}
+svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--soft);border-top-color:var(--teal);
+ border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
 /* Peta */
-.modeRow{display:flex;gap:10px}
-.modeBtn{flex:1;min-height:60px;border:2px solid var(--line);border-radius:16px;background:#fff;
-  font-size:17px;font-weight:800;color:var(--ink);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px}
-.modeBtn.on{border-color:var(--brand);background:var(--ok-bg);color:var(--brand)}
-.modeBtn .dot{width:16px;height:16px;border-radius:50%;flex:none}
-.dotPickup{background:#2563eb}.dotDropoff{background:#d64545}
-.mapWrap{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-#map{height:320px;width:100%;background:#e8eeea;z-index:0}
-.mapMark{position:absolute;left:10px;top:10px;z-index:600;background:rgba(255,255,255,.88);
-  color:var(--brand);font-weight:900;font-size:13px;padding:3px 10px;border-radius:999px;
-  pointer-events:none}
+.mapWrap{position:relative}
+#map{height:300px;width:100%;background:#e8eeea;z-index:0}
+.mapMark{position:absolute;right:10px;bottom:10px;z-index:600;background:rgba(255,255,255,.92);color:var(--teal-dark);
+ font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;pointer-events:none}
+.driverChip{position:absolute;left:14px;bottom:36px;z-index:600;background:#fff;border-radius:12px;
+ padding:9px 14px;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.18);pointer-events:none}
+.driverChip b{color:var(--teal)}
 .pinIcon{background:transparent;border:0}
-.pinDot{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
-  border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);
-  display:flex;align-items:center;justify-content:center}
-.pinDot span{transform:rotate(45deg);color:#fff;font-weight:900;font-size:15px}
-.pinPickup{background:#2563eb}.pinDropoff{background:#d64545}
-.resultBtn{width:100%;min-height:56px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
-  border-radius:14px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
+.pinDot{width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;
+ box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pinDot span{transform:rotate(45deg);color:#fff;font-weight:900;font-size:14px}
+.pinPickup{background:var(--green)}.pinDropoff{background:var(--orange)}
+/* Lembar bawah */
+.sheet{position:relative;z-index:700;background:#fff;border-radius:26px 26px 0 0;margin-top:-22px;
+ padding:10px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 26px rgba(6,90,99,.14)}
+.handle{width:52px;height:5px;border-radius:99px;background:#cfdadd;margin:2px auto 14px}
+.addrCard{border:1px solid var(--line);border-radius:16px;padding:6px 14px}
+.addrRow{display:flex;align-items:center;gap:10px;padding:8px 0}
+.addrRow+.addrRow{border-top:1px solid var(--line)}
+.addrRow .dot{width:18px;height:18px;border-radius:50%;flex:none;border:5px solid}
+.dotPickup{border-color:var(--green)}.dotDropoff{border-color:var(--orange)}
+.addrRow .modeBtn{border:0;background:none;padding:0;font-size:15px;color:var(--muted);cursor:pointer;flex:none}
+.addrRow .modeBtn.on{color:var(--ink);font-weight:800;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+.addrRow textarea{border:0;min-height:40px;height:40px;padding:8px 2px;font-weight:600}
+.addrRow textarea:focus{outline:none}
+.toolsRow{display:flex;gap:8px;margin-top:12px}
+.toolsRow input{flex:1;min-width:0;min-height:48px}
+.toolsRow .btn{width:auto;min-height:48px;padding:8px 16px}
+#btnGps{width:auto;flex:none}
+.resultBtn{width:100%;min-height:54px;margin-top:8px;padding:10px 14px;border:2px solid var(--line);
+ border-radius:14px;background:#fff;font-size:15px;color:var(--ink);cursor:pointer;text-align:left}
 .resultBtn b{display:block;font-size:16px}
-/* Status bertahap */
+.vehRow{display:flex;gap:8px;margin-top:14px}
+.vehBtn{flex:1;min-height:44px;border:2px solid var(--line);border-radius:99px;background:#fff;
+ font-size:15px;font-weight:800;color:var(--muted);cursor:pointer}
+.vehBtn.on{border-color:var(--teal);background:var(--soft);color:var(--teal-dark)}
+/* Pilihan layanan */
+.optbtn{width:100%;min-height:88px;margin-top:10px;padding:12px 16px;border:2px solid var(--line);
+ border-radius:18px;background:#fff;font-size:16px;color:var(--ink);cursor:pointer;
+ display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left}
+.optbtn.on{border-color:var(--teal);background:linear-gradient(90deg,#eefafa,#e2f4f5);box-shadow:inset 0 0 0 1px var(--teal)}
+.optbtn[disabled]{opacity:.75;cursor:not-allowed}
+.optbtn img.svc{width:64px;height:64px;object-fit:contain;flex:none}
+.optbtn .svcName{font-size:19px;font-weight:900}
+.badge{display:inline-block;vertical-align:2px;margin-left:6px;padding:2px 10px;border-radius:99px;
+ background:linear-gradient(90deg,#ffd34d,var(--gold));color:#6b4a00;font-size:12px;font-weight:900;letter-spacing:.04em}
+.optbtn .svcDesc{color:var(--muted);font-size:14px;margin-top:2px}
+.optbtn .fareBox{text-align:right;flex:none}
+.optbtn .price{font-size:21px;white-space:nowrap}
+.optbtn .coret{display:block;color:#93a3ab;text-decoration:line-through;font-size:15px;margin-top:2px}
+.optbtn .soon{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:2px}
+/* Pembayaran */
+.payrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.paybtn{min-height:74px;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);
+ cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+ padding:8px 10px;font-size:15px;font-weight:900;position:relative;text-align:left}
+.paybtn small{font-weight:600;color:var(--muted);font-size:12px}
+.paybtn svg.ic{width:22px;height:22px;color:var(--teal)}
+.paybtn.on{border-color:var(--teal);background:var(--soft);box-shadow:inset 0 0 0 1px var(--teal)}
+.paybtn.on::after{content:"✓";position:absolute;top:-9px;right:-6px;width:22px;height:22px;border-radius:50%;
+ background:var(--teal);color:#fff;display:grid;place-items:center;font-size:13px}
+.paybtn.dummy{opacity:.55}
+.voucherRow{width:100%;margin-top:14px;border:0;border-radius:14px;background:#f2f5f6;color:var(--ink);
+ padding:14px 16px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.voucherRow img{width:30px;height:30px;object-fit:contain}
+.voucherRow .chev{margin-left:auto;color:var(--muted);font-size:20px}
+#btnOrder{position:sticky;bottom:14px;margin-top:16px;min-height:72px;border-radius:18px;font-size:18px;
+ flex-direction:column;align-items:flex-start;gap:0;padding:12px 20px;
+ background:linear-gradient(90deg,var(--teal-dark),var(--teal2));box-shadow:0 10px 24px rgba(6,90,99,.30)}
+#btnOrder .fareLine{font-size:22px;font-weight:900}
+#btnOrder .arrow{position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:28px}
+.tarifNote{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
+.bottomBar{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+ background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(6,90,99,.12)}
+.bottomInner{max-width:528px;margin:0 auto}
+.bottomBar:has(#btnNewOrder.hidden){display:none}
+#toast{position:fixed;left:20px;right:20px;bottom:110px;z-index:1100;max-width:520px;margin:0 auto;
+ background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;text-align:center;display:none}
+#toast.show{display:block}
+/* Status, driver, chat, rating, batal */
+.bigAmount{font-size:36px;font-weight:900;text-align:center;color:var(--teal);margin:6px 0}
+.bigPlate{font-size:38px;font-weight:900;letter-spacing:2px;text-align:center;color:var(--teal);margin:4px 0}
+.totalRow{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
 .steps{margin:14px 0 0;padding:0;list-style:none}
 .steps li{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--muted)}
-.steps li .sdot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;background:#fff}
-.steps li.done{color:var(--brand);font-weight:700}
-.steps li.done .sdot{background:var(--brand);border-color:var(--brand);color:#fff}
+.steps li .sdot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;
+ align-items:center;justify-content:center;font-size:13px;font-weight:800;flex:none;background:#fff}
+.steps li.done{color:var(--teal);font-weight:700}
+.steps li.done .sdot{background:var(--teal);border-color:var(--teal);color:#fff}
 .steps li.now{color:var(--ink);font-weight:800}
-.steps li.now .sdot{border-color:var(--brand);color:var(--brand)}
-/* Chat */
+.steps li.now .sdot{border-color:var(--teal);color:var(--teal)}
 .chatBox{max-height:300px;overflow:auto;padding:4px 2px}
-.bubble{max-width:82%;padding:10px 14px;border-radius:16px;margin:8px 0;
-  background:#eef2f0;color:var(--ink);clear:both}
-.bubble.me{background:var(--brand);color:#fff;float:right}
+.bubble{max-width:82%;padding:10px 14px;border-radius:16px;margin:8px 0;background:#eef2f0;clear:both}
+.bubble.me{background:var(--teal);color:#fff;float:right}
 .bubble .who{display:block;font-size:12px;font-weight:800;opacity:.75;margin-bottom:2px}
 .chatClear{clear:both}
 .quickRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.quickBtn{min-height:48px;padding:8px 14px;border:2px solid var(--brand);border-radius:999px;
-  background:#fff;color:var(--brand);font-size:15px;font-weight:700;cursor:pointer}
+.quickBtn{min-height:46px;padding:8px 14px;border:2px solid var(--teal);border-radius:999px;background:#fff;
+ color:var(--teal);font-size:15px;font-weight:700;cursor:pointer}
 .chatSendRow{display:flex;gap:10px;margin-top:10px}
 .chatSendRow input{flex:1;min-width:0}
-.chatSendRow .btn{width:auto;min-width:104px;flex:none}
-/* Rating */
+.chatSendRow .btn{width:auto;min-width:100px;flex:none}
 .starRow{display:flex;gap:6px;justify-content:center;margin:10px 0}
-.starBtn{width:58px;height:58px;border:0;background:transparent;cursor:pointer;color:#c9d4ce;padding:4px}
-.starBtn svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:1.8;
-  stroke-linejoin:round}
-.starBtn.on{color:#e8a13a}
-.starBtn.on svg{fill:#e8a13a}
-.spin{display:inline-block;width:18px;height:18px;border:3px solid var(--ok-bg);
-  border-top-color:var(--brand);border-radius:50%;animation:sp 0.9s linear infinite;
-  vertical-align:-3px;margin-right:8px}
-@keyframes sp{to{transform:rotate(360deg)}}
-
-/* Gaya visual Yuti: peta rute, kartu tarif hijau, metode bayar berbingkai, tombol hijau besar */
-:root{--yuti-green:#0a7a43;--yuti-green-dark:#075E63;--yuti-soft:#e7f7ee;--radius:20px}
-body{background:linear-gradient(180deg,#eef7f1 0,#F7F8F7 240px)}
-.card{border-radius:20px;border-color:#e3ece6;box-shadow:0 4px 18px rgba(7,94,99,.07);padding:18px}
-h1{letter-spacing:-.02em}
-.mapWrap{border-radius:20px;box-shadow:0 6px 20px rgba(7,94,99,.12);border:0}
-.mapMark{left:auto;right:10px;top:auto;bottom:12px;background:rgba(255,255,255,.94);color:var(--yuti-green-dark);box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.optbtn{border-radius:18px;padding:16px;border-color:#dfe9e2;background:#fff}
-.optbtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark);box-shadow:inset 0 0 0 1px var(--yuti-green)}
-.optbtn .price,.optbtn b:last-child{font-size:20px;color:var(--yuti-green-dark)}
-.paybtn{flex-direction:column;min-height:76px;border-radius:18px;border-color:#dfe9e2;padding:12px 6px;font-size:16px;line-height:1.25}
-.paybtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark);box-shadow:inset 0 0 0 1px var(--yuti-green)}
-.modeBtn{border-radius:18px}
-.modeBtn.on{background:var(--yuti-soft);border-color:var(--yuti-green);color:var(--yuti-green-dark)}
-.btn{border-radius:18px}
-.btn-primary{background:linear-gradient(180deg,#0d8a4c,var(--yuti-green));box-shadow:0 8px 20px rgba(10,122,67,.30);font-size:18px;min-height:60px}
-.btn-primary:active{background:var(--yuti-green-dark)}
-.bottomBar{background:rgba(255,255,255,.97);box-shadow:0 -6px 24px rgba(7,94,99,.10);border-top:0}
-input,textarea,select{border-radius:14px;background:#f8faf9;border-color:#dfe9e2}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);border-color:var(--yuti-green);background:#fff}
-.chip{background:var(--yuti-soft);color:var(--yuti-green-dark)}
-.price{color:var(--yuti-green-dark)}
-.bigAmount{color:var(--yuti-green-dark)}
-.totalRow{font-size:17px}
-
-/* Desain Yuti v2: peta besar di atas, kartu tarif + pembayaran seperti desain pemilik */
-.wrap{max-width:560px;padding:0 0 150px}
-header{padding:14px 20px 10px;background:#fff}
-h1{font-size:21px;margin:0}
-.sub{font-size:14px}
-.card{margin:14px 16px 0}
-#mainView>.mapWrap{margin:0;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(7,94,99,.14)}
-#map{height:44vh;min-height:330px;max-height:460px}
-.mapMark{right:12px;bottom:26px;font-size:14px;padding:5px 12px}
-.routeNote{margin:10px 20px 0;color:var(--muted);font-size:14px}
-.addrCard{margin-top:10px;padding:14px 16px}
-.modeRow{gap:8px}.modeBtn{min-height:48px;font-size:16px;border-radius:14px}
-#mapHint{font-size:13px}
-#btnGps{min-height:50px;font-size:15px}
-.addrCard label{margin:12px 0 5px;font-size:14px}
-.addrCard textarea{min-height:50px;height:50px;padding:11px 14px 11px 34px;border-radius:14px;position:relative}
-#pickupAddress{box-shadow:inset 4px 0 0 #2563eb}
-#dropoffAddress{box-shadow:inset 4px 0 0 #d64545}
-#quoteCard{padding:16px}
-#quoteCard h2{font-size:17px;margin-bottom:4px}
-.optbtn{min-height:86px;border-radius:18px;padding:16px 18px}
-.optbtn.on{background:#e9f8ef;border:2px solid #0a9e4f}
-.optbtn b{font-size:19px;color:#075E63}
-.optbtn .price{font-size:25px!important;font-weight:900;color:#075E63;white-space:nowrap}
-.payTitle{text-transform:uppercase;letter-spacing:.06em;font-size:14px;color:#3d4a44;margin-top:20px}
-.paybtn{flex-direction:row;justify-content:flex-start;text-align:left;min-height:72px;padding:12px 14px}
-.paybtn span{display:block;line-height:1.2}
-.paybtn small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:3px}
-.paybtn.on{border-color:#0a9e4f;background:#e9f8ef}
-.bottomBar{padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-#btnOrder{min-height:64px;font-size:19px;border-radius:18px;background:linear-gradient(180deg,#0d9a50,#078544)}
-#loginView,#authWait,#statusView .card{margin-left:16px;margin-right:16px}
-</style>
-<link rel='stylesheet' href='/assets/customer-premium.css'></head>
+.starRow button{border:0;background:none;cursor:pointer;padding:6px}
+.starRow svg{width:40px;height:40px;fill:#d7e0e3}
+.starRow button.on svg{fill:var(--gold)}
+#statusView{padding-bottom:110px}
+@media(max-width:400px){.payrow{grid-template-columns:repeat(2,1fr)}.optbtn img.svc{width:52px;height:52px}}
+</style></head>
 <body>
 <div class="wrap">
   <header>
-    <h1 id="pageTitle">Pesan Motor</h1>
-    <p class="sub" id="pageSub">Ojek motor dan mobil di Kabupaten Indramayu.</p>
+    <a class="back" href="/" aria-label="Kembali ke beranda">←</a>
+    <h1 id="pageTitle">ReangBike</h1>
+    <span class="logo"><img data-mangga="logo" alt="ReangJek"></span>
   </header>
 
   <!-- Masuk dulu -->
@@ -212,74 +177,84 @@ h1{font-size:21px;margin:0}
 
   <!-- Pilih titik + tarif -->
   <section id="mainView" class="hidden">
-      <div class="mapWrap">
-        <div id="map" aria-label="Peta Indramayu"></div>
-        <div class="mapMark">ReangjekMaps</div>
+    <div class="mapWrap">
+      <div id="map" aria-label="Peta Indramayu"></div>
+      <div class="driverChip">Driver terdekat: <b>3 mnt</b></div>
+      <div class="mapMark">ReangJek • © OpenStreetMap</div>
+    </div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="addrCard">
+        <div class="addrRow">
+          <span class="dot dotPickup"></span>
+          <button id="modePickup" class="modeBtn on" type="button">Penjemputan:</button>
+          <textarea id="pickupAddress" maxlength="250" data-auto="1"
+            placeholder="Jl. Jenderal Sudirman, Indramayu">Jl. Jenderal Sudirman, Indramayu</textarea>
+        </div>
+        <div class="addrRow">
+          <span class="dot dotDropoff"></span>
+          <button id="modeDropoff" class="modeBtn" type="button">Tujuan:</button>
+          <textarea id="dropoffAddress" maxlength="250" data-auto="1"
+            placeholder="Alun-Alun Indramayu">Alun-Alun Indramayu</textarea>
+        </div>
       </div>
-    <p class="routeNote">Peta menampilkan rute perjalanan dari penjemputan ke tujuan.</p>
-    <div class="card addrCard">
-      <div class="modeRow" role="group" aria-label="Pilih titik yang mau dipasang">
-        <button id="modePickup" class="modeBtn on" type="button">
-          <span class="dot dotPickup"></span> Jemput</button>
-        <button id="modeDropoff" class="modeBtn" type="button">
-          <span class="dot dotDropoff"></span> Tujuan</button>
-      </div>
-      <p class="muted small" id="mapHint" style="margin:10px 0 0">
-        Ketuk peta untuk pasang titik <b>jemput</b> (pin biru).</p>
-      <div class="mapWrap">
-        <div id="map" aria-label="Peta Indramayu"></div>
-        <div class="mapMark">ReangJek</div>
-      </div>
+      <p class="muted small" id="mapHint" style="margin:10px 2px 0">
+        Ketuk peta untuk pasang titik <b>jemput</b> (pin hijau).</p>
       <div id="mapErr" class="err"></div>
-      <button id="btnGps" class="btn btn-ghost" style="margin-top:12px" type="button">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-        Pakai lokasi GPS saya untuk jemput</button>
-
-      <label for="searchInput">Cari alamat / tempat</label>
-      <div class="chatSendRow" style="margin-top:0">
-        <input id="searchInput" type="text" maxlength="120"
-          placeholder="Contoh: Pasar Jatibarang">
+      <div class="toolsRow">
+        <input id="searchInput" type="text" maxlength="120" placeholder="Cari alamat / tempat">
         <button id="btnSearch" class="btn btn-primary" type="button">Cari</button>
+        <button id="btnGps" class="btn btn-ghost" type="button" aria-label="Pakai lokasi GPS untuk jemput">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+        </button>
       </div>
-      <p class="muted small" style="margin:6px 0 0">Hasil pencarian dipasang sebagai titik
-        <b id="searchModeLabel">jemput</b>.</p>
+      <p class="muted small" style="margin:6px 2px 0">Hasil pencarian dipasang sebagai titik
+        <b id="searchModeLabel">jemput</b>. Pin di peta menentukan jarak dan tarif.</p>
       <div id="searchErr" class="err"></div>
       <div id="searchResults"></div>
 
-      <label for="pickupAddress">Alamat jemput (boleh diketik sendiri)</label>
-      <textarea id="pickupAddress" maxlength="250"
-        placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
-      <label for="dropoffAddress">Alamat tujuan (boleh diketik sendiri)</label>
-      <textarea id="dropoffAddress" maxlength="250"
-        placeholder="Contoh: Alun-alun Indramayu, depan pendopo"></textarea>
-      <p class="muted small" style="margin-bottom:0">Pin di peta menentukan jarak dan tarif.
-        Alamat tulisan membantu driver menemukanmu persis.</p>
-    </div>
+      <div class="vehRow" role="group" aria-label="Pilih kendaraan">
+        <button id="vehBike" class="vehBtn on" type="button">Motor</button>
+        <button id="vehCar" class="vehBtn" type="button">Mobil</button>
+      </div>
 
-    <div class="card" id="quoteCard">
-      <h2 style="margin-top:0">Pilih kendaraan</h2>
-      <div id="quoteState" class="muted" aria-live="polite">
-        Pasang titik jemput dan tujuan dulu, tarif dari server akan muncul di sini.</div>
+      <h2 id="layananTitle">Pilih Layanan ReangBike</h2>
+      <div id="quoteState" class="muted small" aria-live="polite">Harga contoh dulu ya. Pasang titik jemput dan tujuan, tarif asli dari server akan menggantikannya.</div>
       <div id="quoteOptions"></div>
       <div id="quoteDist" class="muted small" style="margin-top:10px"></div>
       <div id="quoteErr" class="err"></div>
 
-      <label class="payTitle">Metode Pembayaran</label>
+      <h2>Metode Pembayaran</h2>
       <div class="payrow">
+        <button id="paySaldo" class="paybtn dummy" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M16 12.5h5"/></svg>
+          <span>Saldo<small>Rp 150.000 • Segera</small></span></button>
         <button id="payCash" class="paybtn on" type="button">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>
-          <span>Tunai<small>Bayar ke Driver</small></span></button>
+          <span>Cash<small>Tunai</small></span></button>
         <button id="payQris" class="paybtn" type="button">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg>
-          <span>QRIS<small>Scan &amp; Validasi</small></span></button>
-        <button id="payTransfer" class="paybtn" type="button"><span>Transfer SeaBank<small>Wajib bukti</small></span></button>
+          <span>QRIS<small>Scan &amp; bukti</small></span></button>
+        <button id="payTransfer" class="paybtn" type="button">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h4"/></svg>
+          <span>Transfer<small>SeaBank</small></span></button>
       </div>
       <p class="muted small" id="payHint">Bayar tunai ke driver setelah sampai tujuan.</p>
+
+      <button id="voucherRow" class="voucherRow" type="button">
+        <img data-mangga="voucher" alt="">
+        <span>Makin hemat pakai voucher (3 Tiket Tersedia)</span>
+        <span class="chev">›</span>
+      </button>
 
       <label for="orderNotes">Catatan untuk driver (boleh kosong)</label>
       <input id="orderNotes" type="text" maxlength="300"
         placeholder="Contoh: saya pakai jaket biru, di depan warung">
       <div id="orderErr" class="err"></div>
+
+      <button id="btnOrder" class="btn btn-primary" type="button" disabled>
+        <span>Pasang dua titik dulu</span><span class="arrow">→</span></button>
+      <p class="tarifNote">Tarif termasuk biaya perjalanan &amp; asuransi</p>
     </div>
   </section>
 
@@ -345,8 +320,6 @@ h1{font-size:21px;margin:0}
 
 <div class="bottomBar">
   <div class="bottomInner">
-    <button id="btnOrder" class="btn btn-primary hidden" type="button" disabled>
-      Pasang dua titik dulu</button>
     <button id="btnNewOrder" class="btn btn-primary hidden" type="button">
       Pesan lagi</button>
   </div>
@@ -421,16 +394,13 @@ function showView(view){
   $('loginView').classList.toggle('hidden',view!=='login');
   $('mainView').classList.toggle('hidden',view!=='main');
   $('statusView').classList.toggle('hidden',view!=='status');
-  $('btnOrder').classList.toggle('hidden',view!=='main');
   $('btnNewOrder').classList.toggle('hidden',view!=='status'||!isTerminal());
   if(view==='main'){
-    $('pageTitle').textContent='Pesan Motor';
-    $('pageSub').textContent='Ojek motor dan mobil di Kabupaten Indramayu.';
+    $('pageTitle').textContent=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
     initMap();
   }
   if(view==='status'){
     $('pageTitle').textContent='Pesanan Kamu';
-    $('pageSub').textContent='';
   }
   window.scrollTo(0,0);
 }
@@ -482,7 +452,7 @@ function drawPins(){
   if(state.pickup&&state.dropoff){
     routeLine=L.polyline(
       [[state.pickup.lat,state.pickup.lng],[state.dropoff.lat,state.dropoff.lng]],
-      {color:'#0a9e4f',weight:6,opacity:.95}).addTo(map);
+      {color:'#08707a',weight:6,opacity:.95}).addTo(map);
     map.fitBounds(routeLine.getBounds(),{padding:[36,36]});
   }
 }
@@ -492,8 +462,8 @@ function setMode(mode){
   $('modeDropoff').classList.toggle('on',mode==='dropoff');
   $('searchModeLabel').textContent=mode==='pickup'?'jemput':'tujuan';
   $('mapHint').innerHTML=mode==='pickup'
-    ? 'Ketuk peta untuk pasang titik <b>jemput</b> (pin biru).'
-    : 'Ketuk peta untuk pasang titik <b>tujuan</b> (pin merah).';
+    ? 'Ketuk peta untuk pasang titik <b>jemput</b> (pin hijau).'
+    : 'Ketuk peta untuk pasang titik <b>tujuan</b> (pin oranye).';
 }
 $('modePickup').onclick=function(){setMode('pickup')};
 $('modeDropoff').onclick=function(){setMode('dropoff')};
@@ -660,6 +630,10 @@ async function fetchQuote(){
     if(state.quote.options[state.serviceType]==null){
       if(state.quote.options.reangbike!=null)state.serviceType='reangbike';
       else if(state.quote.options.reangcar!=null)state.serviceType='reangcar';
+      $('vehBike').classList.toggle('on',state.serviceType==='reangbike');
+      $('vehCar').classList.toggle('on',state.serviceType==='reangcar');
+      $('pageTitle').textContent=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
+      $('layananTitle').textContent='Pilih Layanan '+(state.serviceType==='reangcar'?'ReangCar':'ReangBike');
     }
     renderQuote();
   }catch(e){
@@ -671,41 +645,44 @@ async function fetchQuote(){
     if(seq===quoteSeq){state.quoting=false;updateOrderButton()}
   }
 }
+function svcCards(hematFare,hematCoret,hematDesc){
+  var car=state.serviceType==='reangcar';
+  var img=car?'car':'ride';
+  return '<button type="button" class="optbtn on" data-svc="hemat">'
+    +'<img class="svc" data-mangga="'+img+'" alt="">'
+    +'<span><span class="svcName">Reang Hemat</span><span class="badge">HEMAT</span>'
+    +'<div class="svcDesc">'+hematDesc+'</div></span>'
+    +'<span class="fareBox"><span class="price">'+rp(hematFare)+'</span>'
+    +(hematCoret?'<span class="coret">'+rp(hematCoret)+'</span>':'')+'</span></button>'
+    +'<button type="button" class="optbtn" data-svc="kilat">'
+    +'<img class="svc" data-mangga="'+img+'" alt="">'
+    +'<span><span class="svcName">Reang Kilat</span><span class="badge">⚡ KILAT</span>'
+    +'<div class="svcDesc">Prioritas cepat &amp; ekspres • Tiba dalam 2 mnt</div></span>'
+    +'<span class="fareBox"><span class="price">'+rp(14000)+'</span>'
+    +'<span class="soon">Contoh • Segera hadir</span></span></button>';
+}
+function bindSvcCards(box){
+  var k=box.querySelector('[data-svc="kilat"]');
+  if(k)k.onclick=function(){toast('Reang Kilat segera hadir. Sekarang pakai Reang Hemat dulu ya.');};
+}
 function renderQuote(){
   var box=$('quoteOptions');
-  if(!state.pickup||!state.dropoff){
-    $('quoteState').textContent='Pasang titik jemput dan tujuan dulu, '
-      +'tarif dari server akan muncul di sini.';
-    box.innerHTML='';$('quoteDist').textContent='';
-    return;
-  }
-  if(!state.quote||(!Object.keys(state.quote.options).length)){
-    if(!state.quoting)$('quoteState').textContent='Tarif belum tersedia dari server.';
-    box.innerHTML='';$('quoteDist').textContent='';
+  var fare=selectedFare();
+  if(!state.pickup||!state.dropoff||fare==null){
+    if(!state.quoting)$('quoteState').textContent=
+      'Harga contoh dulu ya. Pasang titik jemput dan tujuan, tarif asli dari server akan menggantikannya.';
+    box.innerHTML=svcCards(8000,12000,'Lebih irit &amp; santai • Tiba dalam 4 mnt');
+    bindSvcCards(box);
+    $('quoteDist').textContent='';
     return;
   }
   $('quoteState').textContent='Tarif resmi dari server:';
-  var defs=[
-    {type:'reangbike',label:'ReangRide Motor',img:'ojek',desc:'Cepat, untuk 1 penumpang'},
-    {type:'reangcar',label:'ReangRide Mobil',img:'mobilhemat',desc:'Nyaman, muat lebih banyak'}
-  ];
-  box.innerHTML=defs.map(function(d){
-    var fare=state.quote.options[d.type];
-    var on=state.serviceType===d.type;
-    return '<button type="button" class="optbtn'+(on?' on':'')+'" data-svc="'+d.type+'"'
-      +(fare==null?' disabled':'')+'>'
-      +'<span class="row" style="align-items:center"><img data-layanan="'+d.img+'" alt="" width="84" height="56" style="width:84px;height:56px;object-fit:contain;flex:0 0 auto">'
-      +'<span><b>'+d.label+'</b><br><span class="muted small">'+(state.quote.distanceKm!=null&&isFinite(state.quote.distanceKm)?'Jarak: '+Number(state.quote.distanceKm).toFixed(1).replace('.',',')+' km':d.desc)+'</span></span></span>'
-      +'<span class="price" style="font-size:19px">'
-      +(fare==null?'Tidak tersedia':rp(fare))+'</span></button>';
-  }).join('');
-  box.querySelectorAll('[data-svc]').forEach(function(b){
-    b.onclick=function(){
-      state.serviceType=b.dataset.svc;
-      renderQuote();updateOrderButton();
-    };
-  });
   var dist=state.quote.distanceKm;
+  var desc=(dist!=null&&isFinite(dist))
+    ? 'Jarak '+Number(dist).toFixed(1).replace('.',',')+' km • Lebih irit &amp; santai'
+    : 'Lebih irit &amp; santai • Tiba dalam 4 mnt';
+  box.innerHTML=svcCards(fare,null,desc);
+  bindSvcCards(box);
   $('quoteDist').textContent=(dist!=null&&isFinite(dist))
     ? 'Jarak perjalanan sekitar '+Number(dist).toFixed(1).replace('.',',')+' km.'
     : '';
@@ -717,17 +694,23 @@ function selectedFare(){
 }
 function updateOrderButton(){
   var btn=$('btnOrder');
-  if(state.ordering){btn.disabled=true;btn.textContent='Mengirim pesanan…';return}
+  var nama=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
+  function isi(teks,fare){
+    btn.innerHTML='<span>'+teks+'</span>'
+      +(fare!=null?'<span class="fareLine">'+rp(fare)+'</span>':'')
+      +'<span class="arrow">→</span>';
+  }
+  if(state.ordering){btn.disabled=true;isi('Mengirim pesanan…',null);return}
   if(!state.pickup||!state.dropoff){
     btn.disabled=true;
-    btn.textContent=!state.pickup?'Pasang titik jemput dulu':'Pasang titik tujuan dulu';
+    isi(!state.pickup?'Pasang titik jemput dulu':'Pasang titik tujuan dulu',8000);
     return;
   }
-  if(state.quoting){btn.disabled=true;btn.textContent='Menghitung tarif…';return}
+  if(state.quoting){btn.disabled=true;isi('Menghitung tarif…',null);return}
   var fare=selectedFare();
-  if(fare==null){btn.disabled=true;btn.textContent='Tarif belum tersedia';return}
+  if(fare==null){btn.disabled=true;isi('Tarif belum tersedia',null);return}
   btn.disabled=false;
-  btn.textContent='Pesan ReangRide Sekarang';
+  isi('Pesan '+nama+' Sekarang',fare);
 }
 
 /* ---------- Bayar & pesan ---------- */
@@ -737,8 +720,25 @@ function setPayment(method){
   $('payQris').classList.toggle('on',method==='qris');var pt=$('payTransfer');if(pt)pt.classList.toggle('on',method==='transfer');
   $('payHint').textContent=method==='qris'
     ? 'Setelah pesan, kamu dapat nominal QRIS persis yang harus dibayar dalam 5 menit.'
+    : method==='transfer'
+    ? 'Transfer SeaBank setelah pesan, wajib unggah bukti dan dicek admin dulu.'
     : 'Bayar tunai ke driver setelah sampai tujuan.';
 }
+$('paySaldo').onclick=function(){toast('Saldo ReangJek segera hadir, belum bisa dipakai bayar. Pilih Cash, QRIS, atau Transfer dulu ya.');};
+$('voucherRow').onclick=function(){toast('Voucher segera hadir, belum bisa dipakai. Tarif yang tampil tarif resmi server.');};
+function setVehicle(type){
+  state.serviceType=type;
+  $('vehBike').classList.toggle('on',type==='reangbike');
+  $('vehCar').classList.toggle('on',type==='reangcar');
+  $('pageTitle').textContent=type==='reangcar'?'ReangCar':'ReangBike';
+  $('layananTitle').textContent='Pilih Layanan '+(type==='reangcar'?'ReangCar':'ReangBike');
+  if(state.quote&&state.quote.options[type]==null&&state.pickup&&state.dropoff)fetchQuote();
+  else{renderQuote();updateOrderButton();}
+}
+$('vehBike').onclick=function(){setVehicle('reangbike')};
+$('vehCar').onclick=function(){setVehicle('reangcar')};
+if(new URLSearchParams(location.search).get('kendaraan')==='mobil')setVehicle('reangcar');
+renderQuote();updateOrderButton();
 $('payCash').onclick=function(){setPayment('cash')};
 $('payQris').onclick=function(){setPayment('qris')};var ptb=$('payTransfer');if(ptb)ptb.onclick=function(){setPayment('transfer')};
 
@@ -1299,5 +1299,5 @@ window.renderTransferHtml=function(o){
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
 })();
 </script>
-<script src='/assets/layanan-img.js'></script><script src='/assets/customer-premium.js'></script><script src='/assets/kunci-login.js?v=87'></script></body>
+<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script></body>
 </html>

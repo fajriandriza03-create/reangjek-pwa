@@ -381,6 +381,62 @@ body.dv-dummy #tab-beranda .dv-mapbtns{bottom:352px}
 #tab-beranda .svcBanner:after{background:#f7b733;clip-path:polygon(48% 0,58% 0,48% 32%,34% 66%,14% 100%,6% 100%,24% 62%,38% 28%)}
 #tab-beranda .offerAddrs .addrMain,#dvDummyOffer .addrMain{font-size:13.5px;font-weight:400;color:#1c2b31}
 #tab-beranda .payChip svg{width:16px;height:16px;fill:none;stroke:#056b75;stroke-width:2}
+
+/* ===== Pendapatan Driver (referensi Yuti) — ter-scope tab Pendapatan ===== */
+#tab-dompet{background:#edf1f4;min-height:calc(100dvh - 58px);padding-bottom:16px}
+#tab-dompet .pd-head{background:#fff;min-height:60px;padding:8px 14px;display:flex;align-items:center;gap:8px}
+#tab-dompet .pd-back{border:0;background:none;font-size:24px;line-height:1;color:#056b75;padding:2px 2px 2px 0;flex:none}
+#tab-dompet .pd-head h2{margin:0;font-size:22px;font-weight:800;color:#056b75;letter-spacing:-.2px}
+#tab-dompet .pd-headlogo{margin-left:auto;display:flex;align-items:center;gap:5px;line-height:1.05}
+#tab-dompet .pd-headlogo img{width:34px;height:34px;object-fit:contain;display:block}
+#tab-dompet .pd-headlogo b{font-size:15px;font-weight:800;color:#07818c}
+#tab-dompet .pd-headlogo b .o{color:#f59b23}
+#tab-dompet .pd-headlogo small{display:block;font-size:10.5px;color:#33474e}
+#tab-dompet .pd-ava{width:42px;height:42px;border-radius:9px;overflow:hidden;flex:none;background:linear-gradient(145deg,#07818c,#f5b942);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900}
+#tab-dompet .pd-ava img{width:100%;height:100%;object-fit:cover;display:block}
+#tab-dompet .pd-tabs{background:#fff;display:flex;border-bottom:1px solid #e3ebeb}
+#tab-dompet .pd-tabs button{flex:1;background:none;border:0;padding:11px 4px 10px;font-size:14.5px;font-weight:600;color:#33474e;border-bottom:3px solid transparent}
+#tab-dompet .pd-tabs button.active{color:#056b75;font-weight:800;border-bottom-color:#056b75}
+#tab-dompet .pd-date{display:flex;align-items:center;justify-content:space-between;margin:13px 16px 2px;font-size:15.5px;font-weight:800;color:#12242b}
+#tab-dompet .pd-tag{background:#fff3e0;color:#b45f06;border:1px solid #f5c98a;font-size:6.5px;font-weight:900;letter-spacing:.4px;padding:0 4px;border-radius:99px;line-height:1.6}
+#tab-dompet .pd-card{background:#fff;border-radius:12px;margin:10px 14px 0;padding:14px 16px;box-shadow:0 1px 5px rgba(0,60,70,.07)}
+#tab-dompet .pd-card h3{margin:0 0 8px;font-size:15.5px;font-weight:800;color:#12242b}
+#tab-dompet .pd-total-label{font-size:15px;font-weight:800;color:#12242b}
+#tab-dompet .pd-total{font-size:28px;font-weight:900;color:#056b75;line-height:1.25;margin-top:1px}
+#tab-dompet .pd-total-sub{font-size:13px;color:#43565c;margin-top:1px}
+#tab-dompet .pd-chart{display:flex;align-items:flex-end;gap:10px;padding:0 2px}
+#tab-dompet .pd-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+#tab-dompet .pd-val{font-size:10px;color:#43565c;white-space:nowrap;margin-bottom:4px}
+#tab-dompet .pd-val.hot{color:#056b75;font-weight:800}
+#tab-dompet .pd-bar{width:100%;max-width:38px;background:#d9e1e8;border-radius:5px 5px 0 0}
+#tab-dompet .pd-bar.hot{background:linear-gradient(180deg,#f59b23 45%,#0a939e 45%)}
+#tab-dompet .pd-axis{border-top:1px solid #cfd8dc;margin-top:0}
+#tab-dompet .pd-days{display:flex;gap:10px;padding:5px 2px 0}
+#tab-dompet .pd-days span{flex:1;text-align:center;font-size:11.5px;color:#43565c}
+#tab-dompet .pd-days span.hot{color:#056b75;font-weight:800}
+#tab-dompet .pd-week{margin-top:9px;font-size:13.5px;color:#12242b}
+#tab-dompet .pd-week b{font-weight:900}
+#tab-dompet .pd-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#1c2b31;padding:3.5px 0}
+#tab-dompet .pd-row b{font-weight:600;white-space:nowrap}
+#tab-dompet .pd-divider{border-top:1px solid #e3ebeb;margin:8px 0 6px}
+#tab-dompet .pd-row.total{font-weight:800;color:#12242b}
+#tab-dompet .pd-row.total b{font-weight:900}
+#tab-dompet .pd-wallet-row{display:flex;align-items:center;gap:8px;padding:4px 0}
+#tab-dompet .pd-wallet-row svg{width:22px;height:22px;flex:none}
+#tab-dompet .pd-wallet-txt{font-size:13.5px;color:#1c2b31;min-width:0}
+#tab-dompet .pd-wallet-txt b{font-weight:900;white-space:nowrap}
+#tab-dompet .pd-wallet-act{margin-left:auto;text-align:right;flex:none}
+#tab-dompet .pd-btn-cairkan{border:0;background:linear-gradient(90deg,#f5a623,#f08a1d);color:#fff;font-weight:800;font-size:12.5px;border-radius:8px;padding:9px 13px;display:inline-flex;align-items:center;gap:6px}
+#tab-dompet .pd-btn-cairkan svg{width:16px;height:16px}
+#tab-dompet .pd-btn-topup{border:1.5px solid #07818c;background:#fff;color:#056b75;font-weight:800;font-size:12.5px;border-radius:8px;padding:7px 16px}
+#tab-dompet .pd-segera{display:block;font-size:7px;font-weight:900;letter-spacing:.6px;color:#c46a1b;margin-top:2px}
+#tab-dompet .pd-perf{display:flex;gap:9px}
+#tab-dompet .pd-perf-cell{flex:1;background:#eef2f5;border-radius:10px;padding:10px 4px 9px;text-align:center}
+#tab-dompet .pd-perf-val{display:flex;align-items:center;justify-content:center;gap:6px;font-size:16px;font-weight:900;color:#12242b}
+#tab-dompet .pd-perf-val svg{width:20px;height:20px}
+#tab-dompet .pd-perf-lbl{font-size:12px;color:#43565c;margin-top:2px}
+#tab-dompet .pd-act-row{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#1c2b31;padding:4px 0}
+#tab-dompet .pd-act-row span:last-child{color:#63777d;flex:none}
 </style>
 </head>
 <body>
@@ -547,37 +603,60 @@ body.dv-dummy #tab-beranda .dv-mapbtns{bottom:352px}
     </div>
   </div>
 
-  <!-- ===== TAB DOMPET ===== -->
+  <!-- ===== TAB PENDAPATAN ===== -->
   <div id="tab-dompet" class="hidden">
-    <div class="dv-head2"><button type="button" class="dv-back" aria-label="Kembali" onclick="switchTab('beranda')">←</button><h2>Pendapatan</h2><div class="dv-headlogo"><img class="dv-markimg" alt=""><div><b>Reang<span class="o">Jek</span></b><small>Driver</small></div></div><div class="dv-headava dv-avaInit">D</div></div>
-    <div class="dv-tabs2"><button type="button" class="active">Harian</button><button type="button" onclick="toast('Ringkasan mingguan segera hadir')">Mingguan</button><button type="button" onclick="toast('Ringkasan bulanan segera hadir')">Bulanan</button></div>
-    <div class="dv-total" id="walletDate">Hari ini</div>
-    <div class="walletHero">
-      <div style="color:#d7ffe4" id="walletSaldoLabel">Saldo / penghasilan bersih tercatat</div>
-      <div class="walletSaldo" id="walletSaldo">Rp 0</div>
-      <div style="color:#d7ffe4" class="small" id="walletSaldoNote">
-        Dihitung dari riwayat order selesai yang dimuat server.</div>
-      <div class="dv-chart" id="walletChart"></div><div class="dv-chartlbl"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+    <div class="pd-head"><button type="button" class="pd-back" aria-label="Kembali" onclick="switchTab('beranda')">←</button><h2>Pendapatan</h2><div class="pd-headlogo"><img class="dv-markimg" alt=""><div><b>Reang<span class="o">Jek</span></b><small>Driver</small></div></div><div class="pd-ava" id="pdAvatar">D</div></div>
+    <div class="pd-tabs"><button type="button" class="active">Harian</button><button type="button" onclick="toast('Ringkasan mingguan SEGERA hadir')">Mingguan</button><button type="button" onclick="toast('Ringkasan bulanan SEGERA hadir')">Bulanan</button></div>
+    <div class="pd-date"><span id="walletDate">Rabu, 23 Des 2026</span><span class="pd-tag">DATA CONTOH</span></div>
+    <div class="pd-card">
+      <div class="pd-total-label" id="walletSaldoLabel">Total Pendapatan Bersih</div>
+      <div class="pd-total" id="walletSaldo">Rp 168.000</div>
+      <div class="pd-total-sub" id="walletSaldoNote">7 Pekerjaan Selesai • 5j 24m Online</div>
     </div>
-    <div class="walletActions">
-      <button type="button" class="walletAct" disabled>Cairkan ke Rekening
-        <span class="soon">SEGERA</span></button>
-      <button type="button" class="walletAct" disabled>Top Up
-        <span class="soon">SEGERA</span></button>
-      <button type="button" class="walletAct" disabled>Rekening
-        <span class="soon">SEGERA</span></button>
+    <div class="pd-card">
+      <div class="pd-chart" id="walletChart">
+        <div class="pd-col"><span class="pd-val">Rp 145.000</span><i class="pd-bar" style="height:34px"></i></div>
+        <div class="pd-col"><span class="pd-val">Rp 152.000</span><i class="pd-bar" style="height:38px"></i></div>
+        <div class="pd-col"><span class="pd-val hot">Rp 168.000</span><i class="pd-bar hot" style="height:46px"></i></div>
+        <div class="pd-col"><span class="pd-val">&nbsp;</span><i class="pd-bar" style="height:36px"></i></div>
+        <div class="pd-col"><span class="pd-val">&nbsp;</span><i class="pd-bar" style="height:44px"></i></div>
+        <div class="pd-col"><span class="pd-val">&nbsp;</span><i class="pd-bar" style="height:32px"></i></div>
+        <div class="pd-col"><span class="pd-val">&nbsp;</span><i class="pd-bar" style="height:0"></i></div>
+      </div>
+      <div class="pd-axis"></div>
+      <div class="pd-days"><span>Sen</span><span>Sel</span><span class="hot">Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+      <div class="pd-week">Minggu Ini: <b>Rp 465.000</b></div>
     </div>
-    <h2>Rincian per Layanan</h2>
-    <div class="svcGrid" id="walletSvcGrid"></div>
-    <div class="card"><b>Rincian Pendapatan</b><div id="walletRincian"></div></div>
-    <div class="card"><b>Dompet Driver</b><div class="totalRow"><span>Dompet Tunai</span><b id="walletCash">Rp 0</b></div><div class="totalRow"><span>Dompet Kredit</span><b>SEGERA</b></div></div>
-    <div class="card"><b>Performa Hari Ini</b><div class="statRow"><div class="statCell"><span class="muted small">Pekerjaan</span><b id="perfJobs">0</b></div><div class="statCell"><span class="muted small">Penerimaan</span><b id="perfAccept">-</b></div><div class="statCell"><span class="muted small">Pembatalan</span><b id="perfCancel">-</b></div></div></div>
-    <h2>Transaksi Terakhir</h2>
-    <div class="card" style="margin-top:8px">
-      <div id="walletTxList">
-        <p class="muted small" style="margin:0">Belum ada transaksi.</p>
+    <div class="pd-card"><h3>Rincian Pendapatan</h3><div id="walletRincian">
+      <div class="pd-row"><span>Tarif Perjalanan (7 Order)</span><b>Rp 143.000</b></div>
+      <div class="pd-row"><span>Insentif &amp; Bonus</span><b>Rp 25.000</b></div>
+      <div class="pd-row"><span>Tip Penumpang</span><b>Rp 10.000</b></div>
+      <div class="pd-row"><span>Komisi &amp; Biaya Jasa</span><b>-Rp 10.000</b></div>
+      <div class="pd-divider"></div>
+      <div class="pd-row total"><span>Total Bersih</span><b>Rp 168.000</b></div>
+    </div></div>
+    <div class="pd-card"><h3>Dompet Driver</h3>
+      <div class="pd-wallet-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2.5" fill="#22b573"/><path d="M2.5 10h19" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14.5" r="1.4" fill="#fff"/></svg><span class="pd-wallet-txt">Dompet Tunai: <b id="walletCash">Rp 215.000</b></span><span class="pd-wallet-act"><button type="button" class="pd-btn-cairkan" onclick="toast('Cairkan ke rekening SEGERA hadir, belum aktif')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10M7.5 9L12 13.5 16.5 9"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Cairkan ke Rekening</button><span class="pd-segera">SEGERA</span></span></div>
+      <div class="pd-divider"></div>
+      <div class="pd-wallet-row"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="2.5" fill="#f59b23"/><path d="M2.5 10h19" stroke="#fff" stroke-width="1.6"/><circle cx="17" cy="14.5" r="1.4" fill="#fff"/></svg><span class="pd-wallet-txt">Dompet Kredit: <b>Rp 50.000</b></span><span class="pd-wallet-act"><button type="button" class="pd-btn-topup" onclick="toast('Top up SEGERA hadir, belum aktif')">Top Up</button><span class="pd-segera">SEGERA</span></span></div>
+    </div>
+    <div class="pd-card"><h3>Performa Hari Ini</h3>
+      <div class="pd-perf">
+        <div class="pd-perf-cell"><div class="pd-perf-val"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2" fill="#056b75"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#056b75" stroke-width="2.2"/></svg><span id="perfJobs">7</span></div><div class="pd-perf-lbl">Pekerjaan</div></div>
+        <div class="pd-perf-cell"><div class="pd-perf-val"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#22b573"/><path d="M8 12.5l2.6 2.6L16 9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="perfAccept">98%</span></div><div class="pd-perf-lbl">Penerimaan</div></div>
+        <div class="pd-perf-cell"><div class="pd-perf-val"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e5484d"/><path d="M9 9l6 6M15 9l-6 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span id="perfCancel">0%</span></div><div class="pd-perf-lbl">Pembatalan</div></div>
       </div>
     </div>
+    <div class="pd-card"><h3>Aktivitas Hari Ini (7 Order)</h3><div id="walletTxList">
+      <div class="pd-act-row"><span>ReangRide • 13:45 • Rp 19.500</span><span>Selesai</span></div>
+      <div class="pd-act-row"><span>ReangRide • 12:15 • Rp 24.000</span><span>Selesai</span></div>
+      <div class="pd-act-row"><span>ReangRide • 11:30 • Rp 18.000</span><span>Selesai</span></div>
+      <div class="pd-act-row"><span>ReangRide • 10:05 • Rp 21.000</span><span>Selesai</span></div>
+      <div class="pd-act-row"><span>ReangRide • 09:20 • Rp 16.500</span><span>Selesai</span></div>
+      <div class="pd-act-row"><span>ReangRide • 08:10 • Rp 22.000</span><span>Selesai</span></div>
+      <div class="pd-act-row"><span>ReangRide • 07:05 • Rp 22.000</span><span>Selesai</span></div>
+    </div></div>
+    <div class="hidden" id="walletSvcGrid"></div>
   </div>
 
   <!-- ===== TAB PROFIL ===== -->
@@ -2265,6 +2344,45 @@ function dvDummyToast(){var t=document.getElementById('toast');if(t){t.textConte
   var mo=new MutationObserver(apply);
   ['offerArea','activeView','todayNet','todayCount','homeWallet','driverRatingVal','btnToggle'].forEach(function(id){
     var e=document.getElementById(id);if(e)mo.observe(e,{childList:true,attributes:true,characterData:true,subtree:true})});
+})();
+</script>
+
+<script>
+/* DATA CONTOH Pendapatan: dummy hanya tampilan persis referensi;
+   order selesai asli hari ini dari server menggantikannya. */
+(function(){
+  var D={walletDate:'Rabu, 23 Des 2026',walletSaldoLabel:'Total Pendapatan Bersih',
+    walletSaldo:'Rp 168.000',walletSaldoNote:'7 Pekerjaan Selesai \u2022 5j 24m Online',
+    walletCash:'Rp 215.000',perfJobs:'7',perfAccept:'98%',perfCancel:'0%'};
+  var rincian=document.getElementById('walletRincian');
+  var rincianDummy=rincian?rincian.innerHTML:'';
+  var tx=document.getElementById('walletTxList');
+  var txDummy=tx?tx.innerHTML:'';
+  var chart=document.getElementById('walletChart');
+  var chartDummy=chart?chart.innerHTML:'';
+  function realToday(){
+    try{
+      var h=(typeof state!=='undefined'&&state.history)||[];
+      var now=new Date();
+      return h.some(function(o){
+        if(o.status!=='completed')return false;
+        var ms=Date.parse(o.completedAt||o.updatedAt||o.createdAt||'');
+        if(!ms)return false;
+        var d=new Date(ms);
+        return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth()&&d.getDate()===now.getDate();
+      });
+    }catch(e){return false}
+  }
+  function apply(){
+    var av=document.getElementById('pdAvatar');
+    if(av&&window.__dvAva&&!av.querySelector('img'))av.innerHTML='<img alt="Foto driver contoh" src="'+window.__dvAva+'">';
+    if(realToday())return;
+    Object.keys(D).forEach(function(id){var e=document.getElementById(id);if(e&&e.textContent!==D[id])e.textContent=D[id]});
+    if(rincian&&rincian.innerHTML!==rincianDummy)rincian.innerHTML=rincianDummy;
+    if(tx&&tx.innerHTML!==txDummy)tx.innerHTML=txDummy;
+    if(chart&&chart.innerHTML!==chartDummy)chart.innerHTML=chartDummy;
+  }
+  apply();setInterval(apply,700);
 })();
 </script>
 </body>

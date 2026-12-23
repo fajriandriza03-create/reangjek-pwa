@@ -23,6 +23,7 @@
 <h2 class='mg-secttl'>Bantuan &amp; Informasi</h2>
 <nav class='mg-menu'>
 <a href='/bantuan'><span class='mg-akt'><img data-mangga='bantuan' alt=''>Pusat Bantuan ReangCare</span><span class='chev'>›</span></a>
+<button type='button' id='mgTampilCs'><span class='mg-akt'><img data-mangga='robot' alt=''>Tampilkan Logo CS AI</span><span class='chev'>›</span></button>
 <a href='#' onclick="alert('Syarat dan ketentuan SEGERA.');return false"><span class='mg-akt'><img data-mangga='syarat' alt=''>Syarat &amp; Ketentuan</span><span class='chev'>›</span></a>
 <a href='#' onclick="alert('ReangJek, dari Indramayu untuk Indramayu.');return false"><span class='mg-akt'><img data-mangga='info' alt=''>Tentang ReangJek</span><span class='chev'>›</span></a>
 <button type='button' id='mgKeluar' style='color:#d32f2f;font-weight:700'><span class='mg-akt'><img data-mangga='keluar' alt=''>Keluar Akun</span></button>
@@ -32,4 +33,4 @@
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
 <script>firebase.auth().onAuthStateChanged(function(u){if(u){var n=u.displayName||'Pengguna ReangJek';document.getElementById('mgNama').textContent=n;document.getElementById('mgAva').textContent=n.charAt(0).toUpperCase();if(u.email)document.getElementById('mgKontak').textContent=u.email;}});</script>
-<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script></body></html>
+<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script><script>document.getElementById('mgTampilCs').addEventListener('click',function(){try{localStorage.removeItem('csAiBubbleHidden');}catch(e){}location.href='/';});</script></body></html>

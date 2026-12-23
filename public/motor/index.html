@@ -214,6 +214,13 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
     <div class="headText"><h1 id="pageTitle">ReangBike</h1><div id="headSub" class="headSub">Pesan motor di Indramayu</div></div>
     <span class="logo"><img data-mangga="logo" alt="ReangJek"></span>
   </header>
+  <script>
+  if(new URLSearchParams(location.search).get('kendaraan')==='mobil'){
+    document.title='ReangCar — ReangJek';
+    document.getElementById('pageTitle').textContent='ReangCar';
+    document.getElementById('headSub').textContent='Pesan mobil di Indramayu';
+  }
+  </script>
 
   <!-- Masuk dulu -->
   <section id="loginView" class="card hidden">
@@ -469,13 +476,28 @@ var state={
   pickup:null, dropoff:null, /* {lat,lng} */
   pickupAddr:'', dropoffAddr:'',
   quote:null, /* {distanceKm, options:{reangbike:fare,reangcar:fare}} */
-  serviceType:'reangbike', paymentMethod:'cash',
+  serviceType:(new URLSearchParams(location.search).get('kendaraan')==='mobil'?'reangcar':'reangbike'), paymentMethod:'cash',
   ordering:false, quoting:false,
   orderId:'', order:null, pollTimer:null, chatTimer:null,
   cancelReason:'', cancelling:false,
   rating:0, rated:false, ratingBusy:false,
   chatBusy:false, lastChatKey:''
 };
+function isCar(){return state.serviceType==='reangcar'}
+function vehicleName(){return isCar()?'ReangCar':'ReangBike'}
+function dummyFares(){return isCar()
+  ?{hemat:15000,coret:20000,kilat:25000,hematDesc:'Mobil nyaman untuk keluarga • Tiba dalam 5 mnt',kilatDesc:'Prioritas cepat &amp; ekspres • Tiba dalam 3 mnt'}
+  :{hemat:8000,coret:12000,kilat:14000,hematDesc:'Lebih irit &amp; santai • Tiba dalam 4 mnt',kilatDesc:'Prioritas cepat &amp; ekspres • Tiba dalam 2 mnt'}}
+function syncVehicleLabels(){
+  document.title=vehicleName()+' — ReangJek';
+  $('vehBike').classList.toggle('on',!isCar());
+  $('vehCar').classList.toggle('on',isCar());
+  $('layananTitle').textContent='Pilih Layanan '+vehicleName();
+  if(!locOpen&&state.view!=='status'){
+    $('pageTitle').textContent=vehicleName();
+    $('headSub').textContent=isCar()?'Pesan mobil di Indramayu':'Pesan motor di Indramayu';
+  }
+}
 var toastTimer=null;
 function toast(msg){
   var t=$('toast'); t.textContent=msg; t.classList.add('show');
@@ -498,8 +520,7 @@ function showView(view){
   $('statusView').classList.toggle('hidden',view!=='status');
   $('btnNewOrder').classList.toggle('hidden',view!=='status'||!isTerminal());
   if(view==='main'){
-    $('pageTitle').textContent=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
-    $('headSub').textContent=state.serviceType==='reangcar'?'Pesan mobil di Indramayu':'Pesan motor di Indramayu';
+    syncVehicleLabels();
     initMap();
   }
   if(view==='status'){
@@ -704,7 +725,7 @@ function closeLoc(silent){
   $('headSub').classList.remove('hidden');
   if(!silent){
     $('mainView').classList.remove('hidden');
-    $('pageTitle').textContent=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
+    syncVehicleLabels();
     if(map)setTimeout(function(){map.invalidateSize()},80);
     drawPins();
     window.scrollTo(0,0);
@@ -976,14 +997,8 @@ async function fetchQuote(){
     });
     if(seq!==quoteSeq)return;
     state.quote=parseQuote(unwrap(res));
-    if(state.quote.options[state.serviceType]==null){
-      if(state.quote.options.reangbike!=null)state.serviceType='reangbike';
-      else if(state.quote.options.reangcar!=null)state.serviceType='reangcar';
-      $('vehBike').classList.toggle('on',state.serviceType==='reangbike');
-      $('vehCar').classList.toggle('on',state.serviceType==='reangcar');
-      $('pageTitle').textContent=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
-      $('layananTitle').textContent='Pilih Layanan '+(state.serviceType==='reangcar'?'ReangCar':'ReangBike');
-    }
+    /* Tetap di kendaraan pilihan pengguna: tarif motor tidak boleh
+       menggantikan tarif mobil, dan sebaliknya. */
     renderQuote();
   }catch(e){
     if(seq!==quoteSeq)return;
@@ -995,7 +1010,7 @@ async function fetchQuote(){
   }
 }
 function svcCards(hematFare,hematCoret,hematDesc){
-  var car=state.serviceType==='reangcar';
+  var car=isCar();var dummy=dummyFares();
   var img=car?'car':'ride';
   return '<button type="button" class="optbtn on" data-svc="hemat">'
     +'<img class="svc" data-mangga="'+img+'" alt="">'
@@ -1006,8 +1021,8 @@ function svcCards(hematFare,hematCoret,hematDesc){
     +'<button type="button" class="optbtn" data-svc="kilat">'
     +'<img class="svc" data-mangga="'+img+'" alt="">'
     +'<span><span class="svcName">Reang Kilat</span><span class="badge">⚡ KILAT</span>'
-    +'<div class="svcDesc">Prioritas cepat &amp; ekspres • Tiba dalam 2 mnt</div></span>'
-    +'<span class="fareBox"><span class="price">'+rp(14000)+'</span>'
+    +'<div class="svcDesc">'+dummy.kilatDesc+'</div></span>'
+    +'<span class="fareBox"><span class="price">'+rp(dummy.kilat)+'</span>'
     +'<span class="soon">Contoh • Segera hadir</span></span></button>';
 }
 function bindSvcCards(box){
@@ -1017,11 +1032,20 @@ function bindSvcCards(box){
 function renderQuote(){
   var box=$('quoteOptions');
   var fare=selectedFare();
-  if(!state.pickup||!state.dropoff||fare==null){
+  if(!state.pickup||!state.dropoff){
+    var dummy=dummyFares();
     if(!state.quoting)$('quoteState').textContent=
-      'Harga contoh dulu ya. Pasang titik jemput dan tujuan, tarif asli dari server akan menggantikannya.';
-    box.innerHTML=svcCards(8000,12000,'Lebih irit &amp; santai • Tiba dalam 4 mnt');
+      'Harga contoh '+vehicleName()+' dulu ya. Pasang titik jemput dan tujuan, tarif asli dari server akan menggantikannya.';
+    box.innerHTML=svcCards(dummy.hemat,dummy.coret,dummy.hematDesc);
     bindSvcCards(box);
+    $('quoteDist').textContent='';
+    return;
+  }
+  if(fare==null){
+    $('quoteState').textContent=state.quoting
+      ?'Menghitung tarif '+vehicleName()+' dari server…'
+      :'Tarif '+vehicleName()+' belum tersedia dari server. Coba lagi sebentar ya.';
+    box.innerHTML='';
     $('quoteDist').textContent='';
     return;
   }
@@ -1029,7 +1053,7 @@ function renderQuote(){
   var dist=state.quote.distanceKm;
   var desc=(dist!=null&&isFinite(dist))
     ? 'Jarak '+Number(dist).toFixed(1).replace('.',',')+' km • Lebih irit &amp; santai'
-    : 'Lebih irit &amp; santai • Tiba dalam 4 mnt';
+    : dummyFares().hematDesc;
   box.innerHTML=svcCards(fare,null,desc);
   bindSvcCards(box);
   $('quoteDist').textContent=(dist!=null&&isFinite(dist))
@@ -1043,7 +1067,7 @@ function selectedFare(){
 }
 function updateOrderButton(){
   var btn=$('btnOrder');
-  var nama=state.serviceType==='reangcar'?'ReangCar':'ReangBike';
+  var nama=vehicleName();
   function isi(teks,fare){
     btn.innerHTML='<span>'+teks+'</span>'
       +(fare!=null?'<span class="fareLine">'+rp(fare)+'</span>':'')
@@ -1052,7 +1076,7 @@ function updateOrderButton(){
   if(state.ordering){btn.disabled=true;isi('Mengirim pesanan…',null);return}
   if(!state.pickup||!state.dropoff){
     btn.disabled=true;
-    isi(!state.pickup?'Pasang titik jemput dulu':'Pasang titik tujuan dulu',8000);
+    isi(!state.pickup?'Pasang titik jemput dulu':'Pasang titik tujuan dulu',dummyFares().hemat);
     return;
   }
   if(state.quoting){btn.disabled=true;isi('Menghitung tarif…',null);return}
@@ -1077,16 +1101,19 @@ $('paySaldo').onclick=function(){toast('Saldo ReangJek segera hadir, belum bisa 
 $('voucherRow').onclick=function(){toast('Voucher segera hadir, belum bisa dipakai. Tarif yang tampil tarif resmi server.');};
 function setVehicle(type){
   state.serviceType=type;
-  $('vehBike').classList.toggle('on',type==='reangbike');
-  $('vehCar').classList.toggle('on',type==='reangcar');
-  $('pageTitle').textContent=type==='reangcar'?'ReangCar':'ReangBike';
-  $('layananTitle').textContent='Pilih Layanan '+(type==='reangcar'?'ReangCar':'ReangBike');
+  syncVehicleLabels();
+  try{
+    var url=new URL(location.href);
+    if(type==='reangcar')url.searchParams.set('kendaraan','mobil');
+    else url.searchParams.delete('kendaraan');
+    history.replaceState(null,'',url.pathname+url.search+url.hash);
+  }catch(e){}
   if(state.quote&&state.quote.options[type]==null&&state.pickup&&state.dropoff)fetchQuote();
   else{renderQuote();updateOrderButton();}
 }
 $('vehBike').onclick=function(){setVehicle('reangbike')};
 $('vehCar').onclick=function(){setVehicle('reangcar')};
-if(new URLSearchParams(location.search).get('kendaraan')==='mobil')setVehicle('reangcar');
+syncVehicleLabels();
 renderQuote();updateOrderButton();
 $('payCash').onclick=function(){setPayment('cash')};
 $('payQris').onclick=function(){setPayment('qris')};var ptb=$('payTransfer');if(ptb)ptb.onclick=function(){setPayment('transfer')};

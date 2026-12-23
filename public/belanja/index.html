@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Belanja Kebutuhan — ReangJek</title>
+<title>ReangMart — ReangJek</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -171,14 +171,73 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
 .price{color:var(--yuti-green-dark)}
 .bigAmount{color:var(--yuti-green-dark)}
 .totalRow{font-size:17px}
+
+/* ReangMart compact */
+body{font-size:14px;background:#f4f7f8;padding-bottom:170px}
+.wrap{max-width:560px;padding:14px 14px 8px}
+header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;margin:-14px -14px 0;padding:12px 16px;background:linear-gradient(100deg,#065a63,#0a8a94);color:#fff}
+header .back{color:#fff;text-decoration:none;font-size:22px;font-weight:800;background:none;border:0;cursor:pointer;padding:2px 4px}
+.headText{flex:1;min-width:0}h1{font-size:19px;margin:0;line-height:1.2}.headSub{font-size:12.5px;opacity:.92;margin:0;color:#fff}
+header .logo{width:54px;height:48px;overflow:hidden;flex:none}header .logo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card{border-radius:14px;padding:14px;margin-top:14px;border-color:#e3e9ec}
+h2{font-size:16px}.btn{min-height:48px;border-radius:12px;font-size:15px}
+.btn-primary{background:linear-gradient(100deg,#065a63,#0a8a94)}
+input,textarea{min-height:42px;padding:9px 12px;font-size:14px;border-radius:10px}
+label{font-size:13px;margin:12px 0 6px}
+.bottomBar{bottom:62px;background:#fff;padding:10px 14px;z-index:55}
+.bottomInner{display:flex;align-items:center;gap:12px}
+.bottomInner .btn{flex:1}
+.estBox{flex:none;font-size:12.5px;color:#5d6d7a}.estBox b{display:block;font-size:16px;color:#14202b}
+.antarRow{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e9ec;border-radius:12px;padding:11px 14px;margin-top:14px;cursor:pointer;width:100%;text-align:left;font-family:inherit;font-size:13.5px}
+.antarRow b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.searchBox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e9ec;border-radius:12px;padding:0 14px;margin-top:10px}
+.searchBox input{border:0;flex:1;padding:12px 0;min-height:44px}
+.banner{margin-top:14px;border-radius:16px;padding:18px;color:#fff;background:linear-gradient(100deg,#065a63 55%,#f5b921);position:relative;overflow:hidden}
+.banner .tag{display:inline-block;background:#ffe9a8;color:#7a5200;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px}
+.banner h2{font-size:24px;margin:8px 0 4px}.banner h2 span{color:#ffd94d}
+.banner p{margin:0;font-size:12.5px;max-width:70%}
+.banner .kode{display:inline-block;margin-top:10px;background:#ffd94d;color:#5c4300;font-weight:800;font-size:12px;padding:5px 12px;border-radius:99px}
+.banner .bag{position:absolute;right:14px;bottom:8px;width:86px;height:86px}
+.catGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin-top:16px}
+.catBtn{background:none;border:0;cursor:pointer;font-family:inherit;font-size:12px;font-weight:600;color:#14202b;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0}
+.catBtn svg{width:52px;height:52px}
+.secTitle{font-size:16.5px;font-weight:800;margin:20px 0 10px}
+.dummyTag{display:inline-block;background:#fff3d6;color:#8a5a00;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;vertical-align:2px;margin-left:6px}
+.storeRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.storeCard{flex:0 0 44%;background:#fff;border:1px solid #e3e9ec;border-radius:14px;padding:12px;font-size:12.5px;color:#5d6d7a}
+.storeCard b{display:block;color:#14202b;font-size:13.5px;margin-bottom:4px}
+.storeCard .star{color:#f5a623;font-weight:800}
+.prodRow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prodCard{background:#fff;border:1px solid #e3e9ec;border-radius:14px;padding:10px;display:flex;flex-direction:column}
+.prodCard svg{width:100%;height:74px}
+.prodCard .nm{font-size:12.5px;font-weight:700;margin:8px 0 4px;flex:1}
+.prodCard .pr{color:#d92d20;font-weight:800;font-size:13.5px}
+.prodCard .was{color:#98a5ad;text-decoration:line-through;font-size:11.5px;margin-left:4px}
+.prodCard .disc{color:#d92d20;font-size:11.5px;font-weight:700}
+.addBtn{margin-top:8px;border:0;border-radius:10px;background:linear-gradient(100deg,#065a63,#0a8a94);color:#fff;font-weight:800;font-size:13px;padding:9px 0;cursor:pointer;font-family:inherit}
+.voucher{display:flex;align-items:center;gap:10px;background:#eef7f7;border:1px solid #cfe6e3;border-radius:12px;padding:12px 14px;font-weight:800;font-size:13.5px;margin-top:14px}
+.voucher .soon{margin-left:auto;background:#fff3d6;color:#8a5a00;font-size:11px;padding:2px 8px;border-radius:99px;flex:none}
+.locCard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid #e3e9ec;border-radius:14px;padding:14px;margin-top:12px;cursor:pointer;font-family:inherit;font-size:13.5px;color:#14202b}
+.locCard b{display:block;font-size:14px}.locCard span{color:#5d6d7a;font-size:12.5px}
+.locCard svg{width:26px;height:26px;flex:none}
+.savedRow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #e3e9ec;padding:12px 2px;cursor:pointer;font-family:inherit;font-size:13.5px;color:#14202b}
+.savedRow b{display:block}.savedRow span{color:#5d6d7a;font-size:12.5px}
+.savedRow svg{width:24px;height:24px;flex:none}
+.rincian .totalRow{font-size:13.5px}
+.snk{text-align:center;font-size:12px;color:#5d6d7a;margin-top:8px}
+#map{height:240px}
+.paybtn{min-height:48px;font-size:14px;border-radius:12px}
+.itemRow{border-radius:12px;padding:12px}
+.removeBtn{min-height:42px;font-size:13.5px}
 </style>
-<link rel='stylesheet' href='/assets/customer-premium.css'></head>
+<link rel='stylesheet' href='/assets/mangga.css'></head>
 <body>
 <div class="wrap">
   <header>
-    <h1 id="pageTitle">Belanja Kebutuhan</h1>
-    <p class="sub" id="pageSub">Driver belanjakan kebutuhanmu, diantar ke rumah.</p>
-  </header>
+  <button class="back" id="btnBack" type="button" aria-label="Kembali">&#8592;</button>
+  <div class="headText"><h1 id="pageTitle">ReangMart</h1><p class="headSub" id="pageSub">Belanja kebutuhan diantar ke rumah</p></div>
+  <span class="logo"><img data-mangga="logo" alt="ReangJek"></span>
+</header>
 
   <!-- Masuk dulu (pola sama halaman motor) -->
   <section id="loginView" class="card hidden">
@@ -196,31 +255,27 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
 
   <!-- Formulir pesan -->
   <section id="mainView" class="hidden">
-
-    <div class="card">
-      <h2 style="margin-top:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9A2 2 0 0 1 5.5 19z"/><path d="M8 10l4-6 4 6"/></svg> Belanja kebutuhan apa?</h2>
-      <p class="muted" style="margin-top:0">Tulis kebutuhanmu dan perkiraan harganya.
-        Driver <b>menalangi dulu</b> di toko, kamu bayar
-        <b>ongkir + sesuai struk</b> saat antar. Harga estimasi bisa
-        berubah sesuai toko.</p>
-      <div id="itemsBox"></div>
-      <button id="btnAddItem" class="btn btn-ghost" style="margin-top:14px" type="button">
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tambah kebutuhan</button>
-      <div class="totalRow" style="margin-top:16px;font-size:18px">
-        <span>Total estimasi belanja</span>
-        <b class="price" id="estTotal">Rp 0</b>
-      </div>
-      <p class="muted small" style="margin:6px 0 0">Total estimasi belum termasuk ongkir,
-        dan bisa berubah sesuai harga toko.</p>
-      <label for="maxBudget">Batas harga belanja (Rp) — wajib</label>
-      <input id="maxBudget" type="text" inputmode="numeric" maxlength="12"
-        placeholder="Contoh: 100000">
-      <p class="muted small" style="margin:6px 0 0">Wajib diisi. Ini batas
-        uang yang driver talangi. Kalau total struk melebihi batas ini,
-        driver kirim foto struk dan menunggu persetujuanmu dulu.</p>
-    </div>
-
-    <div class="card">
+<div id="screenHome">
+  <button type="button" class="antarRow" id="antarRow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Antar ke:</span><b id="antarText">Pilih alamat pengantaran</b><span>&#8964;</span></button>
+  <div class="searchBox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="martSearch" type="text" placeholder="Cari sembako, sayur, buah, atau kebutuhan harian..."></div>
+  <div class="banner"><span class="tag">BELANJA MINGGUAN HEMAT</span><h2>DISKON S.D. <span>40%</span></h2><p>Kebutuhan dapur, sembako &amp; sayur segar langsung diantar! <span class="dummyTag">DATA CONTOH</span></p><span class="kode">Kode Promo: REANGMART40</span>
+  <svg class="bag" viewBox="0 0 64 64"><path d="M14 22h36l-4 34H18z" fill="#fdf3d6"/><path d="M24 22a8 8 0 0 1 16 0" fill="none" stroke="#fff" stroke-width="4"/><ellipse cx="32" cy="40" rx="8" ry="10" fill="#f5b921"/><path d="M32 30c2-5 6-7 10-7-1 5-4 8-10 7z" fill="#2f9e44"/></svg></div>
+  <div class="catGrid"><button type="button" class="catBtn" data-cat="Sembako"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="18" width="24" height="36" rx="4" fill="#fdf3d6" stroke="#065a63" stroke-width="3"/><path d="M14 30h16M14 38h16" stroke="#f5b921" stroke-width="4"/><rect x="40" y="14" width="12" height="40" rx="4" fill="#f5b921"/><rect x="43" y="8" width="6" height="8" fill="#065a63"/></svg><span>Sembako</span></button><button type="button" class="catBtn" data-cat="Sayur & Buah"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="42" r="13" fill="#e5484d"/><path d="M24 30c0-8 6-12 13-13-1 8-5 13-13 13z" fill="#2f9e44"/><path d="M38 22c8 4 12 12 12 22-8-2-14-8-16-16z" fill="#f5b921"/></svg><span>Sayur & Buah</span></button><button type="button" class="catBtn" data-cat="Daging & Ikan"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="26" cy="34" rx="17" ry="13" fill="#f1948a"/><ellipse cx="26" cy="34" rx="7" ry="5" fill="#fff"/><path d="M36 46c8-6 16-6 22 0-6 6-14 6-22 0z" fill="#0a8a94"/><circle cx="52" cy="45" r="1.8" fill="#fff"/></svg><span>Daging & Ikan</span></button><button type="button" class="catBtn" data-cat="Susu & Telur"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="14" width="20" height="38" rx="3" fill="#e8f4f8" stroke="#0a8a94" stroke-width="3"/><path d="M12 24h20" stroke="#0a8a94" stroke-width="3"/><ellipse cx="44" cy="42" rx="10" ry="13" fill="#fdf3d6" stroke="#f5b921" stroke-width="3"/></svg><span>Susu & Telur</span></button><button type="button" class="catBtn" data-cat="Camilan & Minuman"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="22" height="36" rx="4" fill="#f5b921"/><path d="M12 26h22M17 38h12" stroke="#fff" stroke-width="4"/><rect x="42" y="12" width="10" height="42" rx="4" fill="#e5484d"/><rect x="44" y="6" width="6" height="8" fill="#065a63"/></svg><span>Camilan & Minuman</span></button><button type="button" class="catBtn" data-cat="Bumbu Dapur"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 30h36l-5 20a6 6 0 0 1-6 4H25a6 6 0 0 1-6-4z" fill="#0a8a94"/><path d="M38 12l10 14" stroke="#065a63" stroke-width="6" stroke-linecap="round"/><circle cx="24" cy="22" r="5" fill="#f5b921"/></svg><span>Bumbu Dapur</span></button><button type="button" class="catBtn" data-cat="Kebutuhan Rumah"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="22" width="16" height="32" rx="4" fill="#0a8a94"/><rect x="18" y="14" width="8" height="10" fill="#065a63"/><path d="M40 18h12l-3 36H43z" fill="#bfe3ea"/><path d="M40 18l4-8h8" stroke="#065a63" stroke-width="4" fill="none"/></svg><span>Kebutuhan Rumah</span></button><button type="button" class="catBtn" data-cat="Perawatan Diri"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="28" width="20" height="26" rx="5" fill="#f6c6d8"/><rect x="17" y="20" width="14" height="10" rx="3" fill="#0a8a94"/><rect x="40" y="16" width="12" height="38" rx="5" fill="#bfe3ea"/><rect x="43" y="9" width="6" height="9" fill="#065a63"/></svg><span>Perawatan Diri</span></button></div>
+  <div class="secTitle">Toko &amp; Swalayan Terdekat<span class="dummyTag">DATA CONTOH</span></div>
+  <div class="storeRow">
+    <div class="storeCard"><b>ReangMart Hub - Sudirman</b><span class="star">&#9733; 4.9</span> &middot; Sembako &amp; Fresh</div>
+    <div class="storeCard"><b>Toserba Surya Indramayu</b><span class="star">&#9733; 4.8</span> &middot; Supermarket Lengkap</div>
+    <div class="storeCard"><b>Pasar Baru Indramayu (Sayur)</b><span class="star">&#9733; 4.7</span> &middot; Segar &amp; Murah</div>
+  </div>
+  <div class="secTitle">Promo Spesial Hari Ini<span class="dummyTag">DATA CONTOH</span></div>
+  <div class="prodRow"><div class="prodCard" data-prod="Minyak Goreng 2 Liter"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 12h20l4 42H18z" fill="#f5b921"/><rect x="26" y="6" width="12" height="8" fill="#065a63"/><rect x="24" y="26" width="16" height="14" rx="3" fill="#fff"/><circle cx="32" cy="33" r="4" fill="#f5b921"/></svg><div class="nm">Minyak Goreng 2 Liter</div><div><span class="pr">Rp 32.500</span><span class="was">Rp 38.000</span></div><div class="disc">Diskon 14%</div><button type="button" class="addBtn" data-add="Minyak Goreng 2 Liter" data-price="32500">+ Tambah</button></div><div class="prodCard" data-prod="Beras Premium Cap Mangga 5 kg"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="10" width="32" height="46" rx="5" fill="#eef7ee" stroke="#0a8a94" stroke-width="3"/><ellipse cx="32" cy="32" rx="9" ry="11" fill="#f5b921"/><path d="M32 21c2-5 6-7 10-7-1 5-4 8-10 7z" fill="#2f9e44"/><path d="M22 48h20" stroke="#0a8a94" stroke-width="4"/></svg><div class="nm">Beras Premium Cap Mangga 5 kg</div><div><span class="pr">Rp 68.000</span><span class="was">Rp 74.000</span></div><div class="disc">Diskon 8%</div><button type="button" class="addBtn" data-add="Beras Premium Cap Mangga 5 kg" data-price="68000">+ Tambah</button></div><div class="prodCard" data-prod="Telur Ayam Negeri Segar 1 kg"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44h48l-4 10H12z" fill="#d9c7a7"/><ellipse cx="20" cy="38" rx="8" ry="10" fill="#f3d9b8"/><ellipse cx="34" cy="36" rx="8" ry="10" fill="#eecfa8"/><ellipse cx="47" cy="38" rx="8" ry="10" fill="#f3d9b8"/></svg><div class="nm">Telur Ayam Negeri Segar 1 kg</div><div><span class="pr">Rp 26.000</span><span class="was">Rp 29.500</span></div><div class="disc">Diskon 12%</div><button type="button" class="addBtn" data-add="Telur Ayam Negeri Segar 1 kg" data-price="26000">+ Tambah</button></div></div>
+  <p class="muted small" style="margin-top:12px">Produk contoh untuk tampilan. Ketuk Tambah untuk memasukkan ke keranjang, harga final sesuai struk toko, driver menalangi dulu.</p>
+</div>
+<div id="screenLoc" class="hidden">
+  <p style="font-weight:700;margin:14px 0 0">Mau diantar ke mana belanjaan ReangMart Anda?</p>
+  <button type="button" class="locCard" id="locGps"><svg viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span style="flex:1"><b>Gunakan Lokasi Saat Ini</b><span id="locGpsText">Pakai GPS HP untuk titik antar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+  <button type="button" class="locCard" id="locMapBtn"><svg viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span style="flex:1"><b>Pilih Lewat Peta</b><span>Tandai langsung titik pengantaran di peta</span></span></button>
+  <div id="locMapBox" class="hidden"><div class="card">
       <h2 style="margin-top:0">Diantar ke mana?</h2>
       <p class="muted small" id="mapHint" style="margin:10px 0 0"></p>
       <div class="mapWrap">
@@ -247,9 +302,50 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
         placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
       <p class="muted small" style="margin-bottom:0">Pin di peta menentukan jarak dan ongkir.
         Alamat tulisan membantu driver menemukan tempatnya persis.</p>
+    </div></div>
+  <div class="secTitle">Alamat Tersimpan</div>
+  <div id="savedList"></div>
+  <button type="button" class="locCard" id="btnSaveAddr"><span style="font-size:20px;color:#0a8a94;font-weight:800">+</span><span style="flex:1"><b>Tambah Alamat Tersimpan Baru</b><span>Simpan alamat antar yang sekarang terisi</span></span></button>
+  <div class="secTitle">Riwayat Pengantaran</div>
+  <div id="histList"></div>
+</div>
+<div id="screenCart" class="hidden">
+  <button type="button" class="antarRow" id="cartAntarRow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Dikirim ke:</span><b id="cartAntarText">Pilih alamat pengantaran</b></button>
+  <div class="card" style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><path d="M4 11l8-7 8 7v9h-6v-6H10v6H4z"/></svg><div><b>ReangMart Hub - Sudirman</b><div class="muted small">Pengiriman dari toko terdekat <span class="dummyTag">DATA CONTOH</span></div></div></div>
+  <div class="card">
+      <h2 style="margin-top:0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px"><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7h-9A2 2 0 0 1 5.5 19z"/><path d="M8 10l4-6 4 6"/></svg> Keranjang ReangMart</h2>
+      <p class="muted" style="margin-top:0">Tulis kebutuhanmu dan perkiraan harganya.
+        Driver <b>menalangi dulu</b> di toko, kamu bayar
+        <b>ongkir + sesuai struk</b> saat antar. Harga estimasi bisa
+        berubah sesuai toko.</p>
+      <div id="itemsBox"></div>
+      <button id="btnAddItem" class="btn btn-ghost" style="margin-top:14px" type="button">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> Tambah barang lain</button>
+      <div class="totalRow" style="margin-top:16px;font-size:18px">
+        <span>Total estimasi belanja</span>
+        <b class="price" id="estTotal">Rp 0</b>
+      </div>
+      <p class="muted small" style="margin:6px 0 0">Total estimasi belum termasuk ongkir,
+        dan bisa berubah sesuai harga toko.</p>
+      <label for="maxBudget">Batas harga belanja (Rp) — wajib</label>
+      <input id="maxBudget" type="text" inputmode="numeric" maxlength="12"
+        placeholder="Contoh: 100000">
+      <p class="muted small" style="margin:6px 0 0">Wajib diisi. Ini batas
+        uang yang driver talangi. Kalau total struk melebihi batas ini,
+        driver kirim foto struk dan menunggu persetujuanmu dulu.</p>
     </div>
-
-    <div class="card" id="quoteCard">
+  <div class="voucher">&#127915; Voucher REANGMART40 <span class="soon">SEGERA</span></div>
+  <div class="card rincian"><h2 style="margin-top:0">Ringkasan Pesanan</h2>
+  <div class="totalRow"><span>Subtotal Barang</span><b id="cartSubtotal">Rp 0</b></div>
+  <p class="muted small">*Belum termasuk ongkir. Bayar ongkir + sesuai struk saat antar.</p></div>
+</div>
+<div id="screenConfirm" class="hidden">
+  <p style="font-weight:700;margin:14px 0 0">Periksa kembali detail pesanan ReangMart Anda</p>
+  <div class="card"><div style="display:flex;gap:10px"><svg viewBox="0 0 24 24" fill="none" stroke="#0a8a94" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><b>Alamat Pengantaran</b><div class="muted" id="confAddr">-</div></div></div></div>
+  <div class="card"><b>Toko: ReangMart Hub - Sudirman</b> <span class="dummyTag">DATA CONTOH</span><div id="confItems" class="muted" style="margin-top:8px">-</div></div>
+  <div class="voucher">&#127915; Voucher REANGMART40 — Diskon <span class="soon">SEGERA</span></div>
+  <div class="card"><b>Saldo ReangPay</b> <span class="dummyTag">SEGERA</span><div class="muted small">Belum aktif, bayar saat antar pakai Tunai / QRIS / Transfer SeaBank.</div></div>
+  <div class="card" id="quoteCard">
       <h2 style="margin-top:0">Ongkir &amp; bayar</h2>
       <div id="quoteState" class="muted" aria-live="polite">Pasang pin alamat antar dulu, ongkir dari server akan muncul di sini.</div>
       <div id="quoteDist" class="muted small" style="margin-top:6px"></div>
@@ -270,6 +366,13 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
         Catatan disaring server, ngobrol lewat chat di aplikasi saja.</p>
       <div id="orderErr" class="err"></div>
     </div>
+  <div class="card rincian"><h2 style="margin-top:0">Rincian Pembayaran</h2>
+  <div class="totalRow"><span>Total Harga Barang (estimasi)</span><b id="confSubtotal">Rp 0</b></div>
+  <div class="totalRow"><span>Batas harga belanja (talangan)</span><b id="confBudget">-</b></div>
+  <div class="totalRow"><span>Diskon Voucher</span><b>-Rp 0 (SEGERA)</b></div>
+  <p class="muted small">Ongkir dari server di kartu di atas. Total bayar saat antar = ongkir + sesuai struk asli.</p></div>
+  <p class="snk">Dengan memesan, Anda menyetujui S&amp;K Layanan ReangMart.</p>
+</div>
   </section>
 
   <!-- Status pesanan -->
@@ -346,6 +449,8 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
 
 <div class="bottomBar">
   <div class="bottomInner">
+    <div class="estBox hidden" id="estBox"><span id="estLabel">Total</span><b id="estValue">Rp 0</b></div>
+    <button id="btnNext" class="btn btn-primary hidden" type="button">Lihat Keranjang</button>
     <button id="btnOrder" class="btn btn-primary hidden" type="button">Pesan</button>
     <button id="btnNewOrder" class="btn btn-primary hidden" type="button">Pesan lagi</button>
   </div>
@@ -357,7 +462,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--yuti-green);bord
 <script src="/assets/js/config/firebase-auth.js"></script>
 <script src="/assets/js/core/api.js"></script>
 <script>
-var CFG={"service": "belanja", "title": "Belanja Kebutuhan", "short": "Belanja", "sub": "Driver belanjakan kebutuhanmu, diantar ke rumah.", "storageKey": "rj_belanja_order", "modes": ["dropoff"], "gpsMode": "dropoff", "modeLabels": {"dropoff": "alamat antar"}, "quoteHint": "Pasang pin alamat antar dulu, ongkir dari server akan muncul di sini.", "payHintCash": "Tunai ke driver saat antar: ongkir + sesuai struk.", "payHintQris": "QRIS dibayar saat antar: nominal persis ongkir + struk berkode unik, batas 5 menit.", "payHintTransfer": "Transfer SeaBank dibayar saat antar: nominal persis ongkir + struk, unggah bukti, menunggu cek admin.", "payNote": "Driver talangi dulu, kamu bayar ongkir + sesuai struk saat antar.", "cashWhen": "ke driver saat antar: ongkir + sesuai struk.", "dropoffLabel": "Alamat antar", "steps": [{"key": "searching_driver", "label": "Mencari driver"}, {"key": "driver_assigned", "label": "Driver menuju toko"}, {"key": "driver_arrived", "label": "Driver belanja di toko"}, {"key": "on_the_way", "label": "Driver mengantar ke kamu"}, {"key": "completed", "label": "Selesai"}], "statusHead": {"driver_assigned": "Driver ditemukan! Driver menuju toko.", "driver_arrived": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "arrived_pickup": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "shopping": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "on_the_way": "Belanjaan dalam perjalanan ke kamu.", "delivering": "Belanjaan dalam perjalanan ke kamu.", "completed": "Pesanan selesai. Terima kasih!", "shopping_in_progress": "Driver sedang belanja dan menalangi dulu. Tunggu foto struknya ya.", "awaiting_receipt_approval": "Struk melebihi batas harga. Periksa foto struk, lalu setuju atau tolak.", "receipt_rejected": "Kamu menolak struk. Driver akan mengabari lewat chat."}, "quickMsgs": ["Kalau harga beda jauh, kabari saya ya.", "Ikuti patokan alamat yang saya tulis ya.", "Ditunggu, terima kasih."]};
+var CFG={"service": "belanja", "title": "ReangMart", "short": "ReangMart", "sub": "Belanja kebutuhan diantar ke rumah", "storageKey": "rj_belanja_order", "modes": ["dropoff"], "gpsMode": "dropoff", "modeLabels": {"dropoff": "alamat antar"}, "quoteHint": "Pasang pin alamat antar dulu, ongkir dari server akan muncul di sini.", "payHintCash": "Tunai ke driver saat antar: ongkir + sesuai struk.", "payHintQris": "QRIS dibayar saat antar: nominal persis ongkir + struk berkode unik, batas 5 menit.", "payHintTransfer": "Transfer SeaBank dibayar saat antar: nominal persis ongkir + struk, unggah bukti, menunggu cek admin.", "payNote": "Driver talangi dulu, kamu bayar ongkir + sesuai struk saat antar.", "cashWhen": "ke driver saat antar: ongkir + sesuai struk.", "dropoffLabel": "Alamat antar", "steps": [{"key": "searching_driver", "label": "Mencari driver"}, {"key": "driver_assigned", "label": "Driver menuju toko"}, {"key": "driver_arrived", "label": "Driver belanja di toko"}, {"key": "on_the_way", "label": "Driver mengantar ke kamu"}, {"key": "completed", "label": "Selesai"}], "statusHead": {"driver_assigned": "Driver ditemukan! Driver menuju toko.", "driver_arrived": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "arrived_pickup": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "shopping": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "on_the_way": "Belanjaan dalam perjalanan ke kamu.", "delivering": "Belanjaan dalam perjalanan ke kamu.", "completed": "Pesanan selesai. Terima kasih!", "shopping_in_progress": "Driver sedang belanja dan menalangi dulu. Tunggu foto struknya ya.", "awaiting_receipt_approval": "Struk melebihi batas harga. Periksa foto struk, lalu setuju atau tolak.", "receipt_rejected": "Kamu menolak struk. Driver akan mengabari lewat chat."}, "quickMsgs": ["Kalau harga beda jauh, kabari saya ya.", "Ikuti patokan alamat yang saya tulis ya.", "Ditunggu, terima kasih."]};
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -1613,5 +1718,97 @@ window.renderTransferHtml=function(o){
   new MutationObserver(bind).observe(document.body,{childList:true,subtree:true}); bind();
 })();
 </script>
-<script src='/assets/customer-premium.js'></script><script src='/assets/kunci-login.js?v=87'></script></body>
+
+<script src="/assets/mangga-img.js"></script>
+<script src="/assets/mangga.js"></script>
+<script src="/assets/kunci-login.js?v=87"></script>
+<script>
+(function(){
+  var imgs=window.MANGGA_IMG||{};
+  document.querySelectorAll('img[data-mangga]').forEach(function(el){var s=imgs[el.getAttribute('data-mangga')];if(s)el.src=s;});
+  var screen='home';
+  var titles={home:['ReangMart','Belanja kebutuhan diantar ke rumah'],loc:['Pilih Lokasi Pengantaran','Mau diantar ke mana belanjaannya?'],cart:['Keranjang ReangMart','Periksa belanjaanmu'],confirm:['Konfirmasi & Pembayaran','Periksa kembali detail pesanan']};
+  function el(id){return document.getElementById(id)}
+  function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+  function items(){try{return readItems()}catch(e){return[]}}
+  function subtotal(){return items().reduce(function(s,it){return s+it.qty*it.estimatedPrice},0)}
+  function addrText(){var v=el('dropoffAddress')?el('dropoffAddress').value.trim():'';return v||'Pilih alamat pengantaran'}
+  function sync(){
+    el('antarText').textContent=addrText();el('cartAntarText').textContent=addrText();
+    el('confAddr').textContent=addrText();
+    var its=items();
+    el('confItems').innerHTML=its.length?its.map(function(it){return '&bull; '+it.name.replace(/</g,'&lt;')+' ('+it.qty+'x)'}).join('<br>'):'Belum ada barang';
+    el('cartSubtotal').textContent=rp(subtotal());el('confSubtotal').textContent=rp(subtotal());
+    var b=el('maxBudget').value.replace(/[^0-9]/g,'');
+    el('confBudget').textContent=b?rp(Number(b)):'Belum diisi (wajib)';
+    var nb=el('btnNext'),eb=el('estBox');
+    el('btnOrder').classList.toggle('hidden',screen!=='confirm'||el('mainView').classList.contains('hidden'));
+    if(screen==='home'){nb.textContent='Lihat Keranjang ('+its.length+') →';eb.classList.remove('hidden');el('estLabel').textContent='Total estimasi';el('estValue').textContent=rp(subtotal())}
+    else if(screen==='cart'){nb.textContent='Lanjut ke Checkout →';eb.classList.remove('hidden');el('estLabel').textContent='Total';el('estValue').textContent=rp(subtotal())}
+    else{nb.classList.add('hidden');eb.classList.add('hidden');return}
+    nb.classList.toggle('hidden',el('mainView').classList.contains('hidden'));
+  }
+  function setScreen(sc){
+    screen=sc;
+    ['Home','Loc','Cart','Confirm'].forEach(function(n){el('screen'+n).classList.toggle('hidden',n.toLowerCase()!==sc)});
+    el('pageTitle').textContent=titles[sc][0];el('pageSub').textContent=titles[sc][1];
+    el('btnOrder').classList.toggle('hidden',sc!=='confirm'||el('mainView').classList.contains('hidden'));
+    if(sc==='loc'){el('locMapBox').classList.remove('hidden');setTimeout(function(){if(window.map&&map.invalidateSize)map.invalidateSize()},80)}
+    window.scrollTo(0,0);sync();
+  }
+  el('antarRow').onclick=function(){setScreen('loc')};
+  el('cartAntarRow').onclick=function(){setScreen('loc')};
+  el('locMapBtn').onclick=function(){el('locMapBox').classList.remove('hidden');setTimeout(function(){if(window.map&&map.invalidateSize)map.invalidateSize()},80);el('locMapBox').scrollIntoView({behavior:'smooth'})};
+  el('locGps').onclick=function(){el('locMapBox').classList.remove('hidden');el('btnGps').click()};
+  el('btnNext').onclick=function(){setScreen(screen==='home'?'cart':'confirm')};
+  el('btnBack').onclick=function(){
+    if(screen==='confirm'){setScreen('cart');return}
+    if(screen==='cart'||screen==='loc'){setScreen('home');return}
+    location.href='/';
+  };
+  document.querySelectorAll('[data-add]').forEach(function(btn){
+    btn.onclick=function(){
+      var rows=document.querySelectorAll('#itemsBox .itemRow'),target=null;
+      rows.forEach(function(r){var n=r.querySelector('[data-field=name]');if(n&&!n.value.trim()&&!target)target=r});
+      if(!target){addItemRow();rows=document.querySelectorAll('#itemsBox .itemRow');target=rows[rows.length-1]}
+      if(!target)return;
+      target.querySelector('[data-field=name]').value=btn.getAttribute('data-add');
+      target.querySelector('[data-field=estimatedPrice]').value=btn.getAttribute('data-price');
+      target.querySelectorAll('input').forEach(function(i){i.dispatchEvent(new Event('input',{bubbles:true}))});
+      btn.textContent='Ditambah ✓';setTimeout(function(){btn.textContent='+ Tambah'},1200);sync();
+    };
+  });
+  document.querySelectorAll('[data-cat]').forEach(function(btn){
+    btn.onclick=function(){el('martSearch').value=btn.getAttribute('data-cat');el('martSearch').dispatchEvent(new Event('input',{bubbles:true}));toast('Kategori '+btn.getAttribute('data-cat')+' — tulis kebutuhanmu di keranjang ya')};
+  });
+  el('martSearch').addEventListener('input',function(){
+    var q=this.value.toLowerCase();
+    document.querySelectorAll('.prodCard').forEach(function(c){c.style.display=c.getAttribute('data-prod').toLowerCase().indexOf(q)>-1||!q?'':'none'});
+  });
+  function loadList(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(e){return[]}}
+  function renderSaved(){
+    var saved=loadList('rj_mart_saved'),hist=loadList('rj_mart_hist');
+    el('savedList').innerHTML=saved.length?saved.map(function(a,i){return '<button type="button" class="savedRow" data-saved="'+i+'"><span style="flex:1"><b>'+a.label.replace(/</g,'&lt;')+'</b><span>'+a.addr.replace(/</g,'&lt;')+'</span></span></button>'}).join(''):'<p class="muted small">Belum ada alamat tersimpan.</p>';
+    el('histList').innerHTML=hist.length?hist.map(function(a,i){return '<button type="button" class="savedRow" data-hist="'+i+'"><span style="flex:1"><b>'+a.replace(/</g,'&lt;')+'</b></span></button>'}).join(''):'<p class="muted small">Belum ada riwayat pengantaran.</p>';
+    document.querySelectorAll('[data-saved]').forEach(function(b){b.onclick=function(){el('dropoffAddress').value=saved[Number(b.getAttribute('data-saved'))].addr;sync();setScreen('home')}});
+    document.querySelectorAll('[data-hist]').forEach(function(b){b.onclick=function(){el('dropoffAddress').value=hist[Number(b.getAttribute('data-hist'))];sync();setScreen('home')}});
+  }
+  el('btnSaveAddr').onclick=function(){
+    var v=el('dropoffAddress').value.trim();
+    if(!v){toast('Isi alamat antar dulu di peta/kolom alamat ya');el('locMapBox').classList.remove('hidden');return}
+    var saved=loadList('rj_mart_saved');saved.unshift({label:'Alamat '+(saved.length+1),addr:v});
+    localStorage.setItem('rj_mart_saved',JSON.stringify(saved.slice(0,10)));renderSaved();toast('Alamat tersimpan');
+  };
+  el('dropoffAddress').addEventListener('input',function(){
+    sync();
+    var v=this.value.trim();if(v.length<8)return;
+    var hist=loadList('rj_mart_hist').filter(function(a){return a!==v});hist.unshift(v);
+    localStorage.setItem('rj_mart_hist',JSON.stringify(hist.slice(0,5)));renderSaved();
+  });
+  document.addEventListener('input',function(){setTimeout(sync,0)});
+  new MutationObserver(function(){sync()}).observe(el('mainView'),{attributes:true,attributeFilter:['class']});
+  renderSaved();setScreen('home');
+})();
+</script>
+</body>
 </html>

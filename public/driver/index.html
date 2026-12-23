@@ -35,7 +35,7 @@ input::placeholder{color:#8aa0a4}input[type=range]{min-height:0;padding:0;accent
 .totalRow{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:13.5px}
 svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .avatar{width:72px;height:72px;border-radius:50%;flex:none;background:linear-gradient(145deg,var(--teal2),#f5b942);color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:90;max-width:440px;margin:0 auto;background:#12333a;color:#fff;border-radius:12px;padding:13px 16px;text-align:center;display:none;font-weight:700;font-size:13.5px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:900;max-width:440px;margin:0 auto;background:#12333a;color:#fff;border-radius:12px;padding:13px 16px;text-align:center;display:none;font-weight:700;font-size:13.5px}
 #toast.show{display:block}
 /* Kepala Beranda */
 .dv-top{background:#fff;min-height:56px;padding:6px 14px;display:flex;align-items:center;gap:10px}
@@ -65,7 +65,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .dv-hot{position:absolute;z-index:500;pointer-events:none;color:#c46a1b;font-size:11px;font-weight:700;text-align:center;text-shadow:0 1px 0 #fff,0 0 6px #fff}
 .dv-mapbtns{position:absolute;right:12px;bottom:226px;z-index:600;display:flex;flex-direction:column;gap:8px}
 .dv-mapbtns button{width:42px;height:42px;border-radius:12px;border:0;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.2);color:var(--teal);font-size:19px}
-#tab-beranda{position:relative}.dv-search{position:absolute;left:14px;right:14px;bottom:14px;z-index:700;margin:0;background:rgba(255,255,255,.97);border-radius:18px;padding:16px;box-shadow:0 8px 26px rgba(0,60,70,.16)}
+#tab-beranda{position:relative;z-index:0;isolation:isolate}.dv-search{position:absolute;left:14px;right:14px;bottom:14px;z-index:700;margin:0;background:rgba(255,255,255,.97);border-radius:18px;padding:16px;box-shadow:0 8px 26px rgba(0,60,70,.16)}
 .dv-search h3{margin:0;font-size:21px}.dv-search p{margin:4px 0 0;color:#43565c;font-size:14px}
 .dv-tips{background:#eef4f4;border-radius:11px;padding:11px 13px;margin-top:11px;font-size:13.5px;color:#33474e}
 .dv-conn{display:inline-block;background:#e2f4e8;color:#14713c;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin-top:11px}
@@ -225,17 +225,17 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 
 
 /* ===== Pesan & Chat Driver (referensi Yuti) ===== */
-body.ps-tab .tabNav{z-index:70}
-#dv-pesan,#dv-chat{background:#fff}
+body.ps-tab .tabNav{z-index:810}
+#dv-pesan,#dv-chat{background:#fff;z-index:800}
 .ps-wrap{max-width:480px;margin:0 auto;background:#fff;min-height:100%}
-.ps-head{display:flex;align-items:center;gap:10px;padding:12px 16px 10px;border-bottom:1px solid #e3ebec;background:#fff;position:sticky;top:0;z-index:3}
+.ps-head{display:flex;align-items:center;gap:10px;overflow:hidden;padding:12px 16px 10px;border-bottom:1px solid #e3ebec;background:#fff;position:sticky;top:0;z-index:3}
 .ps-back{border:0;background:none;color:#056b75;font-size:24px;line-height:1;padding:2px 4px 2px 0;cursor:pointer}
 .ps-head h2{margin:0;font-size:20px;color:#056b75;font-weight:800}
 .ps-headlogo{margin-left:auto;display:flex;align-items:center;gap:6px;line-height:1.05}
 .ps-headlogo img.mark{width:34px;height:34px;object-fit:contain}
 .ps-headlogo b{font-size:15px;color:#056b75}.ps-headlogo b .o{color:#f59b23}
 .ps-headlogo small{display:block;font-size:11px;color:#43565c}
-.ps-driverava{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.ps-driverava{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:center top;flex:none;display:block}
 .ps-tabs{display:flex;border-bottom:1px solid #e3ebec;background:#fff}
 .ps-tabs button{flex:1;background:none;border:0;padding:11px 4px 10px;font-size:15px;font-weight:800;color:#12242b;border-bottom:3px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px}
 .ps-tabs button.active{color:#056b75;border-bottom-color:#07818c}

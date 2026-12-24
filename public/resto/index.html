@@ -210,6 +210,55 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rb-feat img{width:34px;height:34px}
 .rb2-trend{display:inline-flex;vertical-align:-3px;margin-right:6px}.rb2-trend img{width:19px;height:19px;object-fit:contain;display:block}
 .tabbar button img.rb-tab-ic{width:23px;height:23px;object-fit:contain;display:block;margin:0 auto 2px}
+
+/* Tarik Dana Resto persis referensi */
+.rt{position:fixed;inset:0;z-index:25;background:#fff;overflow-y:auto;display:none}
+.rt.open{display:block}
+.rt-in{max-width:560px;margin:0 auto;padding-bottom:110px}
+.rt-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3eaec;text-align:center;padding:12px 48px 11px;z-index:2}
+.rt-back{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:10px;cursor:pointer;color:#17211d}
+.rt-title{font-size:19px;font-weight:800;color:#0b6e6e;line-height:1.2}
+.rt-sub{font-size:12.5px;color:#5b6b70;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px}
+.rt-sub img{width:24px;height:15px;object-fit:contain}
+.rt-body{padding:14px 14px 0}
+.rt-saldo{position:relative;background:linear-gradient(120deg,#e8f5f3,#d8efec);border:1px solid #bfe0da;border-radius:14px;padding:15px 16px}
+.rt-saldo .lbl{font-size:13.5px;font-weight:600}
+.rt-saldo .amt{font-size:30px;font-weight:800;color:#0b6e6e;line-height:1.25}
+.rt-saldo .note{font-size:12px;color:#5b6b70}
+.rt-saldo .rb-dummy{position:absolute;top:10px;right:12px}
+.rt-sec{font-size:15.5px;font-weight:800;margin:20px 0 4px}
+.rt-sec .rb-dummy{vertical-align:super}
+.rt-lbl{font-size:13px;margin:8px 0 8px}
+.rt-bank{border:1px solid #dde6e8;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(20,40,45,.04)}
+.rt-bank>img:first-child{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.rt-bank b{font-size:14.5px;display:block;line-height:1.3}
+.rt-bank small{display:block;font-size:12px;color:#37474f;line-height:1.45}
+.rt-bank small.grey{color:#5b6b70}
+.rt-verified{width:27px;height:27px;margin-left:auto;flex:none}
+.rt-amount{border:1.5px solid #0b6e6e;border-radius:12px;padding:9px 14px 8px}
+.rt-amount .row2{display:flex;align-items:baseline;gap:7px}
+.rt-amount .rp{font-size:24px;font-weight:800}
+.rt-amount input{border:0;outline:0;padding:0;min-height:0;width:100%;font-size:24px;font-weight:800;color:#17211d;background:transparent}
+.rt-amount .hint{font-size:12px;color:#8a979c}
+.rt-err{display:none;color:#c62828;font-size:12.5px;font-weight:700;margin-top:8px}
+.rt-err.show{display:block}
+.rt-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.rt-chips::-webkit-scrollbar{display:none}
+.rt-chip{flex:none;background:#fff;border:1px solid #cfdadd;border-radius:999px;padding:7px 13px;font-size:12.5px;cursor:pointer;color:#17211d}
+.rt-chip.all{border-color:#0b6e6e;color:#0b6e6e;font-weight:700}
+.rt-chip.all span{color:#f28c13;font-weight:600}
+.rt-rinci{background:#f2f5f7;border-radius:14px;padding:14px 16px;margin-top:16px}
+.rt-rinci h3{margin:0 0 10px;font-size:15px}
+.rt-rrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0}
+.rt-rrow .v{white-space:nowrap}
+.rt-hr{border-top:1px solid #dde6e8;margin:10px 0}
+.rt-total{font-weight:800;font-size:14.5px}
+.rt-proses{font-size:12px;color:#5b6b70;margin-top:2px}
+.rt-warn{background:#fdf3e0;border:1px solid #f3ddae;border-radius:12px;padding:12px 14px;display:flex;gap:10px;margin-top:16px;font-size:12.5px;color:#7a5410;line-height:1.5}
+.rt-warn svg{flex:none;margin-top:1px}
+.rt-confirm{width:100%;margin-top:18px;border:0;border-radius:12px;padding:16px;background:linear-gradient(90deg,#0b6e6e,#7d8f4e 55%,#f28c13);color:#fff;font-weight:800;letter-spacing:.04em;font-size:14.5px;cursor:pointer}
+.rt-confirm:disabled{opacity:.55}
+.rt-segera{text-align:center;font-size:11.5px;color:#b07d2b;font-weight:700;margin-top:9px}
 </style>
 </head>
 <body>
@@ -417,6 +466,65 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   </section>
 </main>
 
+
+<!-- Tarik Dana Resto -->
+<div class="rt" id="rtView" aria-hidden="true"><div class="rt-in">
+  <div class="rt-head">
+    <button class="rt-back" id="rtBack" aria-label="Kembali"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button>
+    <div class="rt-title">Tarik Dana</div>
+    <div class="rt-sub"><img src="data:image/webp;base64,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" alt="">ReangFood Mitra Resto</div>
+  </div>
+  <div class="rt-body">
+    <div class="rt-saldo">
+      <span class="rb-dummy">DATA CONTOH</span>
+      <div class="lbl">Saldo Tersedia untuk Ditarik</div>
+      <div class="amt" id="rtSaldo">Rp 3.120.000</div>
+      <div class="note">Min. penarikan Rp 20.000 • Maks. Rp 50.000.000 / hari</div>
+    </div>
+
+    <div class="rt-sec">Rekening Tujuan <span class="rb-dummy">DATA CONTOH</span></div>
+    <div class="rt-lbl">Rekening Bank Terdaftar</div>
+    <div class="rt-bank">
+      <img src="data:image/webp;base64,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" alt="Bank Mandiri">
+      <div><b>Bank Mandiri • **** 8824</b>
+      <small>RM SATE &amp; AYAM BAKAR KHAS INDRAMAYU</small>
+      <small class="grey">Rekening Terverifikasi • Utama</small></div>
+      <img class="rt-verified" src="data:image/webp;base64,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" alt="Terverifikasi">
+    </div>
+
+    <div class="rt-sec">Jumlah Penarikan</div>
+    <div class="rt-lbl">Jumlah yang Ingin Ditarik (Rp)</div>
+    <div class="rt-amount">
+      <div class="row2"><span class="rp">Rp</span><input id="rtAmount" inputmode="numeric" autocomplete="off" value="1.500.000" aria-label="Jumlah yang ingin ditarik"></div>
+      <div class="hint">Ketik jumlah penarikan</div>
+    </div>
+    <div class="rt-err" id="rtErr"></div>
+    <div class="rt-chips">
+      <button class="rt-chip" data-rt-amt="200000">Rp 200.000</button>
+      <button class="rt-chip" data-rt-amt="500000">Rp 500.000</button>
+      <button class="rt-chip" data-rt-amt="1000000">Rp 1.000.000</button>
+      <button class="rt-chip all" data-rt-amt="3120000">Tarik Semua <span>(Rp 3.120.000)</span></button>
+    </div>
+
+    <div class="rt-rinci">
+      <h3>Rincian Penarikan</h3>
+      <div class="rt-rrow"><span>Jumlah Penarikan:</span><span class="v" id="rtRinAmt">Rp 1.500.000</span></div>
+      <div class="rt-rrow"><span>Biaya Layanan / Admin:</span><span class="v" id="rtRinFee">Rp 2.500</span></div>
+      <div class="rt-hr"></div>
+      <div class="rt-rrow rt-total"><span>Total Dana Diterima:</span><span class="v" id="rtRinTotal">Rp 1.497.500</span></div>
+      <div class="rt-proses">Proses instan • Masuk dalam 5-15 menit</div>
+    </div>
+
+    <div class="rt-warn">
+      <svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f28c13"/><rect x="11" y="10" width="2.2" height="7" rx="1" fill="#fff"/><circle cx="12.1" cy="7" r="1.4" fill="#fff"/></svg>
+      <div>Penarikan ke Bank Mandiri diproses langsung. Pastikan nomor rekening Anda sudah benar.</div>
+    </div>
+
+    <button class="rt-confirm" id="rtConfirm">KONFIRMASI TARIK DANA</button>
+    <div class="rt-segera">SEGERA — penarikan dari layar ini belum aktif</div>
+  </div>
+</div></div>
+
 <div class="actionbar hidden" id="actionBar"><div class="inner">
   <button class="btn primary" id="mainAction">Lihat Order Baru</button>
 </div></div>
@@ -547,7 +655,7 @@ function showTab(tab){
   if(page==='toko')act.textContent='Simpan Pengaturan Toko';
   window.scrollTo(0,0);
 }
-document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){showTab(b.dataset.tab)}});
+document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');showTab(b.dataset.tab)}});
 $('mainAction').onclick=function(){
   if(state.tab==='beranda'){state.queue='baru';syncQueue();showTab('order')}
   else if(state.tab==='order'){loadOrders()}
@@ -912,7 +1020,60 @@ document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
 document.querySelectorAll('[data-segera]').forEach(function(b){b.onclick=function(){
   toast(b.dataset.segera+' SEGERA hadir, belum aktif.');
 }});
-$('rbTarik').onclick=function(){showTab('toko');toast('Tarik dana di bagian Saldo di bawah. SEGERA bila saldo belum ada.');};
+
+/* ---------- Tarik Dana Resto (data contoh, hitungan asli) ---------- */
+var RT_SALDO=3120000,RT_FEE=2500,RT_MIN=20000,RT_MAX=50000000,rtPushed=false;
+function rtFmt(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+function rtVal(){return Number(String($('rtAmount').value).replace(/\D/g,''))||0}
+function rtErrMsg(v){
+  if(!v)return 'Isi jumlah penarikan dulu.';
+  if(v<RT_MIN)return 'Minimal penarikan Rp 20.000.';
+  if(v>RT_SALDO)return 'Jumlah melebihi saldo tersedia Rp 3.120.000.';
+  if(v>RT_MAX)return 'Maksimal penarikan Rp 50.000.000 per hari.';
+  return '';
+}
+function rtRender(){
+  var v=rtVal(),fee=v>0?RT_FEE:0,err=rtErrMsg(v);
+  $('rtRinAmt').textContent=rtFmt(v);
+  $('rtRinFee').textContent=rtFmt(fee);
+  $('rtRinTotal').textContent=rtFmt(Math.max(v-fee,0));
+  var e=$('rtErr');e.textContent=err;e.classList.toggle('show',!!err&&document.activeElement===$('rtAmount'));
+  $('rtConfirm').disabled=!!err;
+  return err;
+}
+function rtSet(v){
+  $('rtAmount').value=v?Number(v).toLocaleString('id-ID'):'';
+  rtRender();
+}
+function rtOpen(){
+  $('rtView').classList.add('open');$('rtView').setAttribute('aria-hidden','false');
+  $('rtView').scrollTop=0;rtRender();
+  if(!rtPushed){try{history.pushState({rt:1},'')}catch(e){}rtPushed=true}
+}
+function rtClose(){
+  $('rtView').classList.remove('open');$('rtView').setAttribute('aria-hidden','true');
+}
+$('rtAmount').addEventListener('input',function(){
+  var v=rtVal();
+  this.value=v?v.toLocaleString('id-ID'):'';
+  rtRender();
+});
+document.querySelectorAll('[data-rt-amt]').forEach(function(b){
+  b.onclick=function(){rtSet(Number(b.dataset.rtAmt))};
+});
+$('rtBack').onclick=function(){
+  if(rtPushed){rtPushed=false;history.back()}else rtClose();
+};
+window.addEventListener('popstate',function(){
+  if($('rtView').classList.contains('open')){rtPushed=false;rtClose()}
+});
+$('rtConfirm').onclick=function(){
+  var err=rtRender();
+  if(err){toast(err);return}
+  toast('Tarik Dana SEGERA hadir, belum aktif. Dana belum diproses.');
+};
+
+$('rbTarik').onclick=rtOpen;
 $('rbPromo').onclick=function(){toast('Daftar Promo SEGERA hadir, belum aktif.');};
 $('rb2Pusat').onclick=function(){location.href='/bantuan';};
 $('rb2CS').onclick=function(){location.href='/bantuan';};

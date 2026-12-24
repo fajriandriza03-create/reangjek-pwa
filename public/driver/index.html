@@ -2752,16 +2752,37 @@ document.body.classList.toggle('ps-tab',id==='pesan'||id==='notif'||id==='chat')
 document.body.classList.toggle('pr-tab',DV_PR.indexOf(id)>-1);
 if(id==='pesan'||id==='notif'||id==='chat')document.querySelectorAll('#tabNav .tabBtn').forEach(function(b){b.classList.toggle('active',b.dataset.tab==='pesan')});
 if(DV_PR.indexOf(id)>-1)document.querySelectorAll('#tabNav .tabBtn').forEach(function(b){b.classList.toggle('active',b.dataset.tab==='profil')});}
+/* Penjaga tombol kembali: layar overlay (Pengaturan dll) dulu tidak
+   punya entri riwayat, jadi tombol kembali HP melompat ke halaman
+   sebelum /driver (mis. /profil customer). Sekarang tiap overlay
+   mendorong entri riwayat /driver sendiri dan kembali selalu
+   menutup overlay / pulang ke Beranda Driver, tidak keluar. */
+var DV_HIST=0,DV_CLOSING=false,DV_SUPPRESS=false;
+function dvHistPush(){try{history.pushState({rjDriver:1},'',location.pathname+location.search);DV_HIST++}catch(e){}}
 function dvOpen(id){try{dvFill()}catch(e){}
 var cur=document.querySelector('.dv-screen.open');var curId=cur?cur.id.replace('dv-',''):'';
-if(curId&&curId!==id)DV_STACK.push(curId);
-dvShow(id);window.scrollTo(0,0)}
-function dvClose(){var prev=DV_STACK.pop();
+if(curId===id)return;
+if(curId)DV_STACK.push(curId);
+dvShow(id);window.scrollTo(0,0);dvHistPush()}
+function dvCloseNow(){var prev=DV_STACK.pop();
 if(prev){dvShow(prev);window.scrollTo(0,0);return}
 dvCloseAll()}
-function dvCloseAll(){DV_STACK=[];document.querySelectorAll('.dv-screen').forEach(function(x){x.classList.remove('open')});
+function dvClose(){if(DV_HIST>0&&!DV_CLOSING){DV_CLOSING=true;try{history.back();return}catch(e){DV_CLOSING=false}}
+dvCloseNow()}
+function dvCloseAll(){var hadOpen=!!document.querySelector('.dv-screen.open');
+DV_STACK=[];document.querySelectorAll('.dv-screen').forEach(function(x){x.classList.remove('open')});
 document.body.classList.remove('ps-tab');document.body.classList.remove('pr-tab');
-try{document.querySelectorAll('#tabNav .tabBtn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===state.tab)})}catch(e){}}
+try{document.querySelectorAll('#tabNav .tabBtn').forEach(function(b){b.classList.toggle('active',b.dataset.tab===state.tab)})}catch(e){}
+if(hadOpen&&!DV_CLOSING&&DV_HIST>1){var n=DV_HIST-1;DV_HIST=1;DV_SUPPRESS=true;try{history.go(-n)}catch(e){DV_SUPPRESS=false}}}
+window.addEventListener('popstate',function(){
+if(DV_SUPPRESS){DV_SUPPRESS=false;return}
+DV_CLOSING=false;
+if(DV_HIST>0)DV_HIST--;
+if(document.querySelector('.dv-screen.open')){dvCloseNow();return}
+/* Sudah di tab biasa: tetap di Driver, kembali pulang ke Beranda. */
+dvHistPush();
+try{if(typeof state!=='undefined'&&state.tab&&state.tab!=='beranda'&&typeof switchTab==='function')switchTab('beranda')}catch(e){}});
+try{history.replaceState({rjDriver:1},'',location.pathname+location.search);dvHistPush()}catch(e){}
 document.addEventListener('input',function(e){if(e.target.closest&&e.target.closest('.pr-pinrow')&&e.target.value){var n=e.target.nextElementSibling;if(n)n.focus()}});
 function prToast(m){var t=document.getElementById('toast');if(t){t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2800)}else alert(m)}
 function prSoon(){prToast('SEGERA — fitur ini belum aktif.')}

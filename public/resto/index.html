@@ -259,6 +259,56 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rt-confirm{width:100%;margin-top:18px;border:0;border-radius:12px;padding:16px;background:linear-gradient(90deg,#0b6e6e,#7d8f4e 55%,#f28c13);color:#fff;font-weight:800;letter-spacing:.04em;font-size:14.5px;cursor:pointer}
 .rt-confirm:disabled{opacity:.55}
 .rt-segera{text-align:center;font-size:11.5px;color:#b07d2b;font-weight:700;margin-top:9px}
+
+/* Detail Pesanan Resto persis referensi */
+.rd{position:fixed;inset:0;z-index:25;background:#fff;overflow-y:auto;display:none}
+.rd.open{display:block}
+.rd-in{max-width:560px;margin:0 auto;padding-bottom:110px}
+.rd-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3eaec;text-align:center;padding:12px 48px 11px;z-index:2}
+.rd-back{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:10px;cursor:pointer;color:#17211d}
+.rd-print{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:10px;cursor:pointer;color:#263238}
+.rd-title{font-size:19px;font-weight:800;color:#0b6e6e;line-height:1.2}
+.rd-sub{font-size:12.5px;color:#37474f;display:flex;align-items:center;justify-content:center;gap:5px;margin-top:2px}
+.rd-sub img{width:24px;height:20px;object-fit:contain}
+.rd-body{padding:14px 14px 0}
+.rd-status{position:relative;background:linear-gradient(120deg,#fff7e8,#fdeed3);border:1px solid #f3cf9a;border-radius:14px;padding:14px 15px}
+.rd-status .rb-dummy{position:absolute;top:9px;right:12px}
+.rd-badge{display:inline-flex;align-items:center;gap:5px;background:#f28c13;color:#fff;border-radius:7px;padding:4px 10px;font-size:11.5px;font-weight:800}
+.rd-badge.ready{background:#1da85c}.rd-badge.new{background:#0b6e6e}
+.rd-target{display:flex;align-items:baseline;gap:10px;margin-top:11px}
+.rd-target b{font-size:19px;color:#e67e0a;line-height:1.25}
+.rd-target span{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.rd-status p{margin:5px 0 0;font-size:13px;color:#263238}
+.rd-sec{font-size:15.5px;font-weight:800;margin:20px 0 10px}
+.rd-driver{border:1px solid #dde6e8;border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(20,40,45,.04)}
+.rd-driver>img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.rd-driver .who{flex:1;min-width:0}
+.rd-driver b{font-size:13.5px;display:block;line-height:1.35}
+.rd-driver small{display:block;font-size:12.5px;color:#263238;line-height:1.45}
+.rd-driver small.grey{color:#5b6b70}
+.rd-dbtns{display:flex;flex-direction:column;gap:7px;flex:none}
+.rd-dbtns button{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:1px solid #cfdadd;border-radius:9px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;color:#17211d;min-width:92px}
+.rd-card{border:1px solid #dde6e8;border-radius:14px;padding:14px 15px;box-shadow:0 2px 8px rgba(20,40,45,.04)}
+.rd-card h3{margin:0;font-size:15px}
+.rd-ihead{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.rd-ihead span{margin-left:auto;color:#5b6b70;font-size:12.5px}
+.rd-item{display:flex;gap:12px;padding:6px 0}
+.rd-item .grow{flex:1;min-width:0}
+.rd-item b{font-size:13.5px}
+.rd-item small{display:block;color:#5b6b70;font-size:12.5px;margin-top:1px}
+.rd-item .pr{font-weight:700;font-size:13.5px;white-space:nowrap}
+.rd-pay{background:#f2f5f7;border-radius:14px;padding:14px 15px;margin-top:14px}
+.rd-pay h3{margin:0 0 10px;font-size:15px}
+.rd-prow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:3px 0;color:#37474f}
+.rd-prow .v{white-space:nowrap;color:#17211d}
+.rd-hr{border-top:1px solid #dde6e8;margin:10px 0}
+.rd-ptotal{font-weight:800;font-size:14.5px;color:#123a4a}
+.rd-ptotal .v{color:#123a4a}
+.rd-add{width:100%;margin-top:14px;background:#fff;border:1.5px solid #cfdadd;border-radius:11px;padding:13px;font-weight:700;font-size:14px;cursor:pointer;color:#17211d;display:flex;align-items:center;justify-content:center;gap:8px}
+.rd-ready{width:100%;margin-top:12px;border:0;border-radius:11px;padding:15px;background:#f28c13;color:#fff;font-weight:800;letter-spacing:.03em;font-size:14.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.rd-ready:disabled{opacity:.55}
+.rd-note{text-align:center;font-size:12px;color:#37474f;margin-top:9px}
+.rb-order{cursor:pointer}
 </style>
 </head>
 <body>
@@ -310,11 +360,11 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
       </div>
       <div class="rb-sec" id="rbActiveTitle">Pesanan Aktif - 3</div>
       <div id="rbOrders">
-        <div class="rb-order"><b>Order #RF-4021 • Driver: Ahmad S. (Dalam Perjalanan)</b><br>
+        <div class="rb-order" data-rd-dummy="4021" role="button" tabindex="0"><b>Order #RF-4021 • Driver: Ahmad S. (Dalam Perjalanan)</b><br>
           <span class="rb-badge prep">SEDANG DISIAPKAN</span><span class="muted">• Siap dlm ~5 mnt</span>
           <div class="rb-items">2x Ayam Bakar Madu, 1x Sate Ayam Khas Indramayu, 3x Es Jeruk</div>
           <div class="rb-total"><b>Total: Rp 94.000</b> <span>• Tunai</span></div></div>
-        <div class="rb-order"><b>Order #RF-4022 • Driver: Budi W. (Tiba di Resto)</b><br>
+        <div class="rb-order" data-rd-dummy="4022" role="button" tabindex="0"><b>Order #RF-4022 • Driver: Budi W. (Tiba di Resto)</b><br>
           <span class="rb-badge ready">SIAP DIAMBIL</span>
           <div class="rb-items">1x Paket Bebek Goreng, 2x Es Teh Manis</div>
           <div class="rb-total"><b>Total: Rp 48.500</b> <span>• E-Wallet</span></div></div>
@@ -525,6 +575,57 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   </div>
 </div></div>
 
+
+<!-- Detail Pesanan Resto -->
+<div class="rd" id="rdView" aria-hidden="true"><div class="rd-in">
+  <div class="rd-head">
+    <button class="rd-back" id="rdBack" aria-label="Kembali"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button>
+    <div class="rd-title">Detail Pesanan</div>
+    <div class="rd-sub"><img src="data:image/webp;base64,UklGRpoDAABXRUJQVlA4II4DAABwEgCdASovACsAPj0YiUOiIaEY6Z0AIAPEtgBOmV5lwcId9fxj55s1vZFOd22fmA/Zn9gOxX6B39y/s3Wq7zt+13ox0tJ8F+UmUTfIZxvIJvoVqpmVeOL6C/7vuBfyr+o/7zgLf2kZlYqpjkO7rV5ueckGNd++rruoKXsxvH0VIlas6AcZZazECI9SJXWKWsv/IXb69wTdX0kdqAAA/v/+gA8WRqAveJ/h55HlFMWYR+E42yVH+vmfqQgIwyVeG7+KZvljECG5GBSr3fBLs3a2znz/vxzyGwTJnRcoVDHLWtx16DPax9UcnmQjbin9fDLDKyB4sbTdF/lJWVVgQLWb0lkEpxf0kNrAg83/7v8cnNz1oO2uaCBdg7DHxJYJfec1Pxn9C4q22e733xtTRS2TvyrNm7LC/Fl7reoNHvyCIUDZnw4KOHGAqv39uy8h5mQRr/WMraHEXh2eP8Ap+LlWosP/0mfDj/BS8HlWrwCce+bgqOHI3QX51o1/T4sHfkFpazCnS2O61ZIAs1fD45du4AugxIuqW6MqHvW57V6xAPnyh65EeXLwfz4u+AHP3VeJ0DysjDrvVbL/Jul4xjlBcqxwenKjzasX/oAEn3OpUIfwa7nmKPZeSoWI9bTMr9qJPv+3HsW4rR4fpyfXn/iTHu494JFu27tW84fkaPwgDZzsowl8OQGAbtvcnp/o3tYlFHLI3kOgU/FTw3PkBoiljTAE/43Ho5r/7UmeSpZnFKrXguPFourSsfjWtIdvZYfn3e1//jX50ZdwslgiAo83U0FpCMp820tuzZBpOGJs/4YYrHec30+/0YFzM0hv6EKGKFH2q1ZeDozpAdtx6AAPW0Bp3IS1R/FQrA2nwX2K9Sy9zyPP9C1aKNe5da5XiA0P3uZU8fbn4bb3VgTeyI838X+9Xbpr6AmeDSuHLMlyFfR/VIeL1xrDzn8EVbjJIuVt0vYGeY79/04YgZAMqDG+Pat8JQwz50kY1jUbZ5rP7i3ZqSdeyHqwkZDT/Y4LcWnrSckIN1vOFl4cWAJauG6gM9OkI//DkEjHazREQ2oCEZFXXw97iMiskYK0kRGs+U97oTD1+bD6HW3McOersUfWCJI8HEj1//63+mPgxmsvyrqtSWWy5pcBPTZbuGtgcwZ35IjcyNExL2gEnUiqWKgxgLuSjXpv74ECSBiLmOGbgashakZ5xofyUb22NgAA" alt=""><span id="rdCode">#RF-4021</span></div>
+    <button class="rd-print" id="rdPrint" aria-label="Cetak"><svg class="ic" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+  </div>
+  <div class="rd-body">
+    <div class="rd-status">
+      <span class="rb-dummy" id="rdDummy">DATA CONTOH</span>
+      <span class="rd-badge" id="rdBadge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="rdBadgeTx">SEDANG DISIAPKAN</span></span>
+      <div class="rd-target"><b id="rdTarget">Target Siap: ~4 mnt lagi</b><span id="rdEst">Est. Selesai 11:40</span></div>
+      <p id="rdWhen">Pesanan order: 11:28 (8 mnt lalu)</p>
+      <p id="rdHint">Harap segera siapkan pesanan sebelum driver tiba.</p>
+    </div>
+
+    <div class="rd-sec">Informasi Driver</div>
+    <div class="rd-driver">
+      <img id="rdDriverImg" src="data:image/webp;base64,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" alt="Driver">
+      <div class="who"><b id="rdDriverName">Ahmad Subarjo • Driver ReangJek</b>
+      <small id="rdDriverVehicle">Honda Vario 150 (E 1234 PA)</small>
+      <small class="grey" id="rdDriverEta">Driver sedang menuju resto (ETA 3 mnt)</small></div>
+      <div class="rd-dbtns">
+        <button id="rdChat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Chat</button>
+        <button id="rdPhone"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a13 13 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Telepon</button>
+      </div>
+    </div>
+
+    <div class="rd-sec">Daftar Item</div>
+    <div class="rd-card">
+      <div class="rd-ihead"><h3>Rincian Item Pesanan</h3><span id="rdCount">6 Item</span></div>
+      <div id="rdItems"></div>
+    </div>
+
+    <div class="rd-pay">
+      <h3>Rincian Pembayaran</h3>
+      <div class="rd-prow"><span>Subtotal Makanan &amp; Minuman:</span><span class="v" id="rdSub">Rp 93.000</span></div>
+      <div class="rd-prow" id="rdPackRow"><span>Biaya Kemasan:</span><span class="v" id="rdPack">Rp 1.000</span></div>
+      <div class="rd-hr"></div>
+      <div class="rd-prow rd-ptotal"><span>Total Pembayaran:</span><span class="v" id="rdTotal">Rp 94.000</span></div>
+      <div class="rd-prow"><span>Metode Pembayaran:</span><span class="v" id="rdMethod">Tunai (Driver bayar tunai ke resto)</span></div>
+    </div>
+
+    <button class="rd-add" id="rdAdd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Tambah Waktu (5 mnt)</button>
+    <button class="rd-ready" id="rdReady"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg><span id="rdReadyTx">TANDAI SIAP DIAMBIL</span></button>
+    <div class="rd-note" id="rdNote">Klik jika pesanan sudah selesai dimasak &amp; siap diserahkan ke driver.</div>
+  </div>
+</div></div>
+
 <div class="actionbar hidden" id="actionBar"><div class="inner">
   <button class="btn primary" id="mainAction">Lihat Order Baru</button>
 </div></div>
@@ -655,7 +756,7 @@ function showTab(tab){
   if(page==='toko')act.textContent='Simpan Pengaturan Toko';
   window.scrollTo(0,0);
 }
-document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');showTab(b.dataset.tab)}});
+document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');var rd=$('rdView');if(rd)rd.classList.remove('open');rdPushed=false;showTab(b.dataset.tab)}});
 $('mainAction').onclick=function(){
   if(state.tab==='beranda'){state.queue='baru';syncQueue();showTab('order')}
   else if(state.tab==='order'){loadOrders()}
@@ -723,7 +824,7 @@ function orderCard(o){
   }else if(queueOf(o)==='dibuat'){
     actions='<div style="margin-top:12px"><button class="btn primary" data-ready="'+esc(o.orderId)+'">Makanan Siap</button></div>';
   }
-  return '<article class="card'+(o.orderStatus==='WAITING_RESTO'?' new-order':'')+'">'
+  return '<article class="card'+(o.orderStatus==='WAITING_RESTO'?' new-order':'')+'" data-detail="'+esc(o.orderId)+'" style="cursor:pointer">'
     +'<div class="row"><div class="grow"><b>'+esc(o.orderCode||o.orderId)+'</b> <span class="chip'+(o.orderStatus==='WAITING_RESTO'?' warn':'')+'">'+esc(statusLabel(o))+'</span>'
     +'<div class="muted">Pembeli: '+esc(o.customerFirstName||'Pembeli')+' · '+esc(payLabel(o))+'</div></div>'
     +'<div class="big">'+rp(o.itemsSubtotal)+'</div></div>'
@@ -741,6 +842,11 @@ function bindOrderButtons(root){
   }});
   root.querySelectorAll('[data-ready]').forEach(function(b){b.onclick=function(){orderAction(b.dataset.ready,'MARK_READY')}});
   root.querySelectorAll('[data-chat]').forEach(function(b){b.onclick=function(){openChat(b.dataset.chat)}});
+  root.querySelectorAll('[data-detail]').forEach(function(c){c.onclick=function(ev){
+    if(ev.target.closest('button'))return;
+    var o=state.orders.find(function(x){return x.orderId===c.dataset.detail});
+    if(o)rdOpenReal(o);
+  }});
 }
 async function orderAction(orderId,action,reason){
   try{
@@ -772,7 +878,10 @@ function renderOrders(){
   $('orderList').innerHTML=list.length?list.map(orderCard).join('')
     :'<div class="card empty">Belum ada order di antrean ini.</div>';
   bindOrderButtons($('orderList'));
-  if(state.tab==='beranda')showTab('beranda');
+  if($('rdView')&&$('rdView').classList.contains('open')&&rdOrderId){
+    var cur=state.orders.find(function(x){return x.orderId===rdOrderId});
+    if(cur)rdFillReal(cur);
+  }else if(state.tab==='beranda')showTab('beranda');
 }
 function syncQueue(){
   document.querySelectorAll('#queueSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.q===state.queue)});
@@ -1065,12 +1174,156 @@ $('rtBack').onclick=function(){
   if(rtPushed){rtPushed=false;history.back()}else rtClose();
 };
 window.addEventListener('popstate',function(){
-  if($('rtView').classList.contains('open')){rtPushed=false;rtClose()}
+  if($('rdView').classList.contains('open')){rdPushed=false;rdClose()}
+  else if($('rtView').classList.contains('open')){rtPushed=false;rtClose()}
 });
 $('rtConfirm').onclick=function(){
   var err=rtRender();
   if(err){toast(err);return}
   toast('Tarik Dana SEGERA hadir, belum aktif. Dana belum diproses.');
+};
+
+/* ---------- Detail Pesanan Resto ---------- */
+var rdPushed=false,rdOrderId=null,rdDummyKey=null,rdExtra=0;
+function rdFmt(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+var RD_DUMMY={
+ '4021':{code:'#RF-4021',badge:'SEDANG DISIAPKAN',badgeCls:'',target:4,est:'11:40',
+   when:'Pesanan order: 11:28 (8 mnt lalu)',hint:'Harap segera siapkan pesanan sebelum driver tiba.',
+   driver:'Ahmad Subarjo • Driver ReangJek',vehicle:'Honda Vario 150 (E 1234 PA)',eta:'Driver sedang menuju resto (ETA 3 mnt)',
+   items:[['2x Ayam Bakar Madu','Catatan: Sambal dipisah ya, terima kasih.',50000],
+          ['1x Sate Ayam Khas Indramayu','Tanpa bawang goreng',28000],
+          ['3x Es Jeruk','',15000],
+          ['Kantong Ramah Lingkungan / Kemasan','',1000]],
+   count:6,sub:93000,pack:1000,total:94000,method:'Tunai (Driver bayar tunai ke resto)'},
+ '4022':{code:'#RF-4022',badge:'SIAP DIAMBIL',badgeCls:'ready',target:0,est:'',
+   when:'Pesanan sudah siap di resto',hint:'Serahkan pesanan ke driver yang tiba di resto.',
+   driver:'Budi W. • Driver ReangJek',vehicle:'Driver tiba di resto',eta:'Menunggu serah terima pesanan',
+   items:[['1x Paket Bebek Goreng','',38000],['2x Es Teh Manis','',10500]],
+   count:3,sub:48500,pack:0,total:48500,method:'E-Wallet'}
+};
+function rdItemsHtml(items){
+  return items.map(function(it){
+    return '<div class="rd-item"><div class="grow"><b>'+esc(it[0])+'</b>'
+      +(it[1]?'<small>'+esc(it[1])+'</small>':'')+'</div><div class="pr">'+rdFmt(it[2])+'</div></div>';
+  }).join('');
+}
+function rdShow(){
+  $('rdView').classList.add('open');$('rdView').setAttribute('aria-hidden','false');
+  $('rdView').scrollTop=0;
+  document.querySelectorAll('#tabBar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='order')});
+  $('actionBar').classList.add('hidden');
+  if(!rdPushed){try{history.pushState({rd:1},'')}catch(e){}rdPushed=true}
+}
+function rdClose(){
+  $('rdView').classList.remove('open');$('rdView').setAttribute('aria-hidden','true');
+  document.querySelectorAll('#tabBar button').forEach(function(b){
+    b.classList.toggle('on',b.dataset.tab===(state.tab==='toko'?'profil':state.tab))});
+  $('actionBar').classList.toggle('hidden',state.tab==='beranda');
+}
+function rdFillCommon(d){
+  $('rdCode').textContent=d.code;
+  $('rdBadge').className='rd-badge'+(d.badgeCls?' '+d.badgeCls:'');
+  $('rdBadgeTx').textContent=d.badge;
+  $('rdWhen').textContent=d.when;$('rdHint').textContent=d.hint;
+  $('rdDriverName').textContent=d.driver;
+  $('rdDriverVehicle').textContent=d.vehicle;
+  $('rdDriverEta').textContent=d.eta;
+  $('rdCount').textContent=d.count+' Item';
+  $('rdItems').innerHTML=rdItemsHtml(d.items);
+  $('rdSub').textContent=rdFmt(d.sub);
+  $('rdPackRow').style.display=d.pack?'':'none';
+  $('rdPack').textContent=rdFmt(d.pack);
+  $('rdTotal').textContent=rdFmt(d.total);
+  $('rdMethod').textContent=d.method;
+}
+function rdTargetRender(){
+  var d=RD_DUMMY[rdDummyKey];if(!d)return;
+  if(d.target>0){
+    $('rdTarget').textContent='Target Siap: ~'+(d.target+rdExtra)+' mnt lagi';
+    var p=d.est.split(':'),mins=Number(p[0])*60+Number(p[1])+rdExtra;
+    $('rdEst').textContent='Est. Selesai '+String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+  }else{
+    $('rdTarget').textContent='Siap diambil driver';$('rdEst').textContent='';
+  }
+}
+function rdOpenDummy(key){
+  var d=RD_DUMMY[key];if(!d)return;
+  rdDummyKey=key;rdOrderId=null;rdExtra=0;
+  $('rdDummy').classList.remove('hidden');
+  $('rdDriverImg').style.display='';
+  rdFillCommon(d);rdTargetRender();
+  $('rdReady').disabled=false;
+  $('rdReadyTx').textContent=key==='4022'?'SUDAH SIAP DIAMBIL':'TANDAI SIAP DIAMBIL';
+  $('rdNote').textContent='Klik jika pesanan sudah selesai dimasak & siap diserahkan ke driver.';
+  rdShow();
+}
+function rdFillReal(o){
+  var q=queueOf(o);
+  var badge=q==='baru'?'ORDER BARU':q==='siap'?'SIAP DIAMBIL':q==='selesai'?'SELESAI':'SEDANG DISIAPKAN';
+  var items=(o.items||[]).map(function(it){
+    var vars=(it.variations||[]).map(function(v){return v.groupName+': '+v.optionLabel}).join(', ');
+    var note=[vars,it.note?'Catatan: '+it.note:''].filter(Boolean).join(' • ');
+    return [it.qty+'x '+it.name,note,Number(it.price||0)*Number(it.qty||0)];
+  });
+  var sub=Number(o.itemsSubtotal||items.reduce(function(a,it){return a+it[2]},0));
+  var pack=Number(o.packagingFee||o.packaging||0);
+  var total=Number(o.total||o.grandTotal||(sub+pack));
+  var drv=o.driver||{};
+  var dName=o.driverName||drv.name||'';
+  rdFillCommon({
+    code:o.orderCode||o.orderId,badge:badge,badgeCls:q==='siap'||q==='selesai'?'ready':q==='baru'?'new':'',
+    when:o.createdAt?'Pesanan masuk: '+new Date(o.createdAt).toLocaleString('id-ID'):'Pesanan dari server ReangJek',
+    hint:q==='baru'?'Terima order dulu, lalu segera siapkan pesanan.':q==='siap'?'Serahkan pesanan ke driver.':'Harap segera siapkan pesanan sebelum driver tiba.',
+    driver:dName?dName+' • Driver ReangJek':'Driver belum ditugaskan',
+    vehicle:o.driverVehicle||drv.vehicle||(dName?'Driver ReangJek':'Menunggu driver menerima order'),
+    eta:o.driverEta||drv.eta||(dName?'Driver menuju resto':''),
+    items:items,
+    count:(o.items||[]).reduce(function(a,it){return a+Number(it.qty||0)},0),
+    sub:sub,pack:pack,total:total,
+    method:o.paymentMethod==='qris'?payLabel(o):'Tunai (Driver bayar tunai ke resto)'
+  });
+  $('rdTarget').textContent=q==='baru'?'Order baru masuk':q==='siap'?'Siap diambil driver':q==='selesai'?'Pesanan selesai':'Sedang disiapkan di dapur';
+  $('rdEst').textContent='';
+  $('rdReady').disabled=(q==='siap'||q==='selesai');
+  $('rdReadyTx').textContent=q==='baru'?'TERIMA ORDER':q==='siap'?'SUDAH SIAP DIAMBIL':q==='selesai'?'SELESAI':'TANDAI SIAP DIAMBIL';
+  $('rdNote').textContent=q==='baru'?'Klik untuk menerima order ini.':'Klik jika pesanan sudah selesai dimasak & siap diserahkan ke driver.';
+}
+function rdOpenReal(o){
+  rdDummyKey=null;rdOrderId=o.orderId;rdExtra=0;
+  $('rdDummy').classList.add('hidden');
+  $('rdDriverImg').style.display='none';
+  rdFillReal(o);rdShow();
+}
+document.querySelectorAll('[data-rd-dummy]').forEach(function(c){
+  c.onclick=function(){rdOpenDummy(c.dataset.rdDummy)};
+  c.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();rdOpenDummy(c.dataset.rdDummy)}};
+});
+$('rdBack').onclick=function(){
+  if(rdPushed){rdPushed=false;history.back()}else rdClose();
+};
+$('rdPrint').onclick=function(){window.print()};
+$('rdChat').onclick=function(){
+  if(rdOrderId)openChat(rdOrderId);
+  else toast('DATA CONTOH — chat pesanan contoh tidak dikirim.');
+};
+$('rdPhone').onclick=function(){
+  toast('Nomor telepon tidak ditampilkan. Gunakan Chat di aplikasi.');
+};
+$('rdAdd').onclick=function(){
+  if(rdDummyKey){
+    if(RD_DUMMY[rdDummyKey].target>0){rdExtra+=5;rdTargetRender();
+      toast('DATA CONTOH — target ditambah 5 menit di layar ini saja.');}
+    else toast('DATA CONTOH — pesanan contoh sudah siap.');
+  }else toast('Tambah Waktu SEGERA hadir, belum aktif di server.');
+};
+$('rdReady').onclick=async function(){
+  if(rdDummyKey){toast('DATA CONTOH — status pesanan contoh tidak diubah.');return}
+  if(!rdOrderId)return;
+  var o=state.orders.find(function(x){return x.orderId===rdOrderId});
+  if(!o)return;
+  var q=queueOf(o);
+  if(q==='baru')await orderAction(rdOrderId,'ACCEPT_ORDER');
+  else if(q==='dibuat')await orderAction(rdOrderId,'MARK_READY');
 };
 
 $('rbTarik').onclick=rtOpen;

@@ -787,6 +787,95 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .km-more{padding:2px 11px 88px}
 .km-more h2{font-size:15px;margin:16px 2px 9px}
 @media(max-width:380px){.km-head h1{font-size:20px}.km-photo{width:64px;height:64px}.km-name{font-size:13px}.km-add{padding:0 10px;font-size:12px}.km-avail{font-size:11px}}
+/* Tambah/Ubah Menu Resto persis referensi */
+.tm{position:fixed;inset:0;z-index:35;background:#fff;overflow-y:auto;display:none;color:#12212b;font-size:13px;line-height:1.45}
+.tm.open{display:block}
+.tm-in{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.tm-head{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #e3eaec;display:flex;align-items:center;gap:8px;padding:10px 14px}
+.tm-back{background:none;border:0;padding:6px 2px;cursor:pointer;color:#43565e;display:flex;flex:none}
+.tm-back svg{width:24px;height:24px}
+.tm-head h1{font-size:20px;line-height:1.15;color:#0b5f63;margin:0;white-space:nowrap;letter-spacing:-.3px}
+.tm-head .sp{flex:1}
+.tm-logo{width:40px;height:35px;object-fit:contain;display:block;flex:none}
+.tm-brand{flex:none;line-height:1.2}
+.tm-brand b{display:block;font-size:14px;color:#0b5f63}
+.tm-brand span{display:block;font-size:11.5px;color:#5b6b70}
+.tm-body{padding:4px 16px 18px;flex:1}
+.tm-body h2{font-size:15px;line-height:1.3;margin:18px 0 10px;color:#12212b}
+.tm-body label.tm-lab{display:block;font-weight:600;font-size:13px;margin:12px 0 6px;color:#12212b}
+.tm-body input[type=text],.tm-body input[type=number],.tm-body select,.tm-body textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid #cfdadd;border-radius:9px;background:#fff;color:#12212b;outline:0}
+.tm-body textarea{min-height:64px;resize:vertical}
+.tm-body input:focus,.tm-body select:focus,.tm-body textarea:focus{border-color:#0b7a7d}
+.tm-body ::placeholder{color:#7c8b90}
+.tm-note{color:#5b6b70;font-size:11.5px;margin-top:5px;line-height:1.45}
+.tm-segera{color:#b07d2b;font-weight:700}
+.tm-photo{width:100%;display:flex;gap:13px;align-items:center;text-align:left;border:1.5px dashed #b9cdd2;border-radius:12px;background:#f7fafb;padding:13px;cursor:pointer;font-family:inherit;color:#12212b}
+.tm-thumb{width:78px;height:78px;flex:none;border:1.5px dashed #cfdadd;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tm-thumb svg{width:38px;height:38px}
+.tm-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tm-photo b{display:block;font-size:14px;margin-bottom:3px}
+.tm-photo .d{display:block;color:#5b6b70;font-size:12px;line-height:1.45}
+.tm-pill{display:inline-block;margin-top:7px;background:#eef1f2;color:#43565e;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:600}
+.tm-count{text-align:right;color:#5b6b70;font-size:11.5px;margin-top:4px}
+.tm-price{display:flex;border:1px solid #cfdadd;border-radius:9px;overflow:hidden;background:#fff}
+.tm-price .rp{flex:none;display:flex;align-items:center;padding:0 13px;border-right:1px solid #e3eaec;color:#43565e;font-weight:600}
+.tm-body .tm-price input{border:0;border-radius:0;flex:1;min-width:0}
+.tm-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tm-sw{appearance:none;-webkit-appearance:none;width:46px;height:26px;min-height:26px;border-radius:999px;background:#cfd8dc;position:relative;cursor:pointer;flex:none;padding:0;border:0;outline:0}
+.tm-sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .18s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tm-sw:checked{background:#17a34a}
+.tm-sw:checked::after{left:23px}
+.tm-check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:11px 0;font-size:13px;font-weight:400;line-height:1.45}
+.tm-check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;min-height:20px;flex:none;border:1.5px solid #b9cdd2;border-radius:5px;background:#fff;cursor:pointer;position:relative;padding:0;margin:1px 0 0;outline:0}
+.tm-check input:checked{background:#0b6e6e;border-color:#0b6e6e}
+.tm-check input:checked::after{content:"\2713";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:900;line-height:1}
+.tm-step{display:flex;border:1px solid #cfdadd;border-radius:9px;overflow:hidden;background:#fff;flex:none}
+.tm-step button{width:38px;min-height:40px;border:0;background:#fff;font-size:17px;color:#43565e;cursor:pointer;font-family:inherit;padding:0}
+.tm-step .v{display:flex;align-items:center;justify-content:center;min-width:82px;padding:0 8px;border-left:1px solid #e3eaec;border-right:1px solid #e3eaec;font-weight:600;white-space:nowrap}
+.tm-help-line{display:flex;gap:7px;align-items:flex-start;color:#43565e;font-size:12.5px;margin:0 0 11px}
+.tm-help-line svg{width:16px;height:16px;flex:none;margin-top:1px;color:#607d8b}
+.tm-group{background:#f7fafb;border:1px solid #dde6e8;border-radius:12px;padding:12px 13px;margin-bottom:11px}
+.tm-group .ghead{display:flex;align-items:center;gap:8px}
+.tm-body .tm-group input.gname{flex:1;min-width:0;border:0;background:transparent;padding:2px 0;min-height:0;font-size:15px;font-weight:800;color:#12212b}
+.tm-gmeta{font-size:12.5px;margin:3px 0 6px;color:#12212b}
+.tm-gmeta span{color:#5b6b70}
+.tm-opt{display:flex;align-items:center;gap:6px;padding:2px 0}
+.tm-body .tm-opt input.oname{flex:1;min-width:0;border:0;background:transparent;padding:6px 0;min-height:0}
+.tm-body .tm-opt input.oprice{width:104px;flex:none;border:0;background:transparent;padding:6px 0;min-height:0;text-align:right}
+.tm-iconbtn{background:none;border:0;cursor:pointer;color:#90a4ae;padding:5px;display:flex;flex:none}
+.tm-iconbtn svg{width:16px;height:16px}
+.tm-gtools{display:flex;align-items:center;gap:16px;margin-top:8px;flex-wrap:wrap}
+.tm-addopt{background:none;border:0;padding:4px 0;cursor:pointer;color:#0b6e6e;font-weight:700;font-size:13px;font-family:inherit;display:flex;align-items:center;gap:5px}
+.tm-addopt svg{width:15px;height:15px}
+.tm-greq{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:400;color:#43565e;cursor:pointer;margin-left:auto;margin-top:0;margin-bottom:0}
+.tm-greq input{appearance:none;-webkit-appearance:none;width:17px;height:17px;min-height:17px;border:1.5px solid #b9cdd2;border-radius:4px;background:#fff;cursor:pointer;position:relative;padding:0;margin:0;outline:0}
+.tm-greq input:checked{background:#0b6e6e;border-color:#0b6e6e}
+.tm-greq input:checked::after{content:"\2713";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:900;line-height:1}
+.tm-addgroup{width:100%;border:1.5px dashed #b9cdd2;border-radius:10px;background:#fff;color:#0b6e6e;font-weight:700;font-size:13.5px;padding:12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px}
+.tm-addgroup svg{width:16px;height:16px}
+.tm-maxrow{display:flex;gap:10px;align-items:stretch}
+.tm-maxlab{flex:1;min-width:0;display:flex;align-items:center;border:1px solid #cfdadd;border-radius:9px;padding:9px 12px;background:#fff}
+.tm-kom{background:#f7fafb;border:1px solid #dde6e8;border-radius:12px;padding:13px}
+.tm-kom .kr{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+.tm-kom .kr b{white-space:nowrap}
+.tm-kom hr{border:0;border-top:1px solid #dde6e8;margin:9px 0}
+.tm-kom .knote{color:#5b6b70;font-size:11.5px;line-height:1.5;margin-top:8px}
+.tm-terms{background:#fff7e0;border:1px solid #f0d9a0;border-radius:12px;padding:13px;color:#8a5a12}
+.tm-terms .tt{display:flex;gap:8px;align-items:flex-start;font-weight:800;font-size:13.5px}
+.tm-terms .tt svg{width:17px;height:17px;flex:none;margin-top:1px}
+.tm-terms p{margin:8px 0 2px;font-size:12.5px;line-height:1.5}
+.tm-terms .tm-check{margin:10px 0 0 26px}
+.tm-review{color:#43565e;font-size:12.5px;line-height:1.55;margin:14px 0 0}
+.tm-delete{width:100%;margin-top:14px;border:1px solid #f0c4c4;background:#fff;color:#c62828;border-radius:10px;padding:11px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.tm-help{display:flex;align-items:center;justify-content:center;gap:7px;margin:16px 0 2px;font-size:12.5px;color:#43565e;background:none;border:0;width:100%;cursor:pointer;font-family:inherit;padding:6px}
+.tm-help svg{width:16px;height:16px;color:#607d8b}
+.tm-help b{color:#0b5f63}
+.tm-foot{position:sticky;bottom:0;z-index:3;background:#fff;border-top:1px solid #e3eaec;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.tm-save{flex:1;border:0;border-radius:10px;background:linear-gradient(180deg,#fb8c00,#f57c00);color:#fff;font-weight:900;font-size:14px;letter-spacing:.3px;min-height:48px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 3px 9px rgba(245,124,0,.32)}
+.tm-save svg{width:19px;height:19px}
+.tm-save:disabled{opacity:.6}
+.tm-cancel{flex:none;width:96px;border:1px solid #cfdadd;border-radius:10px;background:#fff;color:#43565e;font-weight:700;font-size:13.5px;min-height:48px;cursor:pointer;font-family:inherit}
+@media(max-width:380px){.tm-head h1{font-size:18px}.tm-brand b{font-size:13px}.tm-logo{width:34px;height:30px}.tm-thumb{width:66px;height:66px}.tm-step .v{min-width:72px}.tm-body .tm-opt input.oprice{width:92px}}
 </style>
 </head>
 <body>
@@ -1405,23 +1494,92 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <button data-tab="profil"><img class="rb-tab-ic" src="data:image/webp;base64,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" alt="">Profil</button>
 </nav>
 
-<!-- Sheet menu -->
-<div class="sheet" id="menuSheet"><div class="panel">
-  <div class="big" id="menuSheetTitle">Tambah Menu</div>
-  <input type="hidden" id="mId">
-  <label for="mName">Nama menu</label><input id="mName" placeholder="Contoh: Nasi Ayam Geprek">
-  <label for="mCategory">Kategori</label><select id="mCategory"></select>
-  <label for="mPrice">Harga (Rp)</label><input id="mPrice" inputmode="numeric" placeholder="15000">
-  <label for="mDesc">Keterangan</label><textarea id="mDesc" placeholder="Boleh kosong"></textarea>
-  <label>Grup variasi untuk menu ini</label>
-  <div id="mVars"></div>
-  <div class="switchrow"><span>Tersedia dijual</span><input type="checkbox" class="sw" id="mAvailable" checked></div>
-  <div style="height:14px"></div>
-  <button class="btn primary" id="btnSaveMenu">Simpan Menu</button>
-  <div style="height:10px"></div>
-  <button class="btn danger hidden" id="btnDeleteMenu">Hapus Menu</button>
-  <div style="height:10px"></div>
-  <button class="btn" data-close="menuSheet">Batal</button>
+<!-- Tambah / Ubah Menu Resto -->
+<div class="tm" id="tmView" aria-hidden="true"><div class="tm-in">
+  <div class="tm-head">
+    <button class="tm-back" id="tmBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button>
+    <h1 id="tmTitle">Tambah Menu Baru</h1>
+    <span class="rb-dummy" id="tmDummy" style="display:none">DATA CONTOH</span>
+    <div class="sp"></div>
+    <img class="tm-logo" src="data:image/webp;base64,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" alt="">
+    <div class="tm-brand"><b>ReangFood</b><span>Mitra Resto</span></div>
+  </div>
+  <div class="tm-body">
+    <h2>Foto Menu</h2>
+    <button type="button" class="tm-photo" id="tmPhotoBtn">
+      <span class="tm-thumb" id="tmPhotoThumb"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6e6e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.4"/><path d="M18.6 3.2v3.4M16.9 4.9h3.4" stroke="#f57c00" stroke-width="2.2"/></svg></span>
+      <span><b>Unggah Foto Menu</b>
+      <span class="d">Format JPG/PNG, maks. 5MB. Gunakan pencahayaan alami &amp; sudut 45° (Rekomendasi 1:1).</span>
+      <span class="tm-pill">Wajib diisi</span></span>
+    </button>
+    <input type="file" id="tmPhotoInput" accept="image/jpeg,image/png,.jpg,.jpeg,.png" class="hidden">
+    <div class="tm-note" id="tmPhotoNote"><span class="tm-segera">SEGERA</span> — unggah foto ke server belum aktif. Foto yang dipilih hanya tampil sebagai pratinjau di HP ini dan belum tersimpan; menu tetap bisa disimpan tanpa foto.</div>
+
+    <h2>Informasi Menu</h2>
+    <label class="tm-lab" for="tmName">Nama Menu</label>
+    <input type="text" id="tmName" placeholder="Contoh: Ayam Bakar Rica-Rica, Sate Sapi" maxlength="80">
+    <label class="tm-lab" for="tmCategory">Kategori Menu</label>
+    <select id="tmCategory"></select>
+    <div class="tm-note">Makanan Utama, Minuman, Camilan, Tambahan</div>
+    <label class="tm-lab" for="tmDesc">Deskripsi Menu (Opsional)</label>
+    <textarea id="tmDesc" maxlength="200" placeholder="Contoh: Ayam bakar bumbu rica pedas gurih, disajikan lengkap dengan lalapan dan sambal."></textarea>
+    <div class="tm-count" id="tmDescCount">0 / 200</div>
+
+    <h2>Harga &amp; Stok</h2>
+    <label class="tm-lab" for="tmPrice">Harga Jual (Rp)</label>
+    <div class="tm-price"><span class="rp">Rp</span><input type="text" id="tmPrice" inputmode="numeric" placeholder="Contoh: 25.000"></div>
+    <label class="tm-lab">Status Ketersediaan</label>
+    <div class="tm-row"><span id="tmAvailTx">Tersedia (Bisa dipesan pelanggan)</span><input type="checkbox" class="tm-sw" id="tmAvailable" checked aria-label="Status ketersediaan menu"></div>
+    <label class="tm-check"><input type="checkbox" id="tmRecommended"><span>Jadikan Menu Rekomendasi (Tampil di bagian atas menu)</span></label>
+
+    <h2>Estimasi Penyiapan</h2>
+    <div class="tm-row"><span>Waktu Memasak (Menit)</span>
+      <span class="tm-step"><button type="button" id="tmPrepMinus" aria-label="Kurangi waktu memasak">−</button><span class="v" id="tmPrepVal">15 Menit</span><button type="button" id="tmPrepPlus" aria-label="Tambah waktu memasak">+</button></span>
+    </div>
+    <div class="tm-note">Estimasi waktu persiapan agar driver tiba saat makanan sudah siap.</div>
+
+    <h2>Opsi Tambahan / Varian (Opsional)</h2>
+    <div class="tm-help-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>Biarkan pelanggan memilih level, porsi, topping, dll.</span></div>
+    <div id="tmGroups"></div>
+    <button type="button" class="tm-addgroup" id="tmAddGroup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Grup Varian Baru</button>
+
+    <h2>Aturan Penjualan &amp; Jam Ketersediaan</h2>
+    <label class="tm-lab" style="margin-top:0">Aturan Penjualan</label>
+    <label class="tm-check"><input type="checkbox" id="tmSchedAlways" checked><span>Selalu tersedia di jam buka restoran</span></label>
+    <label class="tm-check"><input type="checkbox" id="tmSchedCustom"><span>Hanya tersedia di jam tertentu (contoh: khusus menu sarapan/makan malam)</span></label>
+    <label class="tm-lab">Batas Maksimal Pembelian per Pesanan</label>
+    <div class="tm-maxrow">
+      <div class="tm-maxlab" id="tmMaxLabel">Tanpa Batas</div>
+      <span class="tm-step"><button type="button" id="tmMaxMinus" aria-label="Kurangi batas pembelian">−</button><span class="v" id="tmMaxVal">Tidak dibatasi</span><button type="button" id="tmMaxPlus" aria-label="Tambah batas pembelian">+</button></span>
+    </div>
+
+    <h2>Pengaturan Komisi &amp; Bagi Hasil ReangFood</h2>
+    <label class="tm-lab" style="margin-top:0">Skema Bagi Hasil Merchant</label>
+    <div class="tm-kom">
+      <div class="kr"><span>Harga Menu Pelanggan:</span><b id="tmKomHarga">Rp 0</b></div>
+      <div class="kr"><span id="tmKomLabel">Bagi Hasil ReangFood (15%):</span><b id="tmKomBagi">Rp 0</b></div>
+      <hr>
+      <div class="kr"><b>Pendapatan Bersih Resto:</b><b id="tmKomBersih">Rp 0</b></div>
+      <div class="knote">Pendapatan bersih akan otomatis masuk ke Saldo Dompet Resto setelah pesanan diselesaikan oleh driver.</div>
+    </div>
+    <div class="tm-note" id="tmKomNote"></div>
+
+    <h2>Ketentuan &amp; Kebijakan Mitra</h2>
+    <div class="tm-terms">
+      <div class="tt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/></svg><span>Pernyataan Kesesuaian Menu:</span></div>
+      <p>Pastikan menu yang ditambahkan memenuhi Standar Kebersihan &amp; Kemasan ReangFood. Menu baru akan langsung aktif dan tampil di aplikasi pelanggan.</p>
+      <label class="tm-check"><input type="checkbox" id="tmAgree1" checked><span>Saya menyatakan bahwa foto, nama, deskripsi, dan harga menu yang saya masukkan telah sesuai dengan hidangan yang disajikan di restoran.</span></label>
+      <label class="tm-check"><input type="checkbox" id="tmAgree2" checked><span>Menu ini halal dan mematuhi standar higienitas pengemasan ReangFood.</span></label>
+    </div>
+    <p class="tm-review" id="tmReviewNote">Menu baru yang disimpan akan langsung ditinjau oleh sistem ReangFood dan dapat dipesan oleh pelanggan dalam 5-10 menit.</p>
+    <div class="tm-note"><span class="tm-segera">SEGERA</span> — foto, menu rekomendasi, waktu memasak, jam khusus, dan batas pembelian belum tersimpan ke server. Yang tersimpan: nama, kategori, deskripsi, harga, ketersediaan, dan grup varian.</div>
+    <button type="button" class="tm-delete hidden" id="tmDelete">Hapus Menu</button>
+    <button type="button" class="tm-help" id="tmHelp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Butuh bantuan? <b>Hubungi Pusat Bantuan Mitra</b></span></button>
+  </div>
+  <div class="tm-foot">
+    <button type="button" class="tm-save" id="tmSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg><span id="tmSaveTx">SIMPAN MENU BARU</span></button>
+    <button type="button" class="tm-cancel" id="tmCancel">Batal</button>
+  </div>
 </div></div>
 
 <!-- Sheet variasi -->
@@ -1569,11 +1727,11 @@ function showTab(tab){
   if(page==='toko')act.textContent='Simpan Pengaturan Toko';
   window.scrollTo(0,0);
 }
-document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');var rd=$('rdView');if(rd)rd.classList.remove('open');var rh=$('rhView');if(rh)rh.classList.remove('open');var rv=$('rvView');if(rv)rv.classList.remove('open');var pg=$('pgView');if(pg)pg.classList.remove('open');var an=$('anView');if(an)an.classList.remove('open');anPushed=false;pgPushed=false;rvPushed=false;rdPushed=false;showTab(b.dataset.tab)}});
+document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');var rd=$('rdView');if(rd)rd.classList.remove('open');var rh=$('rhView');if(rh)rh.classList.remove('open');var rv=$('rvView');if(rv)rv.classList.remove('open');var pg=$('pgView');if(pg)pg.classList.remove('open');var an=$('anView');if(an)an.classList.remove('open');var tmv=$('tmView');if(tmv)tmv.classList.remove('open');tmPushed=false;anPushed=false;pgPushed=false;rvPushed=false;rdPushed=false;showTab(b.dataset.tab)}});
 $('mainAction').onclick=function(){
   if(state.tab==='beranda'){state.rpTab='aktif';state.rpFilter='baru';showTab('order');rpRender()}
   else if(state.tab==='order'){loadOrders()}
-  else if(state.tab==='menu'){openMenuSheet(null)}
+  else if(state.tab==='menu'){tmOpen(null,false)}
   else if(state.tab==='toko'){saveStore()}
 };
 document.querySelectorAll('[data-close]').forEach(function(b){b.onclick=function(){$(b.dataset.close).classList.remove('open')}});
@@ -1934,7 +2092,7 @@ function renderStoreHead(){
 /* ---------- Menu & variasi ---------- */
 async function loadMenu(){
   var res=await window.ReangApi.get('/api/resto/menu-crud');
-  state.menus=res.data.menus||[];state.categories=res.data.categories||[];state.variations=res.data.variations||[];
+  state.menuApiData=res.data;state.menus=res.data.menus||[];state.categories=res.data.categories||[];state.variations=res.data.variations||[];
   renderMenu();
 }
 var KM_DUMMY=[
@@ -2010,8 +2168,8 @@ function renderMenu(){
     };
   });
   function kmEdit(id){
-    if(!data.real){toast('DATA CONTOH \u2014 ubah menu contoh belum disimpan ke server.');return}
-    openMenuSheet(state.menus.find(function(m){return String(m.menuId||m.id||m.name)===id}));
+    if(!data.real){tmOpen(list.find(function(m){return m.id===id}),true);return}
+    tmOpen(state.menus.find(function(m){return String(m.menuId||m.id||m.name)===id}),false);
   }
   $('menuList').querySelectorAll('[data-km-edit]').forEach(function(b){b.onclick=function(){kmEdit(b.dataset.kmEdit)}});
   $('menuList').querySelectorAll('[data-km-more]').forEach(function(b){b.onclick=function(){kmEdit(b.dataset.kmMore)}});
@@ -2067,48 +2225,362 @@ function renderMenu(){
   });
 }
 $('kmSearch').addEventListener('input',renderMenu);
-$('kmAdd').onclick=function(){openMenuSheet(null)};
 $('kmBell').onclick=function(){showTab('order')};
 $('kmShop').onclick=function(){showTab('profil')};
-function openMenuSheet(menu){
-  if(!state.categories.length){toast('Buat kategori dulu di bagian bawah tab Menu.');return}
-  $('menuSheetTitle').textContent=menu?'Ubah Menu':'Tambah Menu';
-  $('mId').value=menu?menu.menuId:'';
-  $('mName').value=menu?menu.name:'';$('mPrice').value=menu?menu.price:'';
-  $('mDesc').value=menu?(menu.desc||''):'';
-  $('mAvailable').checked=!menu||menu.isAvailable!==false;
-  var cats=state.categories.slice();
-  if(menu&&menu.category&&cats.indexOf(menu.category)<0)cats.push(menu.category);
-  $('mCategory').innerHTML=cats.map(function(c){
-    return '<option'+(menu&&menu.category===c?' selected':'')+'>'+esc(c)+'</option>';
-  }).join('');
-  $('mVars').innerHTML=state.variations.length?state.variations.map(function(g){
-    var on=menu&&(menu.variationIds||[]).indexOf(g.varId)>=0;
-    return '<div class="switchrow"><span>'+esc(g.groupName)+'</span>'
-      +'<input type="checkbox" class="sw" data-mvar="'+esc(g.varId)+'"'+(on?' checked':'')+'></div>';
-  }).join(''):'<p class="muted">Belum ada grup variasi.</p>';
-  $('btnDeleteMenu').classList.toggle('hidden',!menu);
-  $('menuSheet').classList.add('open');
+/* ---------- Tambah / Ubah Menu (layar penuh) ---------- */
+var tmPushed=false,tmSuppressPop=false,tmMenuId=null,tmEdit=false,tmDummy=false,tmSaving=false;
+var tmGroups=[],tmPrep=15,tmMax=null,tmPhotoFile=null,tmPhotoObjectUrl='',tmPhotoIconHtml='';
+var TM_CATS=['Makanan Utama','Minuman','Camilan','Tambahan'];
+function tmDefaultGroups(){
+  return [{varId:null,dirty:true,name:'Level Pedas',required:true,maxChoose:1,options:[
+    {label:'Level 0: Tidak Pedas',extraPrice:0,stock:null},
+    {label:'Level 1: Pedas Sedang',extraPrice:0,stock:null},
+    {label:'Level 2: Pedas Gila',extraPrice:2000,stock:null}]}];
 }
-$('btnSaveMenu').onclick=async function(){
-  var variationIds=[];
-  document.querySelectorAll('[data-mvar]:checked').forEach(function(c){variationIds.push(c.dataset.mvar)});
-  try{
-    await window.ReangApi.post('/api/resto/menu-crud',{
-      action:'SAVE_MENU',menuId:$('mId').value||undefined,
-      name:$('mName').value.trim(),category:$('mCategory').value,
-      price:Number(String($('mPrice').value).replace(/\D/g,'')),
-      desc:$('mDesc').value.trim(),variationIds:variationIds,
-      isAvailable:$('mAvailable').checked
+function tmPriceNum(){return Number(String($('tmPrice').value).replace(/\D/g,''))||0}
+function tmFmt(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+function tmFindCommission(obj,depth){
+  if(!obj||typeof obj!=='object'||depth>3)return null;
+  var k,v,i;
+  for(k in obj){
+    if(/commission|komisi|bagi.?hasil/i.test(k)){
+      v=Number(obj[k]);
+      if(isFinite(v)&&v>0&&v<=1)return Math.round(v*10000)/100;
+      if(isFinite(v)&&v>1&&v<=100)return v;
+    }
+  }
+  for(k in obj){
+    if(obj[k]&&typeof obj[k]==='object'){
+      v=tmFindCommission(obj[k],depth+1);
+      if(v!=null)return v;
+    }
+  }
+  return null;
+}
+function tmCommission(){
+  var v=tmFindCommission(state.resto,0);
+  if(v==null)v=tmFindCommission(state.menuApiData,0);
+  if(v==null)v=tmFindCommission(state.financeData,0);
+  if(v!=null)return {pct:v,fromServer:true};
+  /* Server belum mengirim persen ke halaman ini; pakai pengaturan super
+     admin yang diketahui: komisi sementara 15% (bukan 20% di referensi). */
+  return {pct:15,fromServer:false};
+}
+function tmSyncKomisi(){
+  var price=tmPriceNum(),c=tmCommission();
+  var bagi=Math.round(price*c.pct/100);
+  var pctTx=String(c.pct).replace('.',',');
+  $('tmKomHarga').textContent=tmFmt(price);
+  $('tmKomLabel').textContent='Bagi Hasil ReangFood ('+pctTx+'%):';
+  $('tmKomBagi').textContent=tmFmt(bagi);
+  $('tmKomBersih').textContent=tmFmt(price-bagi);
+  $('tmKomNote').textContent=c.fromServer
+    ?'Persen bagi hasil diambil dari pengaturan server/super admin.'
+    :'Server belum mengirim persen komisi ke halaman ini; hitungan memakai pengaturan super admin yang diketahui: 15% sementara.';
+}
+function tmSyncAvail(){
+  $('tmAvailTx').textContent=$('tmAvailable').checked
+    ?'Tersedia (Bisa dipesan pelanggan)':'Habis (Tidak bisa dipesan pelanggan)';
+}
+function tmSyncPrep(){$('tmPrepVal').textContent=tmPrep+' Menit'}
+function tmSyncMax(){
+  $('tmMaxVal').textContent=tmMax==null?'Tidak dibatasi':String(tmMax);
+  $('tmMaxLabel').textContent=tmMax==null?'Tanpa Batas':'Maksimal '+tmMax+' per pesanan';
+}
+function tmGroupMeta(g){
+  var pilih=g.maxChoose>1?('Pilih maks. '+g.maxChoose):'Pilih salah satu';
+  return esc(g.name||'Grup Varian')+' <span>('+pilih+' \u2022 '+(g.required?'Wajib':'Opsional')+')</span>';
+}
+function tmRenderGroups(){
+  var plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  var trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg>';
+  if(!tmGroups.length){
+    $('tmGroups').innerHTML='<button type="button" class="tm-addopt" data-tm-addfirst="1" style="color:#12212b;font-weight:600">'
+      +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>'
+      +'Tambah Pilihan / Varian Menu (Level pedas, porsi, topping)</button>';
+  }else{
+    $('tmGroups').innerHTML=tmGroups.map(function(g,gi){
+      return '<div class="tm-group"><div class="ghead">'
+        +'<input type="text" class="gname" data-tm-gname="'+gi+'" value="'+esc(g.name)+'" placeholder="Nama grup varian" maxlength="40" aria-label="Nama grup varian">'
+        +'<button type="button" class="tm-iconbtn" data-tm-delgroup="'+gi+'" aria-label="Hapus grup varian">'+trash+'</button></div>'
+        +'<div class="tm-gmeta" data-tm-gmeta="'+gi+'">'+tmGroupMeta(g)+'</div>'
+        +g.options.map(function(o,oi){
+          return '<div class="tm-opt"><input type="text" class="oname" data-tm-optname="'+gi+':'+oi+'" value="'+esc(o.label)+'" placeholder="Nama opsi" maxlength="60" aria-label="Nama opsi varian">'
+            +'<input type="text" class="oprice" data-tm-optprice="'+gi+':'+oi+'" value="+Rp '+Number(o.extraPrice||0).toLocaleString('id-ID')+'" inputmode="numeric" aria-label="Tambah harga opsi">'
+            +'<button type="button" class="tm-iconbtn" data-tm-delopt="'+gi+':'+oi+'" aria-label="Hapus opsi">'+trash+'</button></div>';
+        }).join('')
+        +'<div class="tm-gtools"><button type="button" class="tm-addopt" data-tm-addopt="'+gi+'">'+plus+'Tambah Opsi</button>'
+        +'<label class="tm-greq"><input type="checkbox" data-tm-greq="'+gi+'"'+(g.required?' checked':'')+'>Wajib dipilih</label></div></div>';
+    }).join('');
+  }
+  var box=$('tmGroups');
+  box.querySelectorAll('[data-tm-addfirst]').forEach(function(b){b.onclick=function(){tmAddGroup()}});
+  box.querySelectorAll('[data-tm-gname]').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var g=tmGroups[Number(inp.dataset.tmGname)];if(!g)return;
+      g.name=inp.value;g.dirty=true;
+      box.querySelectorAll('[data-tm-gmeta]').forEach(function(m){
+        if(Number(m.dataset.tmGmeta)===Number(inp.dataset.tmGname))m.innerHTML=tmGroupMeta(g);
+      });
     });
-    $('menuSheet').classList.remove('open');await loadMenu();toast('Menu tersimpan.');
+  });
+  box.querySelectorAll('[data-tm-greq]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var g=tmGroups[Number(inp.dataset.tmGreq)];if(!g)return;
+      g.required=inp.checked;g.dirty=true;tmRenderGroups();
+    });
+  });
+  box.querySelectorAll('[data-tm-optname]').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var p=inp.dataset.tmOptname.split(':'),g=tmGroups[Number(p[0])];
+      if(!g||!g.options[Number(p[1])])return;
+      g.options[Number(p[1])].label=inp.value;g.dirty=true;
+    });
+  });
+  box.querySelectorAll('[data-tm-optprice]').forEach(function(inp){
+    inp.addEventListener('input',function(){
+      var p=inp.dataset.tmOptprice.split(':'),g=tmGroups[Number(p[0])];
+      if(!g||!g.options[Number(p[1])])return;
+      g.options[Number(p[1])].extraPrice=Number(String(inp.value).replace(/\D/g,''))||0;g.dirty=true;
+    });
+    inp.addEventListener('blur',function(){
+      var p=inp.dataset.tmOptprice.split(':'),g=tmGroups[Number(p[0])];
+      if(g&&g.options[Number(p[1])])inp.value='+Rp '+Number(g.options[Number(p[1])].extraPrice||0).toLocaleString('id-ID');
+    });
+  });
+  box.querySelectorAll('[data-tm-addopt]').forEach(function(b){
+    b.onclick=function(){
+      var g=tmGroups[Number(b.dataset.tmAddopt)];if(!g)return;
+      g.options.push({label:'',extraPrice:0,stock:null});g.dirty=true;tmRenderGroups();
+      var names=box.querySelectorAll('[data-tm-optname]');
+      if(names.length)names[names.length-1].focus();
+    };
+  });
+  box.querySelectorAll('[data-tm-delopt]').forEach(function(b){
+    b.onclick=function(){
+      var p=b.dataset.tmDelopt.split(':'),g=tmGroups[Number(p[0])];
+      if(!g)return;
+      g.options.splice(Number(p[1]),1);g.dirty=true;tmRenderGroups();
+    };
+  });
+  box.querySelectorAll('[data-tm-delgroup]').forEach(function(b){
+    b.onclick=function(){tmGroups.splice(Number(b.dataset.tmDelgroup),1);tmRenderGroups()};
+  });
+}
+function tmAddGroup(){
+  tmGroups.push({varId:null,dirty:true,name:'Grup Varian Baru',required:false,maxChoose:1,
+    options:[{label:'',extraPrice:0,stock:null}]});
+  tmRenderGroups();
+  var names=$('tmGroups').querySelectorAll('[data-tm-gname]');
+  if(names.length){names[names.length-1].focus();if(names[names.length-1].select)names[names.length-1].select()}
+}
+function tmSetPhotoPreview(url){
+  if(url)$('tmPhotoThumb').innerHTML='<img src="'+esc(url)+'" alt="Pratinjau foto menu">';
+  else $('tmPhotoThumb').innerHTML=tmPhotoIconHtml;
+}
+function tmResetPhoto(existingUrl){
+  if(tmPhotoObjectUrl&&window.URL&&URL.revokeObjectURL)URL.revokeObjectURL(tmPhotoObjectUrl);
+  tmPhotoObjectUrl='';tmPhotoFile=null;$('tmPhotoInput').value='';
+  tmSetPhotoPreview(existingUrl||'');
+  $('tmPhotoNote').innerHTML=existingUrl
+    ?'Foto lama dari server tampil di atas. <span class="tm-segera">SEGERA</span> — mengganti foto belum bisa diunggah ke server; foto baru yang dipilih hanya jadi pratinjau di HP ini.'
+    :'<span class="tm-segera">SEGERA</span> — unggah foto ke server belum aktif. Foto yang dipilih hanya tampil sebagai pratinjau di HP ini dan belum tersimpan; menu tetap bisa disimpan tanpa foto.';
+}
+function tmOpen(menu,dummy){
+  tmEdit=!!menu;tmDummy=!!dummy;
+  tmMenuId=(menu&&!dummy)?(menu.menuId||menu.id||null):null;
+  if(!tmPhotoIconHtml)tmPhotoIconHtml=$('tmPhotoThumb').innerHTML;
+  $('tmTitle').textContent=tmEdit?'Ubah Menu':'Tambah Menu Baru';
+  $('tmSaveTx').textContent=tmEdit?'SIMPAN PERUBAHAN':'SIMPAN MENU BARU';
+  $('tmDummy').style.display=tmDummy?'':'none';
+  $('tmDelete').classList.toggle('hidden',!(tmEdit&&!tmDummy&&tmMenuId));
+  $('tmReviewNote').textContent=tmEdit
+    ?'Perubahan menu yang disimpan akan langsung ditinjau oleh sistem ReangFood dan dapat dipesan oleh pelanggan dalam 5-10 menit.'
+    :'Menu baru yang disimpan akan langsung ditinjau oleh sistem ReangFood dan dapat dipesan oleh pelanggan dalam 5-10 menit.';
+  var cats=TM_CATS.slice();
+  (state.categories||[]).forEach(function(c){if(cats.indexOf(c)<0)cats.push(c)});
+  if(menu&&menu.category&&cats.indexOf(menu.category)<0)cats.push(menu.category);
+  $('tmCategory').innerHTML=cats.map(function(c){return '<option>'+esc(c)+'</option>'}).join('');
+  $('tmCategory').value=menu&&menu.category?menu.category:'Makanan Utama';
+  $('tmName').value=menu?(menu.name||''):'';
+  $('tmDesc').value=menu?(menu.desc||menu.description||''):'';
+  $('tmDescCount').textContent=$('tmDesc').value.length+' / 200';
+  var price=menu?Number(menu.price||0):0;
+  $('tmPrice').value=price?price.toLocaleString('id-ID'):'';
+  $('tmAvailable').checked=!menu||menu.isAvailable!==false;
+  $('tmRecommended').checked=!!(menu&&(menu.isRecommended||menu.recommended||menu.isRecommendation));
+  tmPrep=Number(menu&&(menu.prepMinutes||menu.cookMinutes||menu.preparationMinutes||menu.cookingTime))||15;
+  var mx=menu?(menu.maxPerOrder!=null?menu.maxPerOrder:(menu.maxQtyPerOrder!=null?menu.maxQtyPerOrder:menu.purchaseLimit)):null;
+  tmMax=(mx!=null&&Number(mx)>0)?Number(mx):null;
+  var custom=!!(menu&&(menu.scheduleType==='custom'||menu.availabilitySchedule==='custom'||menu.onlyCertainHours));
+  $('tmSchedAlways').checked=!custom;$('tmSchedCustom').checked=custom;
+  $('tmAgree1').checked=true;$('tmAgree2').checked=true;
+  if(menu&&!dummy){
+    tmGroups=(menu.variationIds||[]).map(function(id){
+      var g=(state.variations||[]).find(function(v){return v.varId===id});
+      if(!g)return null;
+      return {varId:g.varId,dirty:false,name:g.groupName||'',required:!!g.required,
+        maxChoose:Number(g.maxChoose)||1,
+        options:(g.options||[]).map(function(o){
+          return {label:o.label||'',extraPrice:Number(o.extraPrice)||0,stock:o.stock==null?null:o.stock};
+        })};
+    }).filter(Boolean);
+  }else{
+    tmGroups=tmDefaultGroups();
+  }
+  tmResetPhoto(menu?(menu.photoUrl||menu.imageUrl||menu.photo||menu.img||''):'');
+  tmRenderGroups();tmSyncAvail();tmSyncPrep();tmSyncMax();tmSyncKomisi();
+  $('tmView').classList.add('open');$('tmView').setAttribute('aria-hidden','false');
+  $('tmView').scrollTop=0;
+  document.querySelectorAll('#tabBar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='menu')});
+  $('actionBar').classList.add('hidden');
+  if(!tmPushed){try{history.pushState({tm:1},'')}catch(e){}tmPushed=true}
+}
+function tmClose(){
+  $('tmView').classList.remove('open');$('tmView').setAttribute('aria-hidden','true');
+  showTab('menu');
+}
+function tmBackAction(){
+  if(tmPushed){tmPushed=false;history.back()}else tmClose();
+}
+function tmFinishClose(){
+  if(tmPushed){tmPushed=false;tmSuppressPop=true;try{history.back()}catch(e){tmSuppressPop=false}}
+  tmClose();
+}
+function tmSameGroup(a,b){
+  if(!a||!b||String(a.groupName||a.name||'')!==String(b.name||''))return false;
+  if(!!a.required!==!!b.required)return false;
+  var ao=a.options||[],bo=b.options||[];
+  if(ao.length!==bo.length)return false;
+  for(var i=0;i<ao.length;i++){
+    if(String(ao[i].label||'')!==String(bo[i].label||''))return false;
+    if((Number(ao[i].extraPrice)||0)!==(Number(bo[i].extraPrice)||0))return false;
+  }
+  return true;
+}
+async function tmEnsureGroup(g){
+  var existing=(state.variations||[]).filter(function(v){return tmSameGroup(v,g)});
+  if(existing.length)return existing[existing.length-1].varId;
+  var res=await window.ReangApi.post('/api/resto/menu-crud',{
+    action:'ADD_VARIATION',groupName:g.name,required:!!g.required,
+    minChoose:g.required?1:0,maxChoose:Number(g.maxChoose)||1,
+    options:g.options.map(function(o){
+      return {label:o.label,extraPrice:Number(o.extraPrice)||0,stock:o.stock==null?null:o.stock};
+    })
+  });
+  var d=(res&&res.data)||{};
+  var id=d.varId||(d.variation&&d.variation.varId)||d.id||null;
+  if(!id){
+    await loadMenu();
+    var found=(state.variations||[]).filter(function(v){return tmSameGroup(v,g)});
+    if(found.length)id=found[found.length-1].varId;
+  }
+  if(!id)throw new Error('Grup varian mungkin tersimpan, tetapi ID-nya tidak terbaca dari server. Menu belum disimpan; periksa Grup variasi di Kelola Menu sebelum mencoba lagi agar tidak dobel.');
+  if(!(state.variations||[]).some(function(v){return v.varId===id})){
+    state.variations.push({varId:id,groupName:g.name,required:!!g.required,
+      maxChoose:Number(g.maxChoose)||1,options:g.options});
+  }
+  return id;
+}
+async function tmSave(){
+  if(tmSaving)return;
+  var name=$('tmName').value.trim(),price=tmPriceNum();
+  if(!name){toast('Nama menu wajib diisi.');$('tmName').focus();return}
+  if(!price){toast('Harga jual wajib diisi.');$('tmPrice').focus();return}
+  if(!$('tmAgree1').checked||!$('tmAgree2').checked){
+    toast('Pernyataan kesesuaian menu wajib dicentang.');return;
+  }
+  var groups=[];
+  for(var i=0;i<tmGroups.length;i++){
+    var g=tmGroups[i];
+    var opts=g.options.filter(function(o){return String(o.label||'').trim()});
+    if(!String(g.name||'').trim()&&!opts.length)continue;
+    if(!String(g.name||'').trim()){toast('Nama grup varian wajib diisi.');return}
+    if(!opts.length){toast('Grup varian "'+g.name.trim()+'" belum punya opsi. Tambah opsi atau hapus grupnya.');return}
+    groups.push({varId:g.varId,dirty:g.dirty,name:g.name.trim(),required:!!g.required,
+      maxChoose:Number(g.maxChoose)||1,
+      options:opts.map(function(o){
+        return {label:String(o.label).trim(),extraPrice:Number(o.extraPrice)||0,stock:o.stock==null?null:o.stock};
+      })});
+  }
+  if(tmDummy){toast('DATA CONTOH \u2014 perubahan menu contoh belum disimpan ke server.');return}
+  tmSaving=true;$('tmSave').disabled=true;
+  var oldTx=$('tmSaveTx').textContent;$('tmSaveTx').textContent='MENYIMPAN\u2026';
+  try{
+    var category=$('tmCategory').value;
+    if((state.categories||[]).indexOf(category)<0){
+      await window.ReangApi.post('/api/resto/menu-crud',{action:'ADD_CATEGORY',name:category});
+      state.categories.push(category);
+    }
+    var variationIds=[];
+    for(var j=0;j<groups.length;j++){
+      var gr=groups[j];
+      if(gr.varId&&!gr.dirty)variationIds.push(gr.varId);
+      else variationIds.push(await tmEnsureGroup(gr));
+    }
+    await window.ReangApi.post('/api/resto/menu-crud',{
+      action:'SAVE_MENU',menuId:tmMenuId||undefined,
+      name:name,category:category,price:price,
+      desc:$('tmDesc').value.trim(),variationIds:variationIds,
+      isAvailable:$('tmAvailable').checked
+    });
+    await loadMenu();
+    toast(tmPhotoFile
+      ?'Menu tersimpan. Foto belum terunggah ke server (SEGERA).'
+      :'Menu tersimpan.');
+    tmFinishClose();
   }catch(e){fail(e)}
+  tmSaving=false;$('tmSave').disabled=false;$('tmSaveTx').textContent=oldTx;
+}
+$('kmAdd').onclick=function(){tmOpen(null,false)};
+$('tmBack').onclick=tmBackAction;
+$('tmCancel').onclick=tmBackAction;
+$('tmSave').onclick=tmSave;
+$('tmHelp').onclick=function(){location.href='/bantuan'};
+$('tmAddGroup').onclick=tmAddGroup;
+$('tmPhotoBtn').onclick=function(){$('tmPhotoInput').click()};
+$('tmPhotoInput').addEventListener('change',function(){
+  var f=this.files&&this.files[0];
+  if(!f)return;
+  if(['image/jpeg','image/png'].indexOf(f.type)<0&&!/\.(jpe?g|png)$/i.test(f.name||'')){
+    toast('Foto harus format JPG atau PNG.');this.value='';return;
+  }
+  if(f.size>5*1024*1024){toast('Foto maksimal 5MB.');this.value='';return}
+  tmPhotoFile=f;
+  if(tmPhotoObjectUrl&&window.URL&&URL.revokeObjectURL)URL.revokeObjectURL(tmPhotoObjectUrl);
+  tmPhotoObjectUrl=(window.URL&&URL.createObjectURL)?URL.createObjectURL(f):'';
+  if(tmPhotoObjectUrl)tmSetPhotoPreview(tmPhotoObjectUrl);
+  $('tmPhotoNote').innerHTML='Foto dipilih dan tampil sebagai pratinjau. <span class="tm-segera">SEGERA</span> — unggah ke server belum aktif, jadi foto ini belum tersimpan saat menu disimpan.';
+});
+$('tmDesc').addEventListener('input',function(){
+  $('tmDescCount').textContent=this.value.length+' / 200';
+});
+$('tmPrice').addEventListener('input',function(){
+  var d=String(this.value).replace(/\D/g,'');
+  this.value=d?Number(d).toLocaleString('id-ID'):'';
+  tmSyncKomisi();
+});
+$('tmAvailable').addEventListener('change',tmSyncAvail);
+$('tmPrepMinus').onclick=function(){tmPrep=Math.max(1,tmPrep-1);tmSyncPrep()};
+$('tmPrepPlus').onclick=function(){tmPrep=Math.min(120,tmPrep+1);tmSyncPrep()};
+$('tmMaxMinus').onclick=function(){
+  tmMax=(tmMax==null||tmMax<=1)?null:tmMax-1;tmSyncMax();
 };
-$('btnDeleteMenu').onclick=async function(){
+$('tmMaxPlus').onclick=function(){
+  tmMax=tmMax==null?1:Math.min(99,tmMax+1);tmSyncMax();
+};
+$('tmSchedAlways').addEventListener('change',function(){
+  if(this.checked)$('tmSchedCustom').checked=false;else this.checked=true;
+});
+$('tmSchedCustom').addEventListener('change',function(){
+  if(this.checked)$('tmSchedAlways').checked=false;else this.checked=true;
+});
+$('tmDelete').onclick=async function(){
+  if(!tmMenuId||tmDummy)return;
   if(!confirm('Hapus menu ini?'))return;
   try{
-    await window.ReangApi.delete('/api/resto/menu-crud?menuId='+encodeURIComponent($('mId').value));
-    $('menuSheet').classList.remove('open');await loadMenu();toast('Menu dihapus.');
+    await window.ReangApi.delete('/api/resto/menu-crud?menuId='+encodeURIComponent(tmMenuId));
+    await loadMenu();toast('Menu dihapus.');tmFinishClose();
   }catch(e){fail(e)}
 };
 $('btnSaveVar').onclick=async function(){
@@ -2141,7 +2613,7 @@ async function saveStore(){
 async function loadFinance(){
   try{
     var res=await window.ReangApi.get('/api/resto/store-finance');
-    var st=res.data.stats||{};
+    state.financeData=res.data;var st=res.data.stats||{};
     $('rbSaldo').textContent=rp(st.withdrawableBalance).replace('Rp','Rp ');
     $('balanceInfo').textContent='Saldo bisa ditarik: '+rp(st.withdrawableBalance)
       +' · Order selesai: '+(st.completedOrdersCount||0)
@@ -2464,7 +2936,9 @@ $('anFilter').onclick=function(){toast('Filter analisis SEGERA hadir, belum akti
 $('anDownload').onclick=function(){toast('Unduh laporan PDF SEGERA hadir, belum aktif.')};
 
 window.addEventListener('popstate',function(){
-  if($('anView').classList.contains('open')){anPushed=false;anClose()}
+  if(tmSuppressPop){tmSuppressPop=false;return}
+  else if($('tmView').classList.contains('open')){tmPushed=false;tmClose()}
+  else if($('anView').classList.contains('open')){anPushed=false;anClose()}
   else if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}
   else if($('rvView').classList.contains('open')){rvPushed=false;rvClose()}
   else if($('prSuccess').classList.contains('open')){$('prSuccess').classList.remove('open')}

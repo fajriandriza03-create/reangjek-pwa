@@ -896,12 +896,20 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .gv ::placeholder{color:#7c8b90}
 .gv-name{width:100%}
 .gv-note{color:#5b6b70;font-size:12px;margin-top:5px;line-height:1.45}
-.gv-rule{display:flex;align-items:center;gap:10px;border:1px solid #cfdadd;border-radius:10px;background:#fff;color:#12212b;font-family:inherit;font-size:14px;padding:10px 13px;cursor:pointer;text-align:left;margin-bottom:8px;max-width:100%}
-.gv-rule .box{width:20px;height:20px;flex:none;border:1.5px solid #b9cdd2;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#0b6e6e;background:#fff}
-.gv-rule .box svg{width:16px;height:16px;display:none}
-.gv-rule.on{border-color:#0b7a7d;background:#eef7f7;font-weight:600}
-.gv-rule.on .box{border-color:transparent;background:transparent}
-.gv-rule.on .box svg{display:block}
+
+.gv-q{font-weight:700;font-size:13.5px;margin:11px 0 6px;color:#12212b}
+.gv-seg{display:flex;gap:8px}
+.gv-seg button{flex:1;border:1.5px solid #cfdadd;border-radius:10px;background:#fff;color:#43565e;font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 6px;cursor:pointer;line-height:1.3}
+.gv-seg button small{display:block;font-weight:400;font-size:11px;color:#7c8b90;margin-top:2px}
+.gv-seg button.on{border-color:#0b7a7d;background:#eef7f7;color:#0b6e6e;font-weight:800}
+.gv-seg button.on small{color:#0b6e6e}
+.gv-minmax{display:flex;gap:10px;margin-top:9px}
+.gv-minmax .mm{flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #e3eaec;border-radius:10px;padding:6px 8px 6px 12px;font-size:13px;color:#43565e}
+.gv-step{display:flex;align-items:center;gap:2px}
+.gv-step button{width:30px;height:30px;border:1px solid #cfdadd;border-radius:8px;background:#fff;color:#0b6e6e;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1}
+.gv-step b{min-width:22px;text-align:center;font-size:14.5px;color:#12212b}
+.gv-preview{margin-top:10px;background:#fff8ec;border:1px solid #f3ddba;border-radius:10px;padding:9px 12px;font-size:12.5px;color:#7a5a1e;line-height:1.45}
+.gv-preview b{color:#12212b}
 .gv-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .gv-drag{flex:none;color:#90a4ae;display:flex;padding:2px 0}
 .gv-drag svg{width:15px;height:22px}
@@ -921,7 +929,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .gv-save svg{width:21px;height:21px}
 .gv-save:disabled{opacity:.6}
 .gv-cancel{width:100%;border:1px solid #cfdadd;border-radius:11px;background:#fff;color:#43565e;font-weight:700;font-size:14.5px;min-height:46px;cursor:pointer;font-family:inherit;margin-top:9px}
-@media(max-width:380px){.gv-top{padding:8px 14px 0}.gv-body{padding:0 14px 12px}.gv-foot{padding:10px 14px calc(11px + env(safe-area-inset-bottom))}.gv-hr{margin:11px -14px 2px}.gv-head h2{font-size:20px}.gv-row .oprice{width:100px}.gv-rule{font-size:13.5px;padding:9px 11px}}
+@media(max-width:380px){.gv-top{padding:8px 14px 0}.gv-body{padding:0 14px 12px}.gv-foot{padding:10px 14px calc(11px + env(safe-area-inset-bottom))}.gv-hr{margin:11px -14px 2px}.gv-head h2{font-size:20px}.gv-row .oprice{width:100px}.gv-seg button{font-size:13px;padding:9px 4px}}
 @media(max-width:380px){.tm-head{padding:10px 12px;gap:6px}.tm-head h1{font-size:20px}.tm-brand b{font-size:14px}.tm-brand span{font-size:11.5px}.tm-logo{width:40px;height:35px}.tm-body{padding:4px 14px 6px}.tm-thumb{width:76px;height:76px}.tm-step .v{min-width:82px}.tm-step button{width:38px}.tm-body .tm-opt input.oprice{width:98px}.tm-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom))}}
 </style>
 </head>
@@ -1643,9 +1651,21 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="gv-note">Contoh: Level Pedas, Pilihan Topping, Ukuran</div>
 
   <span class="gv-lab">Aturan Pemilihan</span>
-  <button type="button" class="gv-rule on" id="gvRuleOne" aria-pressed="true"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Pilih salah satu (Wajib)</button>
-  <button type="button" class="gv-rule" id="gvRuleOneOpt" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Pilih satu saja (Opsional)</button>
-  <button type="button" class="gv-rule" id="gvRuleMany" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Pilih banyak (Opsional / Multi-select)</button>
+  <div class="gv-q">1. Apakah pelanggan wajib memilih?</div>
+  <div class="gv-seg" role="group" aria-label="Wajib atau opsional">
+    <button type="button" id="gvReqYes" aria-pressed="false">Wajib<small>harus memilih</small></button>
+    <button type="button" id="gvReqNo" class="on" aria-pressed="true">Opsional<small>boleh dilewati</small></button>
+  </div>
+  <div class="gv-q">2. Berapa banyak yang boleh dipilih?</div>
+  <div class="gv-seg" role="group" aria-label="Pilih satu atau banyak">
+    <button type="button" id="gvPickOne" aria-pressed="false">Pilih 1 saja</button>
+    <button type="button" id="gvPickMany" class="on" aria-pressed="true">Pilih banyak</button>
+  </div>
+  <div class="gv-minmax" id="gvMinMax">
+    <div class="mm"><span>Minimal</span><span class="gv-step"><button type="button" id="gvMinMinus" aria-label="Kurangi minimal pilihan">−</button><b id="gvMinVal">0</b><button type="button" id="gvMinPlus" aria-label="Tambah minimal pilihan">+</button></span></div>
+    <div class="mm"><span>Maksimal</span><span class="gv-step"><button type="button" id="gvMaxMinus" aria-label="Kurangi maksimal pilihan">−</button><b id="gvMaxVal">3</b><button type="button" id="gvMaxPlus" aria-label="Tambah maksimal pilihan">+</button></span></div>
+  </div>
+  <div class="gv-preview" id="gvPreview"></div>
 
   <span class="gv-lab">Daftar Pilihan Variasi</span>
   <div class="gv-note" style="margin:-2px 0 9px">Masukkan nama variasi dan harga tambahan (isi Rp 0 jika gratis)</div>
@@ -2240,8 +2260,8 @@ function renderMenu(){
   $('menuList').querySelectorAll('[data-km-more]').forEach(function(b){b.onclick=function(){kmEdit(b.dataset.kmMore)}});
   $('varList').innerHTML=(state.variations.length?state.variations.map(function(g){
     return '<article class="card"><div class="row"><div class="grow"><b>'+esc(g.groupName)+'</b> '
-      +'<span class="chip'+(g.required?' warn':'')+'">'+(g.required?'Wajib pilih':'Boleh pilih')+'</span>'
-      +'<div class="muted">Pilih '+(g.minChoose||0)+'–'+(g.maxChoose||1)+'</div></div>'
+      +'<span class="chip'+(g.required?' warn':'')+'">'+(g.required?'Wajib':'Opsional')+'</span>'
+      +'<div class="muted">'+gvRuleLabel(!!g.required,g.minChoose!=null?Number(g.minChoose):(g.required?1:0),Number(g.maxChoose)||1)+'</div></div>'
       +'<button class="btn small danger" data-delvar="'+esc(g.varId)+'">Hapus</button></div>'
       +(g.options||[]).map(function(o){
         var habis=o.isAvailable===false||(o.stock!=null&&Number(o.stock)<=0);
@@ -2297,7 +2317,7 @@ var tmPushed=false,tmSuppressPop=false,tmMenuId=null,tmEdit=false,tmDummy=false,
 var tmGroups=[],tmPrep=15,tmMax=null,tmPhotoFile=null,tmPhotoObjectUrl='',tmPhotoIconHtml='';
 var TM_CATS=['Makanan Utama','Minuman','Camilan','Tambahan'];
 function tmDefaultGroups(){
-  return [{varId:null,dirty:true,name:'Level Pedas',required:true,maxChoose:1,options:[
+  return [{varId:null,dirty:true,name:'Level Pedas',required:true,minChoose:1,maxChoose:1,options:[
     {label:'Level 0: Tidak Pedas',extraPrice:0,stock:null},
     {label:'Level 1: Pedas Sedang',extraPrice:0,stock:null},
     {label:'Level 2: Pedas Gila',extraPrice:2000,stock:null}]}];
@@ -2353,8 +2373,8 @@ function tmSyncMax(){
   $('tmMaxLabel').textContent=tmMax==null?'Tanpa Batas':'Maksimal '+tmMax+' per pesanan';
 }
 function tmGroupMeta(g){
-  var pilih=g.maxChoose>1?('Pilih maks. '+g.maxChoose):(g.required?'Pilih salah satu':'Pilih satu saja');
-  return esc(g.name||'Grup Varian')+' <span>('+pilih+' \u2022 '+(g.required?'Wajib':'Opsional')+')</span>';
+  var min=g.minChoose!=null?Number(g.minChoose):(g.required?1:0);
+  return esc(g.name||'Grup Varian')+' <span>('+gvRuleLabel(!!g.required,min,Number(g.maxChoose)||1)+')</span>';
 }
 function tmRenderGroups(){
   var plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
@@ -2392,7 +2412,7 @@ function tmRenderGroups(){
   box.querySelectorAll('[data-tm-greq]').forEach(function(inp){
     inp.addEventListener('change',function(){
       var g=tmGroups[Number(inp.dataset.tmGreq)];if(!g)return;
-      g.required=inp.checked;g.dirty=true;tmRenderGroups();
+      g.required=inp.checked;g.minChoose=inp.checked?Math.max(1,Number(g.minChoose)||1):0;if((Number(g.maxChoose)||1)<g.minChoose)g.maxChoose=g.minChoose;g.dirty=true;tmRenderGroups();
     });
   });
   box.querySelectorAll('[data-tm-optname]').forEach(function(inp){
@@ -2434,7 +2454,7 @@ function tmRenderGroups(){
 }
 function tmAddGroup(){gvOpen('tm')}
 /* ---------- Tambah Grup Variasi (bottom sheet) ---------- */
-var gvMode='tm',gvRule='one',gvPushed=false,gvSaving=false;
+var gvMode='tm',gvRequired=false,gvMany=true,gvMin=0,gvMax=3,gvPushed=false,gvSaving=false;
 function gvRowHtml(o){
   var drag='<svg viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="4" cy="20" r="1.8"/><circle cx="12" cy="20" r="1.8"/></svg>';
   var trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/><path d="M10 11v6M14 11v6"/></svg>';
@@ -2447,7 +2467,7 @@ function gvBindRows(){
   $('gvRows').querySelectorAll('.gv-row').forEach(function(row){
     row.querySelector('.gv-del').onclick=function(){
       if($('gvRows').querySelectorAll('.gv-row').length<=1){toast('Minimal satu pilihan variasi.');return}
-      row.remove();
+      row.remove();gvSyncRule();
     };
     var price=row.querySelector('.oprice');
     price.addEventListener('blur',function(){
@@ -2455,25 +2475,46 @@ function gvBindRows(){
     });
   });
 }
-function gvSetRule(rule){
-  gvRule=rule;
-  $('gvRuleOne').classList.toggle('on',rule==='one');
-  $('gvRuleOneOpt').classList.toggle('on',rule==='oneopt');
-  $('gvRuleMany').classList.toggle('on',rule==='many');
-  $('gvRuleOne').setAttribute('aria-pressed',rule==='one'?'true':'false');
-  $('gvRuleOneOpt').setAttribute('aria-pressed',rule==='oneopt'?'true':'false');
-  $('gvRuleMany').setAttribute('aria-pressed',rule==='many'?'true':'false');
+function gvOptCount(){
+  var n=0;
+  $('gvRows').querySelectorAll('.gv-row .oname').forEach(function(i){if(i.value.trim())n++});
+  return Math.max(n,$('gvRows').querySelectorAll('.gv-row').length,1);
+}
+function gvRuleLabel(required,min,max){
+  var pilih=max<=1?'Pilih 1':(min>0?('Pilih '+min+'\u2013'+max):('Pilih maks. '+max));
+  return (required?'Wajib':'Opsional')+' \u2022 '+pilih;
+}
+function gvSyncRule(){
+  var count=gvOptCount();
+  if(!gvMany){gvMax=1;gvMin=gvRequired?1:0}
+  else{
+    gvMax=Math.max(2,Math.min(gvMax,count));
+    if(gvRequired)gvMin=Math.max(1,Math.min(gvMin,gvMax));
+    else gvMin=0;
+  }
+  $('gvReqYes').classList.toggle('on',gvRequired);
+  $('gvReqNo').classList.toggle('on',!gvRequired);
+  $('gvReqYes').setAttribute('aria-pressed',gvRequired?'true':'false');
+  $('gvReqNo').setAttribute('aria-pressed',gvRequired?'false':'true');
+  $('gvPickOne').classList.toggle('on',!gvMany);
+  $('gvPickMany').classList.toggle('on',gvMany);
+  $('gvPickOne').setAttribute('aria-pressed',gvMany?'false':'true');
+  $('gvPickMany').setAttribute('aria-pressed',gvMany?'true':'false');
+  $('gvMinMax').style.display=gvMany?'':'none';
+  $('gvMinVal').textContent=gvMin;$('gvMaxVal').textContent=gvMax;
+  $('gvPreview').innerHTML='Tampilan ke pelanggan: <b>'+esc($('gvName').value.trim()||'Grup Variasi')+'</b> \u00b7 '+gvRuleLabel(gvRequired,gvMin,gvMax)
+    +(gvRequired?' \u2014 pelanggan tidak bisa lanjut sebelum memilih.':' \u2014 pelanggan boleh tidak memilih.');
 }
 function gvOpen(mode){
   gvMode=mode||'tm';
   $('gvName').value='Pilihan Topping';
-  gvSetRule('one');
+  gvRequired=false;gvMany=true;gvMin=0;gvMax=3;
   $('gvRows').innerHTML=[
     {label:'Keju Parut',extraPrice:3000},
     {label:'Telur Dadar / Ceplok',extraPrice:5000},
     {label:'Ekstra Sambal',extraPrice:2000}
   ].map(gvRowHtml).join('');
-  gvBindRows();
+  gvBindRows();gvSyncRule();
   $('gvApply').checked=true;
   $('gvSheet').classList.add('open');$('gvSheet').setAttribute('aria-hidden','false');
   $('gvSheet').querySelector('.gv-body').scrollTop=0;
@@ -2506,12 +2547,15 @@ async function gvSave(){
   var seen={},dup=false;
   c.options.forEach(function(o){var k=o.label.toLowerCase();if(seen[k])dup=true;seen[k]=1});
   if(dup){toast('Nama pilihan variasi tidak boleh sama.');return}
-  var group={name:c.name,required:gvRule==='one',
-    maxChoose:gvRule==='many'?c.options.length:1,options:c.options};
+  gvSyncRule();
+  if(gvMany&&gvMax>c.options.length){toast('Maksimal pilihan tidak boleh lebih dari jumlah pilihan ('+c.options.length+').');return}
+  if(gvMin>gvMax){toast('Minimal pilihan tidak boleh lebih dari maksimal.');return}
+  var group={name:c.name,required:gvRequired,minChoose:gvMin,
+    maxChoose:gvMax,options:c.options};
   var applyNote=$('gvApply').checked
     ?' Terapkan ke semua menu sejenis SEGERA, belum diterapkan.':'';
   if(gvMode==='tm'&&tmDummy){
-    tmGroups.push({varId:null,dirty:true,name:group.name,required:group.required,
+    tmGroups.push({varId:null,dirty:true,name:group.name,required:group.required,minChoose:group.minChoose,
       maxChoose:group.maxChoose,options:group.options});
     tmRenderGroups();gvRequestClose();
     toast('DATA CONTOH \u2014 grup variasi contoh terpasang di layar, belum disimpan ke server.');
@@ -2522,7 +2566,7 @@ async function gvSave(){
   try{
     var id=await tmEnsureGroup(group);
     if(gvMode==='tm'){
-      tmGroups.push({varId:id,dirty:false,name:group.name,required:group.required,
+      tmGroups.push({varId:id,dirty:false,name:group.name,required:group.required,minChoose:group.minChoose,
         maxChoose:group.maxChoose,options:group.options});
       tmRenderGroups();
     }else{
@@ -2582,6 +2626,7 @@ function tmOpen(menu,dummy){
       var g=(state.variations||[]).find(function(v){return v.varId===id});
       if(!g)return null;
       return {varId:g.varId,dirty:false,name:g.groupName||'',required:!!g.required,
+        minChoose:g.minChoose!=null?Number(g.minChoose):(g.required?1:0),
         maxChoose:Number(g.maxChoose)||1,
         options:(g.options||[]).map(function(o){
           return {label:o.label||'',extraPrice:Number(o.extraPrice)||0,stock:o.stock==null?null:o.stock};
@@ -2613,6 +2658,9 @@ function tmSameGroup(a,b){
   if(!a||!b||String(a.groupName||a.name||'')!==String(b.name||''))return false;
   if(!!a.required!==!!b.required)return false;
   if((Number(a.maxChoose)||1)!==(Number(b.maxChoose)||1))return false;
+  var amin=a.minChoose!=null?Number(a.minChoose):(a.required?1:0);
+  var bmin=b.minChoose!=null?Number(b.minChoose):(b.required?1:0);
+  if(amin!==bmin)return false;
   var ao=a.options||[],bo=b.options||[];
   if(ao.length!==bo.length)return false;
   for(var i=0;i<ao.length;i++){
@@ -2626,7 +2674,7 @@ async function tmEnsureGroup(g){
   if(existing.length)return existing[existing.length-1].varId;
   var res=await window.ReangApi.post('/api/resto/menu-crud',{
     action:'ADD_VARIATION',groupName:g.name,required:!!g.required,
-    minChoose:g.required?1:0,maxChoose:Number(g.maxChoose)||1,
+    minChoose:g.minChoose!=null?Number(g.minChoose):(g.required?1:0),maxChoose:Number(g.maxChoose)||1,
     options:g.options.map(function(o){
       return {label:o.label,extraPrice:Number(o.extraPrice)||0,stock:o.stock==null?null:o.stock};
     })
@@ -2641,6 +2689,7 @@ async function tmEnsureGroup(g){
   if(!id)throw new Error('Grup varian mungkin tersimpan, tetapi ID-nya tidak terbaca dari server. Menu belum disimpan; periksa Grup variasi di Kelola Menu sebelum mencoba lagi agar tidak dobel.');
   if(!(state.variations||[]).some(function(v){return v.varId===id})){
     state.variations.push({varId:id,groupName:g.name,required:!!g.required,
+      minChoose:g.minChoose!=null?Number(g.minChoose):(g.required?1:0),
       maxChoose:Number(g.maxChoose)||1,options:g.options});
   }
   return id;
@@ -2661,6 +2710,7 @@ async function tmSave(){
     if(!String(g.name||'').trim()){toast('Nama grup varian wajib diisi.');return}
     if(!opts.length){toast('Grup varian "'+g.name.trim()+'" belum punya opsi. Tambah opsi atau hapus grupnya.');return}
     groups.push({varId:g.varId,dirty:g.dirty,name:g.name.trim(),required:!!g.required,
+      minChoose:g.minChoose!=null?Number(g.minChoose):(g.required?1:0),
       maxChoose:Number(g.maxChoose)||1,
       options:opts.map(function(o){
         return {label:String(o.label).trim(),extraPrice:Number(o.extraPrice)||0,stock:o.stock==null?null:o.stock};
@@ -2749,13 +2799,19 @@ $('tmDelete').onclick=async function(){
 $('gvClose').onclick=gvRequestClose;
 $('gvCancel').onclick=gvRequestClose;
 $('gvSheet').addEventListener('click',function(e){if(e.target===$('gvSheet'))gvRequestClose()});
-$('gvRuleOne').onclick=function(){gvSetRule('one')};
-$('gvRuleOneOpt').onclick=function(){gvSetRule('oneopt')};
-$('gvRuleMany').onclick=function(){gvSetRule('many')};
+$('gvReqYes').onclick=function(){gvRequired=true;if(gvMany&&gvMin<1)gvMin=1;gvSyncRule()};
+$('gvReqNo').onclick=function(){gvRequired=false;gvMin=0;gvSyncRule()};
+$('gvPickOne').onclick=function(){gvMany=false;gvSyncRule()};
+$('gvPickMany').onclick=function(){gvMany=true;gvMax=Math.max(2,Math.min(3,gvOptCount()));gvSyncRule()};
+$('gvMinMinus').onclick=function(){gvMin=Math.max(gvRequired?1:0,gvMin-1);gvSyncRule()};
+$('gvMinPlus').onclick=function(){gvMin=Math.min(gvMax,gvMin+1);if(gvMin>0)gvRequired=true;gvSyncRule()};
+$('gvMaxMinus').onclick=function(){gvMax=Math.max(2,gvMax-1);gvSyncRule()};
+$('gvMaxPlus').onclick=function(){gvMax=Math.min(gvOptCount(),gvMax+1);gvSyncRule()};
+$('gvName').addEventListener('input',gvSyncRule);
 $('gvAddOpt').onclick=function(){
   var wrap=document.createElement('div');wrap.innerHTML=gvRowHtml({label:'',extraPrice:0});
   var row=wrap.firstChild;$('gvRows').appendChild(row);gvBindRows();
-  row.querySelector('.oname').focus();
+  gvSyncRule();row.querySelector('.oname').focus();
   row.scrollIntoView({block:'nearest'});
 };
 $('gvSave').onclick=gvSave;

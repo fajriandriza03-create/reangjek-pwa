@@ -876,6 +876,49 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .tm-save svg{width:21px;height:21px}
 .tm-save:disabled{opacity:.6}
 .tm-cancel{width:100%;border:1px solid #cfdadd;border-radius:11px;background:#fff;color:#43565e;font-weight:700;font-size:15px;min-height:52px;cursor:pointer;font-family:inherit}
+/* Tambah Grup Variasi (bottom sheet) persis referensi */
+.gv{position:fixed;inset:0;z-index:60;background:rgba(23,33,29,.45);display:none;align-items:flex-end;color:#12212b}
+.gv.open{display:flex}
+.gv-sheet{background:#fff;width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;max-height:94dvh;overflow-y:auto;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.22)}
+.gv-handle{width:44px;height:5px;border-radius:99px;background:#cfd8dc;margin:2px auto 14px}
+.gv-head{display:flex;align-items:flex-start;gap:12px}
+.gv-head h2{flex:1;margin:0;font-size:25px;line-height:1.2;color:#0b6e6e;letter-spacing:-.3px}
+.gv-x{background:none;border:0;padding:4px;cursor:pointer;color:#43565e;display:flex;flex:none}
+.gv-x svg{width:26px;height:26px}
+.gv-sub{color:#43565e;font-size:14.5px;line-height:1.5;margin:7px 0 0}
+.gv-hr{border:0;border-top:1px solid #e3eaec;margin:16px -18px 4px}
+.gv-lab{display:block;font-weight:700;font-size:15px;margin:16px 0 8px;color:#12212b}
+.gv input[type=text]{min-height:50px;padding:11px 14px;border:1px solid #cfdadd;border-radius:10px;background:#fff;color:#12212b;outline:0;font-size:15px;font-family:inherit}
+.gv input[type=text]:focus{border-color:#0b7a7d}
+.gv ::placeholder{color:#7c8b90}
+.gv-name{width:100%}
+.gv-note{color:#5b6b70;font-size:12.5px;margin-top:6px;line-height:1.5}
+.gv-rule{display:flex;align-items:center;gap:10px;border:1px solid #cfdadd;border-radius:10px;background:#fff;color:#12212b;font-family:inherit;font-size:15px;padding:13px 16px;cursor:pointer;text-align:left;margin-bottom:11px;max-width:100%}
+.gv-rule .box{width:22px;height:22px;flex:none;border:1.5px solid #b9cdd2;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#0b6e6e;background:#fff}
+.gv-rule .box svg{width:16px;height:16px;display:none}
+.gv-rule.on{border-color:#0b7a7d;background:#eef7f7;font-weight:600}
+.gv-rule.on .box{border-color:transparent;background:transparent}
+.gv-rule.on .box svg{display:block}
+.gv-row{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.gv-drag{flex:none;color:#90a4ae;display:flex;padding:2px 0}
+.gv-drag svg{width:15px;height:22px}
+.gv-row .oname{flex:1;min-width:0}
+.gv-row .oprice{width:122px;flex:none}
+.gv-del{background:none;border:0;cursor:pointer;color:#90a4ae;padding:5px 2px;display:flex;flex:none}
+.gv-del svg{width:21px;height:21px}
+.gv-add{width:100%;border:1.5px dashed #b9cdd2;border-radius:11px;background:#fff;color:#0b6e6e;font-weight:700;font-size:15px;padding:14px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:2px}
+.gv-add svg{width:17px;height:17px}
+.gv-apply{display:flex;gap:11px;align-items:flex-start;cursor:pointer;margin:16px 0 0;font-size:14.5px;line-height:1.5}
+.gv-apply input{appearance:none;-webkit-appearance:none;width:22px;height:22px;min-height:22px;flex:none;border:1.5px solid #b9cdd2;border-radius:6px;background:#fff;cursor:pointer;position:relative;padding:0;margin:2px 0 0;outline:0}
+.gv-apply input:checked{background:#0b6e6e;border-color:#0b6e6e}
+.gv-apply input:checked::after{content:"\2713";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:900;line-height:1}
+.gv-segera-note{font-size:10.5px;color:#9a8a6a;margin:5px 0 0 33px;line-height:1.5}
+.gv-segera{color:#b07d2b;font-weight:700}
+.gv-save{width:100%;border:0;border-radius:11px;background:linear-gradient(180deg,#fb8c00,#f57c00);color:#fff;font-weight:900;font-size:16px;letter-spacing:.3px;min-height:56px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 3px 9px rgba(245,124,0,.32);margin-top:18px}
+.gv-save svg{width:21px;height:21px}
+.gv-save:disabled{opacity:.6}
+.gv-cancel{width:100%;border:1px solid #cfdadd;border-radius:11px;background:#fff;color:#43565e;font-weight:700;font-size:15px;min-height:52px;cursor:pointer;font-family:inherit;margin-top:11px}
+@media(max-width:380px){.gv-sheet{padding:10px 14px calc(16px + env(safe-area-inset-bottom))}.gv-hr{margin:14px -14px 4px}.gv-head h2{font-size:22px}.gv-row .oprice{width:104px}.gv-rule{font-size:14px;padding:12px 13px}}
 @media(max-width:380px){.tm-head{padding:10px 12px;gap:6px}.tm-head h1{font-size:20px}.tm-brand b{font-size:14px}.tm-brand span{font-size:11.5px}.tm-logo{width:40px;height:35px}.tm-body{padding:4px 14px 6px}.tm-thumb{width:76px;height:76px}.tm-step .v{min-width:82px}.tm-step button{width:38px}.tm-body .tm-opt input.oprice{width:98px}.tm-foot{padding:12px 14px calc(14px + env(safe-area-inset-bottom))}}
 </style>
 </head>
@@ -1583,18 +1626,32 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   </div>
 </div></div>
 
-<!-- Sheet variasi -->
-<div class="sheet" id="varSheet"><div class="panel">
-  <div class="big">Tambah Grup Variasi</div>
-  <label for="vGroup">Nama grup</label><input id="vGroup" placeholder="Contoh: Ukuran / Level Pedas / Topping">
-  <div class="switchrow"><span>Wajib dipilih pembeli</span><input type="checkbox" class="sw" id="vRequired"></div>
-  <label for="vMax">Maksimal pilihan</label><input id="vMax" inputmode="numeric" value="1">
-  <label>Pilihan (satu baris satu pilihan: nama | tambah harga | stok)</label>
-  <textarea id="vOptions" placeholder="Reguler | 0 | 20&#10;Jumbo | 5000 | 8"></textarea>
-  <p class="muted">Stok boleh dikosongkan bila tidak dibatasi. Stok 0 berarti habis.</p>
-  <button class="btn primary" id="btnSaveVar">Simpan Variasi</button>
-  <div style="height:10px"></div>
-  <button class="btn" data-close="varSheet">Batal</button>
+<!-- Tambah Grup Variasi (bottom sheet) -->
+<div class="gv" id="gvSheet" aria-hidden="true"><div class="gv-sheet" role="dialog" aria-label="Tambah Grup Variasi">
+  <div class="gv-handle"></div>
+  <div class="gv-head"><h2>Tambah Grup Variasi</h2>
+    <button type="button" class="gv-x" id="gvClose" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <p class="gv-sub">Atur pilihan variasi seperti ukuran, topping, level pedas, dll.</p>
+  <hr class="gv-hr">
+  <label class="gv-lab" for="gvName">Nama Grup Variasi</label>
+  <input type="text" class="gv-name" id="gvName" maxlength="40" placeholder="Contoh: Level Pedas, Pilihan Topping, Ukuran">
+  <div class="gv-note">Contoh: Level Pedas, Pilihan Topping, Ukuran</div>
+
+  <span class="gv-lab">Aturan Pemilihan</span>
+  <button type="button" class="gv-rule on" id="gvRuleOne" aria-pressed="true"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Pilih salah satu (Wajib)</button>
+  <button type="button" class="gv-rule" id="gvRuleMany" aria-pressed="false"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></span>Pilih banyak (Opsional / Multi-select)</button>
+
+  <span class="gv-lab">Daftar Pilihan Variasi</span>
+  <div class="gv-note" style="margin:-2px 0 12px">Masukkan nama variasi dan harga tambahan (isi Rp 0 jika gratis)</div>
+  <div id="gvRows"></div>
+  <button type="button" class="gv-add" id="gvAddOpt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Tambah Pilihan Variasi</button>
+
+  <label class="gv-apply"><input type="checkbox" id="gvApply" checked><span>Terapkan variasi ini ke semua menu sejenis</span></label>
+  <div class="gv-segera-note"><span class="gv-segera">SEGERA</span> — terapkan ke semua menu sejenis belum aktif; grup hanya terpasang di menu ini.</div>
+
+  <button type="button" class="gv-save" id="gvSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg><span id="gvSaveTx">SIMPAN GRUP VARIASI</span></button>
+  <button type="button" class="gv-cancel" id="gvCancel">Batal</button>
 </div></div>
 
 <!-- Sheet chat -->
@@ -2187,7 +2244,7 @@ function renderMenu(){
       }).join('')+'</article>';
   }).join(''):'<div class="card empty">Belum ada grup variasi, contoh Ukuran atau Level Pedas.</div>')
     +'<button class="btn" id="btnAddVar">+ Tambah Grup Variasi</button>';
-  $('btnAddVar').onclick=function(){$('varSheet').classList.add('open')};
+  $('btnAddVar').onclick=function(){gvOpen('list')};
   $('varList').querySelectorAll('[data-delvar]').forEach(function(b){
     b.onclick=async function(){
       if(!confirm('Hapus grup variasi ini?'))return;
@@ -2368,12 +2425,107 @@ function tmRenderGroups(){
     b.onclick=function(){tmGroups.splice(Number(b.dataset.tmDelgroup),1);tmRenderGroups()};
   });
 }
-function tmAddGroup(){
-  tmGroups.push({varId:null,dirty:true,name:'Grup Varian Baru',required:false,maxChoose:1,
-    options:[{label:'',extraPrice:0,stock:null}]});
-  tmRenderGroups();
-  var names=$('tmGroups').querySelectorAll('[data-tm-gname]');
-  if(names.length){names[names.length-1].focus();if(names[names.length-1].select)names[names.length-1].select()}
+function tmAddGroup(){gvOpen('tm')}
+/* ---------- Tambah Grup Variasi (bottom sheet) ---------- */
+var gvMode='tm',gvRule='one',gvPushed=false,gvSaving=false;
+function gvRowHtml(o){
+  var drag='<svg viewBox="0 0 16 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.8"/><circle cx="12" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="4" cy="20" r="1.8"/><circle cx="12" cy="20" r="1.8"/></svg>';
+  var trash='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/><path d="M10 11v6M14 11v6"/></svg>';
+  return '<div class="gv-row"><span class="gv-drag" aria-hidden="true">'+drag+'</span>'
+    +'<input type="text" class="oname" maxlength="60" placeholder="Nama pilihan variasi" aria-label="Nama pilihan variasi" value="'+esc(o.label||'')+'">'
+    +'<input type="text" class="oprice" inputmode="numeric" placeholder="Rp 0" aria-label="Harga tambahan" value="Rp '+Number(o.extraPrice||0).toLocaleString('id-ID')+'">'
+    +'<button type="button" class="gv-del" aria-label="Hapus pilihan variasi">'+trash+'</button></div>';
+}
+function gvBindRows(){
+  $('gvRows').querySelectorAll('.gv-row').forEach(function(row){
+    row.querySelector('.gv-del').onclick=function(){
+      if($('gvRows').querySelectorAll('.gv-row').length<=1){toast('Minimal satu pilihan variasi.');return}
+      row.remove();
+    };
+    var price=row.querySelector('.oprice');
+    price.addEventListener('blur',function(){
+      price.value='Rp '+(Number(String(price.value).replace(/\D/g,''))||0).toLocaleString('id-ID');
+    });
+  });
+}
+function gvSetRule(rule){
+  gvRule=rule;
+  $('gvRuleOne').classList.toggle('on',rule==='one');
+  $('gvRuleMany').classList.toggle('on',rule==='many');
+  $('gvRuleOne').setAttribute('aria-pressed',rule==='one'?'true':'false');
+  $('gvRuleMany').setAttribute('aria-pressed',rule==='many'?'true':'false');
+}
+function gvOpen(mode){
+  gvMode=mode||'tm';
+  $('gvName').value='Pilihan Topping';
+  gvSetRule('one');
+  $('gvRows').innerHTML=[
+    {label:'Keju Parut',extraPrice:3000},
+    {label:'Telur Dadar / Ceplok',extraPrice:5000},
+    {label:'Ekstra Sambal',extraPrice:2000}
+  ].map(gvRowHtml).join('');
+  gvBindRows();
+  $('gvApply').checked=true;
+  $('gvSheet').classList.add('open');$('gvSheet').setAttribute('aria-hidden','false');
+  $('gvSheet').querySelector('.gv-sheet').scrollTop=0;
+  if(!gvPushed){try{history.pushState({gv:1},'')}catch(e){}gvPushed=true}
+}
+function gvCloseUi(){
+  $('gvSheet').classList.remove('open');$('gvSheet').setAttribute('aria-hidden','true');
+}
+function gvRequestClose(){
+  if(gvSaving)return;
+  if(gvPushed){gvPushed=false;history.back()}else gvCloseUi();
+}
+function gvCollect(){
+  var name=$('gvName').value.trim();
+  var options=[];
+  $('gvRows').querySelectorAll('.gv-row').forEach(function(row){
+    var label=row.querySelector('.oname').value.trim();
+    if(!label)return;
+    options.push({label:label,
+      extraPrice:Number(String(row.querySelector('.oprice').value).replace(/\D/g,''))||0,
+      stock:null});
+  });
+  return {name:name,options:options};
+}
+async function gvSave(){
+  if(gvSaving)return;
+  var c=gvCollect();
+  if(!c.name){toast('Nama grup variasi wajib diisi.');$('gvName').focus();return}
+  if(!c.options.length){toast('Tambah minimal satu pilihan variasi.');return}
+  var seen={},dup=false;
+  c.options.forEach(function(o){var k=o.label.toLowerCase();if(seen[k])dup=true;seen[k]=1});
+  if(dup){toast('Nama pilihan variasi tidak boleh sama.');return}
+  var group={name:c.name,required:gvRule==='one',
+    maxChoose:gvRule==='one'?1:c.options.length,options:c.options};
+  var applyNote=$('gvApply').checked
+    ?' Terapkan ke semua menu sejenis SEGERA, belum diterapkan.':'';
+  if(gvMode==='tm'&&tmDummy){
+    tmGroups.push({varId:null,dirty:true,name:group.name,required:group.required,
+      maxChoose:group.maxChoose,options:group.options});
+    tmRenderGroups();gvRequestClose();
+    toast('DATA CONTOH \u2014 grup variasi contoh terpasang di layar, belum disimpan ke server.');
+    return;
+  }
+  gvSaving=true;$('gvSave').disabled=true;
+  var oldTx=$('gvSaveTx').textContent;$('gvSaveTx').textContent='MENYIMPAN\u2026';
+  try{
+    var id=await tmEnsureGroup(group);
+    if(gvMode==='tm'){
+      tmGroups.push({varId:id,dirty:false,name:group.name,required:group.required,
+        maxChoose:group.maxChoose,options:group.options});
+      tmRenderGroups();
+    }else{
+      await loadMenu();
+    }
+    gvSaving=false;$('gvSave').disabled=false;$('gvSaveTx').textContent=oldTx;
+    gvRequestClose();
+    toast('Grup variasi tersimpan'+(gvMode==='tm'?' dan terpasang di menu ini.':'.')+applyNote);
+  }catch(e){
+    gvSaving=false;$('gvSave').disabled=false;$('gvSaveTx').textContent=oldTx;
+    fail(e);
+  }
 }
 function tmSetPhotoPreview(url){
   if(url)$('tmPhotoThumb').innerHTML='<img src="'+esc(url)+'" alt="Pratinjau foto menu">';
@@ -2584,22 +2736,18 @@ $('tmDelete').onclick=async function(){
     await loadMenu();toast('Menu dihapus.');tmFinishClose();
   }catch(e){fail(e)}
 };
-$('btnSaveVar').onclick=async function(){
-  var options=$('vOptions').value.split('\n').map(function(line){
-    var p=line.split('|').map(function(x){return x.trim()});
-    if(!p[0])return null;
-    return{label:p[0],extraPrice:Number(String(p[1]||'0').replace(/\D/g,''))||0,
-      stock:p[2]==null||p[2]===''?null:Number(p[2])};
-  }).filter(Boolean);
-  try{
-    await window.ReangApi.post('/api/resto/menu-crud',{
-      action:'ADD_VARIATION',groupName:$('vGroup').value.trim(),
-      required:$('vRequired').checked,minChoose:$('vRequired').checked?1:0,
-      maxChoose:Number($('vMax').value)||1,options:options
-    });
-    $('varSheet').classList.remove('open');await loadMenu();toast('Grup variasi tersimpan.');
-  }catch(e){fail(e)}
+$('gvClose').onclick=gvRequestClose;
+$('gvCancel').onclick=gvRequestClose;
+$('gvSheet').addEventListener('click',function(e){if(e.target===$('gvSheet'))gvRequestClose()});
+$('gvRuleOne').onclick=function(){gvSetRule('one')};
+$('gvRuleMany').onclick=function(){gvSetRule('many')};
+$('gvAddOpt').onclick=function(){
+  var wrap=document.createElement('div');wrap.innerHTML=gvRowHtml({label:'',extraPrice:0});
+  var row=wrap.firstChild;$('gvRows').appendChild(row);gvBindRows();
+  row.querySelector('.oname').focus();
+  row.scrollIntoView({block:'nearest'});
 };
+$('gvSave').onclick=gvSave;
 
 /* ---------- Toko & saldo ---------- */
 async function saveStore(){
@@ -2938,6 +3086,7 @@ $('anDownload').onclick=function(){toast('Unduh laporan PDF SEGERA hadir, belum 
 
 window.addEventListener('popstate',function(){
   if(tmSuppressPop){tmSuppressPop=false;return}
+  else if($('gvSheet').classList.contains('open')){gvPushed=false;gvCloseUi()}
   else if($('tmView').classList.contains('open')){tmPushed=false;tmClose()}
   else if($('anView').classList.contains('open')){anPushed=false;anClose()}
   else if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}

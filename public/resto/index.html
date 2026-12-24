@@ -611,6 +611,91 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .pg-rate{color:#e8890c;font-size:12px;font-weight:700;white-space:nowrap;align-self:flex-end;padding-bottom:2px}.pg-rate span{color:#5b6b70;font-weight:500}
 .pg-sec{font-size:16px;font-weight:800;margin:17px 2px 11px}.pg-end{text-align:center;color:#68787e;font-size:12px;padding:8px 10px 4px}
 .pg-empty{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:26px 14px;text-align:center;color:#5b6b70}
+
+/* Analisis Menu Resto */
+.an{position:fixed;inset:0;z-index:25;background:#f4f7f8;overflow-y:auto;display:none;color:#12212b;font-size:13px;line-height:1.45}
+.an.open{display:block}.an-in{max-width:560px;margin:0 auto;padding-bottom:104px}
+.an-head{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #e3eaec;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:64px}
+.an-back,.an-iconbtn{background:none;border:0;padding:6px;cursor:pointer;color:#24343b;display:flex;flex:none}
+.an-back svg,.an-iconbtn svg{width:24px;height:24px}
+.an-brand{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-width:0}
+.an-brand img{width:44px;height:36px;object-fit:contain;display:block;flex:none}
+.an-title{font-size:20px;font-weight:800;color:#0b5f63;letter-spacing:-.3px;line-height:1.15;white-space:nowrap}
+.an-sub{color:#5b6b70;font-size:12.5px;line-height:1.25;white-space:nowrap}
+.an-head .an-tools{display:none;align-items:center;gap:2px}
+.an-head .an-tools img{width:40px;height:33px;object-fit:contain;display:block}
+.an-head.scrolled .an-brand{justify-content:flex-start}
+.an-head.scrolled .an-brand img,.an-head.scrolled .an-sub{display:none}
+.an-head.scrolled .an-title{font-size:16.5px}
+.an-head.scrolled .an-tools{display:flex}
+.an-head .rb-dummy{position:absolute;right:12px;top:4px}
+.an-body{padding:13px 12px 0}
+.an-period{width:100%;display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #d5dee0;border-radius:11px;padding:0 13px;height:46px;font-family:inherit;font-size:13.5px;color:#12212b;cursor:pointer;text-align:left}
+.an-period svg{width:18px;height:18px;color:#43565e;flex:none}
+.an-period .chev{margin-left:auto}
+.an-chips{display:flex;gap:8px;margin:12px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.an-chips::-webkit-scrollbar{display:none}
+.an-chip{height:34px;border:1.5px solid #d5dee0;background:#fff;border-radius:999px;padding:0 15px;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1;cursor:pointer;color:#12212b;white-space:nowrap;flex:none}
+.an-chip.on{background:#0b5f63;border-color:#0b5f63;color:#fff;font-weight:700}
+.an-stats{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:9px;margin-bottom:13px}
+.an-stat{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:12px 13px;box-shadow:0 2px 8px rgba(20,40,45,.04);min-width:0}
+.an-stat small{display:block;color:#5b6b70;font-size:11.5px;line-height:1.3;white-space:nowrap}
+.an-stat b{display:block;font-size:17px;line-height:1.3;font-weight:800;white-space:nowrap;margin-top:2px}
+.an-stat .up{color:#1d9d57;font-size:11px;font-weight:700;white-space:nowrap}
+.an-stat .up span{color:#5b6b70;font-weight:500}
+.an-stat .grey{color:#5b6b70;font-size:11px;white-space:nowrap}
+.an-card{background:#fff;border:1px solid #dde6e8;border-radius:15px;padding:15px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(20,40,45,.04)}
+.an-card h3{font-size:15.5px;font-weight:800;margin:0;line-height:1.3}
+.an-card .cap{color:#5b6b70;font-size:12px;margin-top:3px}
+.an-chart{margin-top:8px}
+.an-chart svg{width:100%;height:auto;display:block}
+.an-bar{cursor:pointer}
+.an-catrow{display:grid;grid-template-columns:118px 34px 1fr 62px;align-items:center;gap:8px;margin-top:13px;font-size:12.5px}
+.an-catrow .nm{font-weight:600;line-height:1.3}
+.an-catrow .pc{font-weight:700;text-align:right}
+.an-catrow .ct{color:#5b6b70;white-space:nowrap;font-size:11.5px}
+.an-seg{display:flex;gap:2.5px}
+.an-seg i{flex:1;height:11px;border-radius:2.5px;background:#e3e9ec;display:block}
+.an-seg i.on{background:#0b5f63}
+.an-rank{display:grid;grid-template-columns:34px 1fr 118px 42px;align-items:center;gap:9px;margin-top:15px}
+.an-rank img{width:30px;height:34px;object-fit:contain;display:block}
+.an-rank .no{font-size:14px;color:#43565e;font-weight:600;text-align:center}
+.an-rank b{display:block;font-size:13.5px;line-height:1.3}
+.an-rank small{color:#5b6b70;font-size:11.5px;line-height:1.35;display:block;margin-top:2px;white-space:nowrap}
+.an-track{height:8px;background:#e3e9ec;border-radius:99px;overflow:hidden}
+.an-track i{display:block;height:100%;background:#0b5f63;border-radius:99px}
+.an-rank .pc{font-size:12px;font-weight:700;text-align:right}
+.an-tip{background:#f7f9fa;border-radius:12px;padding:13px 14px;margin-top:12px}
+.an-tip .tag{display:flex;align-items:center;gap:6px;color:#43565e;font-size:11.5px;font-weight:700}
+.an-tip .tag svg{width:15px;height:15px;color:#f5a800}
+.an-tip b{display:block;font-size:13.5px;margin-top:5px}
+.an-tip p{margin:4px 0 0;color:#43565e;font-size:12.5px;line-height:1.5}
+.an-timerow{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:9px;margin-top:14px;font-size:12.5px}
+.an-timerow .nm{font-weight:700;line-height:1.3}
+.an-timerow .nm span{color:#5b6b70;font-weight:500;font-size:11px;white-space:nowrap}
+.an-timerow .vl{text-align:right;white-space:nowrap;font-size:11.5px}
+.an-timerow .vl b{font-weight:800}
+.an-cust{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:13px}
+.an-custbox{border:1.5px solid #dde6e8;border-radius:13px;padding:13px 14px}
+.an-custbox small{display:block;font-size:11.5px;font-weight:600;line-height:1.35;white-space:nowrap}
+.an-donut{display:flex;align-items:center;gap:11px;margin-top:10px}
+.an-donut svg{width:46px;height:46px;flex:none;transform:rotate(-90deg)}
+.an-donut b{font-size:21px;font-weight:800;line-height:1.1;display:block}
+.an-donut span{color:#5b6b70;font-size:10.5px;line-height:1.35;display:block}
+.an-note{color:#43565e;font-size:12px;line-height:1.5;margin-top:13px}
+.an-rate{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:9px;margin-top:15px}
+.an-rate img{width:30px;height:34px;object-fit:contain;display:block}
+.an-rate b{font-size:13.5px;line-height:1.3}
+.an-rate .sc{text-align:right}
+.an-rate .sc b{font-size:14px}
+.an-rate .sc svg{width:15px;height:15px;vertical-align:-2px;margin-left:3px}
+.an-rate .sc small{display:block;color:#5b6b70;font-size:11px;margin-top:2px}
+.an-foot{text-align:center;color:#68787e;font-size:11.5px;padding:2px 10px 12px}
+.an-dl{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;height:48px;border:1.5px solid #b9d4d2;background:#fff;border-radius:12px;color:#0b5f63;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:.02em;cursor:pointer}
+.an-dl svg{width:18px;height:18px}
+.an-dlsegera{text-align:center;color:#b07d2b;font-size:10.5px;font-weight:700;margin-top:8px}
+.an-pt{text-align:center;color:#68787e;font-size:11.5px;padding:14px 10px 4px}
+@media(max-width:380px){.an-title{font-size:17px}.an-stat b{font-size:14.5px}.an-catrow{grid-template-columns:96px 32px 1fr 54px}.an-rank{grid-template-columns:30px 1fr 84px 40px}.an-timerow{grid-template-columns:122px 1fr 84px}}
 @media(max-width:380px){.pg-title{font-size:16.5px}.pg-logo{width:36px}.pg-card b{font-size:13px}}
 </style>
 </head>
@@ -702,7 +787,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
         <div class="rb2-menu"><span class="no">1.</span><div><b>Sate Ayam Khas Indramayu</b><small>42 porsi terjual</small></div><div class="rb2-price">Rp 28.000<br><span class="rb2-best">Best Seller</span></div></div>
         <div class="rb2-menu"><span class="no">2.</span><div><b>Ayam Bakar Madu</b><small>35 porsi terjual</small></div><div class="rb2-price">Rp 25.000</div></div>
         <div class="rb2-menu"><span class="no">3.</span><div><b>Paket Bebek Goreng</b><small>21 porsi terjual</small></div><div class="rb2-price">Rp 32.000</div></div>
-        <div class="rb2-foot"><button class="rb2-link" data-segera="Analisis Menu">Lihat Analisis Menu &nbsp;›</button></div>
+        <div class="rb2-foot"><button class="rb2-link" data-an-open="1">Lihat Analisis Menu &nbsp;›</button></div>
       </div>
       <div class="rb2-sec">Promo &amp; Kampanye Aktif <span class="rb-dummy">DATA CONTOH</span></div>
       <div class="rb2-card">
@@ -866,6 +951,66 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="pg-sec">Semua Panduan &amp; Tips - 14 Artikel <span class="rb-dummy">DATA CONTOH</span></div>
   <div id="pgList"></div>
   <div class="pg-end" id="pgEnd"></div>
+ </div>
+</div></div>
+
+
+<!-- Analisis Menu Resto -->
+<div class="an" id="anView" aria-hidden="true"><div class="an-in">
+ <div class="an-head" id="anHead">
+  <button class="an-back" id="anBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button>
+  <div class="an-brand"><img src="data:image/webp;base64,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" alt=""><div><div class="an-title" id="anTitle">Analisis Menu</div><div class="an-sub">ReangFood Mitra Resto</div></div></div>
+  <div class="an-tools"><img src="data:image/webp;base64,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" alt=""><button class="an-iconbtn" id="anSearch" aria-label="Cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="an-iconbtn" id="anFilter" aria-label="Filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg></button></div>
+  <span class="rb-dummy">DATA CONTOH</span>
+ </div>
+ <div class="an-body">
+  <button class="an-period" id="anPeriodBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="anPeriodTxt">7 Hari Terakhir (17 - 23 Des 2026)</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="an-chips" id="anChips"></div>
+  <div class="an-stats">
+   <div class="an-stat"><small>Total Porsi Terjual</small><b id="anPorsi">412 porsi</b><span class="up" id="anPorsiUp">+14% <span>vs minggu lalu</span></span></div>
+   <div class="an-stat"><small>Omset Menu</small><b id="anOmset">Rp 11.240.000</b><span class="up" id="anOmsetUp">+8.5%</span></div>
+   <div class="an-stat"><small>Menu Teraktif</small><b id="anAktif">14 Menu</b><span class="grey">dari 20 menu</span></div>
+  </div>
+  <div class="an-card"><h3>Tren Penjualan Menu (Porsi)</h3><div class="cap" id="anTrenCap">Volume pesanan harian 17 - 23 Des 2026</div>
+   <div class="an-chart" id="anChart"></div>
+  </div>
+  <div class="an-card"><h3>Kategori Terlaris</h3>
+   <div class="an-catrow"><span class="nm">Makanan Utama</span><span class="pc">72%</span><span class="an-seg" data-seg="72"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ct">• 296 porsi</span></div>
+   <div class="an-catrow"><span class="nm">Minuman</span><span class="pc">18%</span><span class="an-seg" data-seg="18"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ct">• 74 porsi</span></div>
+   <div class="an-catrow"><span class="nm">Camilan &amp; Tambahan</span><span class="pc">10%</span><span class="an-seg" data-seg="10"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="ct">• 42 porsi</span></div>
+  </div>
+  <div class="an-card"><h3>Peringkat Menu Terlaris</h3>
+   <div class="an-rank"><img src="data:image/webp;base64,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" alt="1"><div><b>Sate Ayam Khas Indramayu</b><small>148 porsi terjual • Rp 4.144.000</small></div><span class="an-track"><i style="width:35.9%"></i></span><span class="pc">35.9%</span></div>
+   <div class="an-rank"><img src="data:image/webp;base64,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" alt="2"><div><b>Ayam Bakar Madu</b><small>112 porsi terjual • Rp 2.800.000</small></div><span class="an-track"><i style="width:27.1%"></i></span><span class="pc">27.1%</span></div>
+   <div class="an-rank"><img src="data:image/webp;base64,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" alt="3"><div><b>Paket Bebek Goreng</b><small>68 porsi terjual • Rp 2.176.000</small></div><span class="an-track"><i style="width:16.5%"></i></span><span class="pc">16.5%</span></div>
+   <div class="an-rank"><span class="no">#4</span><div><b>Nasi Goreng Spesial Indramayu</b><small>42 porsi terjual • Rp 924.000</small></div><span class="an-track"><i style="width:10.2%"></i></span><span class="pc">10.2%</span></div>
+   <div class="an-rank"><span class="no">#5</span><div><b>Es Jeruk Peras</b><small>34 porsi terjual • Rp 170.000</small></div><span class="an-track"><i style="width:8.3%"></i></span><span class="pc">8.3%</span></div>
+  </div>
+  <div class="an-card"><h3>Rekomendasi &amp; Tips Analisis</h3>
+   <div class="an-tip"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> Rekomendasi Combo</span><b>Buat Paket Combo Hemat</b><p>Sate Ayam &amp; Ayam Bakar menyumbang 63% pendapatan. Pasangkan dengan Es Jeruk Peras dalam paket bundling hemat untuk menaikkan nilai pesanan (AOV).</p></div>
+   <div class="an-tip"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.7 1 1.5 1 2.5h6c0-1 .2-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg> Promosi Menu Kurang Laku</span><b>Promosikan Menu Kurang Laku</b><p>Menu Es Teh Manis Jumbo dan Kerupuk Udang memiliki penjualan rendah (&lt;10 porsi). Coba berikan potongan harga khusus atau jadikan bonus promo bundling.</p></div>
+  </div>
+  <div class="an-card"><h3>Waktu Pemesanan Teramai</h3><div class="cap">Persentase pesanan berdasarkan jam operasional</div>
+   <div class="an-timerow"><span class="nm">Makan Siang <span>(11:00 - 13:30)</span></span><span class="an-seg" data-seg="45"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vl"><b>45%</b> • Paling Ramai</span></div>
+   <div class="an-timerow"><span class="nm">Sore Hari <span>(14:00 - 17:00)</span></span><span class="an-seg" data-seg="18"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vl"><b>18%</b> • Sedang</span></div>
+   <div class="an-timerow"><span class="nm">Makan Malam <span>(18:00 - 20:30)</span></span><span class="an-seg" data-seg="37"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="vl"><b>37%</b> • Ramai</span></div>
+  </div>
+  <div class="an-card"><h3>Analisis Pelanggan &amp; Pembelian Berulang</h3>
+   <div class="an-cust">
+    <div class="an-custbox"><small>Pelanggan Setia (Repeat Order)</small><div class="an-donut"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#e3e9ec" stroke-width="6"/><circle cx="23" cy="23" r="19" fill="none" stroke="#0b5f63" stroke-width="6" stroke-linecap="round" stroke-dasharray="74 119.4"/></svg><div><b>62%</b><span>Pelanggan yang beli &gt; 1 kali</span></div></div></div>
+    <div class="an-custbox"><small>Pelanggan Baru</small><div class="an-donut"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#e3e9ec" stroke-width="6"/><circle cx="23" cy="23" r="19" fill="none" stroke="#0b5f63" stroke-width="6" stroke-linecap="round" stroke-dasharray="45.4 119.4"/></svg><div><b>38%</b></div></div></div>
+   </div>
+   <div class="an-note">Tingkat pembelian berulang tinggi. Berikan kupon loyalitas untuk menjaga pelanggan setia.</div>
+  </div>
+  <div class="an-card"><h3>Menu dengan Rating Tertinggi</h3><div class="cap">Rating Menu dari Ulasan Pelanggan</div>
+   <div class="an-rate"><img src="data:image/webp;base64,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" alt="1"><b>Sate Ayam Khas Indramayu</b><span class="sc"><b>4.9</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small>114 Ulasan</small></span></div>
+   <div class="an-rate"><img src="data:image/webp;base64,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" alt="2"><b>Ayam Bakar Madu</b><span class="sc"><b>4.8</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small>88 Ulasan</small></span></div>
+   <div class="an-rate"><img src="data:image/webp;base64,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" alt="3"><b>Paket Bebek Goreng</b><span class="sc"><b>4.8</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small>52 Ulasan</small></span></div>
+  </div>
+  <div class="an-foot" id="anFoot">Data diperberui setiap 24 jam • Periode 17 - 23 Des 2026</div>
+  <button class="an-dl" id="anDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>UNDUH LAPORAN LENGKAP (.PDF)</button>
+  <div class="an-dlsegera">SEGERA — unduh PDF belum aktif</div>
+  <div class="an-pt">PT ReangJek Ojek Online Indramayu</div>
  </div>
 </div></div>
 
@@ -1312,7 +1457,7 @@ function showTab(tab){
   if(page==='toko')act.textContent='Simpan Pengaturan Toko';
   window.scrollTo(0,0);
 }
-document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');var rd=$('rdView');if(rd)rd.classList.remove('open');var rh=$('rhView');if(rh)rh.classList.remove('open');var rv=$('rvView');if(rv)rv.classList.remove('open');var pg=$('pgView');if(pg)pg.classList.remove('open');pgPushed=false;rvPushed=false;rdPushed=false;showTab(b.dataset.tab)}});
+document.querySelectorAll('#tabBar button').forEach(function(b){b.onclick=function(){var rt=$('rtView');if(rt)rt.classList.remove('open');var rd=$('rdView');if(rd)rd.classList.remove('open');var rh=$('rhView');if(rh)rh.classList.remove('open');var rv=$('rvView');if(rv)rv.classList.remove('open');var pg=$('pgView');if(pg)pg.classList.remove('open');var an=$('anView');if(an)an.classList.remove('open');anPushed=false;pgPushed=false;rvPushed=false;rdPushed=false;showTab(b.dataset.tab)}});
 $('mainAction').onclick=function(){
   if(state.tab==='beranda'){state.queue='baru';syncQueue();showTab('order')}
   else if(state.tab==='order'){loadOrders()}
@@ -2002,8 +2147,66 @@ $('pgSearch').addEventListener('input',pgRender);
 $('pgSearchBtn').onclick=function(){$('pgSearch').focus()};
 $('pgBack').onclick=function(){if(pgPushed){pgPushed=false;history.back()}else pgClose()};
 
+
+/* ---------- Analisis Menu Resto (data contoh) ---------- */
+var anPushed=false,anPeriod='7hari',anSel=6;
+var AN_PERIODS=[['hari','Hari Ini'],['7hari','7 Hari Terakhir'],['30hari','30 Hari Terakhir'],['bulan','Bulan Ini']];
+var AN_DATA={
+ hari:{label:'Hari Ini (23 Des 2026)',title:'Analisis Menu • Hari Ini',cap:'Volume pesanan per jam 23 Des 2026',foot:'Data diperberui setiap 24 jam • Periode 23 Des 2026',porsi:'68 porsi',porsiUp:'+6% <span>vs kemarin</span>',omset:'Rp 1.840.000',omsetUp:'+4.2%',aktif:'11 Menu',
+  days:['08','10','12','14','16','18','20'],vals:[6,9,16,8,7,14,8],omz:[150000,240000,450000,210000,180000,400000,210000],tipDay:'Rab, 23 Des • 12:00'},
+ '7hari':{label:'7 Hari Terakhir (17 - 23 Des 2026)',title:'Analisis Menu • 7 Hari Terakhir',cap:'Volume pesanan harian 17 - 23 Des 2026',foot:'Data diperberui setiap 24 jam • Periode 17 - 23 Des 2026',porsi:'412 porsi',porsiUp:'+14% <span>vs minggu lalu</span>',omset:'Rp 11.240.000',omsetUp:'+8.5%',aktif:'14 Menu',
+  days:['Kam','Jum','Sab','Min','Sen','Sel','Rab'],vals:[54,61,52,64,58,55,68],omz:[1470000,1660000,1420000,1750000,1580000,1520000,1840000],tipDay:'Rab, 23 Des'},
+ '30hari':{label:'30 Hari Terakhir (24 Nov - 23 Des 2026)',title:'Analisis Menu • 30 Hari Terakhir',cap:'Volume pesanan mingguan 24 Nov - 23 Des 2026',foot:'Data diperberui setiap 24 jam • Periode 24 Nov - 23 Des 2026',porsi:'1.642 porsi',porsiUp:'+11% <span>vs 30 hari lalu</span>',omset:'Rp 44.860.000',omsetUp:'+7.1%',aktif:'17 Menu',
+  days:['Mg1','Mg2','Mg3','Mg4','Mg5','Mg6','Mg7'],vals:[210,238,224,256,244,228,242],omz:[5740000,6510000,6120000,6990000,6670000,6230000,6600000],tipDay:'Minggu ini'},
+ bulan:{label:'Bulan Ini (1 - 23 Des 2026)',title:'Analisis Menu • Bulan Ini',cap:'Volume pesanan mingguan 1 - 23 Des 2026',foot:'Data diperberui setiap 24 jam • Periode 1 - 23 Des 2026',porsi:'1.318 porsi',porsiUp:'+9% <span>vs bulan lalu</span>',omset:'Rp 36.020.000',omsetUp:'+6.4%',aktif:'16 Menu',
+  days:['Mg1','Mg2','Mg3','Mg4','Mg5','Mg6','Mg7'],vals:[168,190,182,204,196,188,190],omz:[4590000,5190000,4970000,5580000,5360000,5140000,5190000],tipDay:'Minggu ini'}
+};
+function anFmt(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
+function anChart(){
+ var d=AN_DATA[anPeriod],W=340,H=150,base=122,max=Math.max.apply(null,d.vals),step=W/7,bw=30;
+ var pts=d.vals.map(function(v,i){return [step*i+step/2,base-(v/max)*86]});
+ var area='M'+pts[0][0]+','+base+' '+pts.map(function(p){return 'L'+p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ')+' L'+pts[6][0]+','+base+' Z';
+ var line=pts.map(function(p,i){return (i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' ');
+ var bars=pts.map(function(p,i){
+  return '<rect class="an-bar" data-an-bar="'+i+'" x="'+(p[0]-bw/2).toFixed(1)+'" y="'+p[1].toFixed(1)+'" width="'+bw+'" height="'+(base-p[1]).toFixed(1)+'" rx="4" fill="'+(i===anSel?'#0b5f63':'#8fb8b5')+'"/>';
+ }).join('');
+ var dots=pts.map(function(p,i){return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4.5" fill="#f5820b" stroke="#fff" stroke-width="1.6"/>'}).join('');
+ var labels=d.days.map(function(x,i){return '<text x="'+pts[i][0].toFixed(1)+'" y="140" text-anchor="middle" font-size="10.5" fill="#5b6b70">'+x+'</text>'}).join('');
+ var tp=pts[anSel],tx=Math.min(Math.max(tp[0]-58,4),W-128),ty=Math.max(tp[1]-52,2);
+ var tip='<g><rect x="'+tx+'" y="'+ty+'" width="124" height="38" rx="8" fill="#fff" stroke="#dde6e8"/><text x="'+(tx+10)+'" y="'+(ty+15)+'" font-size="9.5" fill="#5b6b70">'+(anSel===6?d.tipDay:d.days[anSel])+'</text><text x="'+(tx+10)+'" y="'+(ty+30)+'" font-size="10.5" font-weight="700" fill="#12212b">'+d.vals[anSel]+' porsi • '+anFmt(d.omz[anSel])+'</text></g>';
+ $('anChart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik tren penjualan"><path d="'+area+'" fill="#fdf0e2"/><line x1="4" y1="'+base+'" x2="'+(W-4)+'" y2="'+base+'" stroke="#dde6e8"/>'+bars+'<path d="'+line+'" fill="none" stroke="#f5820b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+dots+tip+labels+'</svg>';
+ document.querySelectorAll('[data-an-bar]').forEach(function(b){b.onclick=function(){anSel=Number(b.dataset.anBar);anChart()}});
+}
+function anRender(){
+ var d=AN_DATA[anPeriod];
+ $('anChips').innerHTML=AN_PERIODS.map(function(c){return '<button class="an-chip'+(anPeriod===c[0]?' on':'')+'" data-an-period="'+c[0]+'">'+c[1]+'</button>'}).join('');
+ document.querySelectorAll('[data-an-period]').forEach(function(b){b.onclick=function(){anPeriod=b.dataset.anPeriod;anSel=6;anRender()}});
+ $('anPeriodTxt').textContent=d.label;$('anTrenCap').textContent=d.cap;$('anFoot').textContent=d.foot;
+ $('anPorsi').textContent=d.porsi;$('anPorsiUp').innerHTML=d.porsiUp;
+ $('anOmset').textContent=d.omset;$('anOmsetUp').textContent=d.omsetUp;$('anAktif').textContent=d.aktif;
+ anChart();
+}
+function anOpen(){anRender();$('anView').classList.add('open');$('anView').setAttribute('aria-hidden','false');$('anView').scrollTop=0;$('anHead').classList.remove('scrolled');$('anTitle').textContent='Analisis Menu';
+ document.querySelectorAll('#tabBar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='beranda')});$('actionBar').classList.add('hidden');
+ if(!anPushed){try{history.pushState({an:1},'')}catch(e){}anPushed=true}}
+function anClose(){$('anView').classList.remove('open');$('anView').setAttribute('aria-hidden','true')}
+document.querySelectorAll('[data-an-open]').forEach(function(b){b.onclick=anOpen});
+$('anBack').onclick=function(){if(anPushed){anPushed=false;history.back()}else anClose()};
+$('anView').addEventListener('scroll',function(){
+ var sc=this.scrollTop>520;$('anHead').classList.toggle('scrolled',sc);
+ $('anTitle').textContent=sc?AN_DATA[anPeriod].title:'Analisis Menu';
+});
+$('anPeriodBtn').onclick=function(){
+ var i=AN_PERIODS.findIndex(function(c){return c[0]===anPeriod});
+ anPeriod=AN_PERIODS[(i+1)%AN_PERIODS.length][0];anSel=6;anRender();
+};
+$('anSearch').onclick=function(){toast('Cari analisis SEGERA hadir, belum aktif.')};
+$('anFilter').onclick=function(){toast('Filter analisis SEGERA hadir, belum aktif.')};
+$('anDownload').onclick=function(){toast('Unduh laporan PDF SEGERA hadir, belum aktif.')};
+
 window.addEventListener('popstate',function(){
-  if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}
+  if($('anView').classList.contains('open')){anPushed=false;anClose()}
+  else if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}
   else if($('rvView').classList.contains('open')){rvPushed=false;rvClose()}
   else if($('prSuccess').classList.contains('open')){$('prSuccess').classList.remove('open')}
   else if($('prView').classList.contains('open')){prPushed=false;prClose()}

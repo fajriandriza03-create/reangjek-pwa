@@ -3,6 +3,46 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/resto/orders.html",
+      "destination": "/resto",
+      "permanent": false
+    },
+    {
+      "source": "/resto/orders",
+      "destination": "/resto",
+      "permanent": false
+    },
+    {
+      "source": "/resto/order.html",
+      "destination": "/resto",
+      "permanent": false
+    },
+    {
+      "source": "/resto/order",
+      "destination": "/resto",
+      "permanent": false
+    },
+    {
+      "source": "/resto/dashboard.html",
+      "destination": "/resto",
+      "permanent": false
+    },
+    {
+      "source": "/resto/dashboard",
+      "destination": "/resto",
+      "permanent": false
+    },
+    {
+      "source": "/admin-ops",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
+      "source": "/admin-ops/:path*",
+      "destination": "/admin",
+      "permanent": false
+    },
+    {
       "source": "/driver/home",
       "destination": "/driver",
       "permanent": false

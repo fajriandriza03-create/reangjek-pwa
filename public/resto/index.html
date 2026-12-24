@@ -383,6 +383,23 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rn-accept{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #f5a800;outline:2px solid #fff3d6;border-radius:12px;padding:14px 8px;background:linear-gradient(90deg,#078a8c,#7d9b52 52%,#f28c13);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
 .rn-accept img{width:21px;height:21px;object-fit:contain}
 .rn-dummy{position:absolute;right:14px;bottom:7px}
+.tw{position:fixed;inset:0;z-index:46;background:rgba(23,33,29,.48);display:none;align-items:center;justify-content:center;padding:14px}
+.tw.open{display:flex}.tw-card{position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 28px);overflow-y:auto;background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:22px}
+.tw-head{display:flex;align-items:flex-start;gap:10px}.tw-head h2{flex:1;margin:0;font-size:clamp(19px,5.6vw,24px);line-height:1.2;color:#10202b}
+.tw-clock{width:27px;height:27px;flex:none;color:#42535d}.tw-x{border:0;background:none;font-size:27px;line-height:1;color:#42535d;cursor:pointer;padding:0 2px}
+.tw-sub{color:#526874;margin-top:5px;font-size:15px}.tw-q{color:#42535d;font-size:16px;line-height:1.5;margin:24px 0 18px}
+.tw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tw-opt{position:relative;text-align:left;background:#fff;border:1.5px solid #dfe7ea;border-radius:14px;padding:17px 16px;min-height:92px;cursor:pointer;color:#10202b}
+.tw-opt b{display:block;font-size:21px;margin-bottom:7px}.tw-opt span{color:#526874;font-size:14px;line-height:1.35}
+.tw-opt.sel{border:2px solid transparent;background:linear-gradient(#f2fbf9,#fff8ec) padding-box,linear-gradient(90deg,#078a8c,#f28c13) border-box}
+.tw-check{position:absolute;right:14px;top:14px;color:#078a8c;font-size:22px;font-weight:900;display:none}.tw-opt.sel .tw-check{display:block}
+.tw-best{display:none!important;margin-top:10px;background:#dff3f1;color:#087f83!important;border-radius:999px;padding:5px 10px;font-weight:800;width:max-content}
+.tw-opt.sel .tw-best{display:block!important}.tw-manual{display:flex;align-items:center;gap:14px;background:#f7f9fa;border-radius:14px;padding:14px 16px;margin-top:16px}
+.tw-manual span:first-child{flex:1;font-size:16px}.tw-step{width:46px;height:46px;border:1.5px solid #d7e1e5;background:#fff;border-radius:11px;font-size:24px;cursor:pointer}
+.tw-manual b{font-size:19px;white-space:nowrap}.tw-est{color:#526874;line-height:1.55;margin:18px 0}.tw-est b{color:#42535d}
+.tw-confirm{width:100%;border:0;border-radius:12px;background:#f97316;color:#fff;font-weight:900;letter-spacing:.02em;padding:16px;cursor:pointer}
+.tw-cancel{width:100%;border:1.5px solid #d7e1e5;border-radius:12px;background:#fff;padding:15px;margin-top:12px;font-weight:800;cursor:pointer}
+.tw-dummy{position:absolute;right:16px;bottom:6px}
+@media(max-width:380px){.tw-card{padding:18px 15px}.tw-grid{gap:10px}.tw-opt{padding:14px 12px}.tw-opt b{font-size:19px}}
 @media(max-width:380px){.rn-body{padding:16px 15px 18px}.rn-head{padding-left:13px;gap:6px}.rn-head .rn-bell{width:27px;height:27px}.rn-head .rn-speaker{width:25px;height:25px}.rn-item{font-size:13.5px}.rn-accept{font-size:13.5px}}
 </style>
 </head>
@@ -827,6 +844,29 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   </div>
 </div>
 
+
+<!-- Popup terima & atur waktu memasak -->
+<div class="tw" id="twView" role="dialog" aria-modal="true" aria-labelledby="twTitle" aria-hidden="true">
+ <div class="tw-card">
+  <div class="tw-head"><h2 id="twTitle">Terima &amp; Atur Waktu Memasak</h2>
+   <svg class="tw-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+   <button class="tw-x" id="twClose" aria-label="Tutup">×</button></div>
+  <div class="tw-sub" id="twSub">Order #RF-4023 • Rizky Pratama</div>
+  <p class="tw-q">Berapa lama waktu yang dibutuhkan untuk menyiapkan pesanan ini?</p>
+  <div class="tw-grid">
+   <button class="tw-opt" data-tw-min="10"><b>10 Menit</b><span>Cepat / Ringan</span><i class="tw-check">✓</i></button>
+   <button class="tw-opt sel" data-tw-min="15"><b>15 Menit</b><span>Rekomendasi • Terpilih</span><span class="tw-best">✓ Paling Sesuai</span><i class="tw-check">✓</i></button>
+   <button class="tw-opt" data-tw-min="20"><b>20 Menit</b><span>Masakan Kompleks</span><i class="tw-check">✓</i></button>
+   <button class="tw-opt" data-tw-min="25"><b>25 Menit</b><span>Resto Sedang Ramai</span><i class="tw-check">✓</i></button>
+  </div>
+  <div class="tw-manual"><span>Atur Manual:</span><button class="tw-step" id="twMinus" aria-label="Kurangi">−</button><b id="twManual">15 menit</b><button class="tw-step" id="twPlus" aria-label="Tambah">+</button></div>
+  <p class="tw-est">Estimasi siap pukul <b id="twEst">11:55 WIB</b>. Driver akan diberitahu waktu persiapan ini agar tiba tepat waktu.</p>
+  <button class="tw-confirm" id="twConfirm">TERIMA &amp; MULAI MASAK</button>
+  <button class="tw-cancel" id="twCancel">Batal</button>
+  <span class="rb-dummy tw-dummy" id="twDummy">DATA CONTOH</span>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -972,7 +1012,7 @@ function orderCard(o){
     +'</article>';
 }
 function bindOrderButtons(root){
-  root.querySelectorAll('[data-accept]').forEach(function(b){b.onclick=function(){orderAction(b.dataset.accept,'ACCEPT_ORDER')}});
+  root.querySelectorAll('[data-accept]').forEach(function(b){b.onclick=function(){var o=state.orders.find(function(x){return x.orderId===b.dataset.accept});if(o)twOpenReal(o)}});
   root.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){
     var reason=prompt('Alasan menolak order?','Stok menu habis');
     if(reason!==null)orderAction(b.dataset.reject,'REJECT_ORDER',reason);
@@ -985,9 +1025,9 @@ function bindOrderButtons(root){
     if(o)rdOpenReal(o);
   }});
 }
-async function orderAction(orderId,action,reason){
+async function orderAction(orderId,action,reason,extra){
   try{
-    await window.ReangApi.post('/api/resto/orders',{orderId:orderId,action:action,reason:reason||''});
+    await window.ReangApi.post('/api/resto/orders',Object.assign({orderId:orderId,action:action,reason:reason||''},extra||{}));
     stopAlert();
     toast(action==='ACCEPT_ORDER'?'Order diterima.':action==='MARK_READY'?'Ditandai siap diambil driver.':'Order ditolak.');
     await loadOrders();return true;
@@ -1073,10 +1113,9 @@ function rnOpenReal(o){
     method:o.paymentMethod==='qris'?payLabel(o):'Tunai / Cash (Driver Bayar ke Resto)'});
 }
 $('rnClose').onclick=function(){rnClose(true)};
-$('rnAccept').onclick=async function(){
-  if(rnDummy){rnClose(true);toast('DATA CONTOH — pesanan contoh diterima di layar ini saja, status server tidak diubah.');return}
-  var id=rnOrderId;if(!id)return;
-  if(await orderAction(id,'ACCEPT_ORDER'))rnClose(false);
+$('rnAccept').onclick=function(){
+  if(rnDummy){twOpenDummy();return}
+  var o=state.orders.find(function(x){return x.orderId===rnOrderId});if(o)twOpenReal(o);
 };
 $('rnReject').onclick=async function(){
   if(rnDummy){rnClose(true);toast('DATA CONTOH — pesanan contoh ditolak di layar ini saja, status server tidak diubah.');return}
@@ -1085,10 +1124,39 @@ $('rnReject').onclick=async function(){
   if(reason!==null&&await orderAction(id,'REJECT_ORDER',reason))rnClose(false);
 };
 document.querySelectorAll('[data-rn-dummy]').forEach(function(b){b.onclick=function(){
-  toast(b.dataset.rnDummy==='accept'
-    ?'DATA CONTOH — pesanan contoh diterima di layar ini saja, status server tidak diubah.'
-    :'DATA CONTOH — pesanan contoh ditolak di layar ini saja, status server tidak diubah.');
+  if(b.dataset.rnDummy==='accept'){twOpenDummy();return}
+  toast('DATA CONTOH — pesanan contoh ditolak di layar ini saja, status server tidak diubah.');
 }});
+
+/* ---------- Terima & atur waktu memasak ---------- */
+var twOrderId=null,twDummy=false,twMinutes=15;
+function twRender(){
+  document.querySelectorAll('[data-tw-min]').forEach(function(b){
+    var on=Number(b.dataset.twMin)===twMinutes;b.classList.toggle('sel',on);
+    if(Number(b.dataset.twMin)===15)b.querySelector('span').textContent=on?'Rekomendasi • Terpilih':'Rekomendasi';
+  });
+  $('twManual').textContent=twMinutes+' menit';
+  var d=new Date(Date.now()+twMinutes*60000);
+  $('twEst').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' WIB';
+  $('twDummy').classList.toggle('hidden',!twDummy);
+}
+function twSet(m){twMinutes=Math.max(5,Math.min(90,Math.round(m)));twRender()}
+function twShow(){twMinutes=15;twRender();$('twView').classList.add('open');$('twView').setAttribute('aria-hidden','false')}
+function twOpenDummy(){twDummy=true;twOrderId=null;$('twSub').textContent='Order #RF-4023 • Rizky Pratama';twShow()}
+function twOpenReal(o){if(!o)return;twDummy=false;twOrderId=o.orderId;
+  $('twSub').textContent='Order '+(o.orderCode||o.orderId)+' • '+(o.customerFirstName||'Pembeli');twShow()}
+function twClose(){$('twView').classList.remove('open');$('twView').setAttribute('aria-hidden','true');twOrderId=null;twDummy=false}
+document.querySelectorAll('[data-tw-min]').forEach(function(b){b.onclick=function(){twSet(Number(b.dataset.twMin))}});
+$('twMinus').onclick=function(){twSet(twMinutes-5)};
+$('twPlus').onclick=function(){twSet(twMinutes+5)};
+$('twClose').onclick=twClose;$('twCancel').onclick=twClose;
+$('twConfirm').onclick=async function(){
+  if(twDummy){var m=twMinutes;twClose();rnClose(true);
+    toast('DATA CONTOH — pesanan contoh diterima, waktu masak '+m+' menit di layar ini saja, status server tidak diubah.');return}
+  var id=twOrderId;if(!id)return;
+  var ready=new Date(Date.now()+twMinutes*60000).toISOString();
+  if(await orderAction(id,'ACCEPT_ORDER','',{prepMinutes:twMinutes,estimatedReadyAt:ready})){twClose();rnClose(false)}
+};
 function renderOrders(){
   var baru=state.orders.filter(function(o){return queueOf(o)==='baru'});
   $('statNew').textContent=baru.length;
@@ -1581,7 +1649,7 @@ $('rdReady').onclick=async function(){
   var o=state.orders.find(function(x){return x.orderId===rdOrderId});
   if(!o)return;
   var q=queueOf(o);
-  if(q==='baru')await orderAction(rdOrderId,'ACCEPT_ORDER');
+  if(q==='baru')twOpenReal(o);
   else if(q==='dibuat')await orderAction(rdOrderId,'MARK_READY');
   else if(q==='siap')toast('Serahkan pesanan ke driver. Status berubah setelah driver mengonfirmasi pengambilan di aplikasi driver.');
   else if(q==='selesai')rhOpenReal(o);

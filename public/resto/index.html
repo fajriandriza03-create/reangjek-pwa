@@ -1199,6 +1199,32 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rk-bankcard{position:relative;overflow:hidden;border:1.5px solid #0e7490;background:linear-gradient(100deg,#fff 76%,#cfe8e8 76.5%,#0f766e 88%,#115e59);padding:14px}
 .rk-bankcard:before{content:"";position:absolute;right:-46px;top:-36px;width:150px;height:240px;border:2px solid rgba(255,255,255,.35);border-radius:50%;transform:rotate(18deg)}
 .rk-bri{height:24px;width:auto;display:block}
+.rk-brandbadge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:5px 9px 5px 5px;box-shadow:0 1px 2px rgba(15,42,61,.06)}
+.rk-brandbadge .bb-ic{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:10.5px;letter-spacing:-.2px}
+.rk-brandbadge .bb-tx{font-weight:800;font-size:14px;letter-spacing:-.2px}
+.rk-pickbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:10px;min-height:48px;padding:7px 12px 7px 8px;font:inherit;cursor:pointer;text-align:left}
+.rk-pickbtn .pk-name{flex:1;font-size:13px;font-weight:600;color:#0f2a3d}
+.rk-pickbtn .pk-chev{color:#64748b;font-size:15px}
+.rk-sheetwrap{position:fixed;inset:0;background:rgba(15,42,61,.45);z-index:120;display:none;align-items:flex-end;justify-content:center}
+.rk-sheetwrap.open{display:flex}
+.rk-sheet{background:#fff;width:100%;max-width:480px;max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 20px}
+.rk-sheet h3{margin:2px 0 4px;font-size:15px;color:#0f2a3d}
+.rk-sheet .sh-sub{margin:0 0 10px;color:#64748b;font-size:11.5px}
+.rk-group{font-size:11px;font-weight:800;letter-spacing:.6px;color:#0b6b6b;margin:12px 2px 6px;text-transform:uppercase}
+.rk-opt{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px 9px 9px;margin-bottom:7px;font:inherit;cursor:pointer;text-align:left}
+.rk-opt.on{border-color:#0b6b6b;background:#f0fdfa}
+.rk-opt .op-name{flex:1;font-size:13px;font-weight:600;color:#0f2a3d}
+.rk-opt .op-name small{display:block;font-weight:400;color:#64748b;font-size:11px;margin-top:1px}
+.rk-opt .op-radio{flex:none;width:20px;height:20px;border:2px solid #cbd5e1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}
+.rk-opt.on .op-radio{background:#0b6b6b;border-color:#0b6b6b}
+.rk-prevcard{position:relative;overflow:hidden;border-radius:14px;padding:13px 14px;margin:10px 0 4px;color:#fff;box-shadow:0 4px 14px rgba(15,42,61,.18)}
+.rk-prevcard:before{content:"";position:absolute;right:-50px;top:-60px;width:170px;height:170px;border:2px solid rgba(255,255,255,.28);border-radius:50%}
+.rk-prevcard:after{content:"";position:absolute;right:-20px;bottom:-90px;width:170px;height:170px;background:rgba(255,255,255,.10);border-radius:50%}
+.rk-prevcard .pv-num{position:relative;z-index:1;font-size:17px;font-weight:800;letter-spacing:.6px;margin:11px 0 3px}
+.rk-prevcard .pv-name{position:relative;z-index:1;font-size:12px;opacity:.94}
+.rk-prevcard .pv-tag{position:absolute;top:13px;right:13px;z-index:1;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 8px;font-size:9.5px;font-weight:700;letter-spacing:.4px}
+.rk-prevhint{color:#64748b;font-size:11px;margin:5px 0 0}
+
 .rk-badge{position:absolute;top:14px;right:12px;background:#16a34a;color:#fff;font-weight:700;font-size:9.5px;letter-spacing:.2px;border-radius:999px;padding:4px 8px;white-space:nowrap;z-index:1}
 .rk-acct{font-size:19px;font-weight:800;letter-spacing:.3px;margin:10px 0 4px;color:#0f2a3d}
 .rk-bankcard p{margin:2px 0;color:#334155;max-width:84%;font-size:12.5px}
@@ -1834,7 +1860,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  <div class="rk-body">
   <p class="rk-intro">Rekening bank terdaftar untuk pencairan saldo hasil penjualan restoran Anda. <span class="rb-dummy">DATA CONTOH</span></p>
   <div class="rk-card rk-bankcard">
-   <img class="rk-bri" src="data:image/webp;base64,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" alt="Bank BRI"><span class="rk-badge">✓ AKTIF &amp; TERVERIFIKASI</span>
+   <span class="rk-brandbadge" id="rkMainBadge"></span><span class="rk-badge">✓ AKTIF &amp; TERVERIFIKASI</span>
    <div class="rk-acct">321201******5421</div>
    <p>Atas Nama: RIZKY PRATAMA</p>
    <p class="grey">Nama Resto: Dapur Test Resto • ID: RF-RESTO-10294</p>
@@ -1868,20 +1894,23 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  <div class="rk-body">
   <div class="rk-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/></svg><div><b>Pengamanan Akun &amp; Dana</b><br>Demi keamanan dana Anda, perubahan rekening memerlukan verifikasi KTP, foto buku tabungan, dan kode OTP. Proses peninjauan memakan waktu 1x24 jam. <span class="rb-dummy">DATA CONTOH</span></div></div>
   <div class="rk-sec">Formulir Rekening Baru</div>
-  <div class="rk-sec" style="font-size:13px">Rekening Bank Baru</div>
-  <label class="rk-lbl" for="rkBank">Pilih Bank</label>
-  <select class="rk-sel" id="rkBank"><option value="BRI">Bank Rakyat Indonesia (BRI)</option><option value="Mandiri">Bank Mandiri</option><option value="BNI">Bank Negara Indonesia (BNI)</option><option value="BCA">Bank Central Asia (BCA)</option><option value="SeaBank">SeaBank</option></select>
-  <label class="rk-lbl" for="rkAcct">Nomor Rekening</label>
+  <div class="rk-sec" style="font-size:13px">Rekening / E-Wallet Baru</div>
+  <label class="rk-lbl" id="rkBankLbl">Pilih Bank / E-Wallet</label>
+   <select class="rk-sel" id="rkBank" hidden><option value="BRI">Bank Rakyat Indonesia (BRI)</option><option value="Mandiri">Bank Mandiri</option><option value="BNI">Bank Negara Indonesia (BNI)</option><option value="BCA">Bank Central Asia (BCA)</option><option value="SeaBank">SeaBank</option><option value="DANA">DANA</option><option value="OVO">OVO</option><option value="GoPay">GoPay</option><option value="ShopeePay">ShopeePay</option><option value="LinkAja">LinkAja</option></select>
+   <button type="button" class="rk-pickbtn" id="rkPickBtn" aria-haspopup="dialog"><span id="rkPickBadge"></span><span class="pk-name" id="rkPickName">Bank Rakyat Indonesia (BRI)</span><span class="pk-chev">⌄</span></button>
+   <div class="rk-prevcard" id="rkPrevCard"><span class="rk-brandbadge" id="rkPrevBadge"></span><span class="pv-tag">DATA CONTOH</span><div class="pv-num" id="rkPrevNum">321201******5421</div><div class="pv-name" id="rkPrevName">RIZKY PRATAMA</div></div>
+   <p class="rk-prevhint">Pratinjau kartu pencairan. Ikon dibuat sendiri, bukan logo resmi; nama bank/e-wallet milik pemiliknya masing-masing.</p>
+  <label class="rk-lbl" for="rkAcct" id="rkAcctLbl">Nomor Rekening</label>
   <input class="rk-inp" id="rkAcct" inputmode="numeric" autocomplete="off" placeholder="Contoh: 321201012345678">
-  <p class="rk-hint">Pastikan nomor rekening valid dan tidak salah ketik.</p><p class="rk-err" id="rkAcctErr"></p>
-  <label class="rk-lbl" for="rkName">Nama Pemilik Rekening</label>
+  <p class="rk-hint" id="rkAcctHint">Pastikan nomor rekening valid dan tidak salah ketik.</p><p class="rk-err" id="rkAcctErr"></p>
+  <label class="rk-lbl" for="rkName" id="rkNameLbl">Nama Pemilik Rekening</label>
   <input class="rk-inp" id="rkName" autocomplete="off" value="RIZKY PRATAMA">
   <p class="rk-hint">Harus sama dengan KTP pemilik yang terdaftar: Rizky Pratama</p>
   <p class="rk-ok" id="rkNameOk">✓ Nama sesuai dengan KTP terdaftar</p><p class="rk-err" id="rkNameErr"></p>
   <div class="rk-sec">Dokumen Pendukung</div>
-  <div class="rk-lbl" style="margin-top:0">Foto Halaman Depan Buku Tabungan</div>
-  <p class="rk-hint" style="margin-bottom:9px">Unggah foto yang menampilkan Nama, No. Rekening, dan Logo Bank secara jelas.</p>
-  <button class="rk-upload" id="rkUploadBtn"><span class="upic"><svg id="rkUpIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><img id="rkUpImg" alt=""></span><span><b>Unggah Foto Buku Tabungan</b><p>Format JPG/PNG, maks 5MB</p><p class="add" id="rkUpAdd">+ Tambah Foto</p></span></button>
+  <div class="rk-lbl" style="margin-top:0" id="rkDocLbl">Foto Halaman Depan Buku Tabungan</div>
+  <p class="rk-hint" style="margin-bottom:9px" id="rkDocHint">Unggah foto yang menampilkan Nama, No. Rekening, dan Logo Bank secara jelas.</p>
+  <button class="rk-upload" id="rkUploadBtn"><span class="upic"><svg id="rkUpIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><img id="rkUpImg" alt=""></span><span><b id="rkUpTitle">Unggah Foto Buku Tabungan</b><p>Format JPG/PNG, maks 5MB</p><p class="add" id="rkUpAdd">+ Tambah Foto</p></span></button>
   <input type="file" id="rkFile" accept="image/jpeg,image/png" hidden>
   <p class="rk-err" id="rkFileErr"></p>
   <div class="rk-sec">Verifikasi Keamanan</div>
@@ -1905,6 +1934,12 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <p class="rk-help">Butuh bantuan? <button id="rkUbahHelp">Hubungi Pusat Bantuan Mitra ReangFood</button></p>
  </div>
 </div></div>
+
+<div class="rk-sheetwrap" id="rkSheetWrap" role="dialog" aria-modal="true" aria-label="Pilih bank atau e-wallet"><div class="rk-sheet">
+   <h3>Pilih Bank / E-Wallet</h3><p class="sh-sub">Untuk pencairan saldo resto. Ikon dibuat sendiri agar rapi, bukan logo resmi.</p>
+   <div id="rkSheetList"></div>
+   <button type="button" class="rk-cancel" id="rkSheetCancel">Batal</button>
+  </div></div>
 
 <div class="rk" id="rkPinView" aria-hidden="true"><div class="rk-in">
  <div class="rk-head"><button class="rk-back" id="rkPinBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="rk-title">Lupa PIN Transaksi</div><span class="sp"></span><img class="rk-logo" id="rkPinLogo" alt=""><div class="rk-brand"><b>ReangFood</b><span>Mitra Resto</span></div></div>
@@ -4516,6 +4551,48 @@ $('rtConfirm').onclick=function(){
 /* ---------- Rekening Bank Resto ---------- */
 var rkPushed=false,rkUbahPushed=false,rkPinPushed=false,rkBukuPushed=false,rkUbahInitial='',rkPhotoName='';
 function rkLogos(){var lg=document.querySelector('.dl-logo');if(!lg)return;['rkLogo','rkUbahLogo','rkPinLogo','rkBukuLogo'].forEach(function(id){$(id).src=lg.src})}
+
+var RK_BRANDS={
+ BRI:{name:'Bank Rakyat Indonesia (BRI)',short:'BRI',type:'bank',c1:'#00529c',c2:'#0b6b6b',ic:'BRI',tx:'#00529c'},
+ Mandiri:{name:'Bank Mandiri',short:'mandiri',type:'bank',c1:'#003d79',c2:'#0e7490',ic:'M',tx:'#003d79'},
+ BNI:{name:'Bank Negara Indonesia (BNI)',short:'BNI',type:'bank',c1:'#f26522',c2:'#007a6e',ic:'BNI',tx:'#e85d1f'},
+ BCA:{name:'Bank Central Asia (BCA)',short:'BCA',type:'bank',c1:'#0060af',c2:'#0b3b6e',ic:'BCA',tx:'#0060af'},
+ SeaBank:{name:'SeaBank',short:'SeaBank',type:'bank',c1:'#ff5a1f',c2:'#e63e00',ic:'S',tx:'#f04e12'},
+ DANA:{name:'DANA',short:'DANA',type:'ewallet',c1:'#108ee9',c2:'#0b5fa5',ic:'D',tx:'#108ee9'},
+ OVO:{name:'OVO',short:'OVO',type:'ewallet',c1:'#4c2a86',c2:'#2d1657',ic:'OVO',tx:'#4c2a86'},
+ GoPay:{name:'GoPay',short:'GoPay',type:'ewallet',c1:'#00aed6',c2:'#0077a8',ic:'G',tx:'#0090b8'},
+ ShopeePay:{name:'ShopeePay',short:'ShopeePay',type:'ewallet',c1:'#ee4d2d',c2:'#c93a1e',ic:'S',tx:'#ee4d2d'},
+ LinkAja:{name:'LinkAja',short:'LinkAja!',type:'ewallet',c1:'#e82529',c2:'#b30f14',ic:'L',tx:'#e82529'}
+};
+function rkBadgeHTML(b){return '<span class="bb-ic" style="background:linear-gradient(135deg,'+b.c1+','+b.c2+')">'+b.ic+'</span><span class="bb-tx" style="color:'+b.tx+'">'+b.short+'</span>'}
+function rkMaskNum(v,ew){var d=(v||'').replace(/\D/g,'');if(!d)return ew?'08**-****-7890':'321201******5421';if(d.length<=4)return d;return d.slice(0,Math.min(6,d.length-4))+'******'+d.slice(-4)}
+function rkApplyBrand(){
+ var b=RK_BRANDS[$('rkBank').value]||RK_BRANDS.BRI,ew=b.type==='ewallet';
+ $('rkPickBadge').innerHTML='<span class="rk-brandbadge">'+rkBadgeHTML(b)+'</span>';
+ $('rkPickName').textContent=b.name;
+ $('rkPrevBadge').innerHTML=rkBadgeHTML(b);
+ $('rkPrevCard').style.background='linear-gradient(120deg,'+b.c1+','+b.c2+')';
+ $('rkPrevNum').textContent=rkMaskNum($('rkAcct').value,ew);
+ $('rkPrevName').textContent=($('rkName').value.trim()||'RIZKY PRATAMA').toUpperCase();
+ $('rkAcctLbl').textContent=ew?'Nomor E-Wallet (No. HP Terdaftar)':'Nomor Rekening';
+ $('rkAcct').placeholder=ew?'Contoh: 081234567890':'Contoh: 321201012345678';
+ $('rkAcctHint').textContent=ew?'Pastikan nomor HP terdaftar di '+b.short+' dan atas nama pemilik resto.':'Pastikan nomor rekening valid dan tidak salah ketik.';
+ $('rkNameLbl').textContent=ew?'Nama Pemilik Akun E-Wallet':'Nama Pemilik Rekening';
+ $('rkDocLbl').textContent=ew?'Screenshot Profil Akun E-Wallet':'Foto Halaman Depan Buku Tabungan';
+ $('rkUpTitle').textContent=ew?'Unggah Screenshot Akun E-Wallet':'Unggah Foto Buku Tabungan';
+ $('rkDocHint').textContent=ew?'Unggah screenshot yang menampilkan Nama dan Nomor HP akun '+b.short+' secara jelas.':'Unggah foto yang menampilkan Nama, No. Rekening, dan Logo Bank secara jelas.';
+ document.querySelectorAll('.rk-opt').forEach(function(o){var on=o.getAttribute('data-rk-brand')===$('rkBank').value;o.classList.toggle('on',on);o.querySelector('.op-radio').textContent=on?'\u2713':''});
+}
+function rkBuildSheet(){
+ var html='';
+ [['bank','Bank'],['ewallet','E-Wallet']].forEach(function(g){
+  html+='<div class="rk-group">'+g[1]+'</div>';
+  Object.keys(RK_BRANDS).forEach(function(k){var b=RK_BRANDS[k];if(b.type!==g[0])return;
+   html+='<button type="button" class="rk-opt" data-rk-brand="'+k+'"><span class="rk-brandbadge">'+rkBadgeHTML(b)+'</span><span class="op-name">'+b.name+'<small>'+(g[0]==='bank'?'Pencairan ke rekening bank':'Pencairan ke saldo e-wallet')+'</small></span><span class="op-radio"></span></button>'});
+ });
+ $('rkSheetList').innerHTML=html;
+ document.querySelectorAll('.rk-opt').forEach(function(o){o.onclick=function(){$('rkBank').value=o.getAttribute('data-rk-brand');rkApplyBrand();$('rkSheetWrap').classList.remove('open')}});
+}
 function rkShow(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');$(id).scrollTop=0;rkLogos()}
 function rkHide(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true')}
 function rkOpen(){rkShow('rkView');if(!rkPushed){try{history.pushState({rk:1},'')}catch(e){}rkPushed=true}}
@@ -4536,6 +4613,11 @@ $('rkBack').onclick=rkRequestClose;
 $('rkReturn').onclick=function(){rkRequestClose();showTab('profil')};
 $('rkHelp').onclick=function(){location.href='/bantuan'};
 $('rkWithdraw').onclick=function(){rkRequestClose();showTab('profil');setTimeout(function(){if($('pfPanelRek').classList.contains('hidden'))pfPanel('pfPanelRek')},60)};
+$('rkMainBadge').innerHTML=rkBadgeHTML(RK_BRANDS.BRI);rkBuildSheet();rkApplyBrand();
+$('rkPickBtn').onclick=function(){$('rkSheetWrap').classList.add('open')};
+$('rkSheetCancel').onclick=function(){$('rkSheetWrap').classList.remove('open')};
+$('rkSheetWrap').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+$('rkAcct').addEventListener('input',rkApplyBrand);
 $('rkUbahBtn').onclick=rkUbahOpen;
 $('rkBukuBtn').onclick=rkBukuOpen;
 $('rkUbahBack').onclick=rkUbahRequestClose;
@@ -4558,7 +4640,7 @@ document.querySelectorAll('[data-rk-pinm]').forEach(function(b){b.onclick=functi
 function rkErr(id,msg){var e=$(id);e.textContent=msg||'';e.style.display=msg?'block':'none';return !msg}
 $('rkName').addEventListener('input',function(){
  var ok=$('rkName').value.trim().toUpperCase()==='RIZKY PRATAMA';
- $('rkNameOk').style.display=ok?'block':'none'});
+ $('rkNameOk').style.display=ok?'block':'none';rkApplyBrand()});
 $('rkUploadBtn').onclick=function(){$('rkFile').click()};
 $('rkFile').addEventListener('change',function(){
  var f=$('rkFile').files&&$('rkFile').files[0];if(!f)return;
@@ -4569,9 +4651,10 @@ $('rkFile').addEventListener('change',function(){
 $('rkUbahSubmit').onclick=function(){
  var acct=$('rkAcct').value.replace(/\D/g,'');
  var ok=true;
- ok=rkErr('rkAcctErr',/^\d{10,16}$/.test(acct)?'':'Nomor rekening harus 10-16 digit angka.')&&ok;
+ var ew=(RK_BRANDS[$('rkBank').value]||{}).type==='ewallet';
+ ok=rkErr('rkAcctErr',ew?(/^08\d{7,13}$/.test(acct)?'':'Nomor e-wallet harus nomor HP diawali 08, 9-15 digit.'):(/^\d{10,16}$/.test(acct)?'':'Nomor rekening harus 10-16 digit angka.'))&&ok;
  ok=rkErr('rkNameErr',$('rkName').value.trim().toUpperCase()==='RIZKY PRATAMA'?'':'Nama pemilik harus sama dengan KTP terdaftar: Rizky Pratama.')&&ok;
- ok=rkErr('rkFileErr',rkPhotoName?'':'Pilih foto buku tabungan dulu.')&&ok;
+ ok=rkErr('rkFileErr',rkPhotoName?'':(ew?'Pilih screenshot profil akun e-wallet dulu.':'Pilih foto buku tabungan dulu.'))&&ok;
  ok=rkErr('rkPinErr',/^\d{6}$/.test($('rkPin').value)?'':'PIN Transaksi harus 6 digit angka.')&&ok;
  if(!$('rkAgree1').checked||!$('rkAgree2').checked){toast('Centang syarat & ketentuan perubahan rekening dulu.');return}
  if(!ok){toast('Periksa isian yang ditandai merah.');return}

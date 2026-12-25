@@ -1180,7 +1180,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 @media(max-width:380px){.dl-pks{grid-template-columns:minmax(0,1fr) 72px;column-gap:10px}.dl-pks .dl-thumb.tall{width:72px}.dl-head{padding:8px 11px;gap:6px}.dl-title{font-size:21px}.dl-logo{width:44px;height:39px}.dl-mitra{font-size:12.5px}.dl-thumb{width:80px}.dl-thumb.tall{width:80px}.dl-card h3{font-size:12px}.dl-badge{font-size:8px;padding:2px 5px}}
 
 /* Jam Operasional + Atur Libur Khusus Resto */
-.jo{position:fixed;inset:0;z-index:41;background:#eef2f5;overflow-y:auto;display:none;color:#12212b;font-size:13px;line-height:1.45}
+.jo{position:fixed;inset:0;z-index:41;background:#eef2f5;overflow-y:auto;scroll-padding-bottom:84px;display:none;color:#12212b;font-size:13px;line-height:1.45}
 .jo.open{display:block}
 .jo-in{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
 .jo-head{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid #e3eaec;display:flex;align-items:center;gap:7px;padding:8px 14px}
@@ -1190,7 +1190,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .jo-head .sp{flex:1;min-width:2px}
 .jo-logo{flex:none;width:36px;height:32px;object-fit:contain;display:block}
 .jo-mitra{flex:none;font-size:13px;font-weight:700;color:#0b6e6e;white-space:nowrap}
-.jo-body{flex:1;padding:12px 14px 16px}
+.jo-body{flex:1;padding:12px 14px 28px}
 .jo-intro{margin:2px 2px 11px;color:#37474f;font-size:12.5px;line-height:1.5}
 .jo-intro .rb-dummy{margin-left:6px;vertical-align:2px}
 .jo-card{background:#fff;border:1px solid #dfe7ea;border-radius:13px;padding:13px 14px;box-shadow:0 1px 3px rgba(18,33,43,.05)}
@@ -1232,32 +1232,31 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .jo-save svg{flex:none;width:20px;height:20px;display:block}
 .jo-save:disabled{opacity:.55}
 .jo-cancel{flex:none;min-width:72px;border:1.5px solid #f0a35e;border-radius:10px;background:#fff;font:inherit;font-weight:800;font-size:14px;color:#e65100;cursor:pointer;min-height:48px}
-.lb-card{background:#fff;border:1px solid #dfe7ea;border-radius:13px;padding:14px;box-shadow:0 1px 3px rgba(18,33,43,.05)}
-.lb-card h3{margin:0 0 11px;font-size:14.5px;color:#102a33}
+.lb-card{background:#fff;border:1px solid #dfe7ea;border-radius:13px;padding:12px 14px;box-shadow:0 1px 3px rgba(18,33,43,.05)}
+.lb-card h3{margin:0 0 9px;font-size:14.5px;color:#102a33}
 .lb-grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.lb-lbl{display:block;font-size:11.5px;font-weight:700;color:#263238;margin:11px 0 5px}
+.lb-lbl{display:block;font-size:11.5px;font-weight:700;color:#263238;margin:9px 0 5px}
 .lb-grid2 .lb-lbl{margin-top:0}
-.lb-datewrap{position:relative;border:1.5px solid #b9c9cf;border-radius:10px;background:#fff;min-height:46px;display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer}
+.lb-datewrap{position:relative;border:1.5px solid #b9c9cf;border-radius:10px;background:#fff;height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;cursor:pointer}
 .lb-datewrap svg{flex:none;width:17px;height:17px;color:#546e7a}
 .lb-datewrap .tx{flex:1;min-width:0}
 .lb-datewrap .tx b{display:block;font-size:13px;font-weight:600;color:#12212b;line-height:1.25;white-space:nowrap}
-.lb-datewrap .tx small{display:block;font-size:10.5px;color:#78909c;line-height:1.25}
 .lb-datewrap input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
 .lb-sel,.lb-note-in{width:100%;border:1.5px solid #b9c9cf;border-radius:10px;padding:9px 10px;font:inherit;font-size:13px;background:#fff;color:#12212b}
-.lb-dur{font-size:12px;color:#546e7a;margin-top:7px}
-.lb-note-in{min-height:58px;resize:vertical;line-height:1.45}
-.lb-notify{display:flex;align-items:center;gap:11px;margin-top:12px;font-size:12px;color:#263238}
+.lb-dur{font-size:12px;color:#546e7a;margin-top:5px}
+.lb-note-in{min-height:52px;resize:vertical;line-height:1.45}
+.lb-notify{display:flex;align-items:center;gap:11px;margin-top:10px;font-size:12px;color:#263238}
 .lb-notify span{flex:1}
-.lb-cal{margin-top:13px;border:1px solid #dfe7ea;border-radius:11px;background:#f7fafb;padding:11px 12px}
+.lb-cal{margin-top:11px;border:1px solid #dfe7ea;border-radius:11px;background:#f7fafb;padding:9px 12px}
 .lb-calhead{display:flex;align-items:center;gap:6px}
 .lb-calhead b{flex:1;font-size:14px;color:#102a33}
 .lb-calnav{flex:none;width:28px;height:28px;border:0;background:none;font:inherit;font-size:17px;color:#546e7a;cursor:pointer;padding:0}
-.lb-calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:7px;text-align:center}
+.lb-calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px 2px;margin-top:5px;text-align:center}
 .lb-calgrid .dow{font-size:10.5px;font-weight:700;color:#78909c;padding:2px 0}
-.lb-calgrid .day{font-size:12px;color:#37474f;padding:4px 0;border-radius:7px;line-height:1.3}
+.lb-calgrid .day{font-size:12px;color:#37474f;padding:2.5px 0;border-radius:7px;line-height:1.3}
 .lb-calgrid .day.dim{color:#b0bec5}
 .lb-calgrid .day.libur{background:#ffe3d3;color:#d84315;font-weight:800}
-.lb-legend{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#546e7a;margin-top:8px}
+.lb-legend{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#546e7a;margin-top:6px}
 .lb-legend i{flex:none;width:14px;height:14px;border-radius:4px;background:#ffe3d3;display:block}
 .lb-up{background:#fff;border:1px solid #dfe7ea;border-radius:13px;padding:13px 14px;box-shadow:0 1px 3px rgba(18,33,43,.05);margin-top:9px}
 .lb-up .top{display:flex;align-items:flex-start;gap:9px}
@@ -1282,7 +1281,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .lb-link svg{flex:none;width:18px;height:18px;display:block}
 .lb-link small{font-size:10px;color:#b07d2b;font-weight:700;letter-spacing:.05em}
 .lb-ver{text-align:center;color:#78909c;font-size:11.5px;margin-top:14px}
-@media(max-width:380px){.jo-head{padding:8px 11px;gap:5px}.jo-title{font-size:16px}.jo-logo{width:32px;height:28px}.jo-mitra{font-size:11.5px}.jo-body{padding:11px 11px 14px}.jo-foot{padding-left:11px;padding-right:11px;gap:8px}.jo-save{font-size:11px;gap:6px}.jo-save svg{width:17px;height:17px}.jo-cancel{min-width:64px;font-size:13px}.lb-grid2{gap:8px}.lb-datewrap .tx b{font-size:12px}}
+@media(max-width:380px){.jo-head{padding:8px 11px;gap:5px}.jo-title{font-size:16px}.jo-logo{width:32px;height:28px}.jo-mitra{font-size:11.5px}.jo-body{padding:11px 11px 14px}.jo-foot{padding-left:11px;padding-right:11px;gap:8px}.jo-save{font-size:11px;gap:6px}.jo-save svg{width:17px;height:17px}.jo-cancel{min-width:64px;font-size:13px}.lb-grid2{gap:8px}.lb-datewrap .tx b{font-size:12px}.jo-intro{margin-bottom:8px}.lb-note-in{min-height:46px}.lb-calgrid .day{padding:1.5px 0}.lb-card{padding:11px 12px}}
 </style>
 </head>
 <body>
@@ -1698,8 +1697,8 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="lb-card">
    <h3>Pilih Rentang Tanggal Libur</h3>
    <div class="lb-grid2">
-    <div><label class="lb-lbl" for="lbStart">Tanggal Mulai</label><div class="lb-datewrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tx"><b id="lbStartTx">Pilih tanggal</b><small>Pilih tanggal</small></span><input id="lbStart" type="date" aria-label="Tanggal Mulai"></div></div>
-    <div><label class="lb-lbl" for="lbEnd">Tanggal Selesai</label><div class="lb-datewrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tx"><b id="lbEndTx">Pilih tanggal</b></span><input id="lbEnd" type="date" aria-label="Tanggal Selesai"></div></div>
+    <div><label class="lb-lbl" for="lbStart">Tanggal Mulai</label><div class="lb-datewrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tx"><b id="lbStartTx">25 Des 2026</b></span><input id="lbStart" type="date" aria-label="Tanggal Mulai"></div></div>
+    <div><label class="lb-lbl" for="lbEnd">Tanggal Selesai</label><div class="lb-datewrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="tx"><b id="lbEndTx">27 Des 2026</b></span><input id="lbEnd" type="date" aria-label="Tanggal Selesai"></div></div>
    </div>
    <div class="lb-dur" id="lbDur"></div>
    <label class="lb-lbl" for="lbReason">Alasan Tutup Sementara</label>
@@ -4470,10 +4469,10 @@ function lbCalRender(){
  $('lbCalGrid').innerHTML=html;
 }
 function lbDurRender(){
- $('lbStartTx').textContent=$('lbStart').value?lbFmt($('lbStart').value):'Pilih tanggal';
- $('lbEndTx').textContent=$('lbEnd').value?lbFmt($('lbEnd').value):'Pilih tanggal';
+ $('lbStartTx').textContent=$('lbStart').value?lbFmt($('lbStart').value):'\u2014';
+ $('lbEndTx').textContent=$('lbEnd').value?lbFmt($('lbEnd').value):'\u2014';
  var a=lbParse($('lbStart').value),b=lbParse($('lbEnd').value);
- if(!a||!b){$('lbDur').textContent='Pilih tanggal mulai dan selesai.';lbCalRender();return}
+ if(!a||!b){$('lbDur').textContent='Tanggal mulai dan selesai belum diisi.';lbCalRender();return}
  if(b<a){$('lbDur').textContent='Tanggal selesai harus setelah tanggal mulai.';lbCalRender();return}
  var n=Math.round((b-a)/86400000)+1,names=[];
  for(var i=0;i<n&&i<7;i++){var d=new Date(a);d.setDate(a.getDate()+i);names.push(lbDayName(d))}

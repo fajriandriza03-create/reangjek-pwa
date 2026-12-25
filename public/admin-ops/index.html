@@ -31,10 +31,11 @@ main{padding:12px 12px 6px}
 .pill-contoh{display:inline-block;background:#fef3c7;color:#92400e;font-size:9px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:2px 7px;vertical-align:1px;margin-left:7px;white-space:nowrap}
 h2.sec{font-size:14.5px;color:#0f2a3d;margin:16px 2px 8px;font-weight:700;letter-spacing:-.1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
-.stat{background:#fff;border:1px solid #e0e7eb;border-left:4px solid #f97316;border-radius:13px;padding:12px 13px;min-width:0;box-shadow:0 1px 3px rgba(15,42,61,.04);display:flex;flex-direction:column}
-.stat small{color:#64748b;font-size:11px;font-weight:700;letter-spacing:.2px;line-height:1.3;white-space:nowrap}
-.stat b{display:block;font-size:17px;line-height:1.25;margin:5px 0 4px;letter-spacing:-.3px;white-space:nowrap;font-weight:800}
-.stat span{font-size:11px;color:#475569;line-height:1.55;display:block}
+.stat{background:#fff;border:1px solid #dfe7ec;border-left:4px solid #f97316;border-radius:14px;padding:13px 14px 12px;min-width:0;min-height:120px;box-shadow:0 2px 6px rgba(15,42,61,.05);display:flex;flex-direction:column;justify-content:flex-start}
+.stat small{color:#5b6b7a;font-size:11px;font-weight:700;letter-spacing:.15px;line-height:1.3;white-space:nowrap}
+.stat b{display:block;font-size:18.5px;line-height:1.22;margin:6px 0 6px;letter-spacing:-.35px;white-space:nowrap;font-weight:800}
+.stat .sub{font-size:11.3px;color:#475569;line-height:1.5;display:block;letter-spacing:-.1px}
+.stat .sub i{display:block;font-style:normal;white-space:nowrap}
 .stat .up{color:#15803d;font-weight:800}
 .s-oranye{border-left-color:#f97316}.s-oranye b{color:#ea580c}
 .s-teal{border-left-color:#0d9488}.s-teal b{color:#0b6b6b}
@@ -42,24 +43,24 @@ h2.sec{font-size:14.5px;color:#0f2a3d;margin:16px 2px 8px;font-weight:700;letter
 .s-ungu{border-left-color:#9333ea}.s-ungu b{color:#7e22ce}
 .alert{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:12px;padding:11px 13px}
 .alert h3{font-size:13px;line-height:1.4;color:#92400e;display:flex;gap:8px;align-items:center}
-.alert h3 svg{width:20px;height:20px;flex:0 0 20px}
+.alert h3 svg{width:22px;height:22px;flex:0 0 22px}
 .alert ul{list-style:none;margin-top:6px}
 .alert li{color:#78350f;font-size:12px;line-height:1.55;padding-left:12px;position:relative}
 .alert li:before{content:"•";position:absolute;left:0}
 .link{color:#0b6b6b;font-weight:700;font-size:12.5px;margin-top:7px;display:inline-flex;gap:5px;align-items:center;padding:3px 0}
 .menu{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
-.mcard{background:#fff;border:1px solid #e0e7eb;border-radius:13px;padding:9px 10px;display:flex;align-items:center;gap:8px;text-align:left;min-height:58px;min-width:0;box-shadow:0 1px 3px rgba(15,42,61,.04)}
+.mcard{background:#fff;border:1px solid #dfe7ec;border-radius:14px;padding:10px 9px;display:flex;align-items:center;gap:7px;text-align:left;min-height:66px;min-width:0;box-shadow:0 2px 6px rgba(15,42,61,.05)}
 .mcard:active{background:#eef6f6}
-.mic{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:flex;align-items:center;justify-content:center}
-.mic svg{width:27px;height:27px}
-.mcard b{font-size:12px;letter-spacing:-.1px;color:#0f2a3d;line-height:1.3;flex:1;min-width:0;font-weight:700}
-.tag{font-size:9px;font-weight:800;border-radius:999px;padding:3px 7px;white-space:nowrap}
+.mic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.mic svg{width:32px;height:32px;display:block}
+.mcard b{font-size:11.9px;letter-spacing:-.15px;color:#0f2a3d;line-height:1.32;flex:1;min-width:0;font-weight:700}
+.tag{font-size:9px;font-weight:800;border-radius:999px;padding:3px 6px;white-space:nowrap;flex:0 0 auto}
 .t-merah{background:#fee2e2;color:#b91c1c}.t-oranye{background:#ffedd5;color:#c2410c}.t-teal{background:#ccfbf1;color:#0b6b6b}
 .rows{background:#fff;border:1px solid #e0e7eb;border-radius:13px;overflow:hidden;box-shadow:0 1px 3px rgba(15,42,61,.04)}
-.row{display:flex;gap:10px;align-items:center;padding:11px 12px;width:100%;text-align:left}
+.row{display:flex;gap:11px;align-items:center;padding:12px;width:100%;text-align:left}
 .row+.row{border-top:1px solid #e8edef}
-.ric{width:35px;height:35px;flex:0 0 35px;border-radius:11px;display:flex;align-items:center;justify-content:center}
-.ric svg{width:28px;height:28px}
+.ric{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.ric svg{width:33px;height:33px;display:block}
 .row .tx{flex:1;min-width:0}
 .row b{font-size:12.5px;color:#0f2a3d;line-height:1.35;display:block;font-weight:650}
 .row p{font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.45}
@@ -67,32 +68,32 @@ h2.sec{font-size:14.5px;color:#0f2a3d;margin:16px 2px 8px;font-weight:700;letter
 .st-oranye{background:#ffedd5;color:#c2410c}.st-kuning{background:#fef9c3;color:#854d0e}.st-biru{background:#dbeafe;color:#1d4ed8}
 .center-link{display:flex;justify-content:center;padding:11px;border-top:1px solid #e8edef;color:#0b6b6b;font-weight:700;font-size:12.5px;width:100%}
 .cardttl{font-size:13.5px;color:#0f2a3d;font-weight:700;display:flex;align-items:center;gap:9px}
-.cardttl .ric{width:34px;height:34px;flex-basis:34px}
-.cardttl .ric svg{width:27px;height:27px}
+.cardttl .ric{width:38px;height:38px;flex-basis:38px}
+.cardttl .ric svg{width:32px;height:32px}
 .bar-row{display:grid;grid-template-columns:146px 1fr 36px;gap:9px;align-items:center;margin-top:11px}
 .bar-row label{font-size:11.5px;color:#334155;white-space:nowrap}
 .bar-row .pct{font-weight:800;font-size:12.5px;text-align:right;grid-column:3;grid-row:1}
 .track{grid-column:2;grid-row:1;height:9px;background:#e6ecef;border-radius:999px;overflow:hidden}
 .fill{height:100%;border-radius:999px}
 .warnline{display:flex;gap:8px;align-items:flex-start;color:#92400e;font-size:11.5px;line-height:1.5;margin-top:12px}
-.warnline svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px}
+.warnline svg{width:20px;height:20px;flex:0 0 20px;margin-top:1px}
 .dashbtn{margin-top:12px;width:100%;border:1.5px dashed #b9c8d2;border-radius:11px;padding:12px;font-weight:700;color:#0f2a3d;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center;background:#fbfcfd}
-.dashbtn svg{width:20px;height:20px}
+.dashbtn svg{width:24px;height:24px}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12.5px;color:#334155}
 .kv b{color:#0f2a3d;white-space:nowrap;font-weight:650}
 .kv.sep{border-top:1px solid #e8edef;margin-top:5px;padding-top:9px}
 .note{font-size:11.5px;color:#64748b;margin-top:6px;line-height:1.5}
 .bigbtn{margin-top:12px;width:100%;background:#fff7ed;border:1.5px solid #fdba74;color:#c2410c;font-weight:800;border-radius:11px;padding:12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center}
-.bigbtn svg{width:21px;height:21px}
+.bigbtn svg{width:25px;height:25px}
 .announce h3{font-size:13.5px;color:#0f2a3d;display:flex;gap:9px;align-items:center}
-.announce h3 .ric{width:34px;height:34px;flex-basis:34px;background:#fff1e6}
-.announce h3 .ric svg{width:26px;height:26px}
+.announce h3 .ric{width:38px;height:38px;flex-basis:38px;background:#fff1e6}
+.announce h3 .ric svg{width:31px;height:31px}
 .announce li{list-style:none;color:#334155;font-size:12px;line-height:1.55;padding-left:12px;position:relative;margin-top:5px}
 .announce li:before{content:"•";position:absolute;left:0}
 footer{text-align:center;color:#64748b;font-size:11px;line-height:1.65;padding:16px 14px 4px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:#fff;border-top:1px solid #e0e7eb;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:40}
 nav button{border-radius:13px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#64748b;font-size:11px;font-weight:700;background:#fff;transition:background .18s,color .18s;min-height:55px;justify-content:center}
-nav button svg{width:24px;height:24px}
+nav button svg{width:25px;height:25px}
 nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;box-shadow:0 6px 14px rgba(21,101,216,.35)}
 .kosong{text-align:center;padding:52px 24px}
 .kosong h2{font-size:18px;color:#0f2a3d}
@@ -129,8 +130,8 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 .ditem:active{background:#eef6f6}
 .ditem.aktif{background:#e6f4f4;color:#0b6b6b}
 .ditem.aktif:before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#f97316}
-.dic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:flex;align-items:center;justify-content:center}
-.dic svg{width:28px;height:28px}
+.dic{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.dic svg{width:32px;height:32px;display:block}
 .ditem b{flex:1;min-width:0;font-size:13.5px;font-weight:650;color:#12212e;line-height:1.35}
 .ditem.aktif b{color:#0b6b6b}
 .dchev{color:#94a3b8;font-size:19px;font-weight:700;line-height:1;flex:0 0 auto}
@@ -144,26 +145,26 @@ body.drawer-buka{overflow:hidden}
   .brandtx small{font-size:9.5px}
   .hbtn{width:40px;height:40px;flex-basis:40px}
   .hbtn svg{width:27px;height:27px}
-  .stat{padding:11px 12px}
-  .stat b{font-size:15.8px}
-  .stat small{font-size:10.5px}
-  .stat span{font-size:10.5px}
+  .stat{padding:12px 12px 11px;min-height:114px}
+  .stat b{font-size:16.6px;margin:5px 0}
+  .stat small{font-size:10.6px}
+  .stat .sub{font-size:10.8px;line-height:1.48}
   .greet h1{font-size:14.8px}
-  .mcard{padding:8px 7px;gap:6px;min-height:57px}
-  .mcard b{font-size:11.4px}
+  .mcard{padding:9px 7px;gap:6px;min-height:64px}
+  .mcard b{font-size:10.9px}
   .mic{width:34px;height:34px;flex-basis:34px}
-  .mic svg{width:27px;height:27px}
-  .tag{font-size:8.4px;padding:2px 5px}
-  .ric{width:34px;height:34px;flex-basis:34px}
-  .ric svg{width:27px;height:27px}
+  .mic svg{width:29px;height:29px}
+  .tag{font-size:8.2px;padding:2px 4px}
+  .ric{width:37px;height:37px;flex-basis:37px}
+  .ric svg{width:31px;height:31px}
   .bar-row{grid-template-columns:126px 1fr 33px;gap:7px}
   .bar-row label{font-size:11.1px}
   main{padding:11px 10px 6px}
   header{padding:6px 10px;gap:4px}
   .ditem{gap:10px;padding:9px 8px}
   .ditem b{font-size:12.8px}
-  .dic{width:34px;height:34px;flex-basis:34px}
-  .dic svg{width:26px;height:26px}
+  .dic{width:36px;height:36px;flex-basis:36px}
+  .dic svg{width:30px;height:30px}
   .dprofil{padding:18px 16px 15px}
 }
 </style>
@@ -196,10 +197,10 @@ body.drawer-buka{overflow:hidden}
 
     <h2 class="sec">Ringkasan Hari Ini</h2>
     <div class="grid2">
-      <div class="stat s-oranye"><small>Total Omset Hari Ini</small><b>Rp 24.850.000</b><span><span class="up">▲ +15,4%</span> vs kemarin<br>684 transaksi</span></div>
-      <div class="stat s-teal"><small>Pesanan ReangFood</small><b>482 Pesanan</b><span>Aktif 38 • Selesai 422<br>Batal 22 pesanan</span></div>
-      <div class="stat s-biru"><small>Driver Online</small><b>142 / 185 Driver</b><span>Aktif jalan: 92 driver<br>Standby: 50 driver</span></div>
-      <div class="stat s-ungu"><small>Mitra Resto Aktif</small><b>218 / 294 Resto</b><span>218 resto buka &amp;<br>menerima order</span></div>
+      <div class="stat s-oranye"><small>Total Omset Hari Ini</small><b>Rp 24.850.000</b><span class="sub"><i><span class="up">▲ +15,4%</span> vs kemarin</i><i>684 transaksi</i></span></div>
+      <div class="stat s-teal"><small>Pesanan ReangFood</small><b>482 Pesanan</b><span class="sub"><i>Aktif 38 • Selesai 422</i><i>Batal 22 pesanan</i></span></div>
+      <div class="stat s-biru"><small>Driver Online</small><b>142 / 185 Driver</b><span class="sub"><i>Aktif jalan: 92 driver</i><i>Standby: 50 driver</i></span></div>
+      <div class="stat s-ungu"><small>Mitra Resto Aktif</small><b>218 / 294 Resto</b><span class="sub"><i>Buka &amp; menerima order:</i><i>218 resto</i></span></div>
     </div>
 
     <section class="alert">
@@ -216,25 +217,25 @@ body.drawer-buka{overflow:hidden}
 
     <h2 class="sec">Aktivitas Terbaru</h2>
     <div class="rows">
-      <button class="row" data-segera="Detail pesanan"><span class="ric" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="35" rx="4" fill="#e0f2f2" stroke="#0b8a8a" stroke-width="2.6"/><rect x="18" y="4" width="12" height="7" rx="3" fill="#0b8a8a"/><path d="M17 19h14M17 26h14M17 33h9" stroke="#0b6b6b" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tx"><b>Pesanan #RF-10294 • Dapur Test Resto</b><p>Driver: Toni Supriatna (Menuju Resto) • Rp 74.000 • 10:12 WIB</p></span><span class="st st-oranye">Dalam Proses</span></button>
-      <button class="row" data-segera="Verifikasi pencairan"><span class="ric" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="25" rx="5" fill="#2563eb"/><rect x="5" y="19" width="38" height="6" fill="#93c5fd"/><rect x="10" y="30" width="11" height="4" rx="2" fill="#fff"/></svg></span><span class="tx"><b>Pencairan Dana • Dapur Test Resto</b><p>BRI ****5421 • Rp 450.000 • Menunggu verifikasi</p></span><span class="st st-kuning">Perlu Verifikasi</span></button>
-      <button class="row" data-segera="Cek mitra baru"><span class="ric" style="background:#f3e8fd"><svg viewBox="0 0 48 48"><path d="M8 19 11 9h26l3 10a6 6 0 0 1-11 3.4A6.4 6.4 0 0 1 24 25a6.4 6.4 0 0 1-5-2.6A6 6 0 0 1 8 19z" fill="#9333ea"/><path d="M12 27v13h24V27" fill="#f3e8fd" stroke="#7e22ce" stroke-width="2.6"/><rect x="20" y="32" width="8" height="8" rx="1.6" fill="#9333ea"/></svg></span><span class="tx"><b>Mitra Baru • Warung Nasi Mang Jaka</b><p>Kec. Karangampel • Berkas pendaftaran terunggah</p></span><span class="st st-biru">Menunggu Cek</span></button>
+      <button class="row" data-segera="Detail pesanan"><span class="ric" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="37" rx="4.5" fill="#fff" stroke="#0b8a8a" stroke-width="2.8"/><rect x="17" y="3" width="14" height="8" rx="3.5" fill="#0b6b6b"/><circle cx="24" cy="7" r="2" fill="#ffd23e"/><path d="M16.5 18h15M16.5 24.5h15M16.5 31h8" stroke="#5b8a8a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="35" r="8" fill="#f97316" stroke="#fff" stroke-width="2.4"/><path d="m30.5 35.2 2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"><b>Pesanan #RF-10294 • Dapur Test Resto</b><p>Driver: Toni Supriatna (Menuju Resto) • Rp 74.000 • 10:12 WIB</p></span><span class="st st-oranye">Dalam Proses</span></button>
+      <button class="row" data-segera="Verifikasi pencairan"><span class="ric" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#2563eb"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#1d4ed8"/><rect x="4" y="21" width="40" height="5.5" fill="#93c5fd"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#1e3a8a"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#dbeafe"/><circle cx="13" cy="10" r="6.4" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><text x="13" y="13" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="Arial">Rp</text></svg></span><span class="tx"><b>Pencairan Dana • Dapur Test Resto</b><p>BRI ****5421 • Rp 450.000 • Menunggu verifikasi</p></span><span class="st st-kuning">Perlu Verifikasi</span></button>
+      <button class="row" data-segera="Cek mitra baru"><span class="ric" style="background:#f3e8fd"><svg viewBox="0 0 48 48"><path d="M7 19 10.5 8h27L41 19a6.2 6.2 0 0 1-11.4 3.2A6.6 6.6 0 0 1 24 25a6.6 6.6 0 0 1-5.6-2.8A6.2 6.2 0 0 1 7 19z" fill="#9333ea"/><path d="M16.5 8.6 19 19a6.2 6.2 0 0 1-5.9 3.4L10.5 8.6zM31.5 8.6 29 19a6.2 6.2 0 0 0 5.9 3.4l2.6-13.8z" fill="#c084fc"/><path d="M11 28v12.5h26V28" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.7"/><rect x="19.5" y="31.5" width="9" height="9" rx="1.8" fill="#9333ea"/><circle cx="37" cy="37" r="7.6" fill="#2563eb" stroke="#fff" stroke-width="2.4"/><path d="M37 33.4v4.4M34.8 35.6h4.4" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/></svg></span><span class="tx"><b>Mitra Baru • Warung Nasi Mang Jaka</b><p>Kec. Karangampel • Berkas pendaftaran terunggah</p></span><span class="st st-biru">Menunggu Cek</span></button>
       <button class="center-link" data-segera="Semua aktivitas">Lihat Semua Aktivitas &nbsp;›</button>
     </div>
 
     <h2 class="sec">Monitoring Driver &amp; Armada</h2>
     <section class="card">
-      <b class="cardttl"><span class="ric" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="3" y="13" width="13" height="13" rx="3" fill="#f97316"/><circle cx="9.5" cy="19.5" r="3.4" fill="#ffd23e"/><path d="M15 29h7l3-7h6l4 8h4" fill="none" stroke="#0b8a8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 22l-2-6h5" fill="none" stroke="#0f2a3d" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="36" r="6" fill="#22303c"/><circle cx="14" cy="36" r="2.6" fill="#cbd5e1"/><circle cx="37" cy="36" r="6" fill="#22303c"/><circle cx="37" cy="36" r="2.6" fill="#cbd5e1"/><path d="M14 36h10l4-8" fill="none" stroke="#0b6b6b" stroke-width="3.2" stroke-linecap="round"/></svg></span>Status Driver Indramayu</b>
+      <b class="cardttl"><span class="ric" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="2.5" y="10" width="15" height="15" rx="3.5" fill="#f97316"/><rect x="2.5" y="10" width="15" height="5" rx="2.5" fill="#ea580c"/><circle cx="10" cy="19.5" r="3.6" fill="#ffd23e"/><path d="M10 16.6c.8-1.6 2.8-2 4.2-1" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/><path d="M16 27.5h8.5l2.6-6.5h5.4l3.8 7.5h3.2" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 27.5c4.5 3.4 9.5 4.6 15 3.4l-1.6 4.4H20z" fill="#14a3a3"/><path d="M32.5 21 30.6 14h5.6" fill="none" stroke="#0f2a3d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.4" cy="13" r="2.4" fill="#0f2a3d"/><circle cx="41.5" cy="29.5" r="2.7" fill="#ffd23e" stroke="#ea580c" stroke-width="1.4"/><circle cx="13.5" cy="37" r="6.4" fill="#22303c"/><circle cx="13.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="13.5" cy="37" r="1.2" fill="#475569"/><circle cx="37.5" cy="37" r="6.4" fill="#22303c"/><circle cx="37.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="37.5" cy="37" r="1.2" fill="#475569"/><path d="M13.5 37h11l4.5-7" fill="none" stroke="#0b6b6b" stroke-width="3.3" stroke-linecap="round"/><path d="M20 40.5h9" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></svg></span>Status Driver Indramayu</b>
       <div class="bar-row"><label>Aktif Mengantar: 92 Driver</label><span class="pct" style="color:#0b8a8a">50%</span><div class="track"><div class="fill" style="width:50%;background:#14a3a3"></div></div></div>
       <div class="bar-row"><label>Standby / Online: 50 Driver</label><span class="pct" style="color:#16a34a">27%</span><div class="track"><div class="fill" style="width:27%;background:#22c55e"></div></div></div>
       <div class="bar-row"><label>Offline / Istirahat: 43 Driver</label><span class="pct" style="color:#64748b">23%</span><div class="track"><div class="fill" style="width:23%;background:#94a3b8"></div></div></div>
       <p class="warnline"><svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 3 22 20H2z"/><path d="M12 10v4.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#fff"/></svg><span>2 Driver dalam status suspend sementara (pelanggaran SOP)</span></p>
-      <button class="dashbtn" data-segera="Peta live tracking driver"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6b" stroke-width="2.1"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#f97316" stroke="none"/></svg>Buka Peta Live Tracking Driver</button>
+      <button class="dashbtn" data-segera="Peta live tracking driver"><svg viewBox="0 0 48 48"><path d="M24 44S10 31.5 10 20a14 14 0 0 1 28 0c0 11.5-14 24-14 24z" fill="#0b8a8a"/><path d="M24 44S10 31.5 10 20a14 14 0 0 1 7-12.2C14 11 12.5 15 12.5 20c0 9 7.6 18.4 11.5 24z" fill="#14a3a3"/><circle cx="24" cy="20" r="6" fill="#fff"/><circle cx="24" cy="20" r="3.4" fill="#f97316"/></svg>Buka Peta Live Tracking Driver</button>
     </section>
 
     <h2 class="sec">Status Keuangan &amp; Kas Hari Ini</h2>
     <section class="card">
-      <b class="cardttl"><span class="ric" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="25" rx="5" fill="#2563eb"/><rect x="5" y="19" width="38" height="6" fill="#93c5fd"/><rect x="10" y="30" width="11" height="4" rx="2" fill="#fff"/></svg></span>Keuangan Hari Ini (25 Des 2026)</b>
+      <b class="cardttl"><span class="ric" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#2563eb"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#1d4ed8"/><rect x="4" y="21" width="40" height="5.5" fill="#93c5fd"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#1e3a8a"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#dbeafe"/><circle cx="13" cy="10" r="6.4" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><text x="13" y="13" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="Arial">Rp</text></svg></span>Keuangan Hari Ini (25 Des 2026)</b>
       <div style="margin-top:8px">
         <div class="kv"><span>Total Dana Masuk (Gross)</span><b>Rp 24.850.000</b></div>
         <div class="kv"><span>Komisi Platform (15%)</span><b>Rp 3.727.500</b></div>
@@ -242,20 +243,20 @@ body.drawer-buka{overflow:hidden}
         <div class="kv"><span>Pencairan Diproses</span><b>Rp 3.850.000 (8 Mitra)</b></div>
       </div>
       <p class="note">Pencairan otomatis terjadwal pukul 16:00 WIB. <b>SEGERA</b> — belum aktif, masih contoh.</p>
-      <button class="bigbtn" data-segera="Kelola pencairan dana"><svg viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.1"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/></svg>Kelola Pencairan Dana (6 Menunggu)</button>
+      <button class="bigbtn" data-segera="Kelola pencairan dana"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#ea580c"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#c2410c"/><rect x="4" y="21" width="40" height="5.5" fill="#fdba74"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#7c2d12"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#ffedd5"/></svg>Kelola Pencairan Dana (6 Menunggu)</button>
     </section>
 
     <h2 class="sec">Tiket Bantuan &amp; Pengaduan Aktif</h2>
     <div class="rows">
-      <div class="row" style="cursor:default"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><path d="M7 15h34v8a5 5 0 0 0 0 10v8H7v-8a5 5 0 0 0 0-10z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.6"/><path d="M30 15v26" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><circle cx="18" cy="28" r="5" fill="#f97316"/></svg></span><span class="tx"><b>Tiket Bantuan Belum Selesai (8 Tiket)</b></span></div>
-      <button class="row" data-segera="Tiket TK-3029"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><path d="M7 15h34v8a5 5 0 0 0 0 10v8H7v-8a5 5 0 0 0 0-10z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.6"/><path d="M30 15v26" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><circle cx="18" cy="28" r="5" fill="#f97316"/></svg></span><span class="tx"><b>#TK-3029 • Resto Sate Ayam Indramayu</b><p>Kendala: Printer Bluetooth tidak mencetak pesanan • SLA: 12 mnt lagi</p></span><span class="st st-oranye">Berjalan</span></button>
-      <button class="row" data-segera="Tiket TK-3025"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><rect x="3" y="13" width="13" height="13" rx="3" fill="#f97316"/><circle cx="9.5" cy="19.5" r="3.4" fill="#ffd23e"/><path d="M15 29h7l3-7h6l4 8h4" fill="none" stroke="#0b8a8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 22l-2-6h5" fill="none" stroke="#0f2a3d" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="36" r="6" fill="#22303c"/><circle cx="14" cy="36" r="2.6" fill="#cbd5e1"/><circle cx="37" cy="36" r="6" fill="#22303c"/><circle cx="37" cy="36" r="2.6" fill="#cbd5e1"/><path d="M14 36h10l4-8" fill="none" stroke="#0b6b6b" stroke-width="3.2" stroke-linecap="round"/></svg></span><span class="tx"><b>#TK-3025 • Driver Ahmad Fauzi</b><p>Kendala: Salah nominal tunai COD • SLA: 28 mnt lagi</p></span><span class="st st-kuning">Menunggu</span></button>
+      <div class="row" style="cursor:default"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><path d="M6 14h36v8.5a5.5 5.5 0 0 0 0 11V42H6v-8.5a5.5 5.5 0 0 0 0-11z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.7"/><path d="M6 20h36" stroke="#fdba74" stroke-width="2.2"/><path d="M32 14v28" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><path d="m18 21 2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" fill="#f97316"/></svg></span><span class="tx"><b>Tiket Bantuan Belum Selesai (8 Tiket)</b></span></div>
+      <button class="row" data-segera="Tiket TK-3029"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><path d="M6 14h36v8.5a5.5 5.5 0 0 0 0 11V42H6v-8.5a5.5 5.5 0 0 0 0-11z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.7"/><path d="M6 20h36" stroke="#fdba74" stroke-width="2.2"/><path d="M32 14v28" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><path d="m18 21 2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" fill="#f97316"/></svg></span><span class="tx"><b>#TK-3029 • Resto Sate Ayam Indramayu</b><p>Kendala: Printer Bluetooth tidak mencetak pesanan • SLA: 12 mnt lagi</p></span><span class="st st-oranye">Berjalan</span></button>
+      <button class="row" data-segera="Tiket TK-3025"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><rect x="2.5" y="10" width="15" height="15" rx="3.5" fill="#f97316"/><rect x="2.5" y="10" width="15" height="5" rx="2.5" fill="#ea580c"/><circle cx="10" cy="19.5" r="3.6" fill="#ffd23e"/><path d="M10 16.6c.8-1.6 2.8-2 4.2-1" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/><path d="M16 27.5h8.5l2.6-6.5h5.4l3.8 7.5h3.2" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 27.5c4.5 3.4 9.5 4.6 15 3.4l-1.6 4.4H20z" fill="#14a3a3"/><path d="M32.5 21 30.6 14h5.6" fill="none" stroke="#0f2a3d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.4" cy="13" r="2.4" fill="#0f2a3d"/><circle cx="41.5" cy="29.5" r="2.7" fill="#ffd23e" stroke="#ea580c" stroke-width="1.4"/><circle cx="13.5" cy="37" r="6.4" fill="#22303c"/><circle cx="13.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="13.5" cy="37" r="1.2" fill="#475569"/><circle cx="37.5" cy="37" r="6.4" fill="#22303c"/><circle cx="37.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="37.5" cy="37" r="1.2" fill="#475569"/><path d="M13.5 37h11l4.5-7" fill="none" stroke="#0b6b6b" stroke-width="3.3" stroke-linecap="round"/><path d="M20 40.5h9" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tx"><b>#TK-3025 • Driver Ahmad Fauzi</b><p>Kendala: Salah nominal tunai COD • SLA: 28 mnt lagi</p></span><span class="st st-kuning">Menunggu</span></button>
       <button class="center-link" data-segera="Semua tiket bantuan">Lihat Semua Tiket Bantuan (8)</button>
     </div>
 
     <h2 class="sec">Pengumuman Internal Admin</h2>
     <section class="card announce">
-      <h3><span class="ric"><svg viewBox="0 0 24 24" fill="#f97316"><path d="M3 10v4l4 .6V9.4zM7 9.4 19 4v16l-12-5.4z"/><path d="M9.5 15.6v3.9a2 2 0 0 0 4 0v-2.7" fill="none" stroke="#f97316" stroke-width="2"/></svg></span>Pengumuman Operasional:</h3>
+      <h3><span class="ric"><svg viewBox="0 0 48 48"><path d="M5 19v10l7 1.2V17.8zM12 17.8 38 7v34L12 30.2z" fill="#f97316"/><path d="M12 17.8 38 7v6L12 22z" fill="#fb923c"/><path d="M17 31v7.5a5 5 0 0 0 10 0V34" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/><path d="M42.5 17c2.8 4.2 2.8 9.8 0 14" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round"/></svg></span>Pengumuman Operasional:</h3>
       <ul>
         <li>Pemeliharaan server terjadwal hari Minggu 27 Des 2026 pukul 01:00 - 03:00 WIB.</li>
         <li>Harap prioritaskan verifikasi berkas Mitra Resto baru untuk promo akhir tahun.</li>
@@ -311,14 +312,14 @@ function segera(nama){toast(nama+' — SEGERA, belum aktif. Ini masih data conto
 
 /* ikon gambar 2D berwarna, digambar sendiri */
 var IKON={
- pesanan:'<svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="35" rx="4" fill="#e0f2f2" stroke="#0b8a8a" stroke-width="2.6"/><rect x="18" y="4" width="12" height="7" rx="3" fill="#0b8a8a"/><path d="M17 19h14M17 26h14M17 33h9" stroke="#0b6b6b" stroke-width="3" stroke-linecap="round"/></svg>',
- verifikasi:'<svg viewBox="0 0 48 48"><path d="M8 19 11 9h26l3 10a6 6 0 0 1-11 3.4A6.4 6.4 0 0 1 24 25a6.4 6.4 0 0 1-5-2.6A6 6 0 0 1 8 19z" fill="#f59e0b"/><path d="M12 27v13h24V27" fill="#e0f2f2" stroke="#0b8a8a" stroke-width="2.6"/><path d="m19.5 33.5 3.2 3.2 6-6.2" fill="none" stroke="#16a34a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
- driver:'<svg viewBox="0 0 48 48"><rect x="3" y="13" width="13" height="13" rx="3" fill="#f97316"/><circle cx="9.5" cy="19.5" r="3.4" fill="#ffd23e"/><path d="M15 29h7l3-7h6l4 8h4" fill="none" stroke="#0b8a8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 22l-2-6h5" fill="none" stroke="#0f2a3d" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="36" r="6" fill="#22303c"/><circle cx="14" cy="36" r="2.6" fill="#cbd5e1"/><circle cx="37" cy="36" r="6" fill="#22303c"/><circle cx="37" cy="36" r="2.6" fill="#cbd5e1"/><path d="M14 36h10l4-8" fill="none" stroke="#0b6b6b" stroke-width="3.2" stroke-linecap="round"/></svg>',
- cair:'<svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="25" rx="5" fill="#2563eb"/><rect x="5" y="19" width="38" height="6" fill="#93c5fd"/><rect x="10" y="30" width="11" height="4" rx="2" fill="#fff"/></svg>',
- tiket:'<svg viewBox="0 0 48 48"><path d="M7 15h34v8a5 5 0 0 0 0 10v8H7v-8a5 5 0 0 0 0-10z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.6"/><path d="M30 15v26" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><circle cx="18" cy="28" r="5" fill="#f97316"/></svg>',
- pelanggan:'<svg viewBox="0 0 48 48"><circle cx="18" cy="17" r="7" fill="#0b8a8a"/><path d="M5 41c1.4-7.6 6.4-11 13-11s11.6 3.4 13 11z" fill="#14a3a3"/><circle cx="34" cy="19" r="5.6" fill="#f59e0b"/><path d="M31 30.6c6-.4 10.4 3 11.6 10.4H33c-.4-4.4-1.2-7.8-2-10.4z" fill="#fbbf24"/></svg>',
- promo:'<svg viewBox="0 0 48 48"><path d="M8 8h17l15 15-17 17L8 25z" fill="#0b8a8a"/><circle cx="17" cy="17" r="4" fill="#fff"/><path d="M20 33 33 20" stroke="#ffd23e" stroke-width="3.4" stroke-linecap="round"/><circle cx="22" cy="22" r="2.6" fill="#ffd23e"/><circle cx="31" cy="31" r="2.6" fill="#ffd23e"/></svg>',
- laporan:'<svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="5" fill="#e0f2f2" stroke="#0b8a8a" stroke-width="2.6"/><path d="M14 33l7-8 5 4 8-11" fill="none" stroke="#ea580c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 18h5v5" fill="none" stroke="#ea580c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+ pesanan:'<svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="37" rx="4.5" fill="#fff" stroke="#0b8a8a" stroke-width="2.8"/><rect x="17" y="3" width="14" height="8" rx="3.5" fill="#0b6b6b"/><circle cx="24" cy="7" r="2" fill="#ffd23e"/><path d="M16.5 18h15M16.5 24.5h15M16.5 31h8" stroke="#5b8a8a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="35" r="8" fill="#f97316" stroke="#fff" stroke-width="2.4"/><path d="m30.5 35.2 2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ verifikasi:'<svg viewBox="0 0 48 48"><path d="M7 19 10.5 8h27L41 19a6.2 6.2 0 0 1-11.4 3.2A6.6 6.6 0 0 1 24 25a6.6 6.6 0 0 1-5.6-2.8A6.2 6.2 0 0 1 7 19z" fill="#f59e0b"/><path d="M16.5 8.6 19 19a6.2 6.2 0 0 1-5.9 3.4L10.5 8.6zM31.5 8.6 29 19a6.2 6.2 0 0 0 5.9 3.4l2.6-13.8z" fill="#0b8a8a" opacity=".85"/><path d="M11 28v12.5h26V28" fill="#eef7f7" stroke="#0b8a8a" stroke-width="2.7"/><rect x="19.5" y="31.5" width="9" height="9" rx="1.8" fill="#0b6b6b"/><circle cx="37" cy="37" r="7.6" fill="#16a34a" stroke="#fff" stroke-width="2.4"/><path d="m33.8 37.2 2.4 2.4 4.2-4.6" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ driver:'<svg viewBox="0 0 48 48"><rect x="2.5" y="10" width="15" height="15" rx="3.5" fill="#f97316"/><rect x="2.5" y="10" width="15" height="5" rx="2.5" fill="#ea580c"/><circle cx="10" cy="19.5" r="3.6" fill="#ffd23e"/><path d="M10 16.6c.8-1.6 2.8-2 4.2-1" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/><path d="M16 27.5h8.5l2.6-6.5h5.4l3.8 7.5h3.2" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 27.5c4.5 3.4 9.5 4.6 15 3.4l-1.6 4.4H20z" fill="#14a3a3"/><path d="M32.5 21 30.6 14h5.6" fill="none" stroke="#0f2a3d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.4" cy="13" r="2.4" fill="#0f2a3d"/><circle cx="41.5" cy="29.5" r="2.7" fill="#ffd23e" stroke="#ea580c" stroke-width="1.4"/><circle cx="13.5" cy="37" r="6.4" fill="#22303c"/><circle cx="13.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="13.5" cy="37" r="1.2" fill="#475569"/><circle cx="37.5" cy="37" r="6.4" fill="#22303c"/><circle cx="37.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="37.5" cy="37" r="1.2" fill="#475569"/><path d="M13.5 37h11l4.5-7" fill="none" stroke="#0b6b6b" stroke-width="3.3" stroke-linecap="round"/><path d="M20 40.5h9" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></svg>',
+ cair:'<svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#2563eb"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#1d4ed8"/><rect x="4" y="21" width="40" height="5.5" fill="#93c5fd"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#1e3a8a"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#dbeafe"/><circle cx="13" cy="10" r="6.4" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><text x="13" y="13" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="Arial">Rp</text></svg>',
+ tiket:'<svg viewBox="0 0 48 48"><path d="M6 14h36v8.5a5.5 5.5 0 0 0 0 11V42H6v-8.5a5.5 5.5 0 0 0 0-11z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.7"/><path d="M6 20h36" stroke="#fdba74" stroke-width="2.2"/><path d="M32 14v28" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><path d="m18 21 2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" fill="#f97316"/></svg>',
+ pelanggan:'<svg viewBox="0 0 48 48"><circle cx="34" cy="16" r="6.4" fill="#f2c49b"/><path d="M27.8 15.5c.2-4.6 3-7 6.2-7s6 2.4 6.2 7c-2-1.8-4-2.6-6.2-2.6s-4.2.8-6.2 2.6z" fill="#7c4a21"/><path d="M25 41c.9-7 4.4-10.4 9-10.4S42.1 34 43 41z" fill="#f59e0b"/><circle cx="17" cy="15" r="7.6" fill="#f2c49b"/><path d="M9.6 14.6C9.8 9.2 13 6 17 6s7.2 3.2 7.4 8.6c-2.4-2.1-4.8-3-7.4-3s-5 .9-7.4 3z" fill="#22303c"/><path d="M4 42c1.2-8.2 6-12.2 13-12.2S28.8 33.8 30 42z" fill="#0b8a8a"/><path d="M13.5 30.8 17 35l3.5-4.2-2.2-1.1a3.4 3.4 0 0 1-2.6 0z" fill="#e0f2f2"/></svg>',
+ promo:'<svg viewBox="0 0 48 48"><path d="M7 7h18l16 16-18 18L7 25z" fill="#0b8a8a"/><path d="M7 7h18l4 4H11z" fill="#14a3a3"/><circle cx="16" cy="16" r="4.2" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#f97316"/><path d="M19.5 34.5 34.5 19.5" stroke="#ffd23e" stroke-width="3.8" stroke-linecap="round"/><circle cx="22" cy="22" r="3.1" fill="#ffd23e"/><circle cx="32" cy="32" r="3.1" fill="#ffd23e"/></svg>',
+ laporan:'<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="#eef7f7" stroke="#0b8a8a" stroke-width="2.7"/><path d="M13 13v22h22" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="27" width="5" height="8" rx="1.4" fill="#14a3a3"/><rect x="24.5" y="22" width="5" height="13" rx="1.4" fill="#f59e0b"/><rect x="32" y="16" width="5" height="19" rx="1.4" fill="#2563eb"/><path d="M15 24l7-6 5 3.5L35 13" fill="none" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 12.6h5.4V18" fill="none" stroke="#ea580c" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 var MENU=[
  ['pesanan','Pesanan Masuk','38 Aktif','t-merah','#e6f4f4'],

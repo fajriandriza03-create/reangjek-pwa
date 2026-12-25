@@ -155,6 +155,112 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 #toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:96px;background:#0f2a3d;color:#fff;font-size:12.8px;font-weight:600;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center;line-height:1.45}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
 
+/* pencarian penuh tab Pesanan */
+#cariWrap{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:#f5f7f8;z-index:50;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.cari-bar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #e0e7eb;display:flex;align-items:center;gap:6px;padding:9px 10px}
+.cari-kembali,.cari-filterbtn{width:40px;height:44px;flex:0 0 40px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.cari-kembali:active,.cari-filterbtn:active{background:#eef4f5}
+.cari-kembali svg{width:26px;height:26px}
+.cari-filterbtn svg{width:25px;height:25px}
+.cari-kotak{flex:1;min-width:0;display:flex;align-items:center;gap:7px;border:1.8px solid #0b8a8a;border-radius:12px;height:46px;padding:0 6px 0 11px;background:#fff}
+.cari-kotak>svg{width:21px;height:21px;flex:0 0 21px}
+.cari-kotak input{flex:1;min-width:0;border:none;outline:none;font:inherit;font-size:15px;color:#12212e;background:none;height:100%}
+.cari-kotak input::placeholder{color:#7d8b97;font-size:13.5px}
+.cari-x,.cari-mik{width:34px;height:38px;flex:0 0 34px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.cari-x svg{width:22px;height:22px}.cari-mik svg{width:22px;height:22px}
+.chip-kat{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 12px 4px;-webkit-overflow-scrolling:touch}
+.chip-kat::-webkit-scrollbar{display:none}
+.chip-kat button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1.5px solid #d7e1e7;background:#fff;color:#334155;font-size:13px;font-weight:650;border-radius:11px;padding:9px 13px;white-space:nowrap}
+.chip-kat button svg{width:20px;height:20px}
+.chip-kat button.aktif{border-color:#0b8a8a;background:#e6f4f4;color:#0b6b6b;font-weight:800}
+.cari-isi{padding:6px 12px 0}
+.cari-judul{font-size:15.5px;color:#0f2a3d;font-weight:750;line-height:1.4;margin:12px 2px 4px}
+.cari-judul .pill-contoh{margin-left:6px}
+.hasil-kartu{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e0e7eb;border-radius:15px;padding:13px 14px 12px;margin-top:11px;box-shadow:0 2px 6px rgba(15,42,61,.05)}
+.hasil-kartu:active{background:#f7fafa}
+.hk-atas{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hk-badge{font-size:10.5px;font-weight:800;border-radius:999px;padding:3.5px 9px;white-space:nowrap}
+.hk-pesanan{background:#ffedd5;color:#c2410c}.hk-resto{background:#ccfbf1;color:#0b6b6b}.hk-driver{background:#dbeafe;color:#1d4ed8}.hk-pelanggan{background:#f3e8fd;color:#7e22ce}
+.hk-meta{font-size:12.3px;color:#475569}.hk-meta b{color:#0f2a3d}
+.hk-status{margin-left:auto}
+.hasil-kartu h3{display:flex;align-items:center;gap:8px;font-size:15px;color:#0f2a3d;line-height:1.38;margin-top:9px;font-weight:750}
+.hasil-kartu h3 svg{width:24px;height:24px;flex:0 0 24px}
+.hasil-kartu p{font-size:13px;color:#475569;line-height:1.5;margin-top:4px}
+.hasil-kartu p .bintang{color:#f59e0b;font-weight:800}
+.hk-bawah{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:13px;color:#334155}
+.riwayat-kepala{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 4px}
+.riwayat-kepala h2{font-size:15.5px;color:#0f2a3d;font-weight:750}
+.riwayat-kepala button{color:#0b6b6b;font-weight:750;font-size:13px;padding:6px 2px}
+.riwayat-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 2px;font-size:14.5px;color:#22303c;border-bottom:1px solid #edf1f3}
+.riwayat-item svg{width:21px;height:21px;flex:0 0 21px}
+.riwayat-kosong{color:#64748b;font-size:13px;padding:10px 2px;line-height:1.55}
+.cari-kosong{margin-top:14px;background:#fff;border:1.5px dashed #c3d2db;border-radius:15px;padding:30px 20px;text-align:center;color:#64748b;font-size:13px;line-height:1.6}
+.cari-kosong b{display:block;color:#0f2a3d;font-size:14.5px;margin-bottom:5px}
+body.cari-buka,body.filter-buka{overflow:hidden}
+
+/* sheet filter pesanan: nav bawah tetap terlihat di bawah sheet */
+#filterWrap{position:fixed;inset:0;z-index:52;visibility:hidden}
+#filterWrap.buka{visibility:visible}
+#filterScrim{position:absolute;top:0;left:0;right:0;bottom:calc(69px + env(safe-area-inset-bottom));background:rgba(10,25,38,.52);opacity:0;transition:opacity .25s}
+#filterWrap.buka #filterScrim{opacity:1}
+#filterSheet{position:absolute;left:50%;bottom:calc(69px + env(safe-area-inset-bottom));width:100%;max-width:520px;max-height:calc(100dvh - 84px);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 34px rgba(15,42,61,.28);transform:translate(-50%,105%);transition:transform .3s ease;display:flex;flex-direction:column;overflow:hidden}
+#filterWrap.buka #filterSheet{transform:translate(-50%,0)}
+#filterSheet.geser{transition:none}
+.filter-kepala{flex:0 0 auto;padding:7px 16px 10px;border-bottom:1px solid #e8edef;touch-action:none}
+.filter-handle{width:52px;height:6px;border-radius:999px;background:#cbd5e1;margin:1px auto 9px}
+.filter-judulbar{display:flex;align-items:center;gap:8px}
+.filter-judulbar h2{flex:1;min-width:0;font-size:18px;color:#0b6b6b;font-weight:800;letter-spacing:-.2px}
+#btnFilterReset{color:#ea580c;font-weight:800;font-size:14px;padding:9px 8px}
+#btnFilterX{width:42px;height:42px;flex:0 0 42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#f1f5f7}
+#btnFilterX:active{background:#dcebee}
+#btnFilterX svg{width:24px;height:24px}
+.filter-isi{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:13px 16px 6px}
+.filter-isi h3{font-size:14.5px;color:#0f2a3d;font-weight:750;margin-top:13px}
+.filter-isi h3:first-child{margin-top:0}
+.filter-isi .filter-sub{font-size:13px;color:#475569;margin-top:3px}
+.layanan-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.layanan-kartu{display:flex;align-items:center;gap:7px;text-align:left;border:1.6px solid #d7e1e7;background:#fff;border-radius:14px;padding:8px 9px;min-height:56px;min-width:0}
+.layanan-kartu.terpilih{border-color:#0b8a8a;background:#eef7f7}
+.layanan-kartu .kotakcentang{width:23px;height:23px;flex:0 0 23px;border-radius:7px;border:2px solid #94a3b8;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:900;line-height:1}
+.layanan-kartu.terpilih .kotakcentang{background:#0b8a8a;border-color:#0b8a8a}
+.layanan-kartu .lay-ikon{width:33px;height:33px;flex:0 0 33px;display:flex;align-items:center;justify-content:center}
+.layanan-kartu .lay-ikon svg{width:33px;height:33px;display:block}
+.layanan-kartu b{display:block;font-size:12.9px;color:#0f2a3d;line-height:1.28;overflow-wrap:anywhere}
+.layanan-kartu small{display:block;font-size:11px;color:#475569;line-height:1.35;margin-top:2px}
+.chip-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip-filter button{display:inline-flex;align-items:center;gap:7px;border:1.6px solid #d7e1e7;background:#fff;color:#22303c;font-size:12.4px;font-weight:650;border-radius:12px;padding:7px 10px;min-height:40px}
+.chip-filter button.terpilih{border-color:#0b8a8a;background:#eef7f7;color:#0b6b6b;font-weight:750}
+.chip-filter .kotakcentang{width:21px;height:21px;flex:0 0 21px;border-radius:6px;border:2px solid #94a3b8;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:900;line-height:1}
+.chip-filter button.terpilih .kotakcentang{background:#0b8a8a;border-color:#0b8a8a}
+.chip-filter .lingkaran{width:21px;height:21px;flex:0 0 21px;border-radius:50%;border:2px solid #94a3b8;background:#fff;display:flex;align-items:center;justify-content:center}
+.chip-filter button.terpilih .lingkaran{border-color:#0b8a8a;background:#0b8a8a;color:#fff;font-size:14px;font-weight:900}
+.filter-kaki{flex:0 0 auto;display:flex;gap:11px;padding:11px 16px 13px;border-top:1px solid #e8edef;background:#fff}
+#btnFilterTerapkan{flex:1;min-width:0;background:linear-gradient(160deg,#f97316,#ea580c);color:#fff;font-weight:850;font-size:14px;letter-spacing:.2px;border-radius:13px;padding:14px 8px;box-shadow:0 7px 16px rgba(234,88,12,.3)}
+#btnFilterBatal{flex:0 0 104px;border:1.6px solid #cbd5e1;background:#fff;color:#0f2a3d;font-weight:800;font-size:14.5px;border-radius:13px;padding:14px 8px}
+.filter-catatan{font-size:11px;color:#64748b;line-height:1.5;margin-top:12px}
+@media(max-width:380px){
+  .cari-bar{padding:8px 7px;gap:3px}
+  .cari-kembali,.cari-filterbtn{width:36px;flex-basis:36px}
+  .cari-kotak{padding-left:9px}
+  .cari-x,.cari-mik{width:31px;flex-basis:31px}
+  .chip-kat{padding-left:10px;padding-right:10px}
+  .cari-isi{padding-left:10px;padding-right:10px}
+  .hasil-kartu h3{font-size:14.2px}
+  .filter-isi{padding-left:13px;padding-right:13px}
+  .filter-kepala{padding-left:13px;padding-right:13px}
+  .filter-kaki{padding-left:13px;padding-right:13px}
+  .layanan-grid{gap:8px}
+  .layanan-kartu{gap:7px;padding:10px 8px;min-height:66px}
+  .layanan-kartu .kotakcentang{width:22px;height:22px;flex-basis:22px}
+  .layanan-kartu .lay-ikon{width:34px;height:34px;flex-basis:34px}
+  .layanan-kartu .lay-ikon svg{width:34px;height:34px}
+  .layanan-kartu b{font-size:12.8px}
+  .layanan-kartu small{font-size:10.6px}
+  .chip-filter button{font-size:12.7px;padding:9px 11px}
+  #btnFilterBatal{flex-basis:92px}
+  #btnFilterTerapkan{font-size:13px}
+}
+
 /* drawer hamburger: langsung profil, tanpa logo+tulisan di atasnya */
 #drawerWrap{position:fixed;inset:0;z-index:55;visibility:hidden}
 #drawerWrap.buka{visibility:visible}
@@ -324,7 +430,7 @@ body.drawer-buka{overflow:hidden}
   </main>
 
   <main id="pesananView" class="hidden">
-    <label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="#7d8b97" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="inputCariPesanan" type="search" placeholder="Cari ID Pesanan, Resto, atau Driver..." autocomplete="off"></label>
+    <label class="cari" id="kotakCariPesanan" role="button" aria-label="Buka pencarian pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#7d8b97" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="inputCariPesanan" type="search" placeholder="Cari ID Pesanan, Resto, atau Driver..." autocomplete="off" readonly tabindex="-1"></label>
     <div class="tabstatus" id="tabStatusPesanan"></div>
     <section class="ringkasan-pesanan">Total Aktif: <b style="color:#15803d">38</b><span class="titik">•</span>Menunggu Resto: <b style="color:#ea580c">8</b><span class="titik">•</span>Menuju Resto: <b style="color:#ea580c">12</b><span class="titik">•</span>Diantar Driver: <b style="color:#1d4ed8">18</b><span class="pill-contoh">DATA CONTOH</span></section>
     <div id="daftarPesanan"></div>
@@ -362,6 +468,33 @@ body.drawer-buka{overflow:hidden}
     </div>
     <p class="dfoot">PT ReangJek Ojek Online Indramayu • 2026</p>
   </aside>
+</div>
+
+<div id="cariWrap" class="hidden" role="dialog" aria-label="Pencarian pesanan">
+  <div class="cari-bar">
+    <button class="cari-kembali" id="btnCariKembali" aria-label="Kembali ke tab Pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a3d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5.5 4.5 12 11 18.5"/></svg></button>
+    <label class="cari-kotak"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6b" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="inputCariPenuh" type="text" inputmode="search" enterkeyhint="search" placeholder="Cari ID Pesanan, Resto, atau Driver..." autocomplete="off"><button class="cari-x hidden" id="btnCariHapus" aria-label="Hapus teks pencarian"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#94a3b8"/><path d="m9 9 6 6M15 9l-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="cari-mik" id="btnCariMik" aria-label="Cari dengan suara"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="#334155" stroke="none"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></label>
+    <button class="cari-filterbtn" id="btnFilterDariCari" aria-label="Filter pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.3" fill="#fff"/><circle cx="9.7" cy="12" r="2.3" fill="#fff"/><circle cx="17.2" cy="17" r="2.3" fill="#fff"/></svg></button>
+  </div>
+  <div class="chip-kat" id="chipKategoriCari"></div>
+  <div class="cari-isi">
+    <div id="hasilCari"></div>
+    <div class="riwayat-kepala"><h2>Pencarian Terakhir</h2><button id="btnHapusRiwayat">Hapus Semua</button></div>
+    <div id="riwayatCari"></div>
+    <p class="filter-catatan"><b>DATA CONTOH</b> — hasil pencarian di layar ini contoh, belum data asli. Tidak ada nomor HP di sini.</p>
+  </div>
+</div>
+
+<div id="filterWrap" aria-hidden="true">
+  <div id="filterScrim"></div>
+  <section id="filterSheet" role="dialog" aria-label="Filter Pesanan">
+    <div class="filter-kepala" id="filterKepala">
+      <div class="filter-handle"></div>
+      <div class="filter-judulbar"><h2>Filter Pesanan</h2><button id="btnFilterReset">Reset</button><button id="btnFilterX" aria-label="Tutup filter"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a3d" stroke-width="2.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    </div>
+    <div class="filter-isi" id="filterIsi"></div>
+    <div class="filter-kaki"><button id="btnFilterTerapkan">TERAPKAN FILTER (3 Layanan)</button><button id="btnFilterBatal">Batal</button></div>
+  </section>
 </div>
 <div id="toast" role="status"></div>
 
@@ -468,6 +601,24 @@ function ikonAksi(nama){
  if(nama==='Hubungi Resto')return IKON_KP.telepon;
  return IKON_KP.cari;
 }
+/* filter contoh tab Pesanan: semua kartu contoh layanan ReangFood */
+var FILTER_AWAL={layanan:['ride','car','food'],status:['menunggu','diproses','diantar'],bayar:['semua'],urut:'terbaru'};
+var filterTerap={layanan:FILTER_AWAL.layanan.slice(),status:FILTER_AWAL.status.slice(),bayar:FILTER_AWAL.bayar.slice(),urut:FILTER_AWAL.urut};
+PESANAN.forEach(function(o){
+ o.layanan='food';
+ o.fstatus=(o.status==='Menunggu Resto'||o.status==='Mencari Driver')?'menunggu':(o.status==='Sedang Diantar'?'diantar':'diproses');
+ o.bayar=o.total.indexOf('Tunai')>-1?'tunai':'reangpay';
+ o.nilai=parseInt(o.total.replace(/[^0-9]/g,''),10)||0;
+});
+function lolosFilter(o){
+ if(filterTerap.layanan.indexOf(o.layanan)<0)return false;
+ if(filterTerap.status.indexOf('semua')<0&&filterTerap.status.indexOf(o.fstatus)<0)return false;
+ if(filterTerap.bayar.indexOf('semua')<0&&filterTerap.bayar.indexOf(o.bayar)<0)return false;
+ return true;
+}
+function filterBerubahDariAwal(){
+ return JSON.stringify(filterTerap)!==JSON.stringify(FILTER_AWAL);
+}
 function renderPesanan(){
  $('tabStatusPesanan').innerHTML=TAB_PESANAN.map(function(t){
   return '<button data-tabpesanan="'+t[0]+'" class="'+(t[0]===tabPesananAktif?'aktif':'')+'">'+t[1]+'</button>';
@@ -475,15 +626,21 @@ function renderPesanan(){
  Array.prototype.forEach.call($('tabStatusPesanan').querySelectorAll('button'),function(b){
   b.onclick=function(){tabPesananAktif=b.getAttribute('data-tabpesanan');renderPesanan()};
  });
- var q=($('inputCariPesanan').value||'').trim().toLowerCase();
  var tampil=PESANAN.filter(function(o){
   var cocokTab=tabPesananAktif==='aktif'||tabPesananAktif==='semua'||o.grup===tabPesananAktif;
-  if(!cocokTab)return false;
-  if(!q)return true;
-  return (o.id+' '+o.resto+' '+o.driver+' '+o.pelanggan+' '+o.item).toLowerCase().indexOf(q)>-1;
+  return cocokTab&&lolosFilter(o);
  });
+ if(filterTerap.urut==='terlama')tampil=tampil.slice().reverse();
+ if(filterTerap.urut==='nilai')tampil=tampil.slice().sort(function(a,b){return b.nilai-a.nilai});
  if(!tampil.length){
-  $('daftarPesanan').innerHTML='<div class="kp-kosong"><b>Tidak ada pesanan contoh di tab ini</b>DATA CONTOH — pesanan contoh yang ada hanya di tab Aktif, Perlu Diproses, dan Sedang Diantar.</div>';
+  $('daftarPesanan').innerHTML='<div class="kp-kosong"><b>Tidak ada pesanan contoh yang cocok</b>DATA CONTOH — coba longgarkan filter atau pindah tab status.'
+  +(filterBerubahDariAwal()?'<br><button class="btn-muat" id="btnResetFilterPesanan" style="margin-top:14px">Reset Filter</button>':'')
+  +'</div>';
+  var br=$('btnResetFilterPesanan');
+  if(br)br.onclick=function(){
+   filterTerap={layanan:FILTER_AWAL.layanan.slice(),status:FILTER_AWAL.status.slice(),bayar:FILTER_AWAL.bayar.slice(),urut:FILTER_AWAL.urut};
+   renderPesanan();toast('Filter dikembalikan ke awal — data contoh.');
+  };
  }else{
   $('daftarPesanan').innerHTML=tampil.map(function(o){
    return '<article class="kartu-pesanan">'
@@ -500,9 +657,9 @@ function renderPesanan(){
  }
  $('muatInfo').textContent='Menampilkan '+tampil.length+' dari 38 pesanan aktif';
 }
-$('inputCariPesanan').addEventListener('input',renderPesanan);
-$('btnCariPesanan').onclick=function(){$('inputCariPesanan').focus();$('inputCariPesanan').scrollIntoView({block:'center',behavior:'smooth'})};
-$('btnFilterPesanan').onclick=function(){segera('Filter pesanan')};
+$('btnCariPesanan').onclick=function(){bukaCari()};
+$('kotakCariPesanan').addEventListener('click',function(){bukaCari()});
+$('btnFilterPesanan').onclick=function(){bukaFilter()};
 $('btnMuatPesanan').onclick=function(){segera('Muat pesanan lebih banyak')};
 document.addEventListener('click',function(e){
  var a=e.target.closest?e.target.closest('[data-aksi-pesanan]'):null;
@@ -511,6 +668,245 @@ document.addEventListener('click',function(e){
  if(m)pilihTab('pesanan');
 });
 renderPesanan();
+
+/* pencarian penuh + filter tab Pesanan: dummy DATA CONTOH */
+var IKON_LAYANAN={
+ ride:IKON.driver,
+ car:'<svg viewBox="0 0 48 48"><path d="M9 30l3.2-10.5A5 5 0 0 1 17 16h14a5 5 0 0 1 4.8 3.5L39 30" fill="#14a3a3"/><path d="M15.5 22.5 18 17.5h12l2.5 5z" fill="#d9f2f2"/><rect x="6" y="29" width="36" height="8" rx="3.5" fill="#0b6b6b"/><circle cx="13.5" cy="33" r="2.6" fill="#ffd23e"/><circle cx="34.5" cy="33" r="2.6" fill="#ffd23e"/><circle cx="14" cy="39" r="4.6" fill="#22303c"/><circle cx="14" cy="39" r="2" fill="#e2e8f0"/><circle cx="34" cy="39" r="4.6" fill="#22303c"/><circle cx="34" cy="39" r="2" fill="#e2e8f0"/></svg>',
+ food:'<svg viewBox="0 0 48 48"><path d="M8 19a16 10 0 0 1 32 0z" fill="#f59e0b"/><circle cx="17" cy="13.5" r="1.7" fill="#fff7ed"/><circle cx="25" cy="11.5" r="1.7" fill="#fff7ed"/><circle cx="32" cy="14.5" r="1.7" fill="#fff7ed"/><path d="M7 23c4 3 7-2 11 1s7-2 11 0 7-2 12-1v3H7z" fill="#22c55e"/><rect x="8" y="27" width="32" height="5" rx="2.5" fill="#b45309"/><path d="M8 34h32a8 6 0 0 1-32 0z" fill="#fbbf24"/></svg>',
+ mart:'<svg viewBox="0 0 48 48"><path d="M5 9h6l4.5 24h24L43 15H13" fill="none" stroke="#64748b" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20h24M17.5 27h21" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="40" r="4" fill="#334155"/><circle cx="36" cy="40" r="4" fill="#334155"/><rect x="22" y="8" width="12" height="9" rx="2" fill="#f97316"/></svg>',
+ jastip:'<svg viewBox="0 0 48 48"><path d="M12 15h20l2.5 27h-25z" fill="#ec4899"/><path d="M17 15a5.5 5.5 0 0 1 11 0" fill="none" stroke="#be185d" stroke-width="3.4"/><path d="M28 21h14l2 21H30z" fill="#f59e0b"/><path d="M32 21a4.5 4.5 0 0 1 9 0" fill="none" stroke="#b45309" stroke-width="3.2"/></svg>',
+ express:'<svg viewBox="0 0 48 48"><path d="M8 17 24 9l16 8v19L24 44 8 36z" fill="#d97706"/><path d="M8 17l16 8 16-8M24 25v19" fill="none" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/><path d="M16 13l16 8" stroke="#fbbf24" stroke-width="4.4"/></svg>'
+};
+var LAYANAN_FILTER=[
+ ['ride','ReangRide','Ojek Motor'],['car','ReangCar','Taksimeter/Mobil'],
+ ['food','ReangFood','Pesan Antar Makanan'],['mart','ReangMart','Belanja Kebutuhan'],
+ ['jastip','ReangJastip','Jasa Titip'],['express','ReangExpress','Kirim Barang']
+];
+var STATUS_FILTER=[['semua','Semua'],['menunggu','Menunggu Konfirmasi'],['diproses','Sedang Diproses'],['diantar','Sedang Diantar'],['selesai','Selesai'],['batal','Dibatalkan']];
+var BAYAR_FILTER=[['semua','Semua'],['reangpay','ReangPay (E-Wallet)'],['tunai','Tunai / COD']];
+var URUT_FILTER=[['terbaru','Terbaru (Default)'],['terlama','Terlama'],['nilai','Nilai Tertinggi']];
+
+var cariTerbuka=false,filterTerbuka=false,tutupCariSetelahFilter=false,abaikanPop=false;
+function mundurProgram(){abaikanPop=true;try{history.back()}catch(e){abaikanPop=false}}
+var katCariAktif='semua';
+var RIWAYAT_AWAL=['RF-10294','Toni Supriatna','Sate Ayam','Warung Nasi Mang Jaka'];
+function bacaRiwayat(){
+ try{
+  var v=localStorage.getItem('rj_admin_ops_cari_terakhir');
+  if(v===null)return RIWAYAT_AWAL.slice();
+  var a=JSON.parse(v);return Array.isArray(a)?a:[];
+ }catch(e){return RIWAYAT_AWAL.slice()}
+}
+function simpanRiwayat(a){try{localStorage.setItem('rj_admin_ops_cari_terakhir',JSON.stringify(a))}catch(e){}}
+function catatRiwayat(q){
+ q=(q||'').trim();if(!q)return;
+ var a=bacaRiwayat().filter(function(x){return x.toLowerCase()!==q.toLowerCase()});
+ a.unshift(q);simpanRiwayat(a.slice(0,6));
+}
+var HASIL_CARI=[];
+PESANAN.forEach(function(o){
+ HASIL_CARI.push({kat:'pesanan',cari:o.id+' '+o.resto+' '+o.item+' '+o.driver+' '+o.pelanggan,
+  meta:'<b>ID: '+o.id+'</b> • '+o.jam,judul:o.resto,ikon:IKON_KP.toko,
+  sub:o.item.split(',')[0]+' • Driver: '+o.driver.replace(/ \(REANG-[0-9]+\)/,''),
+  badge:o.status,kelas:o.kelas,bawah:'Rp '+o.total.split('•')[0].replace('Rp','').trim()});
+});
+[
+ ['Dapur Sambal Indramayu','Jl. Pemuda No. 12 • 28 Menu Aktif • Rating 4.7','Buka','b-tiba','4 pesanan aktif'],
+ ['Dapur Mama Rasa Indramayu','Jl. Gatot Subroto No. 5 • 14 Menu Aktif','','','Tutup Sementara'],
+ ['Warung Nasi Mang Jaka','Jl. Raya Karangampel • 18 Menu Aktif • Rating 4.8','Buka','b-tiba','2 pesanan aktif'],
+ ['Rumah Makan Padang Sederhana','Jl. Sudirman No. 88 • 32 Menu Aktif • Rating 4.6','Buka','b-tiba','3 pesanan aktif']
+].forEach(function(r){
+ HASIL_CARI.push({kat:'resto',cari:r[0]+' '+r[1],meta:'',judul:r[0],ikon:IKON_KP.toko,
+  sub:r[1].replace(/Rating ([0-9.]+)/,'Rating $1 <span class="bintang">★</span>'),
+  badge:r[2],kelas:r[3],bawah:r[4]});
+});
+[
+ ['Dapuria Supriatna (REANG-1402)','Driver Motor • Indramayu Kota • Rating 4.9','Sedang Mengantar'],
+ ['Toni Supriatna (REANG-1284)','Driver Motor • Indramayu Kota • Rating 4.95','Menuju Resto'],
+ ['Agus Raharjo (REANG-0542)','Driver Motor • Jatibarang • Rating 4.9','Sedang Mengantar'],
+ ['Dedi Mulyadi (REANG-0982)','Driver Motor • Karangampel • Rating 4.85','Tiba di Resto']
+].forEach(function(d){
+ HASIL_CARI.push({kat:'driver',cari:d[0]+' '+d[1],meta:'',judul:d[0],ikon:IKON_KP.motor,
+  sub:d[1].replace(/Rating ([0-9.]+)/,'Rating $1 <span class="bintang">★</span>'),
+  badge:d[2],kelas:'b-diantar',bawah:''});
+});
+['Rizky Pratama','Ibu Siti Aminah','Hendra Wijaya','Budi Santoso'].forEach(function(n){
+ HASIL_CARI.push({kat:'pelanggan',cari:n,meta:'',judul:n,ikon:IKON_KP.orang,sub:'Pelanggan contoh Indramayu',badge:'',kelas:'',bawah:''});
+});
+var KAT_CARI=[['semua','Semua',''],['resto','Resto',IKON_KP.toko],['pesanan','ID Pesanan',IKON.pesanan],['driver','Driver',IKON_KP.motor],['pelanggan','Pelanggan',IKON_KP.orang]];
+var LABEL_KAT={pesanan:'Pesanan',resto:'Mitra Resto',driver:'Driver',pelanggan:'Pelanggan'};
+function hasilCocok(){
+ var q=($('inputCariPenuh').value||'').trim().toLowerCase();
+ if(!q)return[];
+ return HASIL_CARI.filter(function(h){return h.cari.toLowerCase().indexOf(q)>-1});
+}
+function renderCari(){
+ var q=($('inputCariPenuh').value||'').trim();
+ $('btnCariHapus').classList.toggle('hidden',!q);
+ var cocok=hasilCocok();
+ var hitung={semua:cocok.length,resto:0,pesanan:0,driver:0,pelanggan:0};
+ cocok.forEach(function(h){hitung[h.kat]++});
+ $('chipKategoriCari').innerHTML=KAT_CARI.map(function(k){
+  return '<button data-katcari="'+k[0]+'" class="'+(katCariAktif===k[0]?'aktif':'')+'">'+(k[2]||'')+k[1]+' ('+hitung[k[0]]+')</button>';
+ }).join('');
+ Array.prototype.forEach.call($('chipKategoriCari').querySelectorAll('button'),function(b){
+  b.onclick=function(){katCariAktif=b.getAttribute('data-katcari');renderCari()};
+ });
+ if(!q){
+  $('hasilCari').innerHTML='<p class="cari-judul">Cari pesanan, resto, driver, atau pelanggan<span class="pill-contoh">DATA CONTOH</span></p>';
+ }else{
+  var tampil=cocok.filter(function(h){return katCariAktif==='semua'||h.kat===katCariAktif});
+  var judul='<p class="cari-judul">Hasil Pencarian untuk &quot;'+q.replace(/</g,'&lt;')+'&quot; ('+cocok.length+' ditemukan)<span class="pill-contoh">DATA CONTOH</span></p>';
+  if(!tampil.length){
+   $('hasilCari').innerHTML=judul+'<div class="cari-kosong"><b>Tidak ada hasil contoh</b>DATA CONTOH — coba kata lain, misalnya Dapur, Toni, atau RF-10294.</div>';
+  }else{
+   $('hasilCari').innerHTML=judul+tampil.map(function(h){
+    return '<button class="hasil-kartu" data-hasilcari="'+LABEL_KAT[h.kat]+' '+h.judul.replace(/"/g,'')+'">'
+    +'<span class="hk-atas"><span class="hk-badge hk-'+h.kat+'">'+LABEL_KAT[h.kat]+'</span>'
+    +(h.meta?'<span class="hk-meta">• '+h.meta+'</span>':'')
+    +(h.kat==='driver'&&h.badge?'<span class="hk-badge '+h.kelas+' hk-status">'+h.badge+'</span>':'')
+    +'</span>'
+    +'<h3>'+h.ikon+'<span>'+h.judul+'</span></h3>'
+    +'<p>'+h.sub+'</p>'
+    +((h.kat!=='driver'&&h.badge)||h.bawah?'<span class="hk-bawah">'+(h.kat!=='driver'&&h.badge?'<span class="hk-badge '+h.kelas+'">'+h.badge+'</span>':'')+(h.bawah?'<span>• '+h.bawah+'</span>':'')+'</span>':'')
+    +'</button>';
+   }).join('');
+  }
+ }
+ var riw=bacaRiwayat();
+ $('btnHapusRiwayat').classList.toggle('hidden',!riw.length);
+ $('riwayatCari').innerHTML=riw.length?riw.map(function(r){
+  return '<button class="riwayat-item" data-riwayat="'+r.replace(/"/g,'&quot;')+'"><svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>'+r.replace(/</g,'&lt;')+'</span></button>';
+ }).join(''):'<p class="riwayat-kosong">Belum ada pencarian terakhir.</p>';
+ Array.prototype.forEach.call($('riwayatCari').querySelectorAll('[data-riwayat]'),function(b){
+  b.onclick=function(){$('inputCariPenuh').value=b.getAttribute('data-riwayat');katCariAktif='semua';renderCari();$('inputCariPenuh').focus()};
+ });
+ Array.prototype.forEach.call($('hasilCari').querySelectorAll('[data-hasilcari]'),function(b){
+  b.onclick=function(){catatRiwayat($('inputCariPenuh').value);renderCari();segera('Detail '+b.getAttribute('data-hasilcari'))};
+ });
+}
+function bukaCari(){
+ if(cariTerbuka)return;
+ cariTerbuka=true;katCariAktif='semua';
+ $('inputCariPenuh').value='';
+ $('cariWrap').classList.remove('hidden');
+ document.body.classList.add('cari-buka');
+ renderCari();
+ try{history.pushState({rjCari:1},'')}catch(e){}
+ setTimeout(function(){$('inputCariPenuh').focus()},60);
+}
+function tutupCari(dariPop){
+ if(!cariTerbuka)return;
+ cariTerbuka=false;
+ $('cariWrap').classList.add('hidden');
+ document.body.classList.remove('cari-buka');
+ if(!dariPop&&history.state&&history.state.rjCari)mundurProgram();
+}
+$('btnCariKembali').onclick=function(){tutupCari(false)};
+$('inputCariPenuh').addEventListener('input',function(){katCariAktif='semua';renderCari()});
+$('inputCariPenuh').addEventListener('keydown',function(e){
+ if(e.key==='Enter'){e.preventDefault();catatRiwayat($('inputCariPenuh').value);renderCari()}
+});
+$('btnCariHapus').onclick=function(){$('inputCariPenuh').value='';katCariAktif='semua';renderCari();$('inputCariPenuh').focus()};
+$('btnCariMik').onclick=function(){segera('Cari dengan suara')};
+$('btnHapusRiwayat').onclick=function(){simpanRiwayat([]);renderCari();toast('Pencarian terakhir dihapus.')};
+$('btnFilterDariCari').onclick=function(){bukaFilter()};
+
+/* sheet filter */
+var filterDraf=null;
+function salinFilter(f){return{layanan:f.layanan.slice(),status:f.status.slice(),bayar:f.bayar.slice(),urut:f.urut}}
+function chipCentang(grup,nilai,label){
+ var pilih=filterDraf[grup].indexOf(nilai)>-1;
+ return '<button data-fgrup="'+grup+'" data-fnilai="'+nilai+'" class="'+(pilih?'terpilih':'')+'" aria-pressed="'+pilih+'"><span class="kotakcentang">'+(pilih?'✓':'')+'</span>'+label+'</button>';
+}
+function renderFilter(){
+ $('filterIsi').innerHTML=
+  '<h3>Layanan ReangJek</h3><p class="filter-sub">Pilih layanan untuk memfilter pesanan</p>'
+  +'<div class="layanan-grid">'+LAYANAN_FILTER.map(function(l){
+    var pilih=filterDraf.layanan.indexOf(l[0])>-1;
+    return '<button class="layanan-kartu'+(pilih?' terpilih':'')+'" data-fgrup="layanan" data-fnilai="'+l[0]+'" aria-pressed="'+pilih+'"><span class="kotakcentang">'+(pilih?'✓':'')+'</span><span class="lay-ikon">'+IKON_LAYANAN[l[0]]+'</span><span><b>'+l[1]+'</b><small>'+l[2]+'</small></span></button>';
+  }).join('')+'</div>'
+  +'<h3>Status Pesanan</h3><div class="chip-filter">'+STATUS_FILTER.map(function(x){return chipCentang('status',x[0],x[1])}).join('')+'</div>'
+  +'<h3>Metode Pembayaran</h3><div class="chip-filter">'+BAYAR_FILTER.map(function(x){return chipCentang('bayar',x[0],x[1])}).join('')+'</div>'
+  +'<h3>Urutkan Berdasarkan</h3><div class="chip-filter">'+URUT_FILTER.map(function(x){
+    var pilih=filterDraf.urut===x[0];
+    return '<button data-furut="'+x[0]+'" class="'+(pilih?'terpilih':'')+'" aria-pressed="'+pilih+'"><span class="lingkaran">'+(pilih?'✓':'')+'</span>'+x[1]+'</button>';
+  }).join('')+'</div>'
+  +'<p class="filter-catatan"><b>DATA CONTOH</b> — 7 kartu contoh tab Pesanan semuanya ReangFood. Filter diterapkan ke kartu contoh itu.</p>';
+ Array.prototype.forEach.call($('filterIsi').querySelectorAll('[data-fgrup]'),function(b){
+  b.onclick=function(){
+   var grup=b.getAttribute('data-fgrup'),nilai=b.getAttribute('data-fnilai');
+   var arr=filterDraf[grup],i=arr.indexOf(nilai);
+   if(grup==='layanan'){
+    if(i>-1)arr.splice(i,1);else arr.push(nilai);
+   }else if(nilai==='semua'){
+    filterDraf[grup]=['semua'];
+   }else{
+    var j=arr.indexOf('semua');if(j>-1)arr.splice(j,1);
+    i=arr.indexOf(nilai);
+    if(i>-1)arr.splice(i,1);else arr.push(nilai);
+    if(!arr.length)filterDraf[grup]=['semua'];
+   }
+   renderFilter();
+  };
+ });
+ Array.prototype.forEach.call($('filterIsi').querySelectorAll('[data-furut]'),function(b){
+  b.onclick=function(){filterDraf.urut=b.getAttribute('data-furut');renderFilter()};
+ });
+ $('btnFilterTerapkan').textContent='TERAPKAN FILTER ('+filterDraf.layanan.length+' Layanan)';
+}
+function bukaFilter(){
+ if(filterTerbuka)return;
+ filterTerbuka=true;filterDraf=salinFilter(filterTerap);
+ renderFilter();
+ var w=$('filterWrap');w.classList.add('buka');w.setAttribute('aria-hidden','false');
+ document.body.classList.add('filter-buka');
+ try{history.pushState({rjFilter:1},'')}catch(e){}
+}
+function tutupFilter(dariPop){
+ if(!filterTerbuka)return;
+ filterTerbuka=false;
+ var w=$('filterWrap'),sh=$('filterSheet');
+ sh.classList.remove('geser');sh.style.transform='';
+ w.classList.remove('buka');w.setAttribute('aria-hidden','true');
+ document.body.classList.remove('filter-buka');
+ if(!dariPop&&history.state&&history.state.rjFilter)mundurProgram();
+}
+$('btnFilterX').onclick=function(){tutupFilter(false)};
+$('btnFilterBatal').onclick=function(){tutupFilter(false)};
+$('filterScrim').onclick=function(){tutupFilter(false)};
+$('btnFilterReset').onclick=function(){filterDraf=salinFilter(FILTER_AWAL);renderFilter()};
+$('btnFilterTerapkan').onclick=function(){
+ filterTerap=salinFilter(filterDraf);
+ renderPesanan();
+ tutupCariSetelahFilter=cariTerbuka;
+ tutupFilter(false);
+ toast('Filter diterapkan ('+filterTerap.layanan.length+' layanan) — data contoh.');
+ if(tutupCariSetelahFilter&&!(history.state&&history.state.rjFilter)){
+  /* bila history.back tidak berjalan, tutup cari langsung */
+  setTimeout(function(){if(tutupCariSetelahFilter){tutupCariSetelahFilter=false;tutupCari(false)}},80);
+ }
+};
+/* geser turun dari kepala sheet untuk menutup */
+(function(){
+ var kepala=$('filterKepala'),sh=$('filterSheet'),y0=null,dy=0;
+ kepala.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;dy=0},{passive:true});
+ kepala.addEventListener('touchmove',function(e){
+  if(y0===null)return;
+  dy=e.touches[0].clientY-y0;
+  if(dy>0){sh.classList.add('geser');sh.style.transform='translate(-50%,'+dy+'px)'}
+ },{passive:true});
+ function selesai(){
+  if(y0===null)return;
+  var jauh=dy>72;y0=null;dy=0;
+  sh.classList.remove('geser');sh.style.transform='';
+  if(jauh)tutupFilter(false);
+ }
+ kepala.addEventListener('touchend',selesai,{passive:true});
+ kepala.addEventListener('touchcancel',selesai,{passive:true});
+})();
+
 
 /* drawer hamburger */
 var IKON_DRAWER={
@@ -564,9 +960,22 @@ function tutupDrawer(dariPop){
  d.classList.remove('geser');d.style.transform='';
  w.classList.remove('buka');w.setAttribute('aria-hidden','true');
  document.body.classList.remove('drawer-buka');
- if(!dariPop&&history.state&&history.state.rjDrawer){try{history.back()}catch(e){}}
+ if(!dariPop&&history.state&&history.state.rjDrawer)mundurProgram();
 }
-window.addEventListener('popstate',function(){if(drawerTerbuka)tutupDrawer(true);else if(tabAktif==='pesanan')pilihTab('beranda',true)});
+window.addEventListener('popstate',function(){
+ if(abaikanPop){
+  abaikanPop=false;
+  if(tutupCariSetelahFilter){tutupCariSetelahFilter=false;setTimeout(function(){tutupCari(false)},30)}
+  return;
+ }
+ if(filterTerbuka){
+  tutupFilter(true);
+  if(tutupCariSetelahFilter){tutupCariSetelahFilter=false;setTimeout(function(){tutupCari(false)},30)}
+ }
+ else if(cariTerbuka)tutupCari(true);
+ else if(drawerTerbuka)tutupDrawer(true);
+ else if(tabAktif==='pesanan')pilihTab('beranda',true);
+});
 $('btnDrawerX').onclick=function(){tutupDrawer(false)};
 $('drawerScrim').onclick=function(){tutupDrawer(false)};
 Array.prototype.forEach.call(document.querySelectorAll('[data-drawer]'),function(b){
@@ -618,7 +1027,7 @@ function tolak(judul,pesan,masuk,keluar){
  $('guardJudul').textContent=judul;$('guardPesan').textContent=pesan;
  $('btnMasuk').classList.toggle('hidden',!masuk);
  $('btnKeluar').classList.toggle('hidden',!keluar);
- $('guardView').classList.remove('hidden');$('appView').classList.add('hidden');$('pesananView').classList.add('hidden');$('kosongView').classList.add('hidden');$('brandBeranda').classList.remove('hidden');$('brandPesanan').classList.add('hidden');$('navBawah').classList.add('hidden');
+ $('guardView').classList.remove('hidden');$('appView').classList.add('hidden');$('pesananView').classList.add('hidden');$('kosongView').classList.add('hidden');$('brandBeranda').classList.remove('hidden');$('brandPesanan').classList.add('hidden');$('navBawah').classList.add('hidden');$('cariWrap').classList.add('hidden');$('filterWrap').classList.remove('buka');cariTerbuka=false;filterTerbuka=false;document.body.classList.remove('cari-buka');document.body.classList.remove('filter-buka');
 }
 $('btnMasuk').onclick=function(){location.href='/'};
 $('btnKeluar').onclick=async function(){

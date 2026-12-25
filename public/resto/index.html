@@ -1732,6 +1732,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
 .tk-catbtn{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
 .tk-catbtn .tx{flex:1;min-width:0;overflow-wrap:break-word}
 .tk-catbtn svg{width:18px;height:18px;flex:none;color:#64748b}
+.tk-other{display:none}.tk-other.on{display:block}textarea.tk-other-in{min-height:56px}
 .tk-hint{font-size:10.8px;line-height:1.5;color:#64748b;margin:6px 1px 0}
 .tk-err{display:none;font-size:11px;font-weight:700;color:#dc2626;margin:5px 1px 0}
 .tk-err.on{display:block}
@@ -3302,7 +3303,12 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
   <p class="ka-intro">Laporkan kendala operasional, masalah teknis, atau keluhan transaksi. Tim Dukungan Mitra akan merespons dalam waktu maks 1x24 jam.</p>
   <div class="tk-card">
    <div class="tk-lab"><span>Kategori Kendala</span><span class="tk-req">Wajib</span></div>
-   <button type="button" class="tk-in tk-catbtn" id="tkCatBtn" aria-haspopup="dialog"><span class="tx" id="tkCatName">Masalah Teknis &amp; Aplikasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+   <button type="button" class="tk-in tk-catbtn" id="tkCatBtn" aria-haspopup="dialog"><span class="tx" id="tkCatName">Kendala Lainnya</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+   <div class="tk-other on" id="tkOtherWrap">
+    <div class="tk-lab"><span>Jelaskan Kendala Lainnya</span><span class="tk-req">Wajib</span></div>
+    <textarea class="tk-in tk-other-in" id="tkOther" placeholder="Contoh: Kendala soal jadwal buka resto yang tidak ada di pilihan di atas" autocomplete="off" maxlength="300"></textarea>
+    <p class="tk-err" id="tkOtherErr">Jelaskan kendala lainnya dulu, minimal 5 karakter.</p>
+   </div>
    <p class="tk-hint">Kendala Pesanan / Driver, Keuangan &amp; Pencairan Dana, Kelola Menu &amp; Resto, Masalah Teknis, Lainnya</p>
    <div class="tk-lab"><span>ID Pesanan / Transaksi (Opsional)</span></div>
    <input class="tk-in" id="tkOrderId" type="text" placeholder="Contoh: RF-20261225-0982" autocomplete="off">
@@ -5593,11 +5599,12 @@ $('pbCall').onclick=function(){toast('Call Center SEGERA hadir, belum aktif. Nom
 $('pbHistory').onclick=function(){toast('Riwayat Laporan SEGERA hadir, belum aktif. Belum ada tiket laporan asli.')};
 $('pbTips').onclick=pbOpenTips;
 /* ---------- Kirim Tiket Laporan Resto ---------- */
-var tkPushed=false,tkSheetPushed=false,tkCat='teknis',tkCatPending='teknis',tkFiles=[];
+var tkPushed=false,tkSheetPushed=false,tkCat='lainnya',tkCatPending='lainnya',tkFiles=[];
 function tkLogo(){var lg=document.querySelector('.dl-logo'),el=$('tkLogo');if(lg&&el)el.src=lg.src}
-function tkDirty(){return $('tkSubject').value.trim()!==''||$('tkDetail').value.trim()!==''||$('tkOrderId').value.trim()!==''||tkFiles.length>0||tkCat!=='teknis'}
+function tkSyncOther(){var on=tkCat==='lainnya';$('tkOtherWrap').classList.toggle('on',on);if(!on)$('tkOtherErr').classList.remove('on')}
+function tkDirty(){return $('tkOther').value.trim()!==''||$('tkSubject').value.trim()!==''||$('tkDetail').value.trim()!==''||$('tkOrderId').value.trim()!==''||tkFiles.length>0||tkCat!=='lainnya'}
 function tkConfirmDiscard(){return !tkDirty()||confirm('Ada isi tiket yang belum terkirim. Buang dan kembali?')}
-function tkOpen(){tkLogo();$('tkView').classList.add('open');$('tkView').setAttribute('aria-hidden','false');$('tkView').scrollTop=0;if(!tkPushed){try{history.pushState({tk:1},'')}catch(e){}tkPushed=true}}
+function tkOpen(){tkLogo();tkSyncOther();$('tkView').classList.add('open');$('tkView').setAttribute('aria-hidden','false');$('tkView').scrollTop=0;if(!tkPushed){try{history.pushState({tk:1},'')}catch(e){}tkPushed=true}}
 function tkClose(){$('tkView').classList.remove('open');$('tkView').setAttribute('aria-hidden','true');tkPushed=false}
 function tkRequestClose(){if(!tkConfirmDiscard())return;if(tkPushed){tkPushed=false;try{history.back();return}catch(e){}}tkClose()}
 function tkSheetMark(){document.querySelectorAll('[data-tk-cat]').forEach(function(r){r.classList.toggle('sel',r.getAttribute('data-tk-cat')===tkCatPending)})}
@@ -5611,7 +5618,7 @@ $('tkCatBtn').onclick=tkSheetOpen;
 $('tkSheetX').onclick=tkSheetRequestClose;
 $('tkSheetWrap').addEventListener('click',function(e){if(e.target===$('tkSheetWrap'))tkSheetRequestClose()});
 document.querySelectorAll('[data-tk-cat]').forEach(function(r){r.onclick=function(){tkCatPending=r.getAttribute('data-tk-cat');tkSheetMark()}});
-$('tkPilih').onclick=function(){tkCat=tkCatPending;var r=document.querySelector('[data-tk-cat="'+tkCat+'"]');if(r)$('tkCatName').textContent=r.getAttribute('data-tk-name');tkSheetRequestClose()};
+$('tkPilih').onclick=function(){tkCat=tkCatPending;var r=document.querySelector('[data-tk-cat="'+tkCat+'"]');if(r)$('tkCatName').textContent=r.getAttribute('data-tk-name');tkSyncOther();tkSheetRequestClose()};
 (function(){var startY=0,dy=0,drag=false,sheet=$('tkSheet');
  function down(e){drag=true;dy=0;startY=(e.touches?e.touches[0].clientY:e.clientY);sheet.style.transition='none'}
  function move(e){if(!drag)return;var y=(e.touches?e.touches[0].clientY:e.clientY);dy=Math.max(0,y-startY);sheet.style.transform='translateY('+dy+'px)';if(dy>4&&e.cancelable)e.preventDefault()}
@@ -5629,11 +5636,13 @@ $('tkFile').addEventListener('change',function(){var err=$('tkFileErr');err.text
   if(f.size>5*1024*1024){err.textContent='Ukuran maksimal 5MB per file: '+f.name;err.classList.add('on');continue}
   tkFiles.push({name:f.name,url:URL.createObjectURL(f)});}
  tkRenderThumbs()});
+$('tkOther').addEventListener('input',function(){if(this.value.trim().length>=5)$('tkOtherErr').classList.remove('on')});
 $('tkSubmit').onclick=function(){var ok=true;
- var sub=$('tkSubject').value.trim(),det=$('tkDetail').value.trim();
+ var sub=$('tkSubject').value.trim(),det=$('tkDetail').value.trim(),oth=$('tkOther').value.trim(),othBad=tkCat==='lainnya'&&oth.length<5;
+ $('tkOtherErr').classList.toggle('on',othBad);if(othBad)ok=false;
  $('tkSubjectErr').classList.toggle('on',sub.length<5);if(sub.length<5)ok=false;
  $('tkDetailErr').classList.toggle('on',det.length<15);if(det.length<15)ok=false;
- if(!ok){toast('Lengkapi subjek dan detail kronologi dulu.');return}
+ if(!ok){toast(othBad?'Jelaskan kendala lainnya dulu, minimal 5 karakter.':'Lengkapi subjek dan detail kronologi dulu.');return}
  toast('Kirim Tiket Laporan SEGERA hadir, belum aktif. Belum ada tiket yang terkirim.')};
 
 $('pbDetailTips').onclick=pbOpenTips;

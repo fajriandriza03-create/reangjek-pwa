@@ -1207,24 +1207,23 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rk-pickbtn .pk-chev{color:#64748b;font-size:15px}
 .rk-sheetwrap{position:fixed;inset:0;background:rgba(15,42,61,.45);z-index:120;display:none;align-items:flex-end;justify-content:center}
 .rk-sheetwrap.open{display:flex}
-.rk-sheet{background:#fff;width:100%;max-width:480px;max-height:86dvh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding:6px 14px 16px;transform:translateY(0);transition:transform .22s ease;touch-action:pan-y}
+.rk-sheet{background:#fff;width:100%;max-width:480px;max-height:88dvh;display:flex;flex-direction:column;border-radius:20px 20px 0 0;padding:8px 14px 16px;transform:translateY(0);transition:transform .22s ease;box-shadow:0 -12px 40px rgba(15,42,61,.25)}
 .rk-sheet.dragging{transition:none}
-.rk-sheet .sh-drag{flex:none;padding:4px 0 2px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
-.rk-sheet .sh-handle{width:52px;height:6px;border-radius:99px;background:#94a3b8;margin:4px auto 10px}
-.rk-sheet .sh-head{display:flex;align-items:flex-start;gap:10px}
+.rk-sheet .sh-drag{flex:none;padding:6px 0 10px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.rk-sheet .sh-handle{width:72px;height:8px;border-radius:99px;background:#64748b;margin:2px auto 14px}
+.rk-sheet .sh-head{display:flex;align-items:center;gap:10px}
 .rk-sheet .sh-head>div{flex:1;min-width:0}
-.rk-sheet .sh-x{flex:none;width:38px;height:38px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:50%;font-size:17px;line-height:1;color:#334155;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.rk-sheet h3{margin:2px 0 4px;font-size:15px;color:#0f2a3d}
-.rk-sheet .sh-sub{margin:0;color:#64748b;font-size:11.5px}
-.rk-sheet #rkSheetList{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.rk-sheet .sh-x{flex:none;width:46px;height:46px;border:0;background:#0f2a3d;border-radius:50%;font-size:22px;font-weight:700;line-height:1;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 3px 10px rgba(15,42,61,.3)}
+.rk-sheet h3{margin:0;font-size:17px;color:#0f2a3d}
+.rk-sheet #rkSheetList{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 0 4px;overscroll-behavior:contain}
 .rk-sheet .rk-cancel{flex:none}
-.rk-group{font-size:11px;font-weight:800;letter-spacing:.6px;color:#0b6b6b;margin:12px 2px 6px;text-transform:uppercase}
-.rk-opt{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px 9px 9px;margin-bottom:7px;font:inherit;cursor:pointer;text-align:left}
+.rk-group{font-size:11px;font-weight:800;letter-spacing:.6px;color:#0b6b6b;margin:14px 2px 8px;text-transform:uppercase}.rk-group:first-child{margin-top:4px}
+.rk-opt{display:grid;grid-template-columns:112px minmax(0,1fr) 24px;align-items:center;column-gap:12px;width:100%;min-height:66px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px 8px 8px;margin-bottom:8px;font:inherit;cursor:pointer;text-align:left;box-sizing:border-box}
 .rk-opt.on{border-color:#0b6b6b;background:#f0fdfa}
-.rk-opt .op-name{flex:1;font-size:13px;font-weight:600;color:#0f2a3d}
+.rk-opt .rk-brandbadge{width:112px;height:44px;box-sizing:border-box;justify-content:center;padding:4px 6px}.rk-opt .rk-brandbadge svg{width:100px;height:34px}.rk-opt .op-name{min-width:0;font-size:13px;font-weight:600;color:#0f2a3d;line-height:1.35}
 .rk-opt .op-name small{display:block;font-weight:400;color:#64748b;font-size:11px;margin-top:1px}
 .rk-opt .op-radio{flex:none;width:20px;height:20px;border:2px solid #cbd5e1;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px}
-.rk-opt.on .op-radio{background:#0b6b6b;border-color:#0b6b6b}
+.rk-opt.on .op-radio{background:#0b6b6b;border-color:#0b6b6b}@media(max-width:380px){.rk-opt{grid-template-columns:96px minmax(0,1fr) 22px;column-gap:10px}.rk-opt .rk-brandbadge{width:96px}.rk-opt .rk-brandbadge svg{width:86px}}
 .rk-prevcard{position:relative;overflow:hidden;border-radius:14px;padding:13px 14px;margin:10px 0 4px;color:#fff;box-shadow:0 4px 14px rgba(15,42,61,.18)}
 .rk-prevcard:before{content:"";position:absolute;right:-50px;top:-60px;width:170px;height:170px;border:2px solid rgba(255,255,255,.28);border-radius:50%}
 .rk-prevcard:after{content:"";position:absolute;right:-20px;bottom:-90px;width:170px;height:170px;background:rgba(255,255,255,.10);border-radius:50%}
@@ -1901,8 +1900,6 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  <div class="rk-head"><button class="rk-back" id="rkUbahBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="rk-title">Ubah Rekening Bank</div><span class="sp"></span><img class="rk-logo" id="rkUbahLogo" alt=""><div class="rk-brand"><b>ReangFood</b><span>Mitra Resto</span></div></div>
  <div class="rk-body">
   <div class="rk-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/></svg><div><b>Pengamanan Akun &amp; Dana</b><br>Demi keamanan dana Anda, perubahan rekening memerlukan verifikasi KTP, foto buku tabungan, dan kode OTP. Proses peninjauan memakan waktu 1x24 jam. <span class="rb-dummy">DATA CONTOH</span></div></div>
-  <div class="rk-sec">Formulir Rekening Baru</div>
-  <div class="rk-sec" style="font-size:13px">Rekening / E-Wallet Baru</div>
   <label class="rk-lbl" id="rkBankLbl">Pilih Bank / E-Wallet</label>
    <select class="rk-sel" id="rkBank" hidden><option value="BRI">Bank Rakyat Indonesia (BRI)</option><option value="Mandiri">Bank Mandiri</option><option value="BNI">Bank Negara Indonesia (BNI)</option><option value="BCA">Bank Central Asia (BCA)</option><option value="SeaBank">SeaBank</option><option value="DANA">DANA</option><option value="OVO">OVO</option><option value="GoPay">GoPay</option><option value="ShopeePay">ShopeePay</option><option value="LinkAja">LinkAja</option></select>
    <button type="button" class="rk-pickbtn" id="rkPickBtn" aria-haspopup="dialog"><span id="rkPickBadge"></span><span class="pk-name" id="rkPickName">Bank Rakyat Indonesia (BRI)</span><span class="pk-chev">⌄</span></button>
@@ -1945,7 +1942,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 
 <div class="rk-sheetwrap" id="rkSheetWrap" role="dialog" aria-modal="true" aria-label="Pilih bank atau e-wallet"><div class="rk-sheet" id="rkSheet">
    <div class="sh-drag" id="rkSheetDrag"><div class="sh-handle"></div>
-   <div class="sh-head"><div><h3>Pilih Bank / E-Wallet</h3><p class="sh-sub">Untuk pencairan saldo resto. Geser ke bawah atau tap ✕ untuk menutup. Ikon dibuat sendiri menyerupai warna brand, bukan logo resmi.</p></div>
+   <div class="sh-head"><div><h3>Pilih Bank / E-Wallet</h3></div>
    <button type="button" class="sh-x" id="rkSheetX" aria-label="Tutup pilihan bank dan e-wallet">✕</button></div></div>
    <div id="rkSheetList"></div>
    <button type="button" class="rk-cancel" id="rkSheetCancel">Batal</button>
@@ -4653,8 +4650,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('rkSheetW
 (function(){var drag=$('rkSheetDrag'),sheet=$('rkSheet'),startY=null,dy=0;
  drag.addEventListener('pointerdown',function(e){if(e.target.closest('#rkSheetX'))return;startY=e.clientY;dy=0;sheet.classList.add('dragging');try{drag.setPointerCapture(e.pointerId)}catch(err){}});
  drag.addEventListener('pointermove',function(e){if(startY===null)return;dy=Math.max(0,e.clientY-startY);sheet.style.transform='translateY('+dy+'px)'});
- function end(){if(startY===null)return;var close=dy>90;startY=null;sheet.classList.remove('dragging');if(close){sheet.style.transform='translateY(100%)';setTimeout(rkSheetRequestClose,180)}else sheet.style.transform=''}
+ function end(){if(startY===null)return;var close=dy>70;startY=null;sheet.classList.remove('dragging');if(close){sheet.style.transform='translateY(100%)';setTimeout(rkSheetRequestClose,180)}else sheet.style.transform=''}
  drag.addEventListener('pointerup',end);drag.addEventListener('pointercancel',end);
+ var list=$('rkSheetList'),ly=null,ldy=0;
+ list.addEventListener('touchstart',function(e){ly=list.scrollTop<=0?e.touches[0].clientY:null;ldy=0},{passive:true});
+ list.addEventListener('touchmove',function(e){if(ly===null)return;ldy=e.touches[0].clientY-ly;if(ldy>0&&list.scrollTop<=0){e.preventDefault();sheet.classList.add('dragging');sheet.style.transform='translateY('+ldy+'px)'}else{ldy=0;sheet.style.transform=''}},{passive:false});
+ function lend(){if(ly===null)return;var close=ldy>70;ly=null;sheet.classList.remove('dragging');if(close){sheet.style.transform='translateY(100%)';setTimeout(rkSheetRequestClose,180)}else sheet.style.transform=''}
+ list.addEventListener('touchend',lend);list.addEventListener('touchcancel',lend);
 })();
 $('rkAcct').addEventListener('input',rkApplyBrand);
 $('rkUbahBtn').onclick=rkUbahOpen;

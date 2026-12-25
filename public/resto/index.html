@@ -617,84 +617,85 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 
 
 /* Laporan & Analisis Resto */
-.la{position:fixed;inset:0;z-index:36;background:#eef3f5;overflow-y:auto;display:none;color:#102a33;font-size:13px;line-height:1.4}
+.la{position:fixed;inset:0;z-index:36;background:#edf2f4;overflow-y:auto;display:none;color:#0f2a3d;font-size:13px;line-height:1.45}
 .la.open{display:block}
-.la-in{max-width:560px;margin:0 auto;padding-bottom:28px}
-.la-head{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #e3eaec;display:flex;align-items:center;gap:7px;padding:7px 13px;min-height:54px;box-sizing:border-box}
+.la-in{max-width:560px;margin:0 auto;padding-bottom:30px}
+.la-head{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid #e0e9eb;display:flex;align-items:center;gap:8px;padding:8px 14px;min-height:57px;box-sizing:border-box;box-shadow:0 2px 10px rgba(15,42,61,.05)}
 .la-back{background:none;border:0;padding:6px 2px;cursor:pointer;color:#24343b;display:flex;flex:none}
-.la-back svg{width:24px;height:24px}
-.la-title{font-size:18px;font-weight:800;color:#0b5f63;letter-spacing:-.4px;white-space:nowrap}
-.la-brand{margin-left:auto;display:flex;align-items:center;gap:7px;flex:none}
+.la-back svg{width:25px;height:25px}
+.la-title{font-size:19.5px;font-weight:800;color:#0b5f63;letter-spacing:-.4px;white-space:nowrap}
+.la-brand{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 .la-brand img{width:47px;height:44px;object-fit:contain;display:block}
-.la-brand b{font-size:13.5px;color:#0b5f63;white-space:nowrap}
-.la-top{background:#fff;padding:10px 13px 9px;border-bottom:1px solid #e3eaec}
+.la-brand b{font-size:14.5px;font-weight:800;color:#0b5f63;white-space:nowrap}
+.la-top{background:#fff;padding:11px 14px 10px;border-bottom:1px solid #e0e9eb}
 .la-tabs{display:flex;background:#eef2f4;border-radius:999px;padding:4px}
-.la-tabs button{flex:1;border:0;background:none;font-family:inherit;font-size:10.5px;font-weight:600;color:#334155;padding:6px 2px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.la-tabs button.on{background:#fff;color:#0b5f63;font-weight:800;box-shadow:0 2px 7px rgba(20,40,45,.14)}
-.la-date{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px}
-.la-date button{background:none;border:0;font-family:inherit;font-size:12px;font-weight:700;color:#102a33;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px}
-.la-date svg{width:15px;height:15px;color:#475569}
-.la-body{padding:11px 11px 0}
-.la-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.la-stat{background:#fff;border:1px solid #dde6e8;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(20,40,45,.04);min-width:0}
-.la-stat small{display:block;color:#475569;font-size:10.5px;white-space:nowrap;line-height:1.35}
-.la-stat b{display:block;font-size:16px;line-height:1.25;font-weight:800;white-space:nowrap;margin-top:3px}
-.la-stat .up{color:#159947;font-size:10.5px;font-weight:700;white-space:nowrap}
+.la-tabs button{flex:1;border:0;background:none;font-family:inherit;font-size:11.5px;font-weight:600;color:#3c4c57;padding:8px 2px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.2}
+.la-tabs button:nth-child(1){flex:.92}.la-tabs button:nth-child(2){flex:1.18}.la-tabs button:nth-child(3){flex:1.24}.la-tabs button:nth-child(4){flex:.72}
+.la-tabs button.on{background:#fff;color:#0b5f63;font-weight:800;box-shadow:0 2px 8px rgba(20,40,45,.16)}
+.la-date{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:10px}
+.la-date button{background:none;border:0;font-family:inherit;font-size:13.5px;font-weight:700;color:#0f2a3d;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px}
+.la-date svg{width:16px;height:16px;color:#475569}
+.la-body{padding:12px 12px 0}
+.la-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.la-stat{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:11px 13px;box-shadow:0 2px 9px rgba(20,40,45,.05);min-width:0}
+.la-stat small{display:block;color:#52636e;font-size:12px;font-weight:500;white-space:nowrap;line-height:1.35}
+.la-stat b{display:block;font-size:18px;line-height:1.3;font-weight:800;color:#0f2a3d;white-space:nowrap;margin-top:3px;letter-spacing:-.2px}
+.la-stat .up{color:#159947;font-size:11.5px;font-weight:700;white-space:nowrap}
 .la-stat .up span{color:#64748b;font-weight:500}
-.la-card{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:12px 12px;margin-top:10px;box-shadow:0 2px 8px rgba(20,40,45,.04)}
-.la-card h3{font-size:14px;font-weight:800;margin:0;line-height:1.3}
+.la-card{background:#fff;border:1px solid #dde6e8;border-radius:14px;padding:13px 14px;margin-top:11px;box-shadow:0 2px 9px rgba(20,40,45,.05)}
+.la-card h3{font-size:15.5px;font-weight:800;color:#0f2a3d;margin:0;line-height:1.3;letter-spacing:-.2px}
 .la-cardhead{display:flex;align-items:baseline;gap:8px}
-.la-cardhead .cap{margin-left:auto;color:#475569;font-size:10.5px;white-space:nowrap}
-.la-peak{text-align:center;color:#1e293b;font-size:10.5px;margin:6px 0 1px}
+.la-cardhead .cap{margin-left:auto;color:#52636e;font-size:12px;white-space:nowrap}
+.la-peak{text-align:center;color:#334155;font-size:11.5px;font-weight:600;margin:7px 0 2px}
 .la-chart svg{width:100%;height:auto;display:block}
 .la-bar{cursor:pointer}
-.la-sect{font-size:14.5px;font-weight:800;margin:15px 2px 0}
-.la-all{margin-left:auto;background:none;border:0;font-family:inherit;font-size:12px;font-weight:700;color:#0b6e6e;cursor:pointer;padding:2px;white-space:nowrap}
-.la-menu{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:11px}
-.la-menu img{width:40px;height:40px;border-radius:10px;object-fit:cover;display:block}
-.la-menu b{font-size:11.5px;white-space:nowrap;line-height:1.3;display:block}
-.la-menu small{color:#64748b;font-size:10.5px;display:block;margin-top:2px}
-.la-menu .amt{font-size:11.5px;font-weight:800;white-space:nowrap;align-self:start;padding-top:2px}
-.la-track{grid-column:2/4;height:8px;background:#e5ebee;border-radius:99px;position:relative;margin-top:-4px}
-.la-track i{display:block;height:100%;background:#0b6e6e;border-radius:99px}
-.la-track span{position:absolute;right:0;top:-3px;font-size:11px;font-weight:700;color:#0b6e6e}
-.la-paybar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:#e5ebee;margin-top:13px}
+.la-sect{font-size:16px;font-weight:800;color:#0f2a3d;margin:18px 2px 0;letter-spacing:-.2px}
+.la-all{margin-left:auto;background:none;border:0;font-family:inherit;font-size:12.5px;font-weight:700;color:#0b6e6e;cursor:pointer;padding:2px;white-space:nowrap}
+.la-menu{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:13px}
+.la-menu img{width:44px;height:44px;border-radius:11px;object-fit:cover;display:block;box-shadow:0 2px 6px rgba(20,40,45,.18)}
+.la-menu b{font-size:13px;font-weight:700;color:#0f2a3d;white-space:nowrap;line-height:1.3;display:block}
+.la-menu small{color:#64748b;font-size:11.5px;display:block;margin-top:2px}
+.la-menu .amt{font-size:13px;font-weight:800;color:#0f2a3d;white-space:nowrap;align-self:start;padding-top:2px}
+.la-track{grid-column:2/4;height:6px;background:#e5ebee;border-radius:99px;position:relative;margin-top:-3px}
+.la-track i{display:block;height:100%;background:linear-gradient(90deg,#0e8a8a,#0b5f63);border-radius:99px}
+.la-track span{position:absolute;right:0;top:-4px;font-size:12px;font-weight:700;color:#0b6e6e}
+.la-paybar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#e5ebee;margin-top:13px}
 .la-paybar i{display:block;height:100%}
-.la-paybar .tunai{background:#0b6e6e}.la-paybar .pay{background:#fb923c}
-.la-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin-top:8px;font-size:10.5px}
+.la-paybar .tunai{background:linear-gradient(90deg,#0e8a8a,#0b5f63)}.la-paybar .pay{background:linear-gradient(90deg,#ffb25e,#f97316)}
+.la-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:9px;font-size:11px;color:#0f2a3d}
 .la-legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.la-dot{width:10px;height:10px;border-radius:50%;flex:none}
-.la-note{color:#475569;font-size:10.5px;line-height:1.5;margin-top:8px}
-.la-busy{background:#f6f9fa;border-radius:12px;padding:11px 12px;margin-top:10px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center}
-.la-busy svg{width:64px;height:40px;display:block}
-.la-busyrow{display:flex;align-items:center;gap:6px;font-size:10.5px;white-space:nowrap;padding:3px 0}
-.la-busyrow .lv{margin-left:auto;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.la-busyrow .lv svg{width:15px;height:15px}
-.la-sub{color:#475569;font-size:11px;margin-top:4px;line-height:1.45}
-.la-rate{display:grid;grid-template-columns:96px 1fr;gap:12px;margin-top:11px;align-items:center}
-.la-score b{font-size:30px;font-weight:800;line-height:1}
-.la-score svg{width:26px;height:26px;vertical-align:-3px;margin-left:4px}
-.la-score small{display:block;color:#475569;font-size:11.5px;margin-top:6px}
-.la-raterows{border-left:1px solid #e3eaec;padding-left:14px}
-.la-raterow{display:grid;grid-template-columns:28px 1fr 60px;align-items:center;gap:7px;font-size:11.5px;padding:3px 0}
+.la-dot{width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 -2px 3px rgba(0,0,0,.18)}
+.la-note{color:#52636e;font-size:11.5px;line-height:1.55;margin-top:9px}
+.la-busy{background:linear-gradient(180deg,#f7fafa,#f1f6f6);border:1px solid #e6eeee;border-radius:12px;padding:12px 13px;margin-top:11px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px;align-items:center}
+.la-busy>svg{width:64px;height:44px;display:block}
+.la-busyrow{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#0f2a3d;white-space:nowrap;padding:3px 0}
+.la-busyrow .lv{margin-left:auto;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.la-busyrow .lv svg{width:18px;height:18px;filter:drop-shadow(0 2px 3px rgba(249,115,22,.4))}
+.la-sub{color:#52636e;font-size:12px;margin-top:5px;line-height:1.5}
+.la-rate{display:grid;grid-template-columns:104px 1fr;gap:14px;margin-top:12px;align-items:center}
+.la-score b{font-size:34px;font-weight:800;color:#0f2a3d;line-height:1;letter-spacing:-.5px}
+.la-score svg{width:30px;height:30px;vertical-align:-4px;margin-left:5px;filter:drop-shadow(0 2px 4px rgba(245,168,0,.45))}
+.la-score small{display:block;color:#52636e;font-size:12px;margin-top:7px}
+.la-raterows{border-left:1px solid #e0e9eb;padding-left:15px}
+.la-raterow{display:grid;grid-template-columns:30px 1fr 64px;align-items:center;gap:8px;font-size:12.5px;padding:3.5px 0;color:#0f2a3d}
 .la-raterow .st{display:flex;align-items:center;gap:3px;font-weight:700}
-.la-raterow .st svg{width:14px;height:14px}
-.la-raterow .tr{height:9px;background:#e5ebee;border-radius:99px;overflow:hidden}
-.la-raterow .tr i{display:block;height:100%;background:#0b6e6e;border-radius:99px}
-.la-raterow .ct{color:#475569;white-space:nowrap}
-.la-happy{background:#f6f9fa;border-radius:10px;padding:9px 11px;margin-top:10px;font-size:11px;display:flex;gap:8px;align-items:center}
-.la-happy svg{width:18px;height:18px;flex:none}
-.la-dl{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;border-radius:11px;background:linear-gradient(180deg,#fb8c00,#f57c00);color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 3px 9px rgba(245,124,0,.3)}
-.la-dl svg,.la-mail svg{width:19px;height:19px}
-.la-mail{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:1.5px solid #cbd5e1;border-radius:11px;background:#fff;color:#102a33;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px}
-.la-segera{text-align:center;color:#b07d2b;font-size:11.5px;font-weight:700;margin-top:10px;line-height:1.5}
-.la-foot{text-align:center;color:#64748b;font-size:11.5px;line-height:1.55;padding:18px 18px 4px}
-.la-sumpay{display:flex;height:22px;border-radius:7px;overflow:hidden;background:#e5ebee;margin-top:11px;font-size:11.5px}
-.la-sumpay i{display:block;height:100%;background:#0b6e6e;color:#fff;font-style:normal;display:flex;align-items:center;padding:0 9px;white-space:nowrap;box-sizing:border-box}
-.la-sumpay span{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:0 9px;color:#334155;white-space:nowrap}
-.la-dl2{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:1.5px solid #fb8c00;border-radius:11px;background:#fff7ed;color:#e65100;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-top:11px}
-.la-dl2 svg{width:17px;height:17px}
-@media(max-width:380px){.la-title{font-size:17px}.la-brand img{width:42px;height:40px}.la-brand b{font-size:12.5px}.la-tabs button{font-size:11px}.la-stat{padding:11px}.la-stat b{font-size:17px}.la-stat small{font-size:11.5px}.la-card h3{font-size:15px}.la-menu b{font-size:11.5px}.la-menu .amt{font-size:12px}.la-legend{font-size:11.5px}.la-busy{grid-template-columns:64px minmax(0,1fr);padding:11px}.la-busy svg{width:64px}.la-busyrow{font-size:12px}.la-rate{grid-template-columns:92px 1fr;gap:10px}.la-score b{font-size:32px}}
+.la-raterow .st svg{width:15px;height:15px}
+.la-raterow .tr{height:10px;background:#e5ebee;border-radius:99px;overflow:hidden}
+.la-raterow .tr i{display:block;height:100%;background:linear-gradient(90deg,#0e8a8a,#0b5f63);border-radius:99px}
+.la-raterow .ct{color:#52636e;white-space:nowrap}
+.la-happy{background:linear-gradient(180deg,#f7fafa,#f1f6f6);border:1px solid #e6eeee;border-radius:11px;padding:10px 12px;margin-top:11px;font-size:12px;color:#0f2a3d;display:flex;gap:9px;align-items:center;line-height:1.5}
+.la-happy svg{width:23px;height:23px;flex:none;filter:drop-shadow(0 2px 3px rgba(245,168,0,.4))}
+.la-dl{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;height:49px;border:0;border-radius:12px;background:linear-gradient(180deg,#ff9800,#f57c00);color:#fff;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.2px;cursor:pointer;box-shadow:0 4px 12px rgba(245,124,0,.35)}
+.la-dl svg,.la-mail svg{width:21px;height:21px}
+.la-mail{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:1.5px solid #c3d2d8;border-radius:12px;background:#fff;color:#0f2a3d;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:11px}
+.la-segera{text-align:center;color:#b07d2b;font-size:11.5px;font-weight:700;margin-top:11px;line-height:1.55}
+.la-foot{text-align:center;color:#64748b;font-size:11.5px;line-height:1.6;padding:19px 20px 4px}
+.la-sumpay{display:flex;height:24px;border-radius:8px;overflow:hidden;background:#e5ebee;margin-top:12px;font-size:12px}
+.la-sumpay i{display:block;height:100%;background:linear-gradient(90deg,#0e8a8a,#0b5f63);color:#fff;font-style:normal;font-weight:600;display:flex;align-items:center;padding:0 10px;white-space:nowrap;box-sizing:border-box}
+.la-sumpay span{flex:1;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#334155;white-space:nowrap}
+.la-dl2{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;height:45px;border:1.5px solid #fb8c00;border-radius:12px;background:linear-gradient(180deg,#fffaf2,#fff3e2);color:#e65100;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:12px;box-shadow:0 2px 8px rgba(245,124,0,.14)}
+.la-dl2 svg{width:19px;height:19px}
+@media(max-width:380px){.la-title{font-size:17.5px}.la-brand img{width:41px;height:39px}.la-brand b{font-size:13px}.la-tabs button{font-size:11px}.la-stat{padding:10px 11px}.la-stat b{font-size:16px}.la-stat small{font-size:11px}.la-stat .up{font-size:10.5px}.la-card{padding:12px}.la-card h3{font-size:14.5px}.la-menu{grid-template-columns:40px minmax(0,1fr) auto;gap:8px}.la-menu img{width:40px;height:40px}.la-menu b{font-size:12px}.la-menu .amt{font-size:12px}.la-legend{font-size:11px}.la-busy{grid-template-columns:46px minmax(0,1fr);padding:10px;gap:8px}.la-busy>svg{width:46px;height:36px}.la-busyrow{font-size:10.5px}.la-busyrow .lv svg{width:15px;height:15px}.la-score small{font-size:11px;white-space:nowrap}.la-rate{grid-template-columns:94px 1fr;gap:11px}.la-score b{font-size:31px}.la-sect{font-size:15px}}
 
 /* Analisis Menu Resto */
 .an{position:fixed;inset:0;z-index:35;background:#f4f7f8;overflow-y:auto;display:none;color:#12212b;font-size:11.5px;line-height:1.4}
@@ -2119,7 +2120,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 
 
 <!-- Laporan & Analisis Resto -->
-<div class="la" id="laView" aria-hidden="true"><div class="la-in">
+<div class="la" id="laView" aria-hidden="true"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="laStarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd54f"/><stop offset=".55" stop-color="#ffb300"/><stop offset="1" stop-color="#f57c00"/></linearGradient><linearGradient id="laFlameG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e64a19"/><stop offset=".55" stop-color="#fb8c00"/><stop offset="1" stop-color="#ffca28"/></linearGradient><linearGradient id="laThumbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffca28"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="laBusyTeal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5da3a0"/><stop offset="1" stop-color="#a8cfcc"/></linearGradient><linearGradient id="laBusyOr" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#ffb25e"/></linearGradient></defs></svg><div class="la-in">
  <div class="la-head">
   <button class="la-back" id="laBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button>
   <div class="la-title">Laporan &amp; Analisis</div>
@@ -2151,7 +2152,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
    <h3>Metode Pembayaran</h3>
    <div class="la-sumpay"><i id="laSumTunai" style="width:45%">Tunai (45%)</i><span id="laSumPay">E-Wallet ReangPay (55%)</span></div>
   </div>
-  <button class="la-dl2" id="laDownload2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>Unduh Laporan Lengkap (Excel / PDF)</button>
+  <button class="la-dl2" id="laDownload2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10.2m0 0 4.2-4.2M12 13.7 7.8 9.5"/><path d="M4.5 16.5v2.2A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2.3-2.3v-2.2"/></svg>Unduh Laporan Lengkap (Excel / PDF)</button>
   <div class="la-sect">Metode Pembayaran &amp; Transaksi</div>
   <div class="la-card">
    <h3>Metode Pembayaran</h3>
@@ -2164,10 +2165,10 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
    <h3>Jam &amp; Hari Paling Ramai</h3>
    <div class="la-sub">Hari Tersibuk: Minggu &amp; Jumat (Jam Makan Siang &amp; Makan Malam)</div>
    <div class="la-busy">
-    <svg viewBox="0 0 76 44"><rect x="2" y="30" width="7" height="12" rx="2" fill="#8fb8b5"/><rect x="12" y="24" width="7" height="18" rx="2" fill="#8fb8b5"/><rect x="22" y="16" width="7" height="26" rx="2" fill="#fb923c"/><rect x="32" y="8" width="7" height="34" rx="2" fill="#f97316"/><rect x="42" y="22" width="7" height="20" rx="2" fill="#8fb8b5"/><rect x="52" y="15" width="7" height="27" rx="2" fill="#fb923c"/><rect x="62" y="19" width="7" height="23" rx="2" fill="#fb923c"/><rect x="72" y="26" width="4" height="16" rx="2" fill="#8fb8b5"/></svg>
+    <svg viewBox="0 0 76 44"><rect x="2" y="30" width="7" height="12" rx="2" fill="url(#laBusyTeal)"/><rect x="12" y="24" width="7" height="18" rx="2" fill="url(#laBusyTeal)"/><rect x="22" y="16" width="7" height="26" rx="2" fill="url(#laBusyOr)"/><rect x="32" y="8" width="7" height="34" rx="2" fill="url(#laBusyOr)"/><rect x="42" y="22" width="7" height="20" rx="2" fill="url(#laBusyTeal)"/><rect x="52" y="15" width="7" height="27" rx="2" fill="url(#laBusyOr)"/><rect x="62" y="19" width="7" height="23" rx="2" fill="url(#laBusyOr)"/><rect x="72" y="26" width="4" height="16" rx="2" fill="url(#laBusyTeal)"/></svg>
     <div>
-     <div class="la-busyrow"><span>11:30 - 13:30 (Makan Siang)</span><span class="lv">: Sangat Ramai <svg viewBox="0 0 24 24" fill="#f97316"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 0c0-1.2-.5-2-1-3 2.3 1.2 4 3.6 4 6.5A6.5 6.5 0 0 1 5.5 21 6.5 6.5 0 0 1 5 14.5C5.6 9 10.5 6.5 12 2z"/></svg></span></div>
-     <div class="la-busyrow"><span>18:00 - 20:00 (Makan Malam)</span><span class="lv">: Ramai <svg viewBox="0 0 24 24" fill="#f97316"><path d="M12 2c1 4-3 5.5-3 9a3 3 0 0 0 6 0c0-1.2-.5-2-1-3 2.3 1.2 4 3.6 4 6.5A6.5 6.5 0 0 1 5.5 21 6.5 6.5 0 0 1 5 14.5C5.6 9 10.5 6.5 12 2z"/></svg></span></div>
+     <div class="la-busyrow"><span>11:30 - 13:30 (Makan Siang)</span><span class="lv">: Sangat Ramai <svg viewBox="0 0 24 24"><path fill="url(#laFlameG)" d="M12.6 1.8c.7 3.2-1.1 4.9-2.5 6.6C8.7 10.1 7.6 11.6 7.6 13.6a4.4 4.4 0 0 0 8.8 0c0-1.5-.6-2.7-1.4-3.9 2.4 1.5 4.2 4.1 4.2 7.1a7.2 7.2 0 1 1-14.4 0C4.8 9.9 10.9 6.9 12.6 1.8z"/><path fill="#fff3c4" opacity=".95" d="M12 21.6a3.4 3.4 0 0 1-3.4-3.4c0-2.3 1.9-3.4 3.4-5.6 1.5 2.2 3.4 3.3 3.4 5.6A3.4 3.4 0 0 1 12 21.6z"/></svg></span></div>
+     <div class="la-busyrow"><span>18:00 - 20:00 (Makan Malam)</span><span class="lv">: Ramai <svg viewBox="0 0 24 24"><path fill="url(#laFlameG)" d="M12.6 1.8c.7 3.2-1.1 4.9-2.5 6.6C8.7 10.1 7.6 11.6 7.6 13.6a4.4 4.4 0 0 0 8.8 0c0-1.5-.6-2.7-1.4-3.9 2.4 1.5 4.2 4.1 4.2 7.1a7.2 7.2 0 1 1-14.4 0C4.8 9.9 10.9 6.9 12.6 1.8z"/><path fill="#fff3c4" opacity=".95" d="M12 21.6a3.4 3.4 0 0 1-3.4-3.4c0-2.3 1.9-3.4 3.4-5.6 1.5 2.2 3.4 3.3 3.4 5.6A3.4 3.4 0 0 1 12 21.6z"/></svg></span></div>
     </div>
    </div>
    <div class="la-note">Saran: Siapkan bahan sate dan ayam lebih awal pada hari Minggu pukul 11:00.</div>
@@ -2176,13 +2177,13 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="la-card">
    <h3>Kepuasan Pelanggan (Bulan Ini)</h3>
    <div class="la-rate">
-    <div class="la-score"><b id="laScore">4.8</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small id="laReviewTotal">45 ulasan masuk</small></div>
+    <div class="la-score"><b id="laScore">4.8</b><svg viewBox="0 0 24 24"><path fill="url(#laStarG)" stroke="#e65100" stroke-width=".7" stroke-linejoin="round" d="M12 2.4l3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.8l-6 3.1 1.2-6.7L2.3 9.5l6.7-1z"/></svg><small id="laReviewTotal">45 ulasan masuk</small></div>
     <div class="la-raterows" id="laRateRows"></div>
    </div>
-   <div class="la-happy"><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M7 22V11H3v11h4zm2 0h9.2c.8 0 1.5-.5 1.8-1.3l1.6-5A2 2 0 0 0 19.7 13H15l.8-4.2C16 6.6 14.3 5 12.3 5c-.5 0-1 .3-1.2.8L9 11v11z"/></svg><span id="laHappy">95% pelanggan puas dengan kecepatan penyiapan makanan.</span></div>
+   <div class="la-happy"><svg viewBox="0 0 24 24"><path fill="url(#laThumbG)" stroke="#d97706" stroke-width=".7" stroke-linejoin="round" d="M8.6 21.4v-10H4.2a1.2 1.2 0 0 0-1.2 1.2v7.6a1.2 1.2 0 0 0 1.2 1.2h4.4zm1.8 0h8.1c.9 0 1.7-.6 2-1.5l1.5-4.9a2.1 2.1 0 0 0-2-2.7h-4.4l.8-3.9c.3-1.6-.9-3.1-2.5-3.1-.6 0-1.1.3-1.4.9l-2.1 5.2v10z"/></svg><span id="laHappy">95% pelanggan puas dengan kecepatan penyiapan makanan.</span></div>
   </div>
   <div class="la-card">
-   <button class="la-dl" id="laDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>UNDUH LAPORAN PENJUALAN (PDF)</button>
+   <button class="la-dl" id="laDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10.2m0 0 4.2-4.2M12 13.7 7.8 9.5"/><path d="M4.5 16.5v2.2A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2.3-2.3v-2.2"/></svg>UNDUH LAPORAN PENJUALAN (PDF)</button>
    <button class="la-mail" id="laMail">Kirim Laporan ke Email</button>
    <div class="la-segera">SEGERA — unduh Excel/PDF dan kirim email belum aktif.<br>Laporan bulanan lengkap tersedia dalam format PDF &amp; Excel (CSV).</div>
   </div>
@@ -2237,7 +2238,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
    <div class="an-note">Tingkat pembelian berulang tinggi. Berikan kupon loyalitas untuk menjaga pelanggan setia.</div>
   </div>
   <div class="an-card"><h3>Menu dengan Rating Tertinggi</h3><div class="cap">Rating Menu dari Ulasan Pelanggan</div>
-   <div class="an-rate"><img src="data:image/webp;base64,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" alt="1"><b>Sate Ayam Khas Indramayu</b><span class="sc"><b>4.9</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small>114 Ulasan</small></span></div>
+   <div class="an-rate"><img src="data:image/webp;base64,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" alt="1"><b>Sate Ayam Khas Indramayu</b><span class="sc"><b>4.9</b><svg viewBox="0 0 24 24"><path fill="url(#laStarG)" stroke="#e65100" stroke-width=".7" stroke-linejoin="round" d="M12 2.4l3 6.1 6.7 1-4.9 4.7 1.2 6.7L12 17.8l-6 3.1 1.2-6.7L2.3 9.5l6.7-1z"/></svg><small>114 Ulasan</small></span></div>
    <div class="an-rate"><img src="data:image/webp;base64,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" alt="2"><b>Ayam Bakar Madu</b><span class="sc"><b>4.8</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small>88 Ulasan</small></span></div>
    <div class="an-rate"><img src="data:image/webp;base64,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" alt="3"><b>Paket Bebek Goreng</b><span class="sc"><b>4.8</b><svg viewBox="0 0 24 24" fill="#f5a800"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg><small>52 Ulasan</small></span></div>
   </div>
@@ -4404,19 +4405,29 @@ var LA_DATA={
   tunai:44,tunaiTx:'Tunai (COD) • 44% (Rp 2.745.600)',payTx:'ReangPay / E-Wallet • 56% (Rp 3.494.400)',score:'4.8',reviews:'58 ulasan masuk',rows:[[5,49],[4,6],[3,3]],happy:'95% pelanggan puas dengan kecepatan penyiapan makanan.'}
 };
 function laChart(d){
- var W=360,H=140,base=117,top=12,left=46,right=356,n=d.bars.length,step=(right-left)/n,bw=Math.min(14,step*.68),pts=[];
+ var W=362,H=152,base=124,top=14,left=47,right=357,n=d.bars.length,step=(right-left)/n,bw=Math.min(14.5,step*.7),pts=[];
  function y(v){return base-(v/300)*(base-top)}
- var g='';
- [300,200,100,0].forEach(function(v){g+='<text x="42" y="'+(y(v)+3)+'" text-anchor="end" font-size="9.5" fill="#64748b">Rp '+(v?v+'rb':'0')+'</text><line x1="'+left+'" x2="'+right+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#e5ebee"/>'});
+ var g='<defs>'
+  +'<linearGradient id="laBarG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2e8b88"/><stop offset="1" stop-color="#7fbdb9"/></linearGradient>'
+  +'<linearGradient id="laPeakBarG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b5f63"/><stop offset="1" stop-color="#14919b"/></linearGradient>'
+  +'<linearGradient id="laLineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb8c00"/><stop offset=".55" stop-color="#f97316"/><stop offset="1" stop-color="#ff9800"/></linearGradient>'
+  +'<linearGradient id="laAreaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f97316" stop-opacity=".20"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></linearGradient>'
+  +'<radialGradient id="laPeakDotG" cx=".38" cy=".34" r=".85"><stop offset="0" stop-color="#ffb25e"/><stop offset=".6" stop-color="#f97316"/><stop offset="1" stop-color="#e65100"/></radialGradient>'
+  +'<filter id="laLineShadow" x="-5%" y="-30%" width="110%" height="170%"><feDropShadow dx="0" dy="2.4" stdDeviation="2.2" flood-color="#f97316" flood-opacity=".38"/></filter>'
+  +'</defs>';
+ [300,200,100,0].forEach(function(v){g+='<text x="43" y="'+(y(v)+3.4)+'" text-anchor="end" font-size="10" font-weight="600" fill="#7a8a91">Rp '+(v?v+'rb':'0')+'</text><line x1="'+left+'" x2="'+right+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v?'#e3ebee':'#cfdcdf')+'" stroke-width="1"'+(v?' stroke-dasharray="3 4"':'')+'/>'});
  d.bars.forEach(function(v,i){var x=left+step*i+step/2;var sm=(d.bars[Math.max(0,i-1)]+v*2+d.bars[Math.min(n-1,i+1)])/4;if(v===280)sm=280;pts.push([x,y(sm)]);
-  g+='<rect class="la-bar" data-la-bar="'+i+'" x="'+(x-bw/2).toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(base-y(v)).toFixed(1)+'" rx="2.5" fill="'+(v===280?'#0b6e6e':'#5da3a0')+'"/>';
-  if(d.labels[i]){var last=i===n-1;g+='<text x="'+(last?358:x.toFixed(1))+'" y="132" text-anchor="'+(last?'end':'middle')+'" font-size="9" fill="#64748b">'+d.labels[i]+'</text>'}});
+  g+='<rect class="la-bar" data-la-bar="'+i+'" x="'+(x-bw/2).toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(base-y(v)).toFixed(1)+'" rx="3" fill="'+(v===280?'url(#laPeakBarG)':'url(#laBarG)')+'"/>';
+  if(d.labels[i]){var last=i===n-1;g+='<text x="'+(last?359:x.toFixed(1))+'" y="141" text-anchor="'+(last?'end':'middle')+'" font-size="9.5" font-weight="600" fill="#7a8a91">'+d.labels[i]+'</text>'}});
  var path='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
  for(var i=0;i<pts.length-1;i++){var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
-  path+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+','+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+','+p2[0].toFixed(1)+' '+p2[1].toFixed(1);}
+  path+=' C'+(p1[0]+(p2[0]-p0[0])/7).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/7).toFixed(1)+','+(p2[0]-(p3[0]-p1[0])/7).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/7).toFixed(1)+','+p2[0].toFixed(1)+' '+p2[1].toFixed(1);}
  var pk=pts[d.bars.indexOf(280)];
- g+='<path d="'+path+'" fill="none" stroke="#f97316" stroke-width="2.4" stroke-linecap="round"/>';
- g+='<circle cx="'+pk[0].toFixed(1)+'" cy="'+pk[1].toFixed(1)+'" r="6" fill="#f97316" stroke="#fff" stroke-width="2.5"/>';
+ g+='<path d="'+path+' L'+pts[pts.length-1][0].toFixed(1)+' '+base+' L'+pts[0][0].toFixed(1)+' '+base+' Z" fill="url(#laAreaG)"/>';
+ g+='<path d="'+path+'" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+ g+='<path d="'+path+'" fill="none" stroke="url(#laLineG)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#laLineShadow)"/>';
+ g+='<circle cx="'+pk[0].toFixed(1)+'" cy="'+pk[1].toFixed(1)+'" r="11" fill="#f97316" fill-opacity=".18"/>';
+ g+='<circle cx="'+pk[0].toFixed(1)+'" cy="'+pk[1].toFixed(1)+'" r="6.6" fill="url(#laPeakDotG)" stroke="#fff" stroke-width="3"/>';
  $('laChart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik tren pendapatan harian">'+g+'</svg>';
  document.querySelectorAll('[data-la-bar]').forEach(function(r){r.onclick=function(){var i=+r.dataset.laBar;$('laPeak').textContent='Pendapatan '+(d.labels[i]||('hari ke-'+(i+1)))+': Rp '+(d.bars[i]*1000).toLocaleString('id-ID')+' (DATA CONTOH)'}});
 }

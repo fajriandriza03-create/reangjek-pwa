@@ -1570,6 +1570,54 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  .ka-pinrow{gap:5px}.ka .ka-pin{height:46px}.ka-mainpill{display:none}.ka-active{padding:3px 7px}
 }
 
+/* Pengaturan Notifikasi Resto */
+.nt{z-index:43}
+.nt .ka-title{font-size:16px}
+.nt-brand{display:flex;align-items:center;gap:7px;margin-left:auto;flex:none}
+.nt-brand img{width:47px;height:44px;object-fit:contain;display:block}
+.nt-brand b{font-size:14px;font-weight:800;color:#0b5f63;white-space:nowrap}
+.nt .ka-row{cursor:default}
+.nt .ka-row .tx b{white-space:normal}
+.nt-nada{width:100%;cursor:pointer}
+.nt-nada .pick{flex:none;display:flex;align-items:center;gap:3px;color:#64748b;font-size:12px;font-weight:700;white-space:nowrap}
+.nt-nada .pick svg{width:17px;height:17px;color:#94a3b8}
+.nt-test{width:calc(100% - 22px);margin:0 11px 9px;min-height:36px;border-radius:10px;border:1.5px solid #dbe5ea;background:#f8fafc;color:#0f2a3d;font:inherit;font-size:13px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+.nt-test:active{background:#eef6f6}
+.nt-test svg{width:22px;height:22px;flex:none}
+.nt .ka-head{min-height:52px;padding:6px 13px}
+.nt .ka-body{padding:9px 12px 4px}
+.nt .ka-intro{font-size:11.8px;margin-bottom:7px}
+.nt .ka-sec{font-size:13.5px;margin:9px 1px 5px}
+.nt .ka-row{padding:6px 11px;gap:9px}
+.nt .ka-row .ic{width:36px;height:36px;border-radius:11px}
+.nt .ka-row .ic svg{width:27px;height:27px}
+.nt .ka-row .tx b{font-size:12.8px}
+.nt .ka-row .tx span{font-size:10.8px;line-height:1.35}
+.nt .ka-tgl{width:46px;height:27px}.nt .ka-tgl::after{width:21px;height:21px}.nt .ka-tgl.on::after{left:22px}
+.nt .ka-warn{margin-top:10px;padding:9px 12px}
+.nt .ka-warn p{font-size:11.2px;line-height:1.45}
+.nt .ka-orange,.nt .ka-outline{min-height:42px;margin-top:10px}
+.nt-sheetwrap{position:fixed;inset:0;z-index:46;background:rgba(15,42,61,.45);display:none;align-items:flex-end;justify-content:center}
+.nt-sheetwrap.open{display:flex}
+.nt-sheet{background:#fff;width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:8px 14px 18px;box-sizing:border-box;box-shadow:0 -8px 30px rgba(15,42,61,.25);touch-action:none}
+.nt-handle{width:72px;height:8px;border-radius:999px;background:#475569;margin:2px auto 8px}
+.nt-sheethead{display:flex;align-items:center;gap:8px;padding:2px 0 10px;cursor:grab}
+.nt-sheethead h3{margin:0;font-size:15.5px;color:#0f2a3d;flex:1}
+.nt-x{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#0f2a3d;color:#fff;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+.nt-opt{width:100%;display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid #dbe5ea;border-radius:13px;padding:10px 12px;margin-top:9px;font:inherit;text-align:left;cursor:pointer;color:#334155;box-sizing:border-box}
+.nt-opt .ic{flex:none;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.nt-opt .ic svg{width:31px;height:31px;display:block}
+.nt-opt .tx{flex:1;min-width:0}.nt-opt .tx b{display:block;font-size:13.5px;color:#0f2a3d}
+.nt-opt .tx span{display:block;font-size:11.3px;color:#64748b;margin-top:1px}
+.nt-radio{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #cbd5e1;box-sizing:border-box;position:relative}
+.nt-opt.sel{border-color:#0b7a7a;background:#f2fafa}
+.nt-opt.sel .nt-radio{border-color:#0b7a7a}
+.nt-opt.sel .nt-radio::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#0b7a7a}
+@media(max-width:380px){
+ .nt .ka-title{font-size:13.8px}.nt-brand{gap:4px}.nt-brand img{width:40px;height:37px}.nt-brand b{font-size:11.5px}
+ .nt-nada .pick{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -1840,24 +1888,9 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
     <div class="pf-sec">Keamanan &amp; Dukungan</div>
     <div class="pf-group">
       <button class="pf-row" id="pfRowKeamanan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="tx"><b>Keamanan Akun</b><span>Ubah kata sandi, PIN transaksi, &amp; verifikasi</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
-      <button class="pf-row" id="pfRowNotif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5v-5a6 6 0 1 1 12 0v5l1.6 3.2H4.4L6 16.5Z"/><path d="M10 22a2.3 2.3 0 0 0 4 0" fill="currentColor" stroke="none"/></svg></span><span class="tx"><b>Pengaturan Notifikasi</b><span>Nada dering pesanan baru, notifikasi SMS/WA</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+      <button class="pf-row" id="pfRowNotif"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5v-5a6 6 0 1 1 12 0v5l1.6 3.2H4.4L6 16.5Z"/><path d="M10 22a2.3 2.3 0 0 0 4 0" fill="currentColor" stroke="none"/></svg></span><span class="tx"><b>Pengaturan Notifikasi</b><span>Nada dering pesanan baru, chat &amp; driver</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
       <button class="pf-row" id="pfRowBantuan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.3A2.4 2.4 0 1 1 12 12.2v1"/><circle cx="12" cy="16.6" r=".6" fill="currentColor"/></svg></span><span class="tx"><b>Pusat Bantuan Mitra</b><span>Solusi kendala operasional &amp; CS ReangFood</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
       <button class="pf-row" id="pfRowSyarat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><span class="tx"><b>Syarat &amp; Kebijakan</b><span>Ketentuan kemitraan &amp; privasi</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
-    </div>
-    <div class="pf-panel hidden" id="pfPanelNotif">
-      <div class="big">Pengaturan Notifikasi</div>
-      <div class="switchrow"><span>Bunyikan suara pesanan baru</span><input type="checkbox" class="sw" id="sndOn"></div>
-      <label for="sndPattern">Pola suara</label>
-      <select id="sndPattern"><option value="bel">Bel Toko</option><option value="dua">Dua Nada</option><option value="cepat">Ketukan Cepat</option></select>
-      <label for="sndVolume">Volume</label>
-      <input type="range" id="sndVolume" min="0" max="100" step="5">
-      <div class="switchrow"><span>Getar</span><input type="checkbox" class="sw" id="sndVibrate"></div>
-      <label for="sndRepeat">Pengulangan</label>
-      <select id="sndRepeat"><option value="1">Sekali</option><option value="3">3 kali</option><option value="until">Sampai order diterima / ditolak</option></select>
-      <label for="sndGap">Jeda antar bunyi</label>
-      <select id="sndGap"><option value="3000">3 detik</option><option value="5000">5 detik</option><option value="10000">10 detik</option></select>
-      <button class="pf-save" id="btnTestSound">TES SUARA</button>
-      <p class="pf-note">Notifikasi SMS/WA SEGERA hadir, belum aktif. Kalau aplikasi tertutup, bunyi mengikuti izin notifikasi dan pengaturan HP.</p>
     </div>
 
     <button class="pf-out" id="btnLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/><path d="m16 8 4 4-4 4M20 12H9"/></svg>Keluar Akun</button>
@@ -2991,6 +3024,43 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="ka-segera"><b>SEGERA:</b> riwayat aktivitas asli belum terhubung ke server. Data di atas hanya contoh dan IP ditampilkan tersamar.</div>
   <button class="ka-outline" id="kaHistoryCancel">Kembali ke Keamanan</button>
  </div>
+</div></div>
+
+
+<!-- Pengaturan Notifikasi Resto -->
+<div class="ka nt" id="ntView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="ntBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Pengaturan Notifikasi</div><div class="nt-brand"><img id="ntLogo" alt=""><b>Mitra Resto</b></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">Atur cara Anda menerima pemberitahuan pesanan baru, status pengantaran, dan laporan operasional restoran Anda.</p>
+  <div class="ka-sec">Notifikasi Pesanan Baru</div>
+  <div class="ka-list">
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#fff4d6,#ffe3a3)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a4 4 0 0 1 4 4c6.5 1.8 10 7 10 15v7l4 7H6l4-7v-7c0-8 3.5-13.2 10-15a4 4 0 0 1 4-4Z" fill="#f59e0b"/><path d="M24 10c-6 1.6-9.5 6-9.5 14v6.5L12 35h24l-2.5-4.5V24C33.5 16 30 11.6 24 10Z" fill="#fff" opacity=".25"/><circle cx="24" cy="41.5" r="4" fill="#b45309"/></svg></span><span class="tx"><b>Notifikasi Pesanan Baru</b><span>Bunyi &amp; getar saat pesanan pelanggan masuk</span></span><button class="ka-tgl" data-nt="on" aria-label="Notifikasi pesanan baru" aria-pressed="false"></button></div>
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 15A16 16 0 0 0 10.5 12" fill="none" stroke="#0b7a7a" stroke-width="5" stroke-linecap="round"/><path d="M40 5v11H29z" fill="#0b7a7a"/><path d="M10 33a16 16 0 0 0 27.5 3" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/><path d="M8 43V32h11z" fill="#14b8a6"/></svg></span><span class="tx"><b>Ulangi Bunyi Pesanan</b><span>Bunyi terus-menerus sampai diterima/dibuka</span></span><button class="ka-tgl" data-nt="repeat" aria-label="Ulangi bunyi pesanan" aria-pressed="false"></button></div>
+   <button class="ka-row nt-nada" id="ntNadaRow"><span class="ic" style="background:linear-gradient(145deg,#f3e8ff,#e9d5ff)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 36V11l20-4v24" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l20-4" stroke="#a78bfa" stroke-width="5"/><ellipse cx="14" cy="37" rx="7" ry="5.5" fill="#7c3aed" transform="rotate(-18 14 37)"/><ellipse cx="34" cy="32" rx="7" ry="5.5" fill="#7c3aed" transform="rotate(-18 34 32)"/></svg></span><span class="tx"><b>Nada Dering Pesanan</b><span id="ntNadaSub">Nada default: ReangFood Alert (Nyaring)</span></span><span class="pick">Pilih Nada Dering <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="nt-test" id="ntTest"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 19v10h7l13 11V8L14 19H7Z" fill="#0b7a7a"/><path d="M32 16a11 11 0 0 1 0 16M37 11a18 18 0 0 1 0 26" fill="none" stroke="#f59e0b" stroke-width="4.4" stroke-linecap="round"/></svg>Tes Suara Pesanan Baru</button>
+  </div>
+  <div class="ka-sec">Notifikasi Operasional &amp; Driver</div>
+  <div class="ka-list">
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#dbeafe,#bfdbfe)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 7h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-11 9v-9H8a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z" fill="#2563eb"/><circle cx="15" cy="21" r="3" fill="#fff"/><circle cx="24" cy="21" r="3" fill="#fff"/><circle cx="33" cy="21" r="3" fill="#fff"/></svg></span><span class="tx"><b>Chat dari Driver &amp; Pelanggan</b><span>Pemberitahuan pesan driver atau pembeli</span></span><button class="ka-tgl" data-nt="chat" aria-label="Chat dari driver dan pelanggan" aria-pressed="false"></button></div>
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="35" r="7" fill="#334155"/><circle cx="12" cy="35" r="3" fill="#fff"/><circle cx="38" cy="35" r="7" fill="#334155"/><circle cx="38" cy="35" r="3" fill="#fff"/><path d="M12 35l7-13h9l5 8h5" fill="none" stroke="#0b7a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 14h9l-3 8h-8z" fill="#f59e0b"/><path d="M31 12h6l3 10" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/></svg></span><span class="tx"><b>Driver Tiba di Resto</b><span>Notifikasi driver tiba mengambil pesanan</span></span><button class="ka-tgl" data-nt="driver" aria-label="Driver tiba di resto" aria-pressed="false"></button></div>
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#dcfce7,#bbf7d0)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41h36" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><path d="M9 34l9-10 7 5 13-16" fill="none" stroke="#159947" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 12h10v10" fill="none" stroke="#159947" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"><b>Ringkasan Penjualan Harian</b><span>Laporan penutupan harian 21:00 • SEGERA</span></span><button class="ka-tgl" data-nt="summary" aria-label="Ringkasan penjualan harian, segera hadir" aria-pressed="false"></button></div>
+  </div>
+  <div class="ka-sec">WhatsApp &amp; Saluran Alternatif</div>
+  <div class="ka-list">
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#dcfce7,#bbf7d0)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a20 20 0 0 0-17 30L4 44l10.3-2.8A20 20 0 1 0 24 4Z" fill="#22c55e"/><path d="M17 14c-1.5 0-3.4 1.8-3.4 4.2 0 7.6 7.6 15.4 15.2 15.4 2.4 0 4.2-1.9 4.2-3.4 0-1-2.8-2.7-4-2.7-1 0-2 .9-3 .9-2.8-1.4-5-3.6-6.4-6.4 0-1 .9-2 .9-3 0-1.2-1.7-4-3.5-5Z" fill="#fff"/></svg></span><span class="tx"><b>Notifikasi via WhatsApp</b><span>Ringkasan transaksi ke nomor resto • SEGERA</span></span><button class="ka-tgl" data-nt="wa" aria-label="Notifikasi via WhatsApp, segera hadir" aria-pressed="false"></button></div>
+   <div class="ka-row"><span class="ic" style="background:linear-gradient(145deg,#dbeafe,#bfdbfe)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="28" rx="6" fill="#2563eb"/><path d="M7 14l17 13L41 14" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"><b>Laporan via Email</b><span>Invoice mingguan &amp; laporan bulanan • SEGERA</span></span><button class="ka-tgl" data-nt="email" aria-label="Laporan via email, segera hadir" aria-pressed="false"></button></div>
+  </div>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4a14 14 0 0 1 8 25.4c-1.6 1.2-2.5 2.4-3 4.6H19c-.5-2.2-1.4-3.4-3-4.6A14 14 0 0 1 24 4Z" fill="#f59e0b"/><path d="M24 8a10 10 0 0 1 6 18c-1.2 1-2 2-2.5 4h-7C20 28 19.2 27 18 26A10 10 0 0 1 24 8Z" fill="#fde68a"/><rect x="19" y="36" width="10" height="3.4" rx="1.7" fill="#b45309"/><rect x="20.5" y="41.5" width="7" height="3.4" rx="1.7" fill="#b45309"/></svg></span><div><p style="margin:0">Pastikan izin notifikasi di browser atau sistem ponsel Anda dalam status 'Diizinkan' agar pesanan baru tidak terlewat. Nomor pembeli tidak dibagikan ke resto — chat tetap di dalam aplikasi.</p></div></div>
+  <button class="ka-orange" id="ntSave"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#fff" opacity=".28"/><path d="m15 24.5 6 6L33.5 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>SIMPAN PENGATURAN</button>
+  <button class="ka-outline" id="ntCancel">Batal</button>
+ </div>
+</div></div>
+<div class="nt-sheetwrap" id="ntSheetWrap" aria-hidden="true"><div class="nt-sheet" id="ntSheet">
+ <div class="nt-handle"></div>
+ <div class="nt-sheethead" id="ntSheetHead"><h3>Pilih Nada Dering</h3><button class="nt-x" id="ntSheetX" aria-label="Tutup pilihan nada">✕</button></div>
+ <button class="nt-opt" data-nt-pattern="bel"><span class="ic" style="background:linear-gradient(145deg,#fff4d6,#ffe3a3)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a4 4 0 0 1 4 4c6.5 1.8 10 7 10 15v7l4 7H6l4-7v-7c0-8 3.5-13.2 10-15a4 4 0 0 1 4-4Z" fill="#f59e0b"/><path d="M24 10c-6 1.6-9.5 6-9.5 14v6.5L12 35h24l-2.5-4.5V24C33.5 16 30 11.6 24 10Z" fill="#fff" opacity=".25"/><circle cx="24" cy="41.5" r="4" fill="#b45309"/></svg></span><span class="tx"><b>ReangFood Order Alert (Nyaring)</b><span>Bel toko, bunyi paling jelas</span></span><span class="nt-radio"></span></button>
+ <button class="nt-opt" data-nt-pattern="dua"><span class="ic" style="background:linear-gradient(145deg,#f3e8ff,#e9d5ff)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 36V11l20-4v24" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l20-4" stroke="#a78bfa" stroke-width="5"/><ellipse cx="14" cy="37" rx="7" ry="5.5" fill="#7c3aed" transform="rotate(-18 14 37)"/><ellipse cx="34" cy="32" rx="7" ry="5.5" fill="#7c3aed" transform="rotate(-18 34 32)"/></svg></span><span class="tx"><b>Dua Nada</b><span>Dua bunyi naik, lebih lembut</span></span><span class="nt-radio"></span></button>
+ <button class="nt-opt" data-nt-pattern="cepat"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 15A16 16 0 0 0 10.5 12" fill="none" stroke="#0b7a7a" stroke-width="5" stroke-linecap="round"/><path d="M40 5v11H29z" fill="#0b7a7a"/><path d="M10 33a16 16 0 0 0 27.5 3" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/><path d="M8 43V32h11z" fill="#14b8a6"/></svg></span><span class="tx"><b>Ketukan Cepat</b><span>Tiga ketukan cepat</span></span><span class="nt-radio"></span></button>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -4318,22 +4388,98 @@ $('btnWithdraw').onclick=async function(){
   }catch(e){fail(e)}
 };
 
-/* ---------- Pengaturan suara ---------- */
-function syncSoundUI(){
-  $('sndOn').checked=!!snd.on;$('sndPattern').value=snd.pattern;
-  $('sndVolume').value=snd.volume;$('sndVibrate').checked=!!snd.vibrate;
-  $('sndRepeat').value=String(snd.repeat);$('sndGap').value=String(snd.gap);
+/* ---------- Pengaturan Notifikasi Resto ---------- */
+var ntPrefs=Object.assign({chat:true,driver:true,summary:true,wa:true,email:false},
+  JSON.parse(localStorage.getItem('rj_resto_notif')||'{}'));
+var ntDraft=null,ntInitial='',ntPushed=false,ntSheetPushed=false;
+var NT_NADA={bel:'Nada default: ReangFood Alert (Nyaring)',dua:'Nada: Dua Nada',cepat:'Nada: Ketukan Cepat'};
+function ntSnap(){return JSON.stringify(ntDraft)}
+function ntRender(){
+  document.querySelectorAll('[data-nt]').forEach(function(b){
+    var on=!!ntDraft[b.dataset.nt];
+    b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $('ntNadaSub').textContent=NT_NADA[ntDraft.pattern]||NT_NADA.bel;
+  document.querySelectorAll('[data-nt-pattern]').forEach(function(b){
+    b.classList.toggle('sel',b.dataset.ntPattern===ntDraft.pattern);
+  });
 }
-function saveSound(){
-  snd={on:$('sndOn').checked,pattern:$('sndPattern').value,volume:Number($('sndVolume').value),
-    vibrate:$('sndVibrate').checked,repeat:$('sndRepeat').value,gap:Number($('sndGap').value)};
-  localStorage.setItem('rj_resto_sound',JSON.stringify(snd));
-  if(!snd.on)stopAlert();
+function ntOpen(){
+  var lg=document.querySelector('.dl-logo');if(lg)$('ntLogo').src=lg.src;
+  ntDraft={on:!!snd.on,repeat:snd.repeat==='until',pattern:snd.pattern,
+    chat:!!ntPrefs.chat,driver:!!ntPrefs.driver,summary:!!ntPrefs.summary,
+    wa:!!ntPrefs.wa,email:!!ntPrefs.email};
+  ntInitial=ntSnap();ntRender();
+  $('ntView').classList.add('open');$('ntView').setAttribute('aria-hidden','false');$('ntView').scrollTop=0;
+  if(!ntPushed){try{history.pushState({nt:1},'')}catch(e){}ntPushed=true}
 }
-['sndOn','sndPattern','sndVolume','sndVibrate','sndRepeat','sndGap'].forEach(function(id){
-  $(id).addEventListener('change',saveSound);
+function ntClose(){$('ntView').classList.remove('open');$('ntView').setAttribute('aria-hidden','true');ntPushed=false}
+function ntConfirmDiscard(){
+  if(ntSnap()===ntInitial)return true;
+  return confirm('Pengaturan notifikasi belum disimpan. Keluar tanpa menyimpan?');
+}
+function ntRequestClose(){
+  if(!ntConfirmDiscard())return;
+  if(ntPushed){ntPushed=false;history.back()}else ntClose();
+}
+function ntSheetOpen(){
+  ntRender();$('ntSheetWrap').classList.add('open');$('ntSheetWrap').setAttribute('aria-hidden','false');
+  $('ntSheet').style.transform='';
+  if(!ntSheetPushed){try{history.pushState({ntSheet:1},'')}catch(e){}ntSheetPushed=true}
+}
+function ntSheetCloseUi(){$('ntSheetWrap').classList.remove('open');$('ntSheetWrap').setAttribute('aria-hidden','true');ntSheetPushed=false}
+function ntSheetRequestClose(){if(ntSheetPushed){ntSheetPushed=false;history.back()}else ntSheetCloseUi()}
+document.querySelectorAll('[data-nt]').forEach(function(b){
+  b.onclick=function(){
+    var k=b.dataset.nt;ntDraft[k]=!ntDraft[k];ntRender();
+    if(k==='summary'&&ntDraft[k])toast('Ringkasan penjualan harian SEGERA hadir, belum dikirim. Pilihan tersimpan di HP ini saja.');
+    if(k==='wa'&&ntDraft[k])toast('Notifikasi WhatsApp SEGERA hadir, belum aktif. Nomor pembeli tidak dibagikan ke resto.');
+    if(k==='email'&&ntDraft[k])toast('Laporan via email SEGERA hadir, belum dikirim.');
+  };
 });
-$('btnTestSound').onclick=function(){saveSound();playPattern();toast('Itu bunyi order barunya.')};
+$('ntNadaRow').onclick=ntSheetOpen;
+$('ntSheetX').onclick=ntSheetRequestClose;
+$('ntSheetWrap').addEventListener('click',function(e){if(e.target===this)ntSheetRequestClose()});
+document.querySelectorAll('[data-nt-pattern]').forEach(function(b){
+  b.onclick=function(){
+    ntDraft.pattern=b.dataset.ntPattern;ntRender();
+    var oldOn=snd.on,oldPat=snd.pattern;snd.on=true;snd.pattern=ntDraft.pattern;
+    playPattern();snd.on=oldOn;snd.pattern=oldPat;
+    ntSheetRequestClose();
+  };
+});
+(function(){
+  var head=$('ntSheetHead'),sheet=$('ntSheet'),y0=null,dy=0;
+  head.addEventListener('pointerdown',function(e){if(e.target.id==='ntSheetX')return;y0=e.clientY;dy=0});
+  head.addEventListener('pointermove',function(e){
+    if(y0===null)return;dy=Math.max(0,e.clientY-y0);
+    sheet.style.transform='translateY('+dy+'px)';
+  });
+  function end(){if(y0===null)return;y0=null;
+    if(dy>70){sheet.style.transform='';ntSheetRequestClose()}
+    else sheet.style.transform='';
+  }
+  head.addEventListener('pointerup',end);head.addEventListener('pointercancel',end);
+})();
+$('ntTest').onclick=function(){
+  var oldOn=snd.on,oldPat=snd.pattern,oldVib=snd.vibrate;
+  snd.on=true;snd.pattern=ntDraft.pattern;snd.vibrate=ntDraft.on;
+  playPattern();snd.on=oldOn;snd.pattern=oldPat;snd.vibrate=oldVib;
+  toast('Itu bunyi pesanan barunya.');
+};
+$('ntSave').onclick=function(){
+  snd.on=ntDraft.on;snd.vibrate=ntDraft.on;
+  snd.repeat=ntDraft.repeat?'until':'1';snd.pattern=ntDraft.pattern;
+  localStorage.setItem('rj_resto_sound',JSON.stringify(snd));
+  ntPrefs={chat:ntDraft.chat,driver:ntDraft.driver,summary:ntDraft.summary,wa:ntDraft.wa,email:ntDraft.email};
+  localStorage.setItem('rj_resto_notif',JSON.stringify(ntPrefs));
+  if(!snd.on)stopAlert();
+  ntInitial=ntSnap();
+  toast('Pengaturan suara tersimpan di HP ini. Ringkasan, WhatsApp & email SEGERA, belum aktif.');
+  if(ntPushed){ntPushed=false;history.back()}else ntClose();
+};
+$('ntBack').onclick=ntRequestClose;
+$('ntCancel').onclick=ntRequestClose;
 
 /* ---------- Chat dalam aplikasi ---------- */
 async function openChat(orderId){
@@ -4743,14 +4889,14 @@ $('pfToggle').onclick=function(){
   if(btn)btn.click();
 };
 $('pfBell').onclick=function(){state.rpTab='aktif';state.rpFilter='baru';showTab('order');rpRender()};
-function pfPanel(id){['pfPanelRek','pfPanelNotif'].forEach(function(x){
+function pfPanel(id){['pfPanelRek'].forEach(function(x){
   var el=$(x);var show=x===id&&el.classList.contains('hidden');
   el.classList.toggle('hidden',!show);
   if(show)el.scrollIntoView({block:'nearest'});
 })}
 $('pfRowInfo').onclick=function(){irOpen()};
 $('pfRowRek').onclick=function(){rkOpen()};
-$('pfRowNotif').onclick=function(){pfPanel('pfPanelNotif')};
+$('pfRowNotif').onclick=function(){ntOpen()};
 $('pfRowMenu').onclick=function(){showTab('menu')};
 $('pfRowUlasan').onclick=function(){rvOpen();document.querySelectorAll('#tabBar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='profil')})};
 $('pfRowLaporan').onclick=function(){laOpen()};
@@ -5122,6 +5268,8 @@ window.addEventListener('popstate',function(){
   else if($('ka2faView').classList.contains('open')){if(ka2faConfirmDiscard())kaHide('ka2faView');else{try{history.pushState({ka:'ka2faView'},'')}catch(e){}kaPushed.ka2faView=true}}
   else if($('kaDevicesView').classList.contains('open')){kaHide('kaDevicesView')}
   else if($('kaHistoryView').classList.contains('open')){kaHide('kaHistoryView')}
+  else if($('ntSheetWrap').classList.contains('open')){ntSheetCloseUi()}
+  else if($('ntView').classList.contains('open')){if(ntConfirmDiscard())ntClose();else{try{history.pushState({nt:1},'')}catch(e){}ntPushed=true}}
   else if($('kaView').classList.contains('open')){kaHide('kaView')}
   else if($('laView').classList.contains('open')){laPushed=false;laClose()}
   else if($('anView').classList.contains('open')){anPushed=false;anClose()}
@@ -6017,7 +6165,7 @@ firebase.auth().onAuthStateChanged(async function(user){
   }
   $('loginView').classList.add('hidden');
   $('appView').classList.remove('hidden');$('tabBar').classList.remove('hidden');$('actionBar').classList.remove('hidden');
-  syncSoundUI();showTab('beranda');
+  showTab('beranda');
   try{
     await loadOrders();await loadMenu();await loadFinance();
   }catch(e){

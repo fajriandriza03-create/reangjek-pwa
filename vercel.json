@@ -33,16 +33,6 @@
       "permanent": false
     },
     {
-      "source": "/admin-ops",
-      "destination": "/admin",
-      "permanent": false
-    },
-    {
-      "source": "/admin-ops/:path*",
-      "destination": "/admin",
-      "permanent": false
-    },
-    {
       "source": "/driver/home",
       "destination": "/driver",
       "permanent": false
@@ -73,12 +63,12 @@
       "permanent": true
     },
     {
-      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|bantuan|pesanan|profil|dompet|resi)/index.html",
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi)/index.html",
       "destination": "/:page",
       "permanent": true
     },
     {
-      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|bantuan|pesanan|profil|dompet|resi).html",
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi).html",
       "destination": "/:page",
       "permanent": true
     }
@@ -115,6 +105,10 @@
     {
       "source": "/resto",
       "destination": "/resto/index.html"
+    },
+    {
+      "source": "/admin-ops",
+      "destination": "/admin-ops/index.html"
     },
     {
       "source": "/admin",

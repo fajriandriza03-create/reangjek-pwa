@@ -1026,6 +1026,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .pf-meta{font-size:12px;color:#455a64;margin-top:2px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pf-meta .star{color:#f59e0b;font-weight:800}
 #pfAddress{white-space:normal;overflow:visible;text-overflow:clip}
+.pf-dummy-line{margin-top:4px;line-height:1}
 .pf-meta-id{padding-right:64px}
 .pf-side{position:absolute;top:13px;right:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .pf-open{font-size:9.5px;font-weight:700;color:#12805c;background:#e2f6ec;border-radius:8px;padding:4px 6px;white-space:nowrap}
@@ -1059,7 +1060,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .pf-panel .switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-size:14.5px}
 .pf-note{font-size:12.5px;color:#607d8b;margin-top:10px;line-height:1.45}
 .pf-save{width:100%;margin-top:14px;border:0;border-radius:11px;padding:13px;background:#f28c13;color:#fff;font-weight:800;font-size:14px;cursor:pointer;font:inherit}
-@media(max-width:380px){.pf-head{padding:11px 12px;gap:6px}.pf-head h1{font-size:21px}.pf-logo{width:46px;height:40px}.pf-bell{width:40px;height:40px}.pf-bell svg{width:25px;height:28px}.pf-photo{flex-basis:54px;width:54px;height:54px;min-width:54px;max-width:54px;min-height:54px;max-height:54px}.pf-name{font-size:14px}.pf-meta{font-size:11px}.pf-open{font-size:10.5px;padding:3px 6px}.pf-status p{font-size:13px}}
+@media(max-width:380px){.pf-head{padding:11px 12px;gap:6px}.pf-head h1{font-size:21px}.pf-logo{width:46px;height:40px}.pf-bell{width:40px;height:40px}.pf-bell svg{width:25px;height:28px}.pf-photo{flex-basis:54px;width:54px;height:54px;min-width:54px;max-width:54px;min-height:54px;max-height:54px}.pf-name{font-size:13.5px;padding-right:126px;white-space:normal;overflow:visible}.pf-meta{font-size:11px}.pf-open{font-size:8.5px;padding:3px 5px}.pf-status p{font-size:13px}}
 
 /* Informasi Restoran Resto */
 .ir{position:fixed;inset:0;z-index:35;background:#fff;overflow-y:auto;scroll-padding-bottom:104px;display:none;color:#12212b;font-size:13.5px;line-height:1.45}
@@ -1512,8 +1513,9 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
         <div class="pf-meta pf-meta-id"><span id="pfId">ID Mitra: RF-RESTO-10294</span></div>
         <div class="pf-meta" id="pfRating">Rating: 4.8 <span class="star">★</span> (120 Ulasan)</div>
         <div class="pf-meta" id="pfAddress">Jl. Jend. Sudirman No. 45, Karanganyar, Indramayu</div>
+        <div class="pf-dummy-line"><span class="rb-dummy" id="pfDummy">DATA CONTOH</span></div>
       </div>
-      <div class="pf-side"><span class="pf-open" id="pfOpen">● BUKA • Terima Pesanan</span><span class="pf-aktif" id="pfAktif">Aktif</span><span class="rb-dummy" id="pfDummy">DATA CONTOH</span></div>
+      <div class="pf-side"><span class="pf-open" id="pfOpen">● BUKA • Terima Pesanan</span><span class="pf-aktif" id="pfAktif">Aktif</span></div>
     </div>
     <div class="pf-status">
       <p id="pfStatusTx">Status Restoran saat ini: <b class="buka">BUKA</b> (Menerima Pesanan Pelanggan)</p>

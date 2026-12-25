@@ -9,98 +9,89 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{font-family:Roboto,'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;background:#e8eef1;color:#12212e;font-size:12.5px}
+body{font-family:Roboto,'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif;background:#e8eef1;color:#12212e;font-size:13px;line-height:1.45}
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 .shell{width:100%;max-width:520px;margin:0 auto;background:#f5f7f8;min-height:100vh;position:relative;padding-bottom:86px;box-shadow:0 0 24px rgba(15,42,61,.08)}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e0e7eb;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:4px;padding:6px 10px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e0e7eb;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px;padding:6px 12px}
 .hbtn{width:36px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 36px}
 .hbtn:active{background:#eef4f5}
 .hbtn svg{width:25px;height:25px}
 .badge14{position:absolute;top:0;right:-3px;background:#e02424;color:#fff;font-size:9.5px;font-weight:800;border-radius:999px;min-width:19px;height:19px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
-.brand{display:flex;align-items:center;gap:7px;justify-content:center;min-width:0}
+.brand{display:flex;align-items:center;gap:8px;justify-content:flex-end;justify-self:end;min-width:0}
 .brand .dl-logo{width:47px;height:44px;flex:0 0 47px;object-fit:contain}
 .brandtx{line-height:1.12;white-space:nowrap}
-.brandtx b{font-size:17px;color:#0f2a3d;letter-spacing:-.2px}
-.brandtx small{display:block;font-size:10.5px;color:#64748b;font-weight:600}
-.who{display:flex;align-items:center;gap:7px;min-width:0}
-.avatar{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:linear-gradient(160deg,#d7f0ee,#bfe6e2);display:flex;align-items:center;justify-content:center;position:relative;overflow:visible}
-.avatar svg{width:34px;height:34px;border-radius:50%}
-.dot{position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #fff;z-index:2}
-.whotx{line-height:1.18;font-size:11.5px;font-weight:700;color:#0f2a3d;white-space:nowrap}
-.whotx small{display:block;font-weight:600;color:#475569}
-main{padding:11px 11px 6px}
-.card{background:#fff;border:1px solid #e0e7eb;border-radius:13px;padding:12px 14px;box-shadow:0 1px 3px rgba(15,42,61,.04)}
-.greet h1{font-size:15.5px;color:#0f2a3d;line-height:1.32;font-weight:700}
-.greet p{color:#475569;font-size:12px;margin-top:4px;line-height:1.5}
+.brandtx b{font-size:17.5px;color:#0f2a3d;letter-spacing:-.2px}
+.brandtx small{display:block;font-size:10.5px;margin-top:1px;color:#64748b;font-weight:600}
+main{padding:12px 12px 6px}
+.card{background:#fff;border:1px solid #e0e7eb;border-radius:14px;padding:13px 14px;box-shadow:0 1px 3px rgba(15,42,61,.04)}
+.greet h1{font-size:16px;color:#0f2a3d;line-height:1.32;font-weight:700}
+.greet p{color:#475569;font-size:12px;margin-top:4px;line-height:1.55}
 .greet .normal{color:#15803d;font-weight:700}
 .pill-contoh{display:inline-block;background:#fef3c7;color:#92400e;font-size:9px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:2px 7px;vertical-align:1px;margin-left:7px;white-space:nowrap}
-h2.sec{font-size:14px;color:#0f2a3d;margin:14px 2px 7px;font-weight:700}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.stat{background:#fff;border:1px solid #e0e7eb;border-left:4px solid #f97316;border-radius:12px;padding:10px 11px;min-width:0;box-shadow:0 1px 3px rgba(15,42,61,.04)}
-.stat .top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
-.stat small{color:#475569;font-size:11.3px;font-weight:600;line-height:1.3}
-.sic{width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:flex;align-items:center;justify-content:center}
-.sic svg{width:24px;height:24px}
-.stat b{display:block;font-size:16px;margin:3px 0 3px;letter-spacing:-.3px;white-space:nowrap}
-.stat span{font-size:10.8px;color:#475569;line-height:1.45;display:block}
+h2.sec{font-size:14.5px;color:#0f2a3d;margin:16px 2px 8px;font-weight:700;letter-spacing:-.1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.stat{background:#fff;border:1px solid #e0e7eb;border-left:4px solid #f97316;border-radius:13px;padding:12px 13px;min-width:0;box-shadow:0 1px 3px rgba(15,42,61,.04);display:flex;flex-direction:column}
+.stat small{color:#64748b;font-size:11px;font-weight:700;letter-spacing:.2px;line-height:1.3;white-space:nowrap}
+.stat b{display:block;font-size:17px;line-height:1.25;margin:5px 0 4px;letter-spacing:-.3px;white-space:nowrap;font-weight:800}
+.stat span{font-size:11px;color:#475569;line-height:1.55;display:block}
 .stat .up{color:#15803d;font-weight:800}
-.s-oranye{border-left-color:#f97316}.s-oranye b{color:#ea580c}.s-oranye .sic{background:#fff1e6}
-.s-teal{border-left-color:#0d9488}.s-teal b{color:#0b6b6b}.s-teal .sic{background:#e6f4f4}
-.s-biru{border-left-color:#2563eb}.s-biru b{color:#1d4ed8}.s-biru .sic{background:#e3ecfd}
-.s-ungu{border-left-color:#9333ea}.s-ungu b{color:#7e22ce}.s-ungu .sic{background:#f3e8fd}
-.alert{margin-top:11px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:12px;padding:11px 13px}
-.alert h3{font-size:13px;color:#92400e;display:flex;gap:8px;align-items:center}
+.s-oranye{border-left-color:#f97316}.s-oranye b{color:#ea580c}
+.s-teal{border-left-color:#0d9488}.s-teal b{color:#0b6b6b}
+.s-biru{border-left-color:#2563eb}.s-biru b{color:#1d4ed8}
+.s-ungu{border-left-color:#9333ea}.s-ungu b{color:#7e22ce}
+.alert{margin-top:12px;background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:12px;padding:11px 13px}
+.alert h3{font-size:13px;line-height:1.4;color:#92400e;display:flex;gap:8px;align-items:center}
 .alert h3 svg{width:20px;height:20px;flex:0 0 20px}
 .alert ul{list-style:none;margin-top:6px}
 .alert li{color:#78350f;font-size:12px;line-height:1.55;padding-left:12px;position:relative}
 .alert li:before{content:"•";position:absolute;left:0}
 .link{color:#0b6b6b;font-weight:700;font-size:12.5px;margin-top:7px;display:inline-flex;gap:5px;align-items:center;padding:3px 0}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.mcard{background:#fff;border:1px solid #e0e7eb;border-radius:12px;padding:8px;display:flex;align-items:center;gap:7px;text-align:left;min-height:56px;min-width:0;box-shadow:0 1px 3px rgba(15,42,61,.04)}
+.menu{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
+.mcard{background:#fff;border:1px solid #e0e7eb;border-radius:13px;padding:9px 10px;display:flex;align-items:center;gap:8px;text-align:left;min-height:58px;min-width:0;box-shadow:0 1px 3px rgba(15,42,61,.04)}
 .mcard:active{background:#eef6f6}
-.mic{width:35px;height:35px;flex:0 0 35px;border-radius:11px;display:flex;align-items:center;justify-content:center}
-.mic svg{width:28px;height:28px}
-.mcard b{font-size:11.7px;letter-spacing:-.15px;color:#0f2a3d;line-height:1.25;flex:1;min-width:0;font-weight:650}
-.tag{font-size:8.8px;font-weight:800;border-radius:999px;padding:3px 6px;white-space:nowrap}
+.mic{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.mic svg{width:27px;height:27px}
+.mcard b{font-size:12px;letter-spacing:-.1px;color:#0f2a3d;line-height:1.3;flex:1;min-width:0;font-weight:700}
+.tag{font-size:9px;font-weight:800;border-radius:999px;padding:3px 7px;white-space:nowrap}
 .t-merah{background:#fee2e2;color:#b91c1c}.t-oranye{background:#ffedd5;color:#c2410c}.t-teal{background:#ccfbf1;color:#0b6b6b}
 .rows{background:#fff;border:1px solid #e0e7eb;border-radius:13px;overflow:hidden;box-shadow:0 1px 3px rgba(15,42,61,.04)}
-.row{display:flex;gap:10px;align-items:center;padding:10px 12px;width:100%;text-align:left}
+.row{display:flex;gap:10px;align-items:center;padding:11px 12px;width:100%;text-align:left}
 .row+.row{border-top:1px solid #e8edef}
 .ric{width:35px;height:35px;flex:0 0 35px;border-radius:11px;display:flex;align-items:center;justify-content:center}
 .ric svg{width:28px;height:28px}
 .row .tx{flex:1;min-width:0}
-.row b{font-size:12.3px;color:#0f2a3d;line-height:1.35;display:block;font-weight:650}
-.row p{font-size:11.4px;color:#64748b;margin-top:2px;line-height:1.45}
-.st{font-size:9.8px;font-weight:800;border-radius:999px;padding:4px 8px;white-space:nowrap}
+.row b{font-size:12.5px;color:#0f2a3d;line-height:1.35;display:block;font-weight:650}
+.row p{font-size:11.5px;color:#64748b;margin-top:2px;line-height:1.45}
+.st{font-size:10px;font-weight:800;border-radius:999px;padding:4px 8px;white-space:nowrap}
 .st-oranye{background:#ffedd5;color:#c2410c}.st-kuning{background:#fef9c3;color:#854d0e}.st-biru{background:#dbeafe;color:#1d4ed8}
 .center-link{display:flex;justify-content:center;padding:11px;border-top:1px solid #e8edef;color:#0b6b6b;font-weight:700;font-size:12.5px;width:100%}
-.cardttl{font-size:13px;color:#0f2a3d;font-weight:700;display:flex;align-items:center;gap:9px}
+.cardttl{font-size:13.5px;color:#0f2a3d;font-weight:700;display:flex;align-items:center;gap:9px}
 .cardttl .ric{width:34px;height:34px;flex-basis:34px}
 .cardttl .ric svg{width:27px;height:27px}
 .bar-row{display:grid;grid-template-columns:146px 1fr 36px;gap:9px;align-items:center;margin-top:11px}
-.bar-row label{font-size:11.8px;color:#334155;white-space:nowrap}
+.bar-row label{font-size:11.5px;color:#334155;white-space:nowrap}
 .bar-row .pct{font-weight:800;font-size:12.5px;text-align:right;grid-column:3;grid-row:1}
 .track{grid-column:2;grid-row:1;height:9px;background:#e6ecef;border-radius:999px;overflow:hidden}
 .fill{height:100%;border-radius:999px}
-.warnline{display:flex;gap:8px;align-items:flex-start;color:#92400e;font-size:11.8px;line-height:1.5;margin-top:12px}
+.warnline{display:flex;gap:8px;align-items:flex-start;color:#92400e;font-size:11.5px;line-height:1.5;margin-top:12px}
 .warnline svg{width:18px;height:18px;flex:0 0 18px;margin-top:1px}
-.dashbtn{margin-top:11px;width:100%;border:1.5px dashed #b9c8d2;border-radius:11px;padding:12px;font-weight:700;color:#0f2a3d;font-size:12.8px;display:flex;gap:8px;align-items:center;justify-content:center;background:#fbfcfd}
+.dashbtn{margin-top:12px;width:100%;border:1.5px dashed #b9c8d2;border-radius:11px;padding:12px;font-weight:700;color:#0f2a3d;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center;background:#fbfcfd}
 .dashbtn svg{width:20px;height:20px}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:12.4px;color:#334155}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12.5px;color:#334155}
 .kv b{color:#0f2a3d;white-space:nowrap;font-weight:650}
 .kv.sep{border-top:1px solid #e8edef;margin-top:5px;padding-top:9px}
-.note{font-size:11.4px;color:#64748b;margin-top:6px;line-height:1.5}
-.bigbtn{margin-top:11px;width:100%;background:#fff7ed;border:1.5px solid #fdba74;color:#c2410c;font-weight:800;border-radius:11px;padding:12px;font-size:12.8px;display:flex;gap:8px;align-items:center;justify-content:center}
+.note{font-size:11.5px;color:#64748b;margin-top:6px;line-height:1.5}
+.bigbtn{margin-top:12px;width:100%;background:#fff7ed;border:1.5px solid #fdba74;color:#c2410c;font-weight:800;border-radius:11px;padding:12px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:center}
 .bigbtn svg{width:21px;height:21px}
-.announce h3{font-size:13px;color:#0f2a3d;display:flex;gap:9px;align-items:center}
+.announce h3{font-size:13.5px;color:#0f2a3d;display:flex;gap:9px;align-items:center}
 .announce h3 .ric{width:34px;height:34px;flex-basis:34px;background:#fff1e6}
 .announce h3 .ric svg{width:26px;height:26px}
-.announce li{list-style:none;color:#334155;font-size:12.1px;line-height:1.55;padding-left:12px;position:relative;margin-top:5px}
+.announce li{list-style:none;color:#334155;font-size:12px;line-height:1.55;padding-left:12px;position:relative;margin-top:5px}
 .announce li:before{content:"•";position:absolute;left:0}
 footer{text-align:center;color:#64748b;font-size:11px;line-height:1.65;padding:16px 14px 4px}
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:520px;background:#fff;border-top:1px solid #e0e7eb;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:40}
-nav button{border-radius:13px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#64748b;font-size:10.8px;font-weight:700;background:#fff;transition:background .18s,color .18s;min-height:55px;justify-content:center}
+nav button{border-radius:13px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#64748b;font-size:11px;font-weight:700;background:#fff;transition:background .18s,color .18s;min-height:55px;justify-content:center}
 nav button svg{width:24px;height:24px}
 nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;box-shadow:0 6px 14px rgba(21,101,216,.35)}
 .kosong{text-align:center;padding:52px 24px}
@@ -111,28 +102,26 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 #toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:96px;background:#0f2a3d;color:#fff;font-size:12.8px;font-weight:600;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center;line-height:1.45}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
 @media(max-width:380px){
-  .whotx{display:none}
   .brand .dl-logo{width:40px;height:37px;flex-basis:40px}
   .brandtx b{font-size:15.5px}
   .brandtx small{font-size:9.8px}
   .hbtn{width:32px;flex-basis:32px}
-  .avatar{width:35px;height:35px;flex-basis:35px}
-  .stat b{font-size:15.4px}
-  .stat small{font-size:10.7px}
-  .stat span{font-size:10.3px}
-  .sic{width:27px;height:27px;flex-basis:27px}
-  .sic svg{width:22px;height:22px}
+  .stat{padding:11px 12px}
+  .stat b{font-size:15.8px}
+  .stat small{font-size:10.5px}
+  .stat span{font-size:10.5px}
   .greet h1{font-size:14.8px}
   .mcard{padding:8px 7px;gap:6px;min-height:57px}
   .mcard b{font-size:11.4px}
   .mic{width:34px;height:34px;flex-basis:34px}
-  .mic svg{width:28px;height:28px}
+  .mic svg{width:27px;height:27px}
   .tag{font-size:8.4px;padding:2px 5px}
   .ric{width:34px;height:34px;flex-basis:34px}
   .ric svg{width:27px;height:27px}
   .bar-row{grid-template-columns:126px 1fr 33px;gap:7px}
   .bar-row label{font-size:11.1px}
-  main{padding:10px 9px 6px}
+  main{padding:11px 10px 6px}
+  header{padding:6px 10px}
 }
 </style>
 </head>
@@ -145,10 +134,6 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
       <!-- Logo mangga sama seperti Resto -->
       <img class="dl-logo" alt="Logo ReangJek" src="data:image/webp;base64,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">
       <div class="brandtx"><b>ReangJek</b><small>Admin • ReangJek</small></div>
-    </div>
-    <div class="who">
-      <div class="avatar"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#cdeeea"/><path d="M7 48c1.8-9.4 8.6-13.8 17-13.8S39.2 38.6 41 48z" fill="#0b6b6b"/><path d="M19 35.5 24 41l5-5.5-2.2-1.3h-5.6z" fill="#fff"/><circle cx="24" cy="20" r="9" fill="#f2c49b"/><path d="M15 19.5c-.6-6.4 3.6-10.5 9-10.5s9.6 4.1 9 10.5c-1.8-3.4-4.6-4.6-9-4.6s-7.2 1.2-9 4.6z" fill="#22303c"/><circle cx="20.6" cy="20.6" r="1.25" fill="#22303c"/><circle cx="27.4" cy="20.6" r="1.25" fill="#22303c"/><path d="M20.8 25c1 1.1 2.1 1.6 3.2 1.6s2.2-.5 3.2-1.6" fill="none" stroke="#b06a3b" stroke-width="1.7" stroke-linecap="round"/></svg><span class="dot"></span></div>
-      <div class="whotx">Admin Indramayu<small>(Budi)</small></div>
     </div>
   </header>
 
@@ -168,10 +153,10 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 
     <h2 class="sec">Ringkasan Hari Ini</h2>
     <div class="grid2">
-      <div class="stat s-oranye"><div class="top"><small>Total Omset Hari Ini</small><span class="sic"><svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="23" rx="5" fill="#f97316"/><rect x="5" y="19" width="38" height="5" fill="#ffedd5"/><circle cx="24" cy="30" r="4.6" fill="#ffd23e"/><path d="M10 30h5M33 30h5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span></div><b>Rp 24.850.000</b><span><span class="up">▲ +15,4%</span> vs kemarin<br>684 transaksi</span></div>
-      <div class="stat s-teal"><div class="top"><small>Pesanan ReangFood</small><span class="sic"><svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="35" rx="4" fill="#e0f2f2" stroke="#0b8a8a" stroke-width="2.6"/><rect x="18" y="4" width="12" height="7" rx="3" fill="#0b8a8a"/><path d="M17 19h14M17 26h14M17 33h9" stroke="#0b6b6b" stroke-width="3" stroke-linecap="round"/></svg></span></div><b>482 Pesanan</b><span>38 aktif • 422 selesai<br>22 batal</span></div>
-      <div class="stat s-biru"><div class="top"><small>Driver Online</small><span class="sic"><svg viewBox="0 0 48 48"><rect x="3" y="13" width="13" height="13" rx="3" fill="#f97316"/><circle cx="9.5" cy="19.5" r="3.4" fill="#ffd23e"/><path d="M15 29h7l3-7h6l4 8h4" fill="none" stroke="#0b8a8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 22l-2-6h5" fill="none" stroke="#0f2a3d" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="36" r="6" fill="#22303c"/><circle cx="14" cy="36" r="2.6" fill="#cbd5e1"/><circle cx="37" cy="36" r="6" fill="#22303c"/><circle cx="37" cy="36" r="2.6" fill="#cbd5e1"/><path d="M14 36h10l4-8" fill="none" stroke="#0b6b6b" stroke-width="3.2" stroke-linecap="round"/></svg></span></div><b>142 / 185 Driver</b><span>Aktif jalan: 92<br>Standby: 50</span></div>
-      <div class="stat s-ungu"><div class="top"><small>Mitra Resto Aktif</small><span class="sic"><svg viewBox="0 0 48 48"><path d="M8 19 11 9h26l3 10a6 6 0 0 1-11 3.4A6.4 6.4 0 0 1 24 25a6.4 6.4 0 0 1-5-2.6A6 6 0 0 1 8 19z" fill="#9333ea"/><path d="M12 27v13h24V27" fill="#f3e8fd" stroke="#7e22ce" stroke-width="2.6"/><rect x="20" y="32" width="8" height="8" rx="1.6" fill="#9333ea"/></svg></span></div><b>218 / 294 Resto</b><span>218 resto buka &amp;<br>menerima order</span></div>
+      <div class="stat s-oranye"><small>Total Omset Hari Ini</small><b>Rp 24.850.000</b><span><span class="up">▲ +15,4%</span> vs kemarin<br>684 transaksi</span></div>
+      <div class="stat s-teal"><small>Pesanan ReangFood</small><b>482 Pesanan</b><span>Aktif 38 • Selesai 422<br>Batal 22 pesanan</span></div>
+      <div class="stat s-biru"><small>Driver Online</small><b>142 / 185 Driver</b><span>Aktif jalan: 92 driver<br>Standby: 50 driver</span></div>
+      <div class="stat s-ungu"><small>Mitra Resto Aktif</small><b>218 / 294 Resto</b><span>218 resto buka &amp;<br>menerima order</span></div>
     </div>
 
     <section class="alert">

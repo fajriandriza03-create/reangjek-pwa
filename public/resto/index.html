@@ -1618,6 +1618,41 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  .nt-nada .pick{font-size:11px}
 }
 
+/* Syarat & Kebijakan Resto */
+.sy{z-index:43}
+.sy .ka-title{font-size:16px}
+.sy .ka-head{min-height:52px;padding:6px 13px}
+.sy .ka-body{padding:10px 12px 14px}
+.sy .ka-intro{font-size:11.6px;line-height:1.5;margin-bottom:9px}
+.sy-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #dbe5ea;border-radius:13px;padding:0 12px;min-height:41px;box-sizing:border-box;margin-bottom:9px}
+.sy-search svg{width:19px;height:19px;flex:none;color:#94a3b8}
+.sy-search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:13px;color:#0f2a3d;background:transparent;padding:11px 0}
+.sy-search input::placeholder{color:#94a3b8}
+.sy .ka-list{margin-top:0}
+.sy .ka-row{width:100%;cursor:pointer;text-align:left;font:inherit;padding:7px 11px;gap:10px;box-sizing:border-box}
+.sy .ka-row .ic{width:35px;height:35px;border-radius:12px}
+.sy .ka-row .ic svg{width:26px;height:26px}
+.sy .ka-row .tx b{font-size:12.6px;white-space:normal;line-height:1.3}
+.sy .ka-row .tx span{font-size:10.6px;line-height:1.4}
+.sy .ka-row .chev{flex:none;color:#94a3b8;display:flex}
+.sy .ka-row .chev svg{width:19px;height:19px}
+.sy-empty{display:none;background:#fff;border:1.5px dashed #cbd5e1;border-radius:14px;padding:16px 12px;text-align:center;color:#64748b;font-size:12px;line-height:1.5}
+.sy-dl{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:11px;margin-top:11px;box-sizing:border-box}
+.sy-dl .top{display:flex;gap:10px;align-items:flex-start}
+.sy-dl .ic{flex:none;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#e0f2f2,#bfe6e6)}
+.sy-dl .ic svg{width:28px;height:28px}
+.sy-dl b{display:block;font-size:13.5px;color:#0f2a3d}
+.sy-dl span{display:block;font-size:11px;color:#64748b;line-height:1.45;margin-top:2px}
+.sy-dlbtn{width:100%;margin-top:10px;min-height:40px;border-radius:11px;border:1.5px solid #fdba74;background:#fff7ed;color:#ea580c;font:inherit;font-size:12.8px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box}
+.sy-dlbtn svg{width:20px;height:20px}
+.sy-note{text-align:center;color:#94a3b8;font-size:10.8px;line-height:1.55;margin:11px 4px 0}
+.sy .ka-orange{min-height:44px;margin-top:11px}
+.sy-detail h3{margin:2px 1px 6px;font-size:15.5px;color:#0f2a3d;line-height:1.35}
+.sy-detail p{font-size:12.3px;color:#475569;line-height:1.6;margin:0 1px 9px}
+.sy-detail ul{margin:0 0 10px;padding-left:19px;color:#334155;font-size:12.3px;line-height:1.65}
+.sy-legal{background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:10px 12px;color:#92400e;font-size:11.5px;line-height:1.55}
+@media(max-width:380px){.sy .ka-title{font-size:14px}.sy .ka-row .tx b{font-size:12.4px}}
+
 </style>
 </head>
 <body>
@@ -3061,6 +3096,39 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  <button class="nt-opt" data-nt-pattern="bel"><span class="ic" style="background:linear-gradient(145deg,#fff4d6,#ffe3a3)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5a4 4 0 0 1 4 4c6.5 1.8 10 7 10 15v7l4 7H6l4-7v-7c0-8 3.5-13.2 10-15a4 4 0 0 1 4-4Z" fill="#f59e0b"/><path d="M24 10c-6 1.6-9.5 6-9.5 14v6.5L12 35h24l-2.5-4.5V24C33.5 16 30 11.6 24 10Z" fill="#fff" opacity=".25"/><circle cx="24" cy="41.5" r="4" fill="#b45309"/></svg></span><span class="tx"><b>ReangFood Order Alert (Nyaring)</b><span>Bel toko, bunyi paling jelas</span></span><span class="nt-radio"></span></button>
  <button class="nt-opt" data-nt-pattern="dua"><span class="ic" style="background:linear-gradient(145deg,#f3e8ff,#e9d5ff)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 36V11l20-4v24" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16l20-4" stroke="#a78bfa" stroke-width="5"/><ellipse cx="14" cy="37" rx="7" ry="5.5" fill="#7c3aed" transform="rotate(-18 14 37)"/><ellipse cx="34" cy="32" rx="7" ry="5.5" fill="#7c3aed" transform="rotate(-18 34 32)"/></svg></span><span class="tx"><b>Dua Nada</b><span>Dua bunyi naik, lebih lembut</span></span><span class="nt-radio"></span></button>
  <button class="nt-opt" data-nt-pattern="cepat"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 15A16 16 0 0 0 10.5 12" fill="none" stroke="#0b7a7a" stroke-width="5" stroke-linecap="round"/><path d="M40 5v11H29z" fill="#0b7a7a"/><path d="M10 33a16 16 0 0 0 27.5 3" fill="none" stroke="#14b8a6" stroke-width="5" stroke-linecap="round"/><path d="M8 43V32h11z" fill="#14b8a6"/></svg></span><span class="tx"><b>Ketukan Cepat</b><span>Tiga ketukan cepat</span></span><span class="nt-radio"></span></button>
+</div></div>
+
+
+<!-- Syarat & Kebijakan Resto -->
+<div class="ka sy" id="syView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="syBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Syarat &amp; Kebijakan</div><div class="nt-brand"><img id="syLogo" alt=""><b>Mitra Resto</b></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">Pelajari aturan, ketentuan kemitraan, serta kebijakan privasi yang berlaku bagi Mitra Resto ReangFood.</p>
+  <label class="sy-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="sySearch" type="search" placeholder="Cari syarat atau kebijakan..." aria-label="Cari syarat atau kebijakan"></label>
+  <div class="ka-list" id="syList">
+   <button class="ka-row" data-sy="tnc"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h17l8 8v32H12Z" fill="#fff" stroke="#0b7a7a" stroke-width="3.4" stroke-linejoin="round"/><path d="M29 4v9h8" fill="#99f6e4"/><path d="M18 21h13M18 28h13M18 35h9" stroke="#0b7a7a" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="tx"><b>Syarat &amp; Ketentuan Kemitraan (T&amp;C)</b><span>Aturan operasional, hak, kewajiban, dan ketentuan dasar kemitraan</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" data-sy="privasi"><span class="ic" style="background:linear-gradient(145deg,#dbeafe,#bfdbfe)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#2563eb" stroke-width="5"/><rect x="9" y="20" width="30" height="24" rx="6" fill="#2563eb"/><circle cx="24" cy="30" r="4" fill="#fff"/><rect x="22.4" y="30" width="3.2" height="7" rx="1.6" fill="#fff"/></svg></span><span class="tx"><b>Kebijakan Privasi</b><span>Pengumpulan, penggunaan, perlindungan data pribadi dan usaha Anda</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" data-sy="komisi"><span class="ic" style="background:linear-gradient(145deg,#dcfce7,#bbf7d0)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 4h14l-3.5 8c8.5 3 13 9.5 13 17.5a16.5 14 0 0 1-33 0C7.5 21.5 12 15 20.5 12Z" fill="#16a34a"/><path d="M16 7h16" stroke="#14532d" stroke-width="4.4" stroke-linecap="round"/><circle cx="24" cy="31" r="9.5" fill="#bbf7d0"/><text x="24" y="36.5" text-anchor="middle" font-size="13" font-weight="800" fill="#14532d" font-family="inherit">Rp</text></svg></span><span class="tx"><b>Ketentuan Komisi &amp; Biaya Layanan</b><span>Skema bagi hasil, potongan platform, dan ketentuan pencairan dana</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" data-sy="etik"><span class="ic" style="background:linear-gradient(145deg,#ffedd5,#fed7aa)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 23a8.5 8.5 0 0 1 2.5-16.6A10.5 10.5 0 0 1 24 3a10.5 10.5 0 0 1 8.5 3.4A8.5 8.5 0 0 1 35 23Z" fill="#fff" stroke="#cbd5e1" stroke-width="2.6" stroke-linejoin="round"/><path d="M19 12q1 5 0 9M29 12q-1 5 0 9" fill="none" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="23" width="22" height="6" rx="2.4" fill="#ea580c"/><circle cx="24" cy="36.5" r="6" fill="#fdba74"/><circle cx="21.8" cy="35.5" r="1.1" fill="#7c2d12"/><circle cx="26.2" cy="35.5" r="1.1" fill="#7c2d12"/><path d="M21.5 39q2.5 2 5 0" fill="none" stroke="#7c2d12" stroke-width="1.8" stroke-linecap="round"/><path d="M12 46q12-6.5 24 0Z" fill="#0b7a7a"/></svg></span><span class="tx"><b>Kode Etik &amp; Standar Mitra Resto</b><span>Standar kebersihan, kualitas makanan, dan interaksi dengan driver</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" data-sy="batal"><span class="ic" style="background:linear-gradient(145deg,#fef3c7,#fde68a)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 44 41H4Z" fill="#f59e0b" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/><rect x="22.2" y="19" width="3.6" height="12" rx="1.8" fill="#fff"/><circle cx="24" cy="36" r="2.4" fill="#fff"/></svg></span><span class="tx"><b>Kebijakan Pembatalan &amp; Ganti Rugi</b><span>Aturan pengembalian dana, pesanan dibatalkan, atau salah kirim</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" data-sy="haki"><span class="ic" style="background:linear-gradient(145deg,#f3e8ff,#e9d5ff)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v30M14 42h20M10 12h28" stroke="#7c3aed" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="8" r="3.4" fill="#7c3aed"/><path d="M10 12 4 25h12ZM38 12l-6 13h12Z" fill="#a78bfa"/><path d="M3 25a7 5 0 0 0 14 0ZM31 25a7 5 0 0 0 14 0Z" fill="#7c3aed"/></svg></span><span class="tx"><b>Hak Kekayaan Intelektual &amp; Konten</b><span>Penggunaan logo, foto menu, dan hak cipta merek dagang</span></span><span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+  </div>
+  <div class="sy-empty" id="syEmpty">Tidak ada syarat atau kebijakan yang cocok dengan pencarian Anda.<br>Coba kata lain, misalnya “komisi” atau “privasi”.</div>
+  <div class="sy-dl"><div class="top"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v22m0 0-9-9m9 9 9-9" fill="none" stroke="#0b7a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 34v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" fill="none" stroke="#0b7a7a" stroke-width="5" stroke-linecap="round"/></svg></span><span><b>Unduh Dokumen Lengkap</b><span>Dapatkan salinan PDF resmi Syarat &amp; Ketentuan Kemitraan ReangFood.</span></span></div>
+   <button class="sy-dlbtn" id="syDownload"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v22m0 0-9-9m9 9 9-9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 34v6a4 4 0 0 0 4 4h24a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Unduh PDF Syarat &amp; Ketentuan • SEGERA</button></div>
+  <p class="sy-note">Terakhir diperbarui: 1 Januari 2026 • Versi 3.2.1<br>PT ReangJek Ojek Online Indramayu</p>
+  <button class="ka-orange" id="syDone">KEMBALI KE PROFIL</button>
+ </div>
+</div></div>
+
+<div class="ka sy" id="syDetailView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="syDetailBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title" id="syDetailTitle">Syarat &amp; Kebijakan</div><div class="nt-brand"><img id="syDetailLogo" alt=""><b>Mitra Resto</b></div></div>
+ <div class="ka-body sy-detail">
+  <h3 id="syDetailH"></h3>
+  <div id="syDetailBody"></div>
+  <div class="sy-legal"><b>Belum final secara hukum.</b> Isi di halaman ini ringkasan awal agar mudah dipahami, bukan dokumen hukum resmi dan belum mengikat. Versi resmi akan diterbitkan setelah ditinjau pemilik dan penasihat hukum.</div>
+  <button class="ka-orange" id="syDetailDone">KEMBALI KE SYARAT &amp; KEBIJAKAN</button>
+ </div>
 </div></div>
 
 <div class="toast" id="toast"></div>
@@ -4902,7 +4970,7 @@ $('pfRowUlasan').onclick=function(){rvOpen();document.querySelectorAll('#tabBar 
 $('pfRowLaporan').onclick=function(){laOpen()};
 $('pfRowKeamanan').onclick=function(){kaOpen()};
 $('pfRowBantuan').onclick=function(){location.href='/bantuan'};
-$('pfRowSyarat').onclick=function(){toast('Syarat & Kebijakan SEGERA hadir, belum aktif.')};
+$('pfRowSyarat').onclick=function(){syOpen()};
 
 
 /* ---------- Informasi Restoran Resto ---------- */
@@ -5257,6 +5325,33 @@ document.querySelectorAll('[data-ka-device]').forEach(function(btn){btn.onclick=
 $('kaAllOut').onclick=function(){toast('Keluarkan semua perangkat lain SEGERA hadir, belum aktif. Belum ada perangkat yang dikeluarkan.')};
 document.querySelectorAll('[data-ka-hist]').forEach(function(btn){btn.onclick=function(){toast('Detail '+btn.dataset.kaHist+' hanya DATA CONTOH. Riwayat asli SEGERA hadir.')}});
 
+/* ---------- Syarat & Kebijakan Resto ---------- */
+var syPushed=false,syDetailPushed=false;
+var SY_TOPICS={
+ tnc:{t:'Syarat & Ketentuan Kemitraan (T&C)',h:'Ketentuan dasar kemitraan Mitra Resto',b:'<p>Ringkasan aturan kerja sama antara restoran mitra dan ReangFood.</p><ul><li>Mitra wajib memberi data usaha yang benar dan memperbaruinya bila berubah.</li><li>Menu, harga, dan jam buka yang tampil adalah tanggung jawab mitra.</li><li>Pesanan yang diterima wajib disiapkan sesuai menu dan waktu yang dijanjikan.</li><li>ReangFood dapat meninjau, membatasi, atau menghentikan akun yang melanggar aturan.</li></ul>'},
+ privasi:{t:'Kebijakan Privasi',h:'Data pribadi dan data usaha Anda',b:'<p>Ringkasan cara data mitra dan pelanggan dijaga.</p><ul><li>Data dipakai untuk menjalankan pesanan, pembayaran, dan keamanan akun.</li><li>Nomor telepon pembeli tidak dibagikan ke resto; komunikasi lewat chat di dalam aplikasi.</li><li>Dokumen identitas tidak disimpan di aplikasi untuk saat ini; verifikasi dilakukan manual oleh pemilik.</li><li>Bukti pembayaran hanya dapat dilihat pemilik/super admin, bukan resto atau driver.</li></ul>'},
+ komisi:{t:'Ketentuan Komisi & Biaya Layanan',h:'Bagi hasil dan pencairan dana',b:'<p>Ringkasan skema komisi dan pencairan hasil penjualan.</p><ul><li>Komisi platform dipotong dari nilai pesanan sesuai persentase yang berlaku di panel super admin.</li><li>Angka komisi final dan biaya layanan resmi akan tertulis di dokumen kemitraan final.</li><li>Dana hasil penjualan dicatat di dompet resto dan dapat diajukan untuk ditarik ke rekening terdaftar.</li><li>Setiap potongan dan pencairan tercatat agar dapat diperiksa mitra.</li></ul>'},
+ etik:{t:'Kode Etik & Standar Mitra Resto',h:'Standar kebersihan dan pelayanan',b:'<p>Ringkasan standar yang wajib dijaga setiap mitra.</p><ul><li>Jaga kebersihan dapur, bahan, dan kemasan makanan.</li><li>Sajikan makanan sesuai foto, porsi, dan keterangan menu.</li><li>Bersikap sopan kepada driver dan pelanggan; selesaikan masalah lewat chat aplikasi.</li><li>Dilarang mengajak pelanggan bertransaksi di luar ReangJek.</li></ul>'},
+ batal:{t:'Kebijakan Pembatalan & Ganti Rugi',h:'Pesanan dibatalkan atau salah kirim',b:'<p>Ringkasan penanganan pembatalan dan kesalahan pesanan.</p><ul><li>Pembatalan mengikuti status pesanan dan alasan resmi yang dipilih di aplikasi.</li><li>Pengembalian dana dinilai dari bukti pembayaran dan catatan pesanan.</li><li>Kesalahan isi pesanan dilaporkan lewat aplikasi agar dapat ditinjau pemilik.</li><li>Ketentuan ganti rugi final akan tertulis di dokumen resmi.</li></ul>'},
+ haki:{t:'Hak Kekayaan Intelektual & Konten',h:'Logo, foto menu, dan merek dagang',b:'<p>Ringkasan penggunaan konten di aplikasi.</p><ul><li>Foto menu yang diunggah mitra harus milik sendiri atau berizin.</li><li>Logo dan nama ReangJek/ReangFood adalah milik pemilik platform.</li><li>Logo bank dan e-wallet adalah merek pemiliknya masing-masing.</li><li>Konten yang melanggar hak pihak lain dapat diturunkan.</li></ul>'}
+};
+function syLogos(){var lg=document.querySelector('.dl-logo');if(!lg)return;['syLogo','syDetailLogo'].forEach(function(id){var el=$(id);if(el)el.src=lg.src})}
+function syOpen(){syLogos();$('sySearch').value='';syFilter('');$('syView').classList.add('open');$('syView').setAttribute('aria-hidden','false');$('syView').scrollTop=0;if(!syPushed){try{history.pushState({sy:1},'')}catch(e){}syPushed=true}}
+function syClose(){$('syView').classList.remove('open');$('syView').setAttribute('aria-hidden','true');syPushed=false}
+function syRequestClose(){if(syPushed){syPushed=false;try{history.back();return}catch(e){}}syClose()}
+function syFilter(q){q=String(q||'').trim().toLowerCase();var n=0;document.querySelectorAll('[data-sy]').forEach(function(r){var show=!q||r.textContent.toLowerCase().indexOf(q)>=0;r.style.display=show?'':'none';if(show)n++});$('syEmpty').style.display=n?'none':'block'}
+function syOpenTopic(k){var d=SY_TOPICS[k];if(!d)return;syLogos();$('syDetailTitle').textContent=d.t;$('syDetailH').textContent=d.h;$('syDetailBody').innerHTML=d.b;$('syDetailView').classList.add('open');$('syDetailView').setAttribute('aria-hidden','false');$('syDetailView').scrollTop=0;if(!syDetailPushed){try{history.pushState({syDetail:1},'')}catch(e){}syDetailPushed=true}}
+function syDetailClose(){$('syDetailView').classList.remove('open');$('syDetailView').setAttribute('aria-hidden','true');syDetailPushed=false}
+function syDetailRequestClose(){if(syDetailPushed){syDetailPushed=false;try{history.back();return}catch(e){}}syDetailClose()}
+$('syBack').onclick=syRequestClose;
+$('syDone').onclick=syRequestClose;
+$('syDetailBack').onclick=syDetailRequestClose;
+$('syDetailDone').onclick=syDetailRequestClose;
+$('sySearch').addEventListener('input',function(){syFilter(this.value)});
+document.querySelectorAll('[data-sy]').forEach(function(r){r.onclick=function(){syOpenTopic(r.dataset.sy)}});
+$('syDownload').onclick=function(){toast('Unduh PDF Syarat & Ketentuan SEGERA hadir, belum aktif. Belum ada berkas yang diunduh.')};
+
+
 window.addEventListener('popstate',function(){
   if(kmPopSuppress){kmPopSuppress=false;return}
   else if(kmPopIsOpen()){kmPopPushed=false;kmPopCloseUi()}
@@ -5268,6 +5363,8 @@ window.addEventListener('popstate',function(){
   else if($('ka2faView').classList.contains('open')){if(ka2faConfirmDiscard())kaHide('ka2faView');else{try{history.pushState({ka:'ka2faView'},'')}catch(e){}kaPushed.ka2faView=true}}
   else if($('kaDevicesView').classList.contains('open')){kaHide('kaDevicesView')}
   else if($('kaHistoryView').classList.contains('open')){kaHide('kaHistoryView')}
+  else if($('syDetailView').classList.contains('open')){syDetailClose()}
+  else if($('syView').classList.contains('open')){syClose()}
   else if($('ntSheetWrap').classList.contains('open')){ntSheetCloseUi()}
   else if($('ntView').classList.contains('open')){if(ntConfirmDiscard())ntClose();else{try{history.pushState({nt:1},'')}catch(e){}ntPushed=true}}
   else if($('kaView').classList.contains('open')){kaHide('kaView')}

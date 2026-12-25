@@ -102,8 +102,8 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rb-sec{font-size:16.5px;font-weight:800;margin:4px 2px 10px}
 .rb-order{background:#fff;border:1px solid #dde6e8;border-radius:14px;padding:13px 16px;margin-bottom:12px}
 .rb-order b{font-size:14.5px}
-.rb-badge{display:inline-block;border-radius:6px;padding:3px 9px;font-size:11.5px;font-weight:800;color:#fff;margin:7px 6px 7px 0}
-.rb-badge.prep{background:#f28c13}.rb-badge.ready{background:#1da85c}
+.rb-badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1;margin:7px 6px 7px 0;background:#ffe9d2;color:#b45309}
+.rb-badge.prep{background:#e0f2f1;color:#0b6e6e}.rb-badge.ready{background:#dcf5e3;color:#137547}
 .rb-items{font-size:13.5px;color:#37474f}.rb-total{font-size:13.5px;margin-top:5px}.rb-total span{color:#5b6b70}
 .rb-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}
 .rb-feat{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:13px 14px;display:flex;gap:11px;align-items:center;text-align:left;cursor:pointer;width:100%}
@@ -169,7 +169,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rb2-link{font-size:11px}
 .rb-order{padding:11px 13px;margin-bottom:10px;border-radius:12px}
 .rb-order b{font-size:13px}.rb-items,.rb-total{font-size:12.5px}
-.rb-badge{font-size:10.5px;padding:3px 8px;margin:6px 5px 6px 0}
+.rb-badge{font-size:9.5px;padding:4px 8px;margin:6px 5px 6px 0}
 .rb-grid{gap:9px;margin-bottom:12px}
 .rb-feat{padding:10px 11px;gap:9px;border-radius:12px}
 .rb-feat img{width:32px;height:32px}.rb-feat b{font-size:13px}.rb-feat small{font-size:11px}
@@ -327,14 +327,14 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rh-hist{width:100%;margin-top:11px;border:1.5px solid #0b6e6e;border-radius:12px;padding:14px;background:#fff;color:#0b6e6e;font-weight:700;font-size:14.5px;cursor:pointer}
 
 /* Order baru Resto: popup + kartu persis referensi */
-.rb-order.new{background:linear-gradient(135deg,#fffaf0,#fdf0dc);border-color:#f0c98f;box-shadow:0 2px 10px rgba(242,140,19,.08)}
-.rb-order.new .rb-badge{display:inline-flex;align-items:center;gap:5px;background:#f97316}
+.rb-order.new{background:linear-gradient(135deg,#fffaf0,#fff4e0);border-color:#f3ddba;box-shadow:0 2px 10px rgba(180,83,9,.07)}
+.rb-order.new .rb-badge{background:#ffe9d2;color:#b45309}
 .rb-order.new .rb-badge img{width:15px;height:15px;object-fit:contain}
 .rb-new-customer{font-size:13px;margin:1px 0 3px}
 .rb-new-note{font-size:12.5px;color:#5b6b70;margin-top:3px}
-.rb-new-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
-.rb-new-reject{background:#fff;border:1.5px solid #f0a3a3;color:#d92d20;border-radius:10px;padding:9px 20px;font-weight:800;cursor:pointer}
-.rb-new-accept{margin-left:auto;display:flex;align-items:center;gap:7px;background:#f28c13;border:0;color:#fff;border-radius:10px;padding:11px 18px;font-weight:800;cursor:pointer;letter-spacing:.02em}
+.rb-new-actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+.rb-new-reject{height:40px;min-width:76px;background:#fff5f5;border:1.5px solid #f0b4b4;color:#c62828;border-radius:10px;padding:0 16px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.rb-new-accept{margin-left:auto;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,#0d7d74,#0b6e6e);border:1.5px solid transparent;color:#fff;border-radius:10px;padding:0 16px;font-size:12.5px;font-weight:800;cursor:pointer;letter-spacing:.02em;font-family:inherit;box-shadow:0 3px 8px rgba(11,110,110,.25)}
 .rb-new-accept img{width:17px;height:17px;object-fit:contain}
 .rn{position:fixed;inset:0;z-index:45;background:rgba(23,33,29,.48);display:none;align-items:center;justify-content:center;padding:14px}
 .rn.open{display:flex}
@@ -721,43 +721,45 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 @media(max-width:380px){.an-chip{padding:0 7px;font-size:10px}.an-stat{padding:8px}.an-stat b{font-size:13px}.an-catrow{grid-template-columns:100px 26px 1fr 50px}.an-rank{grid-template-columns:40px minmax(0,1fr) 62px 32px}.an-rank img,.an-rate img{width:30px;height:38px}.an-rate{grid-template-columns:40px minmax(0,1fr) auto}.an-timerow{grid-template-columns:82px 1fr 84px}}
 @media(max-width:380px){.pg-card b{font-size:13px}}
 
-/* Tab Pesanan Resto persis referensi */
+/* Tab Pesanan Resto — satu bahasa warna teal/mangga: badge tint lembut, tombol utama teal seragam */
 [data-page=order]{padding:0!important}
 .rp-open{flex:none;background:#dff5e3;color:#137547;border:0;border-radius:999px;padding:2px 7px;font-size:9.5px;font-weight:800;cursor:pointer;white-space:nowrap}
 .rp-open.sibuk{background:#fff1cc;color:#9a6700}.rp-open.jeda{background:#fdecec;color:#c62828}
 .rp-tabs{background:#fff;display:flex;border-bottom:1px solid #e3eaec}
-.rp-tabs button{flex:1;background:none;border:0;padding:10px 4px 9px;font-size:13.5px;font-weight:700;color:#78909c;cursor:pointer}
-.rp-tabs button.on{color:#0b6e6e;box-shadow:inset 0 -2.5px 0 #0b6e6e}
-.rp-chips{display:flex;gap:7px;overflow-x:auto;padding:10px 11px 2px;scrollbar-width:none}
+.rp-tabs button{flex:1;background:none;border:0;padding:11px 4px 10px;font-size:13.5px;font-weight:700;color:#64748b;cursor:pointer;font-family:inherit}
+.rp-tabs button.on{color:#0b6e6e;font-weight:800;box-shadow:inset 0 -3px 0 #0b6e6e}
+.rp-chips{display:flex;gap:7px;overflow-x:auto;padding:11px 12px 3px;scrollbar-width:none}
 .rp-chips::-webkit-scrollbar{display:none}
-.rp-chips button{flex:none;background:#fff;border:1px solid #cfdadd;border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:600;color:#263238;cursor:pointer;white-space:nowrap}
+.rp-chips button{flex:none;height:32px;background:#fff;border:1.5px solid #d7e0e2;border-radius:999px;padding:0 13px;font-size:11.5px;font-weight:700;color:#43565e;cursor:pointer;white-space:nowrap;font-family:inherit}
 .rp-chips button.on{background:#0b6e6e;border-color:#0b6e6e;color:#fff;font-weight:800}
-.rp-list{padding:10px 11px 88px}
-.rp-card{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:12px;margin-bottom:10px;cursor:pointer}
-.rp-titlerow{display:flex;align-items:center;gap:7px}
-.rp-title{font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em}
-.rp-badge{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;color:#fff;border-radius:6px;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:.03em;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.18)}
-.rp-badge svg{width:14px;height:14px;flex:none}
-.rp-badge.diantar svg{width:19px;height:14px}
-.rp-badge.baru,.rp-badge.disiapkan{background:linear-gradient(180deg,#fb8c00,#ef6c00)}.rp-badge.siap,.rp-badge.selesai{background:linear-gradient(180deg,#17a34a,#0d8a43)}
-.rp-badge.diantar{background:linear-gradient(180deg,#1e88e5,#1565c0)}.rp-badge.batal{background:#b71c1c}
-.rp-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-top:5px;font-size:11.5px;color:#5b6b70;white-space:nowrap}
+.rp-list{padding:11px 12px 88px}
+.rp-card{background:#fff;border:1px solid #e2eaec;border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer;box-shadow:0 2px 8px rgba(15,42,61,.05)}
+.rp-titlerow{display:flex;align-items:center;gap:8px}
+.rp-title{font-size:13.5px;font-weight:800;line-height:1.3;white-space:nowrap;letter-spacing:-.01em;color:#0f2a3d}
+.rp-badge{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:5px 10px;font-size:9.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap;line-height:1}
+.rp-badge svg{width:13px;height:13px;flex:none}
+.rp-badge.diantar svg{width:18px;height:13px}
+.rp-badge.baru{background:#ffe9d2;color:#b45309}
+.rp-badge.disiapkan{background:#e0f2f1;color:#0b6e6e}
+.rp-badge.siap{background:#dcf5e3;color:#137547}
+.rp-badge.diantar{background:#e1eefc;color:#1565c0}
+.rp-badge.selesai{background:#e8eef0;color:#43565e}
+.rp-badge.batal{background:#fdecec;color:#b71c1c}
+.rp-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:nowrap;margin-top:6px;font-size:11.5px;color:#64748b;white-space:nowrap}
 .rp-meta>span:first-child{flex:none}
-.rp-driver{color:#17211d;font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis}
-.rp-items{font-size:12px;color:#37474f;margin-top:6px;line-height:1.45}
-.rp-foot{display:flex;align-items:center;gap:7px 8px;margin-top:9px;flex-wrap:wrap}
+.rp-driver{color:#0f2a3d;font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis}
+.rp-items{font-size:12.5px;color:#334155;margin-top:7px;line-height:1.5}
+.rp-foot{display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:11px;border-top:1px solid #eef3f4;flex-wrap:wrap}
 .rp-foot.has-driver .rp-total{flex:1 1 100%}
-.rp-total{font-size:12.5px;white-space:nowrap}.rp-total span{color:#5b6b70}
-.rp-driverline{font-size:11.5px;color:#5b6b70;white-space:nowrap}
-.rp-actions{margin-left:auto;display:flex;gap:7px;flex:none}
-.rp-btn{border-radius:8px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;border:2px solid transparent;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.16)}
-.rp-btn.reject{background:#fff5f5;border-color:#c62828;color:#b71c1c;box-shadow:none}
-.rp-btn.accept{background:linear-gradient(180deg,#fb8c00,#ef6c00);color:#fff}
-.rp-btn.ready{background:#fff3e0;border-color:#ef6c00;color:#e65100;padding:8px 15px;box-shadow:none}
-.rp-btn.handover{background:linear-gradient(180deg,#17a34a,#0d8a43);color:#fff;padding:8px 15px}
-.rp-note{font-size:11.5px;color:#5b6b70;margin-top:7px}
-.rp-empty{background:#fff;border:1px solid #dde6e8;border-radius:13px;padding:24px 14px;text-align:center;color:#5b6b70;font-size:13px}
-@media(max-width:380px){.rp-title{font-size:12.5px}.rp-badge{font-size:8.5px;padding:5px 7px}.rp-meta{font-size:11px}.rp-btn{padding:8px 11px;font-size:11.5px}.rp-tabs button{font-size:13px}}
+.rp-total{font-size:12.5px;white-space:nowrap;color:#0f2a3d}.rp-total span{color:#64748b;font-weight:600}
+.rp-driverline{font-size:11.5px;color:#64748b;white-space:nowrap}
+.rp-actions{margin-left:auto;display:flex;gap:8px;flex:none}
+.rp-btn{height:40px;border-radius:10px;padding:0 16px;font-size:12.5px;font-weight:800;cursor:pointer;border:1.5px solid transparent;white-space:nowrap;font-family:inherit;display:inline-flex;align-items:center;justify-content:center}
+.rp-btn.reject{background:#fff5f5;border-color:#f0b4b4;color:#c62828;min-width:76px}
+.rp-btn.accept,.rp-btn.ready,.rp-btn.handover{background:linear-gradient(180deg,#0d7d74,#0b6e6e);color:#fff;box-shadow:0 3px 8px rgba(11,110,110,.25)}
+.rp-note{font-size:11.5px;color:#64748b;margin-top:8px}
+.rp-empty{background:#fff;border:1px solid #e2eaec;border-radius:16px;padding:24px 14px;text-align:center;color:#64748b;font-size:13px}
+@media(max-width:380px){.rp-title{font-size:12.5px}.rp-badge{font-size:8.5px;padding:5px 8px}.rp-meta{font-size:11px}.rp-btn{height:38px;padding:0 12px;font-size:11.5px}.rp-btn.reject{min-width:68px}.rp-tabs button{font-size:13px}.rp-card{padding:12px}}
 
 /* Kelola Menu Resto persis referensi */
 [data-page=menu]{padding:0!important}

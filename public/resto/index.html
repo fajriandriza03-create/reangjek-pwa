@@ -1620,8 +1620,10 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 
 /* Syarat & Kebijakan Resto */
 .sy{z-index:43}
-.sy .ka-title{font-size:16px}
-.sy .ka-head{min-height:52px;padding:6px 13px}
+.sy .ka-title{font-size:16px;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.18}
+.sy .ka-head{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:7px;min-height:52px;padding:6px 13px}
+.sy .nt-brand{margin-left:0}
+#syDetailTitle{font-size:15px}
 .sy .ka-body{padding:10px 12px 14px}
 .sy .ka-intro{font-size:11.6px;line-height:1.5;margin-bottom:9px}
 .sy-search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #dbe5ea;border-radius:13px;padding:0 12px;min-height:41px;box-sizing:border-box;margin-bottom:9px}
@@ -1651,7 +1653,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .sy-detail p{font-size:12.3px;color:#475569;line-height:1.6;margin:0 1px 9px}
 .sy-detail ul{margin:0 0 10px;padding-left:19px;color:#334155;font-size:12.3px;line-height:1.65}
 .sy-legal{background:#fffbeb;border:1.5px solid #fde68a;border-radius:14px;padding:10px 12px;color:#92400e;font-size:11.5px;line-height:1.55}
-@media(max-width:380px){.sy .ka-title{font-size:14px}.sy .ka-row .tx b{font-size:12.4px}}
+@media(max-width:380px){.sy .ka-head{grid-template-columns:24px minmax(0,1fr) auto;column-gap:6px;padding:6px 11px}.sy .ka-back{width:24px}.sy .ka-title{font-size:14px}#syDetailTitle{font-size:13.5px}.sy .nt-brand{gap:4px}.sy .nt-brand img{width:40px;height:37px}.sy .nt-brand b{font-size:11.5px}.sy .ka-row .tx b{font-size:12.4px}}
 
 </style>
 </head>

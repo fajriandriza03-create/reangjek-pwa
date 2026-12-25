@@ -1199,17 +1199,25 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .rk-bankcard{position:relative;overflow:hidden;border:1.5px solid #0e7490;background:linear-gradient(100deg,#fff 76%,#cfe8e8 76.5%,#0f766e 88%,#115e59);padding:14px}
 .rk-bankcard:before{content:"";position:absolute;right:-46px;top:-36px;width:150px;height:240px;border:2px solid rgba(255,255,255,.35);border-radius:50%;transform:rotate(18deg)}
 .rk-bri{height:24px;width:auto;display:block}
-.rk-brandbadge{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:5px 9px 5px 5px;box-shadow:0 1px 2px rgba(15,42,61,.06)}
-.rk-brandbadge .bb-ic{flex:none;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:10.5px;letter-spacing:-.2px}
-.rk-brandbadge .bb-tx{font-weight:800;font-size:14px;letter-spacing:-.2px}
+.rk-brandbadge{display:inline-flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:4px 8px;box-shadow:0 1px 2px rgba(15,42,61,.06);flex:none}
+.rk-brandbadge svg{display:block;width:96px;height:32px}
+.rk-prevcard .rk-brandbadge svg{width:104px;height:34px}
 .rk-pickbtn{display:flex;align-items:center;gap:10px;width:100%;background:#fff;border:1px solid #cbd5e1;border-radius:10px;min-height:48px;padding:7px 12px 7px 8px;font:inherit;cursor:pointer;text-align:left}
 .rk-pickbtn .pk-name{flex:1;font-size:13px;font-weight:600;color:#0f2a3d}
 .rk-pickbtn .pk-chev{color:#64748b;font-size:15px}
 .rk-sheetwrap{position:fixed;inset:0;background:rgba(15,42,61,.45);z-index:120;display:none;align-items:flex-end;justify-content:center}
 .rk-sheetwrap.open{display:flex}
-.rk-sheet{background:#fff;width:100%;max-width:480px;max-height:82vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 14px 20px}
+.rk-sheet{background:#fff;width:100%;max-width:480px;max-height:86dvh;display:flex;flex-direction:column;border-radius:18px 18px 0 0;padding:6px 14px 16px;transform:translateY(0);transition:transform .22s ease;touch-action:pan-y}
+.rk-sheet.dragging{transition:none}
+.rk-sheet .sh-drag{flex:none;padding:4px 0 2px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.rk-sheet .sh-handle{width:52px;height:6px;border-radius:99px;background:#94a3b8;margin:4px auto 10px}
+.rk-sheet .sh-head{display:flex;align-items:flex-start;gap:10px}
+.rk-sheet .sh-head>div{flex:1;min-width:0}
+.rk-sheet .sh-x{flex:none;width:38px;height:38px;border:1px solid #e2e8f0;background:#f8fafc;border-radius:50%;font-size:17px;line-height:1;color:#334155;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .rk-sheet h3{margin:2px 0 4px;font-size:15px;color:#0f2a3d}
-.rk-sheet .sh-sub{margin:0 0 10px;color:#64748b;font-size:11.5px}
+.rk-sheet .sh-sub{margin:0;color:#64748b;font-size:11.5px}
+.rk-sheet #rkSheetList{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.rk-sheet .rk-cancel{flex:none}
 .rk-group{font-size:11px;font-weight:800;letter-spacing:.6px;color:#0b6b6b;margin:12px 2px 6px;text-transform:uppercase}
 .rk-opt{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:9px 12px 9px 9px;margin-bottom:7px;font:inherit;cursor:pointer;text-align:left}
 .rk-opt.on{border-color:#0b6b6b;background:#f0fdfa}
@@ -1935,8 +1943,10 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
  </div>
 </div></div>
 
-<div class="rk-sheetwrap" id="rkSheetWrap" role="dialog" aria-modal="true" aria-label="Pilih bank atau e-wallet"><div class="rk-sheet">
-   <h3>Pilih Bank / E-Wallet</h3><p class="sh-sub">Untuk pencairan saldo resto. Ikon dibuat sendiri agar rapi, bukan logo resmi.</p>
+<div class="rk-sheetwrap" id="rkSheetWrap" role="dialog" aria-modal="true" aria-label="Pilih bank atau e-wallet"><div class="rk-sheet" id="rkSheet">
+   <div class="sh-drag" id="rkSheetDrag"><div class="sh-handle"></div>
+   <div class="sh-head"><div><h3>Pilih Bank / E-Wallet</h3><p class="sh-sub">Untuk pencairan saldo resto. Geser ke bawah atau tap ✕ untuk menutup. Ikon dibuat sendiri menyerupai warna brand, bukan logo resmi.</p></div>
+   <button type="button" class="sh-x" id="rkSheetX" aria-label="Tutup pilihan bank dan e-wallet">✕</button></div></div>
    <div id="rkSheetList"></div>
    <button type="button" class="rk-cancel" id="rkSheetCancel">Batal</button>
   </div></div>
@@ -4524,6 +4534,7 @@ window.addEventListener('popstate',function(){
   else if($('tmView').classList.contains('open')){if(tmConfirmDiscard()){tmPushed=false;tmInitial='';tmClose()}else{try{history.pushState({tm:1},'')}catch(e){}tmPushed=true}}
   else if($('anView').classList.contains('open')){anPushed=false;anClose()}
   else if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}
+  else if($('rkSheetWrap').classList.contains('open')){rkSheetPushed=false;rkSheetCloseUi()}
   else if($('rkBukuView').classList.contains('open')){rkBukuPushed=false;rkBukuClose()}
   else if($('rkPinView').classList.contains('open')){rkPinPushed=false;rkPinClose()}
   else if($('rkUbahView').classList.contains('open')){if(rkUbahConfirm()){rkUbahPushed=false;rkUbahClose()}else{try{history.pushState({rkUbah:1},'')}catch(e){}rkUbahPushed=true}}
@@ -4564,7 +4575,23 @@ var RK_BRANDS={
  ShopeePay:{name:'ShopeePay',short:'ShopeePay',type:'ewallet',c1:'#ee4d2d',c2:'#c93a1e',ic:'S',tx:'#ee4d2d'},
  LinkAja:{name:'LinkAja',short:'LinkAja!',type:'ewallet',c1:'#e82529',c2:'#b30f14',ic:'L',tx:'#e82529'}
 };
-function rkBadgeHTML(b){return '<span class="bb-ic" style="background:linear-gradient(135deg,'+b.c1+','+b.c2+')">'+b.ic+'</span><span class="bb-tx" style="color:'+b.tx+'">'+b.short+'</span>'}
+function rkLogoSVG(k){
+ var t='font-family:Arial,Helvetica,sans-serif;font-weight:800';
+ var m={
+ BRI:'<rect x="1" y="3" width="30" height="26" rx="6" fill="#0857c3"/><text x="5" y="22" font-size="11.5" fill="#fff" style="'+t+';font-style:italic">BRI</text><text x="36" y="24" font-size="17" fill="#0857c3" style="'+t+';font-style:italic">BRI</text><path d="M36 27q14 3 30 0" stroke="#f26522" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ Mandiri:'<path d="M8 12q7-8 14 0M20 12q7-8 14 0M32 12q7-8 14 0" fill="none" stroke="#ffb700" stroke-width="3.4" stroke-linecap="round"/><text x="4" y="28" font-size="16.5" fill="#003d79" style="'+t+'">mandiri</text>',
+ BNI:'<rect x="1" y="4" width="34" height="24" rx="6" fill="#f26522"/><path d="M1 20h34v2a6 6 0 0 1-6 6H7a6 6 0 0 1-6-6z" fill="#007a6e"/><text x="6" y="20" font-size="14" fill="#fff" style="'+t+'">BNI</text><text x="40" y="23" font-size="15" fill="#e85d1f" style="'+t+'">BNI</text>',
+ BCA:'<ellipse cx="24" cy="16" rx="22" ry="12.5" fill="none" stroke="#0060af" stroke-width="3"/><text x="9" y="22" font-size="15" fill="#0060af" style="'+t+'">BCA</text><text x="52" y="23" font-size="15" fill="#0060af" style="'+t+'">BCA</text>',
+ SeaBank:'<rect x="1" y="3" width="28" height="26" rx="8" fill="#ff5a1f"/><path d="M8 20q4-7 8-2t7-4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="34" y="24" font-size="14.5" fill="#f04e12" style="'+t+'">SeaBank</text>',
+ DANA:'<circle cx="15" cy="16" r="13" fill="#108ee9"/><path d="M10 9h6a7 7 0 0 1 0 14h-6z" fill="#fff"/><text x="33" y="24" font-size="16" fill="#108ee9" style="'+t+'">DANA</text>',
+ OVO:'<rect x="1" y="4" width="38" height="24" rx="12" fill="#4c2a86"/><text x="7" y="22" font-size="14" fill="#fff" style="'+t+'">ovo</text><text x="44" y="23" font-size="15" fill="#4c2a86" style="'+t+'">OVO</text>',
+ GoPay:'<circle cx="15" cy="16" r="13" fill="#00aed6"/><path d="M21 11a7 7 0 1 0 1 6h-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><text x="33" y="24" font-size="15.5" fill="#0090b8" style="'+t+'">GoPay</text>',
+ ShopeePay:'<path d="M6 9h20l-2 20H8z" fill="#ee4d2d"/><path d="M11 9a5 5 0 0 1 10 0" fill="none" stroke="#ee4d2d" stroke-width="2.6"/><text x="12" y="24" font-size="13" fill="#fff" style="'+t+'">S</text><text x="29" y="23" font-size="11.5" fill="#ee4d2d" style="'+t+'">ShopeePay</text>',
+ LinkAja:'<rect x="1" y="4" width="28" height="24" rx="7" fill="#e82529"/><circle cx="11" cy="16" r="4.5" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="19" cy="16" r="4.5" fill="none" stroke="#fff" stroke-width="2.6"/><text x="34" y="24" font-size="14.5" fill="#e82529" style="'+t+'">LinkAja!</text>'
+ };
+ return '<svg viewBox="0 0 96 32" role="img" aria-label="'+k+'">'+(m[k]||m.BRI)+'</svg>';
+}
+function rkBadgeHTML(b){var k=Object.keys(RK_BRANDS).filter(function(x){return RK_BRANDS[x]===b})[0]||'BRI';return rkLogoSVG(k)}
 function rkMaskNum(v,ew){var d=(v||'').replace(/\D/g,'');if(!d)return ew?'08**-****-7890':'321201******5421';if(d.length<=4)return d;return d.slice(0,Math.min(6,d.length-4))+'******'+d.slice(-4)}
 function rkApplyBrand(){
  var b=RK_BRANDS[$('rkBank').value]||RK_BRANDS.BRI,ew=b.type==='ewallet';
@@ -4591,7 +4618,7 @@ function rkBuildSheet(){
    html+='<button type="button" class="rk-opt" data-rk-brand="'+k+'"><span class="rk-brandbadge">'+rkBadgeHTML(b)+'</span><span class="op-name">'+b.name+'<small>'+(g[0]==='bank'?'Pencairan ke rekening bank':'Pencairan ke saldo e-wallet')+'</small></span><span class="op-radio"></span></button>'});
  });
  $('rkSheetList').innerHTML=html;
- document.querySelectorAll('.rk-opt').forEach(function(o){o.onclick=function(){$('rkBank').value=o.getAttribute('data-rk-brand');rkApplyBrand();$('rkSheetWrap').classList.remove('open')}});
+ document.querySelectorAll('.rk-opt').forEach(function(o){o.onclick=function(){$('rkBank').value=o.getAttribute('data-rk-brand');rkApplyBrand();rkSheetRequestClose()}});
 }
 function rkShow(id){$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');$(id).scrollTop=0;rkLogos()}
 function rkHide(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true')}
@@ -4614,9 +4641,21 @@ $('rkReturn').onclick=function(){rkRequestClose();showTab('profil')};
 $('rkHelp').onclick=function(){location.href='/bantuan'};
 $('rkWithdraw').onclick=function(){rkRequestClose();showTab('profil');setTimeout(function(){if($('pfPanelRek').classList.contains('hidden'))pfPanel('pfPanelRek')},60)};
 $('rkMainBadge').innerHTML=rkBadgeHTML(RK_BRANDS.BRI);rkBuildSheet();rkApplyBrand();
-$('rkPickBtn').onclick=function(){$('rkSheetWrap').classList.add('open')};
-$('rkSheetCancel').onclick=function(){$('rkSheetWrap').classList.remove('open')};
-$('rkSheetWrap').addEventListener('click',function(e){if(e.target===this)this.classList.remove('open')});
+var rkSheetPushed=false;
+function rkSheetCloseUi(){$('rkSheetWrap').classList.remove('open');$('rkSheet').style.transform='';$('rkSheet').classList.remove('dragging')}
+function rkSheetOpen(){$('rkSheetWrap').classList.add('open');$('rkSheet').style.transform='';if(!rkSheetPushed){try{history.pushState({rkSheet:1},'')}catch(e){}rkSheetPushed=true}}
+function rkSheetRequestClose(){if(rkSheetPushed){rkSheetPushed=false;history.back()}else rkSheetCloseUi()}
+$('rkPickBtn').onclick=rkSheetOpen;
+$('rkSheetCancel').onclick=rkSheetRequestClose;
+$('rkSheetX').onclick=rkSheetRequestClose;
+$('rkSheetWrap').addEventListener('click',function(e){if(e.target===this)rkSheetRequestClose()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('rkSheetWrap').classList.contains('open'))rkSheetRequestClose()});
+(function(){var drag=$('rkSheetDrag'),sheet=$('rkSheet'),startY=null,dy=0;
+ drag.addEventListener('pointerdown',function(e){if(e.target.closest('#rkSheetX'))return;startY=e.clientY;dy=0;sheet.classList.add('dragging');try{drag.setPointerCapture(e.pointerId)}catch(err){}});
+ drag.addEventListener('pointermove',function(e){if(startY===null)return;dy=Math.max(0,e.clientY-startY);sheet.style.transform='translateY('+dy+'px)'});
+ function end(){if(startY===null)return;var close=dy>90;startY=null;sheet.classList.remove('dragging');if(close){sheet.style.transform='translateY(100%)';setTimeout(rkSheetRequestClose,180)}else sheet.style.transform=''}
+ drag.addEventListener('pointerup',end);drag.addEventListener('pointercancel',end);
+})();
 $('rkAcct').addEventListener('input',rkApplyBrand);
 $('rkUbahBtn').onclick=rkUbahOpen;
 $('rkBukuBtn').onclick=rkBukuOpen;

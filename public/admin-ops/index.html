@@ -95,6 +95,58 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-w
 nav button{border-radius:13px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;color:#64748b;font-size:11px;font-weight:700;background:#fff;transition:background .18s,color .18s;min-height:55px;justify-content:center}
 nav button svg{width:25px;height:25px}
 nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;box-shadow:0 6px 14px rgba(21,101,216,.35)}
+
+/* header tab Pesanan: pola Beranda tanpa logo mangga & tanpa tulisan ReangJek */
+.brand-pesanan{display:flex;align-items:center;gap:2px;min-width:0}
+.brand-pesanan h1{flex:1;min-width:0;text-align:center;font-size:17px;font-weight:800;color:#0b6b6b;letter-spacing:-.2px;white-space:nowrap}
+.hbtn-kecil{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.hbtn-kecil:active{background:#eef4f5}
+.hbtn-kecil svg{width:24px;height:24px;display:block}
+/* tab Monitoring Pesanan */
+.cari{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #d7e1e7;border-radius:13px;padding:0 13px;height:47px;box-shadow:0 1px 3px rgba(15,42,61,.04)}
+.cari svg{width:21px;height:21px;flex:0 0 21px}
+.cari input{flex:1;min-width:0;border:none;outline:none;font:inherit;font-size:13.5px;color:#12212e;background:none;height:100%}
+.cari input::placeholder{color:#7d8b97}
+.tabstatus{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:0 12px;border-bottom:1.5px solid #e0e7eb;-webkit-overflow-scrolling:touch}
+.tabstatus::-webkit-scrollbar{display:none}
+.tabstatus button{flex:0 0 auto;padding:9px 10px 10px;font-size:13px;font-weight:650;color:#475569;border-bottom:3px solid transparent;margin-bottom:-1.5px;white-space:nowrap}
+.tabstatus button.aktif{color:#0b6b6b;font-weight:800;border-bottom-color:#0b8a8a}
+.ringkasan-pesanan{margin-top:12px;background:#fff;border:1px solid #e0e7eb;border-radius:13px;padding:11px 13px;font-size:12.3px;color:#334155;line-height:1.6;box-shadow:0 1px 3px rgba(15,42,61,.04)}
+.ringkasan-pesanan b{font-weight:800}
+.ringkasan-pesanan .titik{color:#b6c2ca;margin:0 5px}
+.ringkasan-pesanan .pill-contoh{margin-left:8px}
+.kartu-pesanan{margin-top:12px;background:#fff;border:1px solid #e0e7eb;border-radius:15px;padding:13px 14px 11px;box-shadow:0 2px 6px rgba(15,42,61,.05)}
+.kp-atas{display:flex;align-items:center;gap:8px}
+.kp-atas b{font-size:13.5px;color:#0f2a3d;letter-spacing:-.1px}
+.kp-atas time{font-size:12px;color:#64748b}
+.kp-badge{margin-left:auto;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.b-menuju{background:#ffedd5;color:#c2410c}.b-diantar{background:#dbeafe;color:#1d4ed8}.b-menunggu{background:#fef3c7;color:#92400e}.b-tiba{background:#ccfbf1;color:#0b6b6b}.b-mencari{background:#fef3c7;color:#92400e}
+.kp-baris{display:flex;gap:8px;align-items:flex-start;margin-top:7px;font-size:12.8px;color:#22303c;line-height:1.45}
+.kp-baris svg{width:22px;height:22px;flex:0 0 22px;margin-top:0}
+.kp-item{margin-left:30px;margin-top:2px;font-size:12.5px;color:#475569;line-height:1.45}
+.kp-aksi{display:flex;align-items:center;gap:16px;border-top:1px solid #e8edef;margin-top:11px;padding-top:10px}
+.kp-aksi button{display:inline-flex;align-items:center;gap:6px;color:#0b6b6b;font-weight:700;font-size:12.5px;padding:3px 0;white-space:nowrap}
+.kp-aksi button svg{width:20px;height:20px}
+.kp-aksi .detail{margin-left:auto}
+.kp-kosong{margin-top:12px;background:#fff;border:1.5px dashed #c3d2db;border-radius:15px;padding:34px 20px;text-align:center;color:#64748b;font-size:13px;line-height:1.6}
+.kp-kosong b{display:block;color:#0f2a3d;font-size:14.5px;margin-bottom:5px}
+.muat-info{text-align:center;color:#64748b;font-size:12.5px;margin:18px 0 11px}
+.btn-muat{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto;background:#fff;border:1.5px solid #d7e1e7;border-radius:12px;padding:12px 20px;font-weight:800;color:#0f2a3d;font-size:13px;box-shadow:0 1px 3px rgba(15,42,61,.05)}
+.btn-muat svg{width:20px;height:20px}
+.catatan-pesanan{text-align:center;color:#7d8b97;font-size:11.5px;line-height:1.6;margin:13px 6px 4px}
+@media(max-width:380px){
+  .brand-pesanan h1{font-size:15.3px}
+  .hbtn-kecil{width:34px;height:34px;flex-basis:34px}
+  .hbtn-kecil svg{width:22px;height:22px}
+  .tabstatus{margin-left:-10px;margin-right:-10px;padding:0 10px}
+  .tabstatus button{font-size:12.4px;padding:8px 8px 9px}
+  .ringkasan-pesanan{font-size:11.6px;padding:10px 11px}
+  .kartu-pesanan{padding:12px 12px 10px}
+  .kp-baris{font-size:12.2px}
+  .kp-item{font-size:12px}
+  .kp-aksi{gap:12px}
+  .kp-aksi button{font-size:12px}
+}
 .kosong{text-align:center;padding:52px 24px}
 .kosong h2{font-size:18px;color:#0f2a3d}
 .kosong p{color:#64748b;margin:10px 0 20px;line-height:1.6;font-size:13px}
@@ -174,10 +226,15 @@ body.drawer-buka{overflow:hidden}
   <header>
     <button class="hbtn" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="#0f2a3d"><rect x="3.5" y="5.4" width="17" height="3" rx="1.5"/><rect x="3.5" y="10.5" width="17" height="3" rx="1.5"/><rect x="3.5" y="15.6" width="17" height="3" rx="1.5"/></svg></button>
     <button class="hbtn" id="btnBell" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M12 3a6.2 6.2 0 0 1 6.2 6.2c0 4.6 1.8 6.3 2.6 7.1a1 1 0 0 1-.7 1.7H3.9a1 1 0 0 1-.7-1.7c.8-.8 2.6-2.5 2.6-7.1A6.2 6.2 0 0 1 12 3z" fill="#f59e0b"/><circle cx="12" cy="5.2" r="1.7" fill="#c2410c"/><path d="M9.6 19.6a2.5 2.5 0 0 0 4.8 0z" fill="#0f2a3d"/></svg><span class="badge14">14</span></button>
-    <div class="brand">
+    <div class="brand" id="brandBeranda">
       <!-- Logo mangga sama seperti Resto -->
       <img class="dl-logo" alt="Logo ReangJek" src="data:image/webp;base64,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">
       <div class="brandtx"><b>ReangJek</b><small>Admin • ReangJek</small></div>
+    </div>
+    <div class="brand-pesanan hidden" id="brandPesanan">
+      <h1>Monitoring Pesanan</h1>
+      <button class="hbtn-kecil" id="btnCariPesanan" aria-label="Cari pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></button>
+      <button class="hbtn-kecil" id="btnFilterPesanan" aria-label="Filter pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#334155" stroke-width="2.3" stroke-linecap="round"><path d="M4 7h9M17.5 7H20M4 12h3.5M12 12h8M4 17h11M19.5 17H20"/><circle cx="15.2" cy="7" r="2.3" fill="#fff"/><circle cx="9.7" cy="12" r="2.3" fill="#fff"/><circle cx="17.2" cy="17" r="2.3" fill="#fff"/></svg></button>
     </div>
   </header>
 
@@ -266,6 +323,16 @@ body.drawer-buka{overflow:hidden}
     <footer>PT ReangJek Ojek Online Indramayu • Panel Admin v3.8.2 (PWA)<br>Sesi aktif: Budi (Admin Wilayah) • Last Sync: 10:16:42<br><b>DATA CONTOH</b> — angka dan nama di layar ini contoh, belum data asli.</footer>
   </main>
 
+  <main id="pesananView" class="hidden">
+    <label class="cari"><svg viewBox="0 0 24 24" fill="none" stroke="#7d8b97" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="inputCariPesanan" type="search" placeholder="Cari ID Pesanan, Resto, atau Driver..." autocomplete="off"></label>
+    <div class="tabstatus" id="tabStatusPesanan"></div>
+    <section class="ringkasan-pesanan">Total Aktif: <b style="color:#15803d">38</b><span class="titik">•</span>Menunggu Resto: <b style="color:#ea580c">8</b><span class="titik">•</span>Menuju Resto: <b style="color:#ea580c">12</b><span class="titik">•</span>Diantar Driver: <b style="color:#1d4ed8">18</b><span class="pill-contoh">DATA CONTOH</span></section>
+    <div id="daftarPesanan"></div>
+    <p class="muat-info" id="muatInfo">Menampilkan 7 dari 38 pesanan aktif</p>
+    <button class="btn-muat" id="btnMuatPesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6b" stroke-width="2.3" stroke-linecap="round"><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg>Muat Pesanan Lebih Banyak (31)<span aria-hidden="true">⌄</span></button>
+    <p class="catatan-pesanan">Data diperbarui otomatis secara realtime • Terakhir diperbarui: 10:19:15<br><b>DATA CONTOH</b> — pesanan, nama, dan alamat di layar ini contoh, belum data asli.</p>
+  </main>
+
   <main id="kosongView" class="hidden">
     <div class="kosong">
       <h2 id="kosongJudul">Segera Hadir</h2>
@@ -332,7 +399,7 @@ var MENU=[
  ['laporan','Laporan & Analisis','','','#e6f4f4']
 ];
 $('menuUtama').innerHTML=MENU.map(function(m){
- return '<button class="mcard" data-segera="'+m[1]+'"><span class="mic" style="background:'+m[4]+'">'+IKON[m[0]]+'</span><b>'+m[1]+'</b>'+(m[2]?'<span class="tag '+m[3]+'">'+m[2]+'</span>':'')+'</button>';
+ return '<button class="mcard" '+(m[0]==='pesanan'?'data-menu-pesanan="1"':'data-segera="'+m[1]+'"')+'><span class="mic" style="background:'+m[4]+'">'+IKON[m[0]]+'</span><b>'+m[1]+'</b>'+(m[2]?'<span class="tag '+m[3]+'">'+m[2]+'</span>':'')+'</button>';
 }).join('');
 
 /* tombol bawah: terpilih biru, lain putih */
@@ -352,15 +419,98 @@ function renderNav(){
   b.onclick=function(){pilihTab(b.getAttribute('data-tab'))};
  });
 }
-function pilihTab(tab){
+function pilihTab(tab,dariPop){
+ var sebelum=tabAktif;
  tabAktif=tab;renderNav();
- if(tab==='beranda'){$('appView').classList.remove('hidden');$('kosongView').classList.add('hidden');window.scrollTo(0,0);return}
- var nama=NAV.filter(function(n){return n[0]===tab})[0][1];
- $('kosongJudul').textContent=nama+' — Segera Hadir';
- $('kosongPesan').textContent='Bagian '+nama+' untuk Admin Operasional belum dibuat. Nanti menyusul setelah referensinya ada. Belum ada data asli di sini.';
- $('appView').classList.add('hidden');$('kosongView').classList.remove('hidden');window.scrollTo(0,0);
+ $('brandBeranda').classList.toggle('hidden',tab==='pesanan');
+ $('brandPesanan').classList.toggle('hidden',tab!=='pesanan');
+ $('appView').classList.add('hidden');$('pesananView').classList.add('hidden');$('kosongView').classList.add('hidden');
+ if(tab==='pesanan'){
+  $('pesananView').classList.remove('hidden');
+  if(sebelum!=='pesanan'&&!dariPop){try{history.pushState({rjPesanan:1},'')}catch(e){}}
+ }else if(tab==='beranda'){
+  $('appView').classList.remove('hidden');
+  if(sebelum==='pesanan'&&!dariPop&&history.state&&history.state.rjPesanan){try{history.replaceState(null,'')}catch(e){}}
+ }else{
+  var nama=NAV.filter(function(n){return n[0]===tab})[0][1];
+  $('kosongJudul').textContent=nama+' — Segera Hadir';
+  $('kosongPesan').textContent='Bagian '+nama+' untuk Admin Operasional belum dibuat. Nanti menyusul setelah referensinya ada. Belum ada data asli di sini.';
+  $('kosongView').classList.remove('hidden');
+ }
+ window.scrollTo(0,0);
 }
 $('btnBalik').onclick=function(){pilihTab('beranda')};
+
+
+/* tab Monitoring Pesanan: dummy DATA CONTOH, aksi jujur SEGERA */
+var IKON_KP={
+ toko:'<svg viewBox="0 0 48 48"><path d="M7 19 10.5 8h27L41 19a6.2 6.2 0 0 1-11.4 3.2A6.6 6.6 0 0 1 24 25a6.6 6.6 0 0 1-5.6-2.8A6.2 6.2 0 0 1 7 19z" fill="#f59e0b"/><path d="M16.5 8.6 19 19a6.2 6.2 0 0 1-5.9 3.4L10.5 8.6zM31.5 8.6 29 19a6.2 6.2 0 0 0 5.9 3.4l2.6-13.8z" fill="#0b8a8a" opacity=".85"/><path d="M11 28v12.5h26V28" fill="#eef7f7" stroke="#0b8a8a" stroke-width="2.7"/><rect x="19.5" y="31.5" width="9" height="9" rx="1.8" fill="#0b6b6b"/></svg>',
+ motor:IKON.driver,
+ orang:'<svg viewBox="0 0 48 48"><circle cx="24" cy="15" r="8" fill="#f2c49b"/><path d="M16.2 14.6C16.4 9.2 19.6 6 24 6s7.6 3.2 7.8 8.6c-2.5-2.1-5-3-7.8-3s-5.3.9-7.8 3z" fill="#22303c"/><path d="M7 42c1.4-8.6 7.4-12.8 17-12.8S39.6 33.4 41 42z" fill="#2563eb"/><path d="M20 30.4 24 35l4-4.6-2.6-1.3a3.8 3.8 0 0 1-2.8 0z" fill="#dbeafe"/></svg>',
+ pin:'<svg viewBox="0 0 48 48"><path d="M24 44S10 31.5 10 20a14 14 0 0 1 28 0c0 11.5-14 24-14 24z" fill="#0b8a8a"/><circle cx="24" cy="20" r="6" fill="#fff"/><circle cx="24" cy="20" r="3.4" fill="#f97316"/></svg>',
+ dompet:IKON.cair,
+ telepon:'<svg viewBox="0 0 48 48"><path d="M13 5h7l3 11-5.5 4.5a26 26 0 0 0 10 10L32 25l11 3v7a4 4 0 0 1-4.4 4C22 37.4 10.6 26 9 9.4A4 4 0 0 1 13 5z" fill="#16a34a"/><path d="M32 7c5 1.6 8.4 5 10 10" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round"/></svg>',
+ cari:'<svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="13" fill="#e6f4f4" stroke="#0b8a8a" stroke-width="4"/><path d="m31 31 11 11" stroke="#0b6b6b" stroke-width="5" stroke-linecap="round"/><circle cx="21" cy="21" r="4.5" fill="#f97316"/></svg>'
+};
+var PESANAN=[
+ {id:'RF-10294',jam:'10:12 WIB',status:'Menuju Resto',kelas:'b-menuju',grup:'aktif',resto:'Dapur Test Resto (Indramayu Kota)',item:'Sate Ayam Khas Indramayu (2), Es Teh Manis (2)',driver:'Toni Supriatna (REANG-1284)',pelanggan:'Rizky Pratama',alamat:'Jl. Sudirman No. 42',total:'Rp 74.000 • ReangPay (Lunas)',aksi:['Lacak Driver','Hubungi Resto']},
+ {id:'RF-10293',jam:'10:05 WIB',status:'Sedang Diantar',kelas:'b-diantar',grup:'diantar',resto:'Rumah Makan Padang Sederhana',item:'Nasi Rendang Spesial (3), Kerupuk Kulit (2)',driver:'Agus Raharjo (REANG-0542)',pelanggan:'Ibu Siti Aminah',alamat:'Perum Sindang Indah',total:'Rp 112.000 • Tunai (COD)',aksi:['Lacak Driver']},
+ {id:'RF-10292',jam:'09:58 WIB',status:'Menunggu Resto',kelas:'b-menunggu',grup:'perlu',resto:'Ayam Bakar Wong Solo Indramayu',item:'Paket Ayam Bakar Madu (4)',driver:'Sedang Mencari Driver...',pelanggan:'Hendra Wijaya',alamat:'Kantor Bupati Indramayu',total:'Rp 104.000 • ReangPay (Lunas)',aksi:['Alokasikan Driver']},
+ {id:'RF-10291',jam:'09:52 WIB',status:'Tiba di Resto',kelas:'b-tiba',grup:'aktif',resto:'Warung Nasi Mang Jaka',item:'Nasi Lengko (5), Gorengan (10)',driver:'Dedi Mulyadi (REANG-0982)',pelanggan:'Budi Santoso',alamat:'RSUD Indramayu',total:'Rp 62.000 • ReangPay',aksi:['Lacak Driver']},
+ {id:'RF-10290',jam:'09:45 WIB',status:'Sedang Diantar',kelas:'b-diantar',grup:'diantar',resto:'Bebek Goreng Haji Slamet Indramayu',item:'Paket Bebek Bakar (2), Sambal Korek (2), Jeruk Hangat (2)',driver:'Muhammad Ihsan (REANG-0412)',pelanggan:'Dr. Linda Kartika',alamat:'Komplek Medika Indramayu',total:'Rp 98.500 • ReangPay (Lunas)',aksi:['Lacak Driver','Hubungi Resto']},
+ {id:'RF-10289',jam:'09:38 WIB',status:'Mencari Driver',kelas:'b-mencari',grup:'perlu',resto:'Mie Gacoan Indramayu',item:'Mie Iblis Lv 3 (3), Pangsit Goreng (2), Es Gobak Sodor (3)',driver:'Sedang Mencari Driver... (Menunggu Konfirmasi)',pelanggan:'Farhan Maulana',alamat:'Jl. MT Haryono No. 15',total:'Rp 67.000 • Tunai (COD)',aksi:['Alokasikan Driver']},
+ {id:'RF-10288',jam:'09:30 WIB',status:'Menunggu Resto',kelas:'b-menunggu',grup:'perlu',resto:'Martabak Pecenongan 78 Indramayu',item:'Martabak Manis Keju Spesial (1), Martabak Telur Sapi (1)',driver:'Roni Hermawan (REANG-0721) • Menunggu di Resto',pelanggan:'Anisa Rahmawati',alamat:'Perumahan Grand Indramayu',total:'Rp 120.000 • ReangPay (Lunas)',aksi:['Lacak Driver']}
+];
+var TAB_PESANAN=[['aktif','Aktif (38)'],['perlu','Perlu Diproses (12)'],['diantar','Sedang Diantar (21)'],['selesai','Selesai (422)'],['batal','Dibatalkan (22)'],['semua','Semua']];
+var tabPesananAktif='aktif';
+function ikonAksi(nama){
+ if(nama==='Lacak Driver')return IKON_KP.pin;
+ if(nama==='Hubungi Resto')return IKON_KP.telepon;
+ return IKON_KP.cari;
+}
+function renderPesanan(){
+ $('tabStatusPesanan').innerHTML=TAB_PESANAN.map(function(t){
+  return '<button data-tabpesanan="'+t[0]+'" class="'+(t[0]===tabPesananAktif?'aktif':'')+'">'+t[1]+'</button>';
+ }).join('');
+ Array.prototype.forEach.call($('tabStatusPesanan').querySelectorAll('button'),function(b){
+  b.onclick=function(){tabPesananAktif=b.getAttribute('data-tabpesanan');renderPesanan()};
+ });
+ var q=($('inputCariPesanan').value||'').trim().toLowerCase();
+ var tampil=PESANAN.filter(function(o){
+  var cocokTab=tabPesananAktif==='aktif'||tabPesananAktif==='semua'||o.grup===tabPesananAktif;
+  if(!cocokTab)return false;
+  if(!q)return true;
+  return (o.id+' '+o.resto+' '+o.driver+' '+o.pelanggan+' '+o.item).toLowerCase().indexOf(q)>-1;
+ });
+ if(!tampil.length){
+  $('daftarPesanan').innerHTML='<div class="kp-kosong"><b>Tidak ada pesanan contoh di tab ini</b>DATA CONTOH — pesanan contoh yang ada hanya di tab Aktif, Perlu Diproses, dan Sedang Diantar.</div>';
+ }else{
+  $('daftarPesanan').innerHTML=tampil.map(function(o){
+   return '<article class="kartu-pesanan">'
+   +'<div class="kp-atas"><b>ID: '+o.id+'</b><span style="color:#b6c2ca">•</span><time>'+o.jam+'</time><span class="kp-badge '+o.kelas+'">'+o.status+'</span></div>'
+   +'<div class="kp-baris">'+IKON_KP.toko+'<span>'+o.resto+'</span></div>'
+   +'<p class="kp-item">'+o.item+'</p>'
+   +'<div class="kp-baris">'+IKON_KP.motor+'<span>'+o.driver+'</span></div>'
+   +'<div class="kp-baris">'+IKON_KP.orang+'<span>'+o.pelanggan+' • '+o.alamat+'</span></div>'
+   +'<div class="kp-baris">'+IKON_KP.dompet+'<span>'+o.total+'</span></div>'
+   +'<div class="kp-aksi">'+o.aksi.map(function(a){return '<button data-aksi-pesanan="'+a+'">'+ikonAksi(a)+a+'</button>'}).join('')
+   +'<button class="detail" data-aksi-pesanan="Detail Pesanan">Detail Pesanan</button></div>'
+   +'</article>';
+  }).join('');
+ }
+ $('muatInfo').textContent='Menampilkan '+tampil.length+' dari 38 pesanan aktif';
+}
+$('inputCariPesanan').addEventListener('input',renderPesanan);
+$('btnCariPesanan').onclick=function(){$('inputCariPesanan').focus();$('inputCariPesanan').scrollIntoView({block:'center',behavior:'smooth'})};
+$('btnFilterPesanan').onclick=function(){segera('Filter pesanan')};
+$('btnMuatPesanan').onclick=function(){segera('Muat pesanan lebih banyak')};
+document.addEventListener('click',function(e){
+ var a=e.target.closest?e.target.closest('[data-aksi-pesanan]'):null;
+ if(a)segera(a.getAttribute('data-aksi-pesanan'));
+ var m=e.target.closest?e.target.closest('[data-menu-pesanan]'):null;
+ if(m)pilihTab('pesanan');
+});
+renderPesanan();
 
 /* drawer hamburger */
 var IKON_DRAWER={
@@ -373,7 +523,7 @@ var IKON_DRAWER={
 var DRAWER=[
  ['DASBOR & UTAMA',[
   ['dasbor','Dasbor Utama','','#e6f4f4','dasbor'],
-  ['pesanan','Monitoring Pesanan','38 Aktif','#e6f4f4','segera'],
+  ['pesanan','Monitoring Pesanan','38 Aktif','#e6f4f4','pesanan'],
   ['resto','Manajemen Mitra Resto','','#fff4e0','segera'],
   ['driver','Manajemen Driver','185 Driver','#e6f4f4','segera']
  ]],
@@ -416,12 +566,13 @@ function tutupDrawer(dariPop){
  document.body.classList.remove('drawer-buka');
  if(!dariPop&&history.state&&history.state.rjDrawer){try{history.back()}catch(e){}}
 }
-window.addEventListener('popstate',function(){if(drawerTerbuka)tutupDrawer(true)});
+window.addEventListener('popstate',function(){if(drawerTerbuka)tutupDrawer(true);else if(tabAktif==='pesanan')pilihTab('beranda',true)});
 $('btnDrawerX').onclick=function(){tutupDrawer(false)};
 $('drawerScrim').onclick=function(){tutupDrawer(false)};
 Array.prototype.forEach.call(document.querySelectorAll('[data-drawer]'),function(b){
  b.onclick=function(){
   if(b.getAttribute('data-drawer')==='dasbor'){tutupDrawer(false);pilihTab('beranda')}
+  else if(b.getAttribute('data-drawer')==='pesanan'){tutupDrawer(false);pilihTab('pesanan')}
   else segera(b.getAttribute('data-nama'));
  };
 });
@@ -467,7 +618,7 @@ function tolak(judul,pesan,masuk,keluar){
  $('guardJudul').textContent=judul;$('guardPesan').textContent=pesan;
  $('btnMasuk').classList.toggle('hidden',!masuk);
  $('btnKeluar').classList.toggle('hidden',!keluar);
- $('guardView').classList.remove('hidden');$('appView').classList.add('hidden');$('kosongView').classList.add('hidden');$('navBawah').classList.add('hidden');
+ $('guardView').classList.remove('hidden');$('appView').classList.add('hidden');$('pesananView').classList.add('hidden');$('kosongView').classList.add('hidden');$('brandBeranda').classList.remove('hidden');$('brandPesanan').classList.add('hidden');$('navBawah').classList.add('hidden');
 }
 $('btnMasuk').onclick=function(){location.href='/'};
 $('btnKeluar').onclick=async function(){

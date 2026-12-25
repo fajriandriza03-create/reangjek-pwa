@@ -1474,6 +1474,103 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .lb-link small{font-size:10px;color:#b07d2b;font-weight:700;letter-spacing:.05em}
 .lb-ver{text-align:center;color:#78909c;font-size:11.5px;margin-top:14px}
 @media(max-width:380px){.jo-head{padding:8px 11px;gap:5px}.jo-title{font-size:16px}.jo-logo{width:32px;height:28px}.jo-mitra{font-size:11.5px}.jo-body{padding:11px 11px 14px}.jo-foot{padding-left:11px;padding-right:11px;gap:8px}.jo-save{font-size:11px;gap:6px}.jo-save svg{width:17px;height:17px}.jo-cancel{min-width:64px;font-size:13px}.lb-grid2{gap:8px}.lb-datewrap .tx b{font-size:12px}.jo-intro{margin-bottom:8px}.lb-note-in{min-height:46px}.lb-calgrid .day{padding:1.5px 0}.lb-card{padding:11px 12px}}
+
+.ka{position:fixed;inset:0;z-index:43;background:#edf2f5;overflow-y:auto;scroll-padding-bottom:34px;display:none;color:#334155;font-size:13px;line-height:1.5}
+.ka-sub{z-index:44}
+.ka.open{display:block}
+.ka-in{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:28px;box-sizing:border-box}
+.ka-head{position:sticky;top:0;z-index:6;background:#fff;border-bottom:1px solid #dfe8ec;display:flex;align-items:center;gap:7px;padding:8px 14px;min-height:54px;box-sizing:border-box;box-shadow:0 2px 10px rgba(15,42,61,.05)}
+.ka-back{flex:none;width:30px;height:38px;background:none;border:0;cursor:pointer;padding:0;color:#24343b;display:flex;align-items:center;justify-content:center}
+.ka-back svg{width:24px;height:24px;display:block}
+.ka-title{font-size:17.8px;font-weight:800;color:#0b5f63;white-space:nowrap;letter-spacing:-.45px;line-height:1.15;min-width:0}
+.ka-brand{margin-left:auto;flex:none;display:flex;align-items:center;gap:7px}
+.ka-brand img{width:38px;height:35px;object-fit:contain;display:block}
+.ka-brand div{line-height:1.18}.ka-brand b{display:block;font-size:13.5px;font-weight:800;color:#0b5f63;white-space:nowrap}.ka-brand span{display:block;font-size:11.5px;color:#64748b;white-space:nowrap}
+.ka-body{padding:12px 14px 4px}
+.ka-intro{margin:2px 1px 13px;color:#475569;font-size:13px;line-height:1.52}
+.ka-dummy{display:inline-flex;align-items:center;background:#fff7e6;border:1px solid #f2c94c;color:#9a6a00;border-radius:999px;padding:2px 8px;font-size:9.5px;font-weight:800;letter-spacing:.45px;line-height:1.35;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.ka-status{display:flex;gap:13px;background:linear-gradient(135deg,#f2fff6,#e3f8e9);border:1.5px solid #9adbb0;border-radius:15px;padding:13px 15px;box-shadow:0 2px 9px rgba(20,83,45,.06)}
+.ka-status .ic{flex:none;width:42px;height:42px;color:#159947}.ka-status .ic svg{width:42px;height:42px;display:block}
+.ka-status h2{margin:0;font-size:16px;line-height:1.35;color:#0f2a3d}.ka-status h2 strong{color:#159947}.ka-status h2 svg{width:18px;height:18px;vertical-align:-3px;color:#159947}
+.ka-status p{margin:5px 0 0;color:#24513a;font-size:12.8px;line-height:1.55}.ka-status .when{color:#64748b}
+.ka-sec{font-size:15.5px;font-weight:800;color:#0f2a3d;letter-spacing:-.25px;margin:15px 1px 8px;line-height:1.3}
+.ka-list{background:#fff;border:1px solid #dbe5ea;border-radius:15px;overflow:hidden;box-shadow:0 2px 9px rgba(15,42,61,.05)}
+.ka-row{width:100%;display:flex;align-items:center;gap:13px;background:#fff;border:0;border-top:1px solid #e7eef2;padding:11px 14px;font:inherit;text-align:left;cursor:pointer;color:#334155;box-sizing:border-box}
+.ka-row:first-child{border-top:0}.ka-row:active{background:#f6fafa}
+.ka-row .ic{flex:none;width:31px;height:31px;color:#52636e;display:flex;align-items:center;justify-content:center}.ka-row .ic svg{width:29px;height:29px;display:block}
+.ka-row .tx{flex:1;min-width:0}.ka-row .tx b{display:block;font-size:14.5px;line-height:1.3;color:#0f2a3d;font-weight:750}.ka-row .tx span{display:block;font-size:12px;line-height:1.42;color:#64748b;margin-top:2px}
+.ka-chev{flex:none;width:20px;height:20px;color:#94a3b8}.ka-chev svg{width:20px;height:20px;display:block}
+.ka-pill{flex:none;background:#dff5e5;color:#15803d;border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:800;letter-spacing:.25px;white-space:nowrap}
+.ka-pill.soon{background:#fff7e6;color:#9a6a00;border:1px solid #f2c94c}
+.ka-tgl{flex:none;width:51px;height:30px;border:0;border-radius:999px;background:#cbd5e1;position:relative;cursor:pointer;padding:0;transition:background .15s}
+.ka-tgl::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(15,42,61,.25);transition:left .15s}
+.ka-tgl.on{background:#18a957}.ka-tgl.on::after{left:24px}
+.ka-warn{display:flex;gap:11px;background:linear-gradient(135deg,#fff9e8,#ffefc4);border:1.5px solid #f2d38a;border-radius:15px;padding:14px 15px;color:#8a5a12;margin-top:16px;box-shadow:0 2px 9px rgba(146,64,14,.06)}
+.ka-warn .ic{flex:none;width:27px;height:27px;color:#d97706}.ka-warn .ic svg{width:27px;height:27px;display:block}
+.ka-warn b{display:block;font-size:14.5px;color:#a16207;line-height:1.35}.ka-warn p{margin:4px 0 0;font-size:12.8px;line-height:1.58}
+.ka-outline,.ka-orange{width:100%;min-height:49px;border-radius:12px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;box-sizing:border-box}
+.ka-outline{background:#fff;border:1.5px solid #7fb5b5;color:#0b5f63;margin-top:16px}
+.ka-orange{background:linear-gradient(180deg,#ff9800,#f57c00);border:0;color:#fff;letter-spacing:.25px;box-shadow:0 4px 13px rgba(245,124,0,.32);margin-top:16px}
+.ka-orange svg,.ka-outline svg{width:21px;height:21px;flex:none}
+.ka-orange:disabled{opacity:.62;cursor:wait}
+.ka-card{background:#fff;border:1px solid #dbe5ea;border-radius:15px;padding:14px 15px;box-shadow:0 2px 9px rgba(15,42,61,.05)}
+.ka-lbl{display:block;font-size:14px;font-weight:750;color:#0f2a3d;margin:15px 0 7px;line-height:1.35}.ka-lbl:first-child{margin-top:0}
+.ka-field{position:relative}
+.ka .ka-inp{width:100%;box-sizing:border-box;background:#fff;border:1.5px solid #cbd5e1;border-radius:11px;min-height:50px;padding:11px 48px 11px 13px;font:inherit;font-size:15.5px;color:#0f2a3d;outline:none}
+.ka .ka-inp:focus{border-color:#0b7a7a;box-shadow:0 0 0 3px rgba(11,122,122,.13)}
+.ka-inp::placeholder{color:#94a3b8}
+.ka-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:none;color:#7c8b96;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.ka-eye svg{width:24px;height:24px;display:block}
+.ka-forgot{background:none;border:0;padding:8px 0 0;font:inherit;font-size:13px;font-weight:700;color:#0b6e6e;cursor:pointer}
+.ka-rules{margin:11px 0 2px;display:grid;gap:7px}
+.ka-rule{display:flex;align-items:center;gap:9px;color:#64748b;font-size:12.8px;line-height:1.4}
+.ka-rule .box{flex:none;width:19px;height:19px;border:1.7px solid #b6c2ca;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-sizing:border-box}
+.ka-rule .box svg{width:12px;height:12px;display:none}
+.ka-rule.ok{color:#475569}.ka-rule.ok .box{background:#18a957;border-color:#18a957}.ka-rule.ok .box svg{display:block}
+.ka-err{display:none;color:#dc2626;font-size:12.5px;font-weight:700;line-height:1.5;margin-top:11px}
+.ka-err.show{display:block}
+.ka-segera{background:#fffbeb;border:1px solid #fde68a;border-radius:11px;padding:10px 12px;color:#92400e;font-size:12px;line-height:1.55;margin-top:13px}
+.ka-pinrow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ka .ka-pin{width:100%;box-sizing:border-box;height:54px;background:#fff;border:1.5px solid #cbd5e1;border-radius:11px;text-align:center;font:inherit;font-size:20px;font-weight:800;color:#0f2a3d;outline:none;padding:0}
+.ka .ka-pin:focus{border-color:#0b7a7a;box-shadow:0 0 0 3px rgba(11,122,122,.13)}
+.ka-pin::placeholder{color:#cbd5e1;font-size:15px;letter-spacing:1px}
+.ka-currentpin{letter-spacing:7px!important}
+.ka-showpin{position:absolute;right:7px;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:12.5px;color:#64748b;cursor:pointer;display:flex;align-items:center;gap:5px;padding:8px 5px}
+.ka-showpin svg{width:21px;height:21px}
+.ka-hint{color:#64748b;font-size:12.5px;line-height:1.58;margin:9px 0 0}
+.ka-illus{display:flex;justify-content:center;padding:2px 0 10px}
+.ka-illus svg{width:104px;height:92px;display:block;filter:drop-shadow(0 7px 12px rgba(11,95,99,.15))}
+.ka-method .ka-row{padding:11px 12px;gap:9px}.ka-method .ka-row .ic{width:27px;height:27px}.ka-method .ka-row .ic svg{width:26px;height:26px}.ka-method .ka-tgl{width:47px;height:28px}.ka-method .ka-tgl::after{width:22px;height:22px}.ka-method .ka-tgl.on::after{left:22px}
+.ka-method .tx b{font-size:13.8px;white-space:nowrap}
+.ka-mainpill{flex:none;background:#dff5e5;color:#15803d;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700}
+.ka-link{flex:none;background:none;border:0;font:inherit;font-size:13px;font-weight:750;color:#0b6e6e;cursor:pointer;display:flex;align-items:center;gap:4px;padding:6px 0 6px 6px}
+.ka-link svg{width:18px;height:18px}
+.ka-device{background:#fff;border:1px solid #dbe5ea;border-radius:15px;padding:13px 15px;margin-bottom:10px;box-shadow:0 2px 9px rgba(15,42,61,.05)}
+.ka-device.current{background:linear-gradient(135deg,#f2fff6,#e3f8e9);border-color:#9adbb0}
+.ka-device .tag{display:inline-flex;background:#cdeed8;color:#15803d;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:800;margin-bottom:9px}
+.ka-device h3{margin:0;font-size:15.5px;color:#0f2a3d;line-height:1.35}
+.ka-device p{margin:4px 0 0;color:#52636e;font-size:12.3px;line-height:1.5}
+.ka-logout{width:100%;min-height:39px;margin-top:11px;background:#fff;border:1.5px solid #f04438;border-radius:11px;color:#e03131;font:inherit;font-size:13.5px;font-weight:750;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ka-logout svg{width:19px;height:19px}
+.ka-allout{width:100%;background:#fff;border:1px solid #dbe5ea;border-radius:15px;padding:13px 15px;font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 9px rgba(15,42,61,.05)}
+.ka-allout b{display:flex;align-items:center;gap:9px;color:#e03131;font-size:15px;line-height:1.35}.ka-allout b svg{width:21px;height:21px;flex:none}
+.ka-allout span{display:block;color:#64748b;font-size:12.5px;line-height:1.55;margin-top:5px}
+.ka-day{font-size:14.5px;font-weight:800;color:#0f2a3d;margin:14px 1px 7px}
+.ka-day:first-of-type{margin-top:4px}
+.ka-hist .ka-row{align-items:flex-start;padding:11px 14px}
+.ka-hist .ic{position:relative;width:34px;height:34px;margin-top:1px}
+.ka-hist .ic>svg{width:30px;height:30px}
+.ka-hist .mini{position:absolute;right:-1px;bottom:-1px;width:16px;height:16px;border-radius:50%;background:#18a957;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-sizing:border-box}
+.ka-hist .mini.warn{background:#f59e0b}.ka-hist .mini svg{width:10px;height:10px}
+.ka-hist .ka-row{gap:10px}.ka-hist .tx b{font-size:14.2px}.ka-hist .tx span{font-size:11.8px}
+.ka-active{flex:none;background:#dff5e5;color:#15803d;border-radius:999px;padding:3px 8px;font-size:10.5px;font-weight:750;margin-top:2px;white-space:nowrap}
+@media(max-width:380px){
+ .ka-head{gap:3px;padding:7px 9px}.ka-back{width:25px}.ka-title{font-size:15.8px}.ka-brand{gap:3px}.ka-brand img{width:32px;height:30px}.ka-brand b{font-size:11.5px}.ka-brand span{font-size:9.5px}
+ .ka-body{padding:12px 11px 4px}.ka-row{gap:10px;padding:12px 11px}.ka-row .tx b{font-size:14px}.ka-row .tx span{font-size:11.8px}.ka-pill{padding:3px 7px;font-size:9.5px}.ka-tgl{width:46px;height:28px}.ka-tgl::after{width:22px;height:22px}.ka-tgl.on::after{left:21px}
+ .ka-status{padding:13px}.ka-status .ic{width:36px;height:36px}.ka-status .ic svg{width:36px;height:36px}.ka-sec{font-size:15.5px}
+ .ka-pinrow{gap:6px}.ka .ka-pin{height:50px}.ka-mainpill{display:none}.ka-active{padding:3px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -2759,6 +2856,143 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <span class="rb-dummy tw-dummy" id="twDummy">DATA CONTOH</span>
  </div>
 </div>
+
+
+<div class="ka" id="kaView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="kaBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Keamanan Akun</div><div class="ka-brand"><img id="kaLogo" alt=""><div><b>ReangFood</b><span>Mitra Resto</span></div></div></div>
+ <div class="ka-body">
+  <div class="ka-status"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></svg></span><div><h2>Status Keamanan Contoh: <strong>SANGAT BAIK</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="ka-dummy">DATA CONTOH</span></h2><p>Contoh perlindungan PIN &amp; 2FA. Fitur asli belum aktif, masih <b>SEGERA</b>.</p><p class="when">Terakhir diperbarui: 12 Mar 2026 (contoh)</p></div></div>
+  <div class="ka-sec">Pengaturan Keamanan Utama</div>
+  <div class="ka-list">
+   <button class="ka-row" id="kaRowPass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.4 2.4"/></svg></span><span class="tx"><b>Ubah Kata Sandi</b><span>Terakhir diubah: 3 bulan lalu (DATA CONTOH)</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" id="kaRowPin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h.01M12 6h.01M19 6h.01M5 12h.01M12 12h.01M19 12h.01M5 18h.01M12 18h.01M19 18h.01" stroke-width="3"/></svg></span><span class="tx"><b>Atur / Ubah PIN Transaksi</b><span>PIN 6 digit penarikan &amp; rekening • SEGERA</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" id="kaRow2fa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><path d="m8.8 12 2.1 2.1 4.4-4.5"/></svg></span><span class="tx"><b>Verifikasi 2 Langkah (2FA)</b><span>Kode OTP WhatsApp perangkat baru • SEGERA</span></span><span class="ka-pill">AKTIF • CONTOH</span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <div class="ka-row" id="kaBioRow"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 18.5c.8-2 1-4.2.7-6.5M9.8 20c1-3 1.2-6.2.6-9.4M13.2 20.2c.8-3.4.7-7-.4-10.2M16.6 18.8c.6-4.4-.5-8.6-3.2-11M4.8 15.5C4.2 10 7.4 5.6 12 5.4c4.8-.2 8 3.9 7.5 9"/></svg></span><span class="tx"><b>Sidik Jari / Biometrik</b><span>Login cepat dengan sidik jari • SEGERA</span></span><button class="ka-tgl on" id="kaBioTgl" aria-label="Sidik jari contoh, belum aktif" aria-pressed="false"></button></div>
+  </div>
+  <div class="ka-sec">Aktivitas &amp; Perangkat</div>
+  <div class="ka-list">
+   <button class="ka-row" id="kaRowDevices"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M10.8 18h2.4"/></svg></span><span class="tx"><b>Perangkat Terhubung</b><span>1 perangkat aktif (Galaxy A53) • Contoh</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" id="kaRowHistory"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.2 2"/></svg></span><span class="tx"><b>Riwayat Aktivitas Login</b><span>Lokasi, waktu &amp; perangkat masuk • Contoh</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+  </div>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><b>Jaga Kerahasiaan Akun Anda</b><p>Jangan pernah membagikan kata sandi, PIN transaksi, atau kode OTP kepada siapa pun, termasuk pihak yang mengaku tim ReangFood.</p></div></div>
+  <button class="ka-outline" id="kaBackProfile">Kembali ke Profil</button>
+ </div>
+</div></div>
+
+<div class="ka ka-sub" id="kaPassView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="kaPassBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Ubah Kata Sandi</div><div class="ka-brand"><img id="kaPassLogo" alt=""><div><b>ReangFood</b><span>Mitra Resto</span></div></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">Perbarui kata sandi akun Mitra Resto Anda secara berkala untuk menjaga keamanan akun.</p>
+  <div class="ka-card">
+   <label class="ka-lbl" for="kaPassCurrent">Kata Sandi Saat Ini</label>
+   <div class="ka-field"><input class="ka-inp" id="kaPassCurrent" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini"><button class="ka-eye" data-ka-eye="kaPassCurrent" aria-label="Tampilkan kata sandi saat ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <button class="ka-forgot" id="kaPassForgot">Lupa Kata Sandi?</button>
+   <label class="ka-lbl" for="kaPassNew">Kata Sandi Baru</label>
+   <div class="ka-field"><input class="ka-inp" id="kaPassNew" type="password" autocomplete="new-password" placeholder="Masukkan kata sandi baru"><button class="ka-eye" data-ka-eye="kaPassNew" aria-label="Tampilkan kata sandi baru"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <div class="ka-rules">
+    <div class="ka-rule" id="kaRuleLen"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Minimal 8 karakter</div>
+    <div class="ka-rule" id="kaRuleCase"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Kombinasi huruf besar &amp; kecil</div>
+    <div class="ka-rule" id="kaRuleNum"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Mengandung angka (0-9)</div>
+    <div class="ka-rule" id="kaRuleSpecial"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span>Mengandung karakter khusus (contoh: @, #, $, !) — disarankan</div>
+   </div>
+   <label class="ka-lbl" for="kaPassConfirm">Konfirmasi Kata Sandi Baru</label>
+   <div class="ka-field"><input class="ka-inp" id="kaPassConfirm" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi baru"><button class="ka-eye" data-ka-eye="kaPassConfirm" aria-label="Tampilkan konfirmasi kata sandi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+   <div class="ka-err" id="kaPassErr"></div>
+   <div class="ka-segera" id="kaPassNote">Untuk akun email, kata sandi saat ini diverifikasi dulu lewat Firebase, lalu kata sandi baru disimpan asli. Akun Google mengubah kata sandi lewat Google.</div>
+  </div>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.2 10.5V9a1.8 1.8 0 0 1 3.6 0v1.5"/></svg></span><div><p style="margin:0">Demi keamanan, setelah kata sandi diubah Anda mungkin diminta masuk lagi. Jangan bagikan kata sandi baru kepada siapa pun.</p></div></div>
+  <button class="ka-orange" id="kaPassSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg>SIMPAN KATA SANDI BARU</button>
+  <button class="ka-outline" id="kaPassCancel">Batal</button>
+ </div>
+</div></div>
+
+<div class="ka ka-sub" id="kaPinView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="kaPinBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Ubah PIN Transaksi</div><div class="ka-brand"><img id="kaPinLogo" alt=""><div><b>ReangFood</b><span>Mitra Resto</span></div></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">PIN transaksi 6 angka digunakan untuk mengamankan penarikan dana dan perubahan rekening bank Anda.<span class="ka-dummy">DATA CONTOH</span></p>
+  <div class="ka-card">
+   <label class="ka-lbl" for="kaPinCurrent">PIN Transaksi Saat Ini</label>
+   <div class="ka-field"><input class="ka-inp ka-currentpin" id="kaPinCurrent" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••••"><button class="ka-showpin" id="kaPinShow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg><span>Tampilkan</span></button></div>
+   <button class="ka-forgot" id="kaPinForgot">Lupa PIN Transaksi?</button>
+   <div class="ka-lbl">PIN Transaksi Baru</div>
+   <div class="ka-pinrow" id="kaPinNewRow">
+    <input class="ka-pin" data-ka-pin="new" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="PIN baru angka 1"><input class="ka-pin" data-ka-pin="new" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="PIN baru angka 2"><input class="ka-pin" data-ka-pin="new" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="PIN baru angka 3"><input class="ka-pin" data-ka-pin="new" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="PIN baru angka 4"><input class="ka-pin" data-ka-pin="new" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="PIN baru angka 5"><input class="ka-pin" data-ka-pin="new" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="PIN baru angka 6">
+   </div>
+   <p class="ka-hint">Masukkan 6 angka baru yang unik. Hindari angka berurutan (123456) atau tanggal lahir.</p>
+   <div class="ka-lbl">Konfirmasi PIN Transaksi Baru</div>
+   <div class="ka-pinrow" id="kaPinConfirmRow">
+    <input class="ka-pin" data-ka-pin="confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="Konfirmasi PIN angka 1"><input class="ka-pin" data-ka-pin="confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="Konfirmasi PIN angka 2"><input class="ka-pin" data-ka-pin="confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="Konfirmasi PIN angka 3"><input class="ka-pin" data-ka-pin="confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="Konfirmasi PIN angka 4"><input class="ka-pin" data-ka-pin="confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="Konfirmasi PIN angka 5"><input class="ka-pin" data-ka-pin="confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="1" placeholder="—" aria-label="Konfirmasi PIN angka 6">
+   </div>
+   <div class="ka-err" id="kaPinErr"></div>
+   <div class="ka-segera"><b>SEGERA:</b> PIN transaksi belum aktif dan belum tersimpan di server. PIN yang diketik tidak dikirim dan langsung dikosongkan setelah tombol simpan.</div>
+  </div>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><rect x="9" y="10.5" width="6" height="5" rx="1"/><path d="M10.2 10.5V9a1.8 1.8 0 0 1 3.6 0v1.5"/></svg></span><div><b>Jaga Kerahasiaan PIN Anda</b><p>PIN transaksi bersifat rahasia dan tidak boleh dibagikan kepada siapa pun. Tim ReangFood tidak pernah meminta PIN Anda melalui telepon, SMS, atau WhatsApp.</p></div></div>
+  <button class="ka-orange" id="kaPinSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg>SIMPAN PIN BARU</button>
+  <button class="ka-outline" id="kaPinCancel">Batal</button>
+ </div>
+</div></div>
+
+<div class="ka ka-sub" id="ka2faView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="ka2faBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Verifikasi 2 Langkah (2FA)</div><div class="ka-brand"><img id="ka2faLogo" alt=""><div><b>ReangFood</b><span>Mitra Resto</span></div></div></div>
+ <div class="ka-body">
+  <div class="ka-illus"><svg viewBox="0 0 140 124" role="img" aria-label="Ilustrasi verifikasi dua langkah"><circle cx="70" cy="62" r="52" fill="#dff1f2"/><rect x="45" y="12" width="52" height="100" rx="11" fill="#fff" stroke="#31566b" stroke-width="4"/><path d="M63 20h16" stroke="#31566b" stroke-width="4" stroke-linecap="round"/><path d="M71 39 55 45v15c0 13 7 21 16 25 9-4 16-12 16-25V45L71 39Z" fill="#dbeafe" stroke="#31566b" stroke-width="3" stroke-linejoin="round"/><rect x="63" y="58" width="16" height="14" rx="3" fill="#f59e0b"/><path d="M66 58v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#31566b" stroke-width="3"/><rect x="88" y="22" width="38" height="31" rx="9" fill="#22a35a"/><path d="m97 50-3 10 12-8" fill="#22a35a"/><path d="M99 37.5c1.5 4 4.5 7 8.5 8.5l2.5-2.5 5 2c-.3 3-2.3 4.7-5.3 4.4-7.7-.8-13.7-6.8-14.5-14.5-.3-3 1.4-5 4.4-5.3l2 5-2.6 2.4Z" fill="#fff"/><rect x="13" y="65" width="43" height="27" rx="8" fill="#3b82c4"/><path d="m24 90-2 9 12-7" fill="#3b82c4"/><text x="34.5" y="83" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#fff">SMS</text><path d="M91 83l18-7v16c0 12-8 19-18 23-10-4-18-11-18-23V76l18 7Z" fill="#22a35a"/><path d="m82 94 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ka-status" style="display:block"><h2>Status: <strong>AKTIF</strong> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="ka-dummy">DATA CONTOH</span></h2><p>Contoh akun terlindungi 2FA; login perangkat baru memakai OTP. <b>SEGERA:</b> 2FA asli belum aktif.</p></div>
+  <div class="ka-sec">Metode Verifikasi Utama</div>
+  <div class="ka-list ka-method">
+   <div class="ka-row"><span class="ic" style="color:#18a957"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.8a8 8 0 0 1-11.7 7L4 20l1.3-4.1A8 8 0 1 1 20 11.8Z"/><path d="M9 8.8c.5 2.7 2.5 4.7 5.2 5.2l1.1-1.3 2.4 1c-.2 1.4-1.2 2.2-2.6 2-4.2-.5-7.5-3.8-8-8-.2-1.4.6-2.4 2-2.6l1 2.4L9 8.8Z" fill="currentColor" stroke="none"/></svg></span><span class="tx"><b>WhatsApp (Rekomendasi)</b><span>OTP 6 digit ke WhatsApp +62 812-****-7890</span></span><span class="ka-mainpill">Utama</span><button class="ka-tgl on" data-ka2fa="WhatsApp" aria-label="WhatsApp contoh" aria-pressed="true"></button></div>
+   <div class="ka-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.2"/><path d="M10.8 18h2.4"/></svg></span><span class="tx"><b>SMS (Cadangan)</b><span>OTP via SMS ke nomor terdaftar</span></span><button class="ka-tgl on" data-ka2fa="SMS" aria-label="SMS contoh" aria-pressed="true"></button></div>
+   <div class="ka-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="tx"><b>Email</b><span>Kode ke dapu**********@gmail.com</span></span><button class="ka-tgl" data-ka2fa="Email" aria-label="Email contoh" aria-pressed="false"></button></div>
+  </div>
+  <div class="ka-sec">Fitur Keamanan Tambahan</div>
+  <div class="ka-list ka-method">
+   <div class="ka-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.4 2.4"/></svg></span><span class="tx"><b>Kode Cadangan (Backup Codes)</b><span>Pakai bila kode OTP tidak diterima.</span></span><button class="ka-link" id="kaBackup">Lihat Kode <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+   <div class="ka-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><span class="tx"><b>Batasi Login Perangkat Baru</b><span>Peringatan bila ada login perangkat baru.</span></span><button class="ka-tgl on" data-ka2fa="Batasi login" aria-label="Batasi login contoh" aria-pressed="true"></button></div>
+  </div>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.4h.01"/></svg></span><div><b>Catatan Penting:</b><p>Jangan pernah membagikan kode OTP 2FA kepada siapa pun. Tim ReangFood tidak akan pernah meminta kode verifikasi Anda.</p></div></div>
+  <button class="ka-orange" id="ka2faSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16.5 9"/></svg>SIMPAN PENGATURAN</button>
+  <button class="ka-outline" id="ka2faCancel">Kembali ke Keamanan</button>
+ </div>
+</div></div>
+
+<div class="ka ka-sub" id="kaDevicesView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="kaDevicesBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Perangkat Terhubung</div><div class="ka-brand"><img id="kaDevicesLogo" alt=""><div><b>ReangFood</b><span>Mitra Resto</span></div></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">Kelola perangkat yang saat ini sedang login ke akun Mitra Resto Anda. Segera keluarkan (logout) perangkat yang tidak Anda kenali.<span class="ka-dummy">DATA CONTOH</span></p>
+  <div class="ka-sec" style="margin-top:4px">Perangkat Saat Ini</div>
+  <div class="ka-device current"><span class="tag">Perangkat Ini (Aktif) • Contoh</span><h3>Samsung Galaxy A53 5G</h3><p>Android 13 • Aplikasi Mobile / PWA</p><p>Lokasi: Indramayu, Jawa Barat • Terakhir aktif: Sekarang</p><p>IP: 180.242.***.89</p></div>
+  <div class="ka-sec">Perangkat Lain yang Sedang Login</div>
+  <div class="ka-device"><h3>Windows PC - Chrome Browser</h3><p>Desktop • Chrome v121</p><p>Lokasi: Indramayu, Jawa Barat • Login: 23 Des 2026, 10:14</p><p>IP: 180.242.***.4</p><button class="ka-logout" data-ka-device="Windows PC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg>Log Out Perangkat</button></div>
+  <div class="ka-device"><h3>Oppo Reno 8</h3><p>Android 12 • Chrome Mobile</p><p>Lokasi: Cirebon, Jawa Barat • Terakhir aktif: 18 Des 2026, 19:42</p><p>IP: 180.242.***.17</p><button class="ka-logout" data-ka-device="Oppo Reno 8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg>Log Out Perangkat</button></div>
+  <button class="ka-allout" id="kaAllOut"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg>Keluarkan dari Semua Perangkat Lain</b><span>Keluarkan semua perangkat selain smartphone yang sedang Anda gunakan saat ini.</span></button>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><b>Keamanan Akun:</b><p>Jika Anda mencurigai adanya akses tidak sah, segera ubah kata sandi dan PIN transaksi Anda sekarang.</p></div></div>
+  <div class="ka-segera"><b>SEGERA:</b> daftar perangkat dan logout perangkat lain belum terhubung ke server. Tombol di atas belum mengeluarkan perangkat asli.</div>
+  <button class="ka-outline" id="kaDevicesCancel">Kembali ke Keamanan</button>
+ </div>
+</div></div>
+
+<div class="ka ka-sub" id="kaHistoryView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="kaHistoryBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Riwayat Aktivitas</div><div class="ka-brand"><img id="kaHistoryLogo" alt=""><div><b>ReangFood</b><span>Mitra Resto</span></div></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">Pantau riwayat masuk dan aktivitas keamanan akun Mitra Resto Anda dalam 30 hari terakhir.<span class="ka-dummy">DATA CONTOH</span></p>
+  <div class="ka-day">Hari Ini - Jumat, 25 Des 2026</div>
+  <div class="ka-list ka-hist">
+   <button class="ka-row" data-ka-hist="Masuk Berhasil"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.4 2.4"/></svg><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></span><span class="tx"><b>Masuk Berhasil (Login)</b><span>14:12 WIB • Samsung Galaxy A53</span><span>Indramayu, Jawa Barat • IP: 180.242.***.89</span><span>Aplikasi Mobile / PWA</span></span><span class="ka-active">Sesi Aktif</span></button>
+   <button class="ka-row" data-ka-hist="Akses Halaman Keamanan"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><span class="mini warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="10.5" width="10" height="8" rx="1.6"/><path d="M9.5 10.5V8a2.5 2.5 0 0 1 5 0v2.5"/></svg></span></span><span class="tx"><b>Akses Halaman Keamanan</b><span>14:38 WIB • Samsung Galaxy A53</span><span>Indramayu, Jawa Barat • IP: 180.242.***.89</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+  </div>
+  <div class="ka-day">Kemarin - Kamis, 24 Des 2026</div>
+  <div class="ka-list ka-hist"><button class="ka-row" data-ka-hist="Masuk Berhasil"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="m11.2 12.3 8.3-8.3M16.5 7l3 3M13.8 9.7l2.4 2.4"/></svg><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></span><span class="tx"><b>Masuk Berhasil (Login)</b><span>08:15 WIB • Samsung Galaxy A53</span><span>Indramayu, Jawa Barat • IP: 180.242.***.89</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button></div>
+  <div class="ka-day">Rabu, 23 Des 2026</div>
+  <div class="ka-list ka-hist">
+   <button class="ka-row" data-ka-hist="Masuk Berhasil Desktop"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4"/></svg><span class="mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg></span></span><span class="tx"><b>Masuk Berhasil (Login Desktop)</b><span>10:14 WIB • Windows PC (Chrome)</span><span>Indramayu, Jawa Barat • IP: 180.242.***.4</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+   <button class="ka-row" data-ka-hist="Ubah Jam Operasional"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/><circle cx="12" cy="11" r="3"/><path d="M12 8.8V11l1.6 1.1"/></svg></span><span class="tx"><b>Ubah Jam Operasional</b><span>13:25 WIB • Samsung Galaxy A53</span><span>Indramayu, Jawa Barat • IP: 180.242.***.89</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button>
+  </div>
+  <div class="ka-day">Selasa, 22 Des 2026</div>
+  <div class="ka-list ka-hist"><button class="ka-row" data-ka-hist="Verifikasi Perangkat Baru"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 5.8v5.4c0 4.6 3 7.7 7 9.3 4-1.6 7-4.7 7-9.3V5.8L12 3Z"/></svg><span class="mini warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M12 5v9M12 18.5h.01"/></svg></span></span><span class="tx"><b>Verifikasi Perangkat Baru (OTP 2FA)</b><span>09:42 WIB • Samsung Galaxy A53</span><span>Indramayu, Jawa Barat • Kirim via WhatsApp</span></span><span class="ka-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span></button></div>
+  <div class="ka-warn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></span><div><b>Aktivitas Mencurigakan?</b><p>Jika ada aktivitas masuk dari perangkat atau lokasi yang tidak Anda kenali, segera keluarkan perangkat dan ubah kata sandi Anda.</p></div></div>
+  <div class="ka-segera"><b>SEGERA:</b> riwayat aktivitas asli belum terhubung ke server. Data di atas hanya contoh dan IP ditampilkan tersamar.</div>
+  <button class="ka-outline" id="kaHistoryCancel">Kembali ke Keamanan</button>
+ </div>
+</div></div>
 
 <div class="toast" id="toast"></div>
 
@@ -4521,7 +4755,7 @@ $('pfRowNotif').onclick=function(){pfPanel('pfPanelNotif')};
 $('pfRowMenu').onclick=function(){showTab('menu')};
 $('pfRowUlasan').onclick=function(){rvOpen();document.querySelectorAll('#tabBar button').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='profil')})};
 $('pfRowLaporan').onclick=function(){laOpen()};
-$('pfRowKeamanan').onclick=function(){toast('Keamanan Akun SEGERA hadir — ubah kata sandi, PIN, dan verifikasi belum aktif.')};
+$('pfRowKeamanan').onclick=function(){kaOpen()};
 $('pfRowBantuan').onclick=function(){location.href='/bantuan'};
 $('pfRowSyarat').onclick=function(){toast('Syarat & Kebijakan SEGERA hadir, belum aktif.')};
 
@@ -4751,12 +4985,145 @@ $('kfRange').onclick=function(){toast('Pilih rentang tanggal SEGERA hadir, belum
 $('kfFilterBtn').onclick=function(){toast('Filter lainnya SEGERA hadir, belum aktif.')};
 window.kfRender();
 
+
+/* ---------- Keamanan Akun Resto ---------- */
+var kaPushed={},ka2faInitial='';
+function kaLogos(){var lg=document.querySelector('.dl-logo');if(!lg)return;['kaLogo','kaPassLogo','kaPinLogo','ka2faLogo','kaDevicesLogo','kaHistoryLogo'].forEach(function(id){var el=$(id);if(el)el.src=lg.src})}
+function kaShow(id){kaLogos();$(id).classList.add('open');$(id).setAttribute('aria-hidden','false');$(id).scrollTop=0;if(!kaPushed[id]){try{history.pushState({ka:id},'')}catch(e){}kaPushed[id]=true}}
+function kaHide(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true');kaPushed[id]=false}
+function kaRequestClose(id){if(kaPushed[id]){kaPushed[id]=false;history.back()}else kaHide(id)}
+function kaOpen(){kaShow('kaView')}
+function kaPassDirty(){return !!($('kaPassCurrent').value||$('kaPassNew').value||$('kaPassConfirm').value)}
+function kaPassClear(){$('kaPassCurrent').value='';$('kaPassNew').value='';$('kaPassConfirm').value='';['kaPassCurrent','kaPassNew','kaPassConfirm'].forEach(function(id){$(id).type='password'});kaPassRules();kaPassError('')}
+function kaPassConfirmDiscard(){if(!kaPassDirty())return true;if(confirm('Perubahan kata sandi belum disimpan. Keluar tanpa menyimpan?')){kaPassClear();return true}return false}
+function kaPinValues(kind){return Array.prototype.map.call(document.querySelectorAll('[data-ka-pin="'+kind+'"]'),function(el){return el.value}).join('')}
+function kaPinDirty(){return !!($('kaPinCurrent').value||kaPinValues('new')||kaPinValues('confirm'))}
+function kaPinClear(){$('kaPinCurrent').value='';$('kaPinCurrent').type='password';$('kaPinShow').querySelector('span').textContent='Tampilkan';document.querySelectorAll('[data-ka-pin]').forEach(function(el){el.value=''});kaPinError('')}
+function kaPinConfirmDiscard(){if(!kaPinDirty())return true;if(confirm('PIN belum disimpan. Keluar tanpa menyimpan?')){kaPinClear();return true}return false}
+function ka2faSnap(){return Array.prototype.map.call(document.querySelectorAll('[data-ka2fa]'),function(el){return el.classList.contains('on')?'1':'0'}).join('')}
+function ka2faConfirmDiscard(){if(ka2faSnap()===ka2faInitial)return true;return confirm('Pengaturan 2FA contoh belum disimpan. Keluar tanpa menyimpan?')}
+function kaSubOpen(id){if(id==='kaPassView'){kaPassClear();kaPassNote()}if(id==='kaPinView')kaPinClear();if(id==='ka2faView')ka2faInitial=ka2faSnap();kaShow(id)}
+function kaSubRequestClose(id){
+ if(id==='kaPassView'&&!kaPassConfirmDiscard())return;
+ if(id==='kaPinView'&&!kaPinConfirmDiscard())return;
+ if(id==='ka2faView'&&!ka2faConfirmDiscard())return;
+ kaRequestClose(id);
+}
+$('kaBack').onclick=function(){kaRequestClose('kaView')};
+$('kaBackProfile').onclick=function(){kaRequestClose('kaView')};
+$('kaRowPass').onclick=function(){kaSubOpen('kaPassView')};
+$('kaRowPin').onclick=function(){kaSubOpen('kaPinView')};
+$('kaRow2fa').onclick=function(){kaSubOpen('ka2faView')};
+$('kaRowDevices').onclick=function(){kaSubOpen('kaDevicesView')};
+$('kaRowHistory').onclick=function(){kaSubOpen('kaHistoryView')};
+$('kaBioTgl').onclick=function(){toast('Sidik jari / biometrik SEGERA hadir, belum aktif. Tampilan toggle hanya contoh.')};
+[['kaPassBack','kaPassView'],['kaPassCancel','kaPassView'],['kaPinBack','kaPinView'],['kaPinCancel','kaPinView'],['ka2faBack','ka2faView'],['ka2faCancel','ka2faView'],['kaDevicesBack','kaDevicesView'],['kaDevicesCancel','kaDevicesView'],['kaHistoryBack','kaHistoryView'],['kaHistoryCancel','kaHistoryView']].forEach(function(pair){$(pair[0]).onclick=function(){kaSubRequestClose(pair[1])}});
+
+function kaUser(){try{return window.ReangAuth&&window.ReangAuth.auth?window.ReangAuth.auth.currentUser:null}catch(e){return null}}
+function kaHasPassword(user){return !!(user&&user.providerData&&user.providerData.some(function(p){return p&&p.providerId==='password'}))}
+function kaPassNote(){
+ var u=kaUser(),note=$('kaPassNote');
+ if(!u)note.textContent='Anda belum masuk. Masuk dulu untuk mengubah kata sandi.';
+ else if(kaHasPassword(u))note.textContent='Akun email terdeteksi. Kata sandi saat ini diverifikasi dulu lewat Firebase, lalu kata sandi baru disimpan asli.';
+ else note.textContent='Akun Google terdeteksi. Kata sandi dikelola lewat akun Google Anda, bukan dari halaman ini.';
+}
+function kaPassError(msg){var e=$('kaPassErr');e.textContent=msg||'';e.classList.toggle('show',!!msg)}
+function kaPassRules(){
+ var v=$('kaPassNew').value;
+ $('kaRuleLen').classList.toggle('ok',v.length>=8);
+ $('kaRuleCase').classList.toggle('ok',/[a-z]/.test(v)&&/[A-Z]/.test(v));
+ $('kaRuleNum').classList.toggle('ok',/\d/.test(v));
+ $('kaRuleSpecial').classList.toggle('ok',/[^A-Za-z0-9]/.test(v));
+}
+$('kaPassNew').addEventListener('input',kaPassRules);
+document.querySelectorAll('[data-ka-eye]').forEach(function(btn){btn.onclick=function(){var el=$(btn.dataset.kaEye);el.type=el.type==='password'?'text':'password';el.focus()}});
+$('kaPassForgot').onclick=async function(){
+ var u=kaUser();
+ if(!u||!u.email){toast('Masuk dulu dengan akun email untuk meminta tautan atur ulang kata sandi.');return}
+ if(!kaHasPassword(u)){toast('Akun ini masuk lewat Google. Atur kata sandi dari akun Google Anda.');return}
+ try{await window.ReangAuth.auth.sendPasswordResetEmail(u.email);toast('Tautan atur ulang kata sandi dikirim ke email akun Anda. Periksa kotak masuk dan spam.')}
+ catch(e){toast('Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.')}
+};
+$('kaPassSave').onclick=async function(){
+ var u=kaUser(),cur=$('kaPassCurrent').value,next=$('kaPassNew').value,conf=$('kaPassConfirm').value,btn=$('kaPassSave');
+ kaPassError('');
+ if(!u){kaPassError('Anda belum masuk. Masuk dulu untuk mengubah kata sandi.');return}
+ if(!kaHasPassword(u)){kaPassError('Akun ini masuk lewat Google. Kata sandi dikelola lewat akun Google Anda.');return}
+ if(!cur){kaPassError('Masukkan kata sandi saat ini.');$('kaPassCurrent').focus();return}
+ if(next.length<8||!/[a-z]/.test(next)||!/[A-Z]/.test(next)||!/\d/.test(next)){kaPassError('Kata sandi baru minimal 8 karakter, ada huruf besar, huruf kecil, dan angka.');$('kaPassNew').focus();return}
+ if(next!==conf){kaPassError('Konfirmasi kata sandi baru belum sama.');$('kaPassConfirm').focus();return}
+ if(next===cur){kaPassError('Kata sandi baru harus berbeda dari kata sandi saat ini.');$('kaPassNew').focus();return}
+ btn.disabled=true;btn.lastChild.textContent='MENYIMPAN...';
+ try{
+  var cred=firebase.auth.EmailAuthProvider.credential(u.email,cur);
+  await u.reauthenticateWithCredential(cred);
+  await u.updatePassword(next);
+  kaPassClear();
+  toast('Kata sandi berhasil diubah.');
+  kaRequestClose('kaPassView');
+ }catch(e){
+  var code=e&&e.code?e.code:'';
+  if(code==='auth/wrong-password'||code==='auth/invalid-credential'||code==='auth/invalid-login-credentials')kaPassError('Kata sandi saat ini salah. Periksa lagi.');
+  else if(code==='auth/weak-password')kaPassError('Kata sandi baru terlalu lemah. Buat yang lebih kuat.');
+  else if(code==='auth/requires-recent-login')kaPassError('Demi keamanan, keluar lalu masuk lagi, kemudian ulangi ubah kata sandi.');
+  else if(code==='auth/network-request-failed')kaPassError('Jaringan bermasalah. Kata sandi belum berubah, coba lagi.');
+  else kaPassError('Kata sandi belum bisa diubah. Coba lagi sebentar.');
+ }finally{btn.disabled=false;btn.lastChild.textContent='SIMPAN KATA SANDI BARU'}
+};
+
+function kaPinError(msg){var e=$('kaPinErr');e.textContent=msg||'';e.classList.toggle('show',!!msg)}
+$('kaPinCurrent').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+$('kaPinShow').onclick=function(){var el=$('kaPinCurrent');el.type=el.type==='password'?'text':'password';this.querySelector('span').textContent=el.type==='password'?'Tampilkan':'Sembunyikan';el.focus()};
+document.querySelectorAll('[data-ka-pin]').forEach(function(el){
+ el.addEventListener('input',function(){
+  el.value=el.value.replace(/\D/g,'').slice(-1);
+  if(el.value&&el.nextElementSibling)el.nextElementSibling.focus();
+ });
+ el.addEventListener('keydown',function(ev){
+  if(ev.key==='Backspace'&&!el.value&&el.previousElementSibling)el.previousElementSibling.focus();
+ });
+ el.addEventListener('paste',function(ev){
+  ev.preventDefault();
+  var text=((ev.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);
+  var row=el.parentElement.querySelectorAll('[data-ka-pin]');
+  text.split('').forEach(function(ch,i){if(row[i])row[i].value=ch});
+  if(row[Math.min(text.length,5)])row[Math.min(text.length,5)].focus();
+ });
+});
+$('kaPinForgot').onclick=function(){toast('Atur ulang PIN SEGERA hadir, belum aktif. Hubungi Pusat Bantuan bila terkunci.')};
+$('kaPinSave').onclick=function(){
+ var cur=$('kaPinCurrent').value,next=kaPinValues('new'),conf=kaPinValues('confirm');
+ kaPinError('');
+ if(cur.length!==6){kaPinError('Masukkan PIN saat ini 6 angka.');$('kaPinCurrent').focus();return}
+ if(next.length!==6){kaPinError('PIN baru harus 6 angka.');return}
+ if(/^(.)\1{5}$/.test(next)||'0123456789'.indexOf(next)>=0||'9876543210'.indexOf(next)>=0){kaPinError('PIN terlalu mudah ditebak. Hindari angka sama atau berurutan.');return}
+ if(next!==conf){kaPinError('Konfirmasi PIN baru belum sama.');return}
+ if(next===cur){kaPinError('PIN baru harus berbeda dari PIN saat ini.');return}
+ kaPinClear();
+ toast('PIN transaksi SEGERA hadir, belum aktif. PIN tidak dikirim dan tidak tersimpan.');
+};
+document.querySelectorAll('[data-ka2fa]').forEach(function(btn){btn.onclick=function(){
+ btn.classList.toggle('on');btn.setAttribute('aria-pressed',btn.classList.contains('on')?'true':'false');
+ toast(btn.dataset.ka2fa+' hanya contoh. 2FA asli SEGERA hadir, belum aktif.');
+}});
+$('kaBackup').onclick=function(){toast('Kode cadangan SEGERA hadir, belum aktif. Belum ada kode yang dibuat.')};
+$('ka2faSave').onclick=function(){toast('Pengaturan 2FA SEGERA hadir, belum aktif. Pengaturan contoh tidak tersimpan.')};
+document.querySelectorAll('[data-ka-device]').forEach(function(btn){btn.onclick=function(){toast('Logout perangkat '+btn.dataset.kaDevice+' SEGERA hadir, belum aktif. Perangkat contoh tidak dikeluarkan.')}});
+$('kaAllOut').onclick=function(){toast('Keluarkan semua perangkat lain SEGERA hadir, belum aktif. Belum ada perangkat yang dikeluarkan.')};
+document.querySelectorAll('[data-ka-hist]').forEach(function(btn){btn.onclick=function(){toast('Detail '+btn.dataset.kaHist+' hanya DATA CONTOH. Riwayat asli SEGERA hadir.')}});
+
 window.addEventListener('popstate',function(){
   if(kmPopSuppress){kmPopSuppress=false;return}
   else if(kmPopIsOpen()){kmPopPushed=false;kmPopCloseUi()}
   else if(tmSuppressPop){tmSuppressPop=false;return}
   else if($('gvSheet').classList.contains('open')){gvPushed=false;gvCloseUi()}
   else if($('tmView').classList.contains('open')){if(tmConfirmDiscard()){tmPushed=false;tmInitial='';tmClose()}else{try{history.pushState({tm:1},'')}catch(e){}tmPushed=true}}
+  else if($('kaPassView').classList.contains('open')){if(kaPassConfirmDiscard())kaHide('kaPassView');else{try{history.pushState({ka:'kaPassView'},'')}catch(e){}kaPushed.kaPassView=true}}
+  else if($('kaPinView').classList.contains('open')){if(kaPinConfirmDiscard())kaHide('kaPinView');else{try{history.pushState({ka:'kaPinView'},'')}catch(e){}kaPushed.kaPinView=true}}
+  else if($('ka2faView').classList.contains('open')){if(ka2faConfirmDiscard())kaHide('ka2faView');else{try{history.pushState({ka:'ka2faView'},'')}catch(e){}kaPushed.ka2faView=true}}
+  else if($('kaDevicesView').classList.contains('open')){kaHide('kaDevicesView')}
+  else if($('kaHistoryView').classList.contains('open')){kaHide('kaHistoryView')}
+  else if($('kaView').classList.contains('open')){kaHide('kaView')}
   else if($('laView').classList.contains('open')){laPushed=false;laClose()}
   else if($('anView').classList.contains('open')){anPushed=false;anClose()}
   else if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}

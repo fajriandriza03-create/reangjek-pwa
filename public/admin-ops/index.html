@@ -101,6 +101,43 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 .btn-putih{background:#fff;border:1.5px solid #cbd5e1;color:#0f2a3d;font-weight:800;border-radius:12px;padding:13px 24px;font-size:14px;width:100%;max-width:320px;margin-top:10px}
 #toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:96px;background:#0f2a3d;color:#fff;font-size:12.8px;font-weight:600;border-radius:12px;padding:11px 17px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center;line-height:1.45}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
+
+/* drawer hamburger: langsung profil, tanpa logo+tulisan di atasnya */
+#drawerWrap{position:fixed;inset:0;z-index:55;visibility:hidden}
+#drawerWrap.buka{visibility:visible}
+#drawerScrim{position:absolute;inset:0;background:rgba(10,25,38,.52);opacity:0;transition:opacity .25s}
+#drawerWrap.buka #drawerScrim{opacity:1}
+#drawer{position:absolute;top:0;bottom:0;left:max(0px,calc(50% - 260px));width:min(84vw,350px);background:#fff;box-shadow:8px 0 28px rgba(15,42,61,.25);transform:translateX(-105%);transition:transform .28s ease;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+#drawerWrap.buka #drawer{transform:translateX(0)}
+#drawer.geser{transition:none}
+.dprofil{position:relative;padding:20px 18px 16px;border-bottom:1px solid #e8edef}
+#btnDrawerX{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:12px;background:#eef4f5;display:flex;align-items:center;justify-content:center}
+#btnDrawerX:active{background:#dcebee}
+#btnDrawerX svg{width:22px;height:22px}
+.dava{width:58px;height:58px;border-radius:50%;position:relative;flex:0 0 58px}
+.dava svg{width:58px;height:58px;display:block}
+.dava i{position:absolute;right:1px;bottom:2px;width:15px;height:15px;border-radius:50%;background:#22c55e;border:2.5px solid #fff}
+.dprofil h2{font-size:17px;color:#0f2a3d;margin-top:11px;line-height:1.3}
+.dprofil .dsub{font-size:12.5px;color:#475569;margin-top:2px}
+.dprofil .dlok{display:flex;align-items:center;gap:5px;font-size:12.5px;color:#475569;margin-top:5px}
+.dprofil .dlok svg{width:17px;height:17px;flex:0 0 17px}
+.dpills{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.dpill{border:1.5px solid #cbd5e1;color:#334155;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 11px;background:#fff}
+.dpills .pill-contoh{margin-left:0}
+.dgrup{font-size:11px;font-weight:800;letter-spacing:.7px;color:#64748b;padding:17px 18px 7px}
+.ditem{display:flex;align-items:center;gap:12px;width:calc(100% - 16px);margin:1px 8px;padding:10px 10px;border-radius:12px;text-align:left;position:relative;min-height:48px}
+.ditem:active{background:#eef6f6}
+.ditem.aktif{background:#e6f4f4;color:#0b6b6b}
+.ditem.aktif:before{content:"";position:absolute;left:-8px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:#f97316}
+.dic{width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:flex;align-items:center;justify-content:center}
+.dic svg{width:28px;height:28px}
+.ditem b{flex:1;min-width:0;font-size:13.5px;font-weight:650;color:#12212e;line-height:1.35}
+.ditem.aktif b{color:#0b6b6b}
+.dchev{color:#94a3b8;font-size:19px;font-weight:700;line-height:1;flex:0 0 auto}
+.dpisah{border-top:1px solid #e8edef;margin-top:14px;padding-top:8px}
+.ditem.keluar b{color:#dc2626}
+.dfoot{padding:14px 18px 4px;color:#64748b;font-size:11.5px;line-height:1.6}
+body.drawer-buka{overflow:hidden}
 @media(max-width:380px){
   .brand .dl-logo{width:40px;height:37px;flex-basis:40px}
   .brandtx b{font-size:15.5px}
@@ -122,6 +159,11 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
   .bar-row label{font-size:11.1px}
   main{padding:11px 10px 6px}
   header{padding:6px 10px}
+  .ditem{gap:10px;padding:9px 8px}
+  .ditem b{font-size:12.8px}
+  .dic{width:34px;height:34px;flex-basis:34px}
+  .dic svg{width:26px;height:26px}
+  .dprofil{padding:18px 16px 15px}
 }
 </style>
 </head>
@@ -232,6 +274,26 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 
   <nav id="navBawah" class="hidden"></nav>
 </div>
+
+<div id="drawerWrap" aria-hidden="true">
+  <div id="drawerScrim"></div>
+  <aside id="drawer" role="dialog" aria-label="Menu Admin Operasional">
+    <section class="dprofil">
+      <button id="btnDrawerX" aria-label="Tutup menu"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a3d" stroke-width="2.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div class="dava"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#dbeafe"/><circle cx="32" cy="25" r="11" fill="#f2c49b"/><path d="M21 24c0-8 5-13 11-13s11 5 11 13c0 1-.4 1.6-1.2 1.2C39 23 36 21.6 32 21.6S25 23 22.2 25.2C21.4 25.6 21 25 21 24z" fill="#22303c"/><path d="M10 58c3.4-11 11.6-16 22-16s18.6 5 22 16z" fill="#0b6b6b"/><path d="M26 43.5 32 50l6-6.5-3.4-1.7a4.6 4.6 0 0 1-5.2 0z" fill="#e0f2f2"/></svg><i></i></div>
+      <h2>Budi Setiawan</h2>
+      <p class="dsub">Admin Operasional Wilayah</p>
+      <p class="dlok"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6b" stroke-width="2.1"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#f97316" stroke="none"/></svg>Indramayu &amp; Sekitarnya</p>
+      <div class="dpills"><span class="dpill">Level: Admin Utama</span><span class="pill-contoh">DATA CONTOH</span></div>
+    </section>
+    <div id="drawerMenu"></div>
+    <div class="dpisah">
+      <button class="ditem" data-drawer-segera="Tentang Aplikasi"><span class="dic" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#e0f2f2" stroke="#0b8a8a" stroke-width="3"/><circle cx="24" cy="16.5" r="3.4" fill="#0b6b6b"/><path d="M24 23v12" stroke="#0b6b6b" stroke-width="4.4" stroke-linecap="round"/></svg></span><b>Tentang Aplikasi (v3.8.2)</b><span class="dchev">›</span></button>
+      <button class="ditem keluar" id="btnDrawerKeluar"><span class="dic" style="background:#fee2e2"><svg viewBox="0 0 48 48"><path d="M28 9H15a5 5 0 0 0-5 5v20a5 5 0 0 0 5 5h13" fill="none" stroke="#dc2626" stroke-width="3.6" stroke-linecap="round"/><path d="M22 24h19M34 16l8 8-8 8" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Keluar (Logout)</b><span class="dchev">›</span></button>
+    </div>
+    <p class="dfoot">PT ReangJek Ojek Online Indramayu • 2026</p>
+  </aside>
+</div>
 <div id="toast" role="status"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -297,7 +359,99 @@ function pilihTab(tab){
  $('appView').classList.add('hidden');$('kosongView').classList.remove('hidden');window.scrollTo(0,0);
 }
 $('btnBalik').onclick=function(){pilihTab('beranda')};
-$('btnMenu').onclick=function(){segera('Menu samping')};
+
+/* drawer hamburger */
+var IKON_DRAWER={
+ dasbor:'<svg viewBox="0 0 48 48"><path d="M8 22 24 8l16 14v17a3 3 0 0 1-3 3H29V29H19v13h-8a3 3 0 0 1-3-3z" fill="#0b8a8a"/><path d="M8 22 24 8l16 14" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ resto:IKON.verifikasi,
+ rekonsiliasi:'<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#16a34a"/><path d="M26 13v3.4c4 .8 6.6 3.4 7 7h-5.2c-.4-2-1.9-3.2-4-3.2-2.4 0-4 1.3-4 3.2 0 5.8 13.4 3.2 13.4 10.2 0 3.8-3 6.2-7.2 7V44h-5v-3.4c-4.2-.8-7-3.6-7.4-7.6h5.2c.5 2.4 2.2 3.8 4.8 3.8 2.7 0 4.5-1.4 4.5-3.5 0-5.9-13.4-3.3-13.4-10.1 0-3.6 2.8-6 6.8-6.8V13z" fill="#fff" transform="translate(0,-4) scale(.94)"/></svg>',
+ siaran:'<svg viewBox="0 0 48 48"><path d="M6 20v9l7 1V19zM13 19l24-10v31L13 30z" fill="#f97316"/><path d="M18 31v7a4.5 4.5 0 0 0 9 0v-5" fill="none" stroke="#c2410c" stroke-width="3.6" stroke-linecap="round"/><path d="M41 18c2.4 3.6 2.4 8.4 0 12" fill="none" stroke="#0b8a8a" stroke-width="3.4" stroke-linecap="round"/></svg>',
+ atur:'<svg viewBox="0 0 48 48"><path d="M28.6 6.8a15 15 0 0 1 4.9 3.4l4-1.6 4.7 8.1-3.4 2.8a15.4 15.4 0 0 1 0 5.7l3.4 2.8-4.7 8.1-4-1.6a15 15 0 0 1-4.9 3.4l-.6 4.3h-9.4L18 38a15 15 0 0 1-4.9-3.4l-4 1.6-4.7-8.1 3.4-2.8a15.4 15.4 0 0 1 0-5.7L4.4 16.8 9.1 8.7l4 1.6A15 15 0 0 1 18 6.9L18.6 2.6H28z" fill="#0b8a8a" transform="translate(1.4,2.6) scale(.94)"/><circle cx="24" cy="24" r="6.4" fill="#fff"/><circle cx="24" cy="24" r="3" fill="#f97316"/></svg>'
+};
+var DRAWER=[
+ ['DASBOR & UTAMA',[
+  ['dasbor','Dasbor Utama','','#e6f4f4','dasbor'],
+  ['pesanan','Monitoring Pesanan','38 Aktif','#e6f4f4','segera'],
+  ['resto','Manajemen Mitra Resto','','#fff4e0','segera'],
+  ['driver','Manajemen Driver','185 Driver','#e6f4f4','segera']
+ ]],
+ ['OPERASIONAL & TRANSAKSI',[
+  ['cair','Pencairan Dana (Payout)','6 Antrean','#e3ecfd','segera'],
+  ['rekonsiliasi','Rekonsiliasi & Keuangan','','#e7f6ec','segera'],
+  ['promo','Promo, Voucher & Banner','','#e6f4f4','segera'],
+  ['pelanggan','Data Pelanggan','','#e6f4f4','segera']
+ ]],
+ ['DUKUNGAN & SISTEM',[
+  ['tiket','Tiket Bantuan & CS','8 Tiket','#fff1e6','segera'],
+  ['siaran','Pengumuman & Broadcast','','#fff1e6','segera'],
+  ['laporan','Laporan & Analitik Bulanan','','#e6f4f4','segera'],
+  ['atur','Pengaturan & Hak Akses','','#e6f4f4','segera']
+ ]]
+];
+$('drawerMenu').innerHTML=DRAWER.map(function(g){
+ return '<p class="dgrup">'+g[0]+'</p>'+g[1].map(function(m){
+  var ikon=IKON_DRAWER[m[0]]||IKON[m[0]];
+  var badge=m[2]?'<span class="tag '+(m[2].indexOf('Antrean')>-1?'t-oranye':'t-merah')+'">'+m[2]+'</span>':'';
+  return '<button class="ditem'+(m[4]==='dasbor'?' aktif':'')+'" data-drawer="'+m[4]+'" data-nama="'+m[1]+'"><span class="dic" style="background:'+m[3]+'">'+ikon+'</span><b>'+m[1]+'</b>'+badge+'<span class="dchev">›</span></button>';
+ }).join('');
+}).join('');
+
+var drawerTerbuka=false;
+function bukaDrawer(){
+ if($('navBawah').classList.contains('hidden')){toast('Masuk dulu dengan akun admin operasional.');return}
+ if(drawerTerbuka)return;
+ drawerTerbuka=true;
+ var w=$('drawerWrap');w.classList.add('buka');w.setAttribute('aria-hidden','false');
+ document.body.classList.add('drawer-buka');
+ try{history.pushState({rjDrawer:1},'')}catch(e){}
+}
+function tutupDrawer(dariPop){
+ if(!drawerTerbuka)return;
+ drawerTerbuka=false;
+ var w=$('drawerWrap'),d=$('drawer');
+ d.classList.remove('geser');d.style.transform='';
+ w.classList.remove('buka');w.setAttribute('aria-hidden','true');
+ document.body.classList.remove('drawer-buka');
+ if(!dariPop&&history.state&&history.state.rjDrawer){try{history.back()}catch(e){}}
+}
+window.addEventListener('popstate',function(){if(drawerTerbuka)tutupDrawer(true)});
+$('btnDrawerX').onclick=function(){tutupDrawer(false)};
+$('drawerScrim').onclick=function(){tutupDrawer(false)};
+Array.prototype.forEach.call(document.querySelectorAll('[data-drawer]'),function(b){
+ b.onclick=function(){
+  if(b.getAttribute('data-drawer')==='dasbor'){tutupDrawer(false);pilihTab('beranda')}
+  else segera(b.getAttribute('data-nama'));
+ };
+});
+Array.prototype.forEach.call(document.querySelectorAll('[data-drawer-segera]'),function(b){
+ b.onclick=function(){segera(b.getAttribute('data-drawer-segera'))};
+});
+$('btnDrawerKeluar').onclick=async function(){
+ if(!confirm('Keluar dari Panel Admin Operasional?'))return;
+ if(typeof firebase==='undefined'){segera('Keluar (Logout)');return}
+ try{localStorage.removeItem('rj_user_profile');await firebase.auth().signOut()}catch(e){}
+ location.replace('/');
+};
+/* geser kiri untuk menutup */
+(function(){
+ var d=$('drawer'),x0=null,dx=0;
+ d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;dx=0},{passive:true});
+ d.addEventListener('touchmove',function(e){
+  if(x0===null)return;
+  dx=e.touches[0].clientX-x0;
+  if(dx<0){d.classList.add('geser');d.style.transform='translateX('+dx+'px)'}
+ },{passive:true});
+ function selesai(){
+  if(x0===null)return;
+  var jauh=dx<-64;x0=null;dx=0;
+  d.classList.remove('geser');d.style.transform='';
+  if(jauh)tutupDrawer(false);
+ }
+ d.addEventListener('touchend',selesai,{passive:true});
+ d.addEventListener('touchcancel',selesai,{passive:true});
+})();
+
+$('btnMenu').onclick=bukaDrawer;
 $('btnBell').onclick=function(){segera('Notifikasi admin')};
 document.addEventListener('click',function(e){
  var el=e.target.closest?e.target.closest('[data-segera]'):null;

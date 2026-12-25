@@ -1713,6 +1713,64 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .pg.pb-top{z-index:45}
 @media(max-width:380px){.pb .ka-head{grid-template-columns:24px minmax(0,1fr) auto;column-gap:6px;padding:6px 11px}.pb .ka-back{width:24px}.pb .ka-title{font-size:14px}#pbDetailTitle{font-size:13.5px}.pb .nt-brand{gap:4px}.pb .nt-brand img{width:40px;height:37px}.pb .nt-brand b{font-size:11.5px}.pb-q{padding:9px 8px}.pb-q b{font-size:11.6px}.pb-topic{padding:9px 8px;gap:7px}.pb-topic .ic{width:34px;height:34px}.pb-topic .ic svg{width:26px;height:26px}.pb-topic b{font-size:11.6px}}
 
+
+/* Kirim Tiket Laporan Resto */
+.tk{z-index:44}
+.tk .ka-head{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:7px;min-height:52px;padding:6px 13px}
+.tk .ka-title{font-size:16px;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.18}
+.tk .nt-brand{margin-left:0}
+.tk .ka-body{padding:10px 12px 16px}
+.tk .ka-intro{font-size:11.5px;line-height:1.5;margin-bottom:9px}
+.tk-card{background:#fff;border:1px solid #dbe5ea;border-radius:16px;padding:13px 13px 14px;box-shadow:0 2px 10px rgba(15,42,61,.05)}
+.tk-lab{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.8px;font-weight:800;color:#0f2a3d;margin:13px 1px 6px}
+.tk-lab:first-child{margin-top:0}
+.tk-req{font-size:10.5px;font-weight:700;color:#dc2626;flex:none}
+.tk-in{width:100%;box-sizing:border-box;border:1.5px solid #d5dee5;border-radius:11px;background:#fff;font:inherit;font-size:13px;color:#0f2a3d;padding:11px 12px;outline:0}
+.tk-in:focus{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.tk-in::placeholder{color:#94a3b8}
+textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
+.tk-catbtn{display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
+.tk-catbtn .tx{flex:1;min-width:0;overflow-wrap:break-word}
+.tk-catbtn svg{width:18px;height:18px;flex:none;color:#64748b}
+.tk-hint{font-size:10.8px;line-height:1.5;color:#64748b;margin:6px 1px 0}
+.tk-err{display:none;font-size:11px;font-weight:700;color:#dc2626;margin:5px 1px 0}
+.tk-err.on{display:block}
+.tk-up{border:1.8px dashed #cbd5e1;border-radius:13px;background:#f8fafc;padding:14px 12px;text-align:center;box-sizing:border-box}
+.tk-up b{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.8px;color:#0f2a3d}
+.tk-up b svg{width:20px;height:20px;color:#0b5f63}
+.tk-up p{font-size:10.8px;color:#64748b;margin:5px 0 8px;line-height:1.45}
+.tk-add{border:0;background:none;font:inherit;font-size:12.5px;font-weight:800;color:#0b6b6b;cursor:pointer;padding:6px 10px}
+.tk-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.tk-thumbs:empty{display:none}
+.tk-thumb{position:relative;width:72px;height:72px;border-radius:11px;overflow:hidden;border:1px solid #dbe5ea;flex:none}
+.tk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tk-thumb button{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(15,42,61,.82);color:#fff;font-size:13px;font-weight:800;cursor:pointer;line-height:1}
+.tk-contact{font-size:12.3px;color:#334155;line-height:1.55;margin-top:13px}
+.tk-contact b{color:#0f2a3d}
+.tk-info{display:flex;gap:9px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:13px;padding:10px 12px;color:#1e40af;font-size:11.5px;line-height:1.55;margin-top:12px}
+.tk-info svg{width:19px;height:19px;flex:none;margin-top:1px}
+.tk .ka-orange{min-height:46px;margin-top:13px}
+.tk .ka-orange svg{width:19px;height:19px}
+.tk .ka-outline{width:100%;min-height:43px;border-radius:11px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;box-sizing:border-box}
+.tk-sheetwrap{position:fixed;inset:0;z-index:47;background:rgba(15,42,61,.45);display:none;align-items:flex-end;justify-content:center}
+.tk-sheetwrap.open{display:flex}
+.tk-sheet{background:#fff;width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:8px 14px 16px;box-sizing:border-box;box-shadow:0 -8px 30px rgba(15,42,61,.25);scroll-padding-bottom:16px}
+.tk-handle{width:72px;height:8px;border-radius:99px;background:#94a3b8;margin:2px auto 6px;cursor:grab;touch-action:none}
+.tk-sheethead{display:flex;align-items:center;gap:8px;padding:2px 0 9px;cursor:grab;touch-action:none}
+.tk-sheethead h3{margin:0;font-size:16px;color:#0b5f63;flex:1;min-width:0;line-height:1.25}
+.tk-x{flex:none;width:46px;height:46px;border:0;border-radius:14px;background:#0f2a3d;color:#fff;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+.tk-opt{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:0;border-top:1px solid #e8eef2;padding:10px 2px;font:inherit;text-align:left;cursor:pointer;color:#334155;box-sizing:border-box;min-height:66px}
+.tk-opt:active{background:#f6fafa}
+.tk-opt .ic{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center}
+.tk-opt .ic svg{width:31px;height:31px;display:block}
+.tk-opt .tx{flex:1;min-width:0}
+.tk-opt b{display:block;font-size:13.2px;line-height:1.32;color:#0f2a3d;font-weight:800}
+.tk-opt .tx span{display:block;font-size:11px;line-height:1.42;color:#64748b;margin-top:2px}
+.tk-radio{flex:none;width:24px;height:24px;border-radius:50%;border:2.2px solid #b6c4cf;box-sizing:border-box;position:relative}
+.tk-opt.sel .tk-radio{border-color:#0b7a7a}
+.tk-opt.sel .tk-radio:after{content:"";position:absolute;inset:3.5px;border-radius:50%;background:#0b7a7a}
+.tk-pilih{width:100%;min-height:47px;border:0;border-radius:12px;background:linear-gradient(180deg,#ff9800,#f57c00);color:#fff;font:inherit;font-size:13.5px;font-weight:800;letter-spacing:.4px;cursor:pointer;margin-top:12px;box-shadow:0 4px 13px rgba(245,124,0,.3)}
+@media(max-width:380px){.tk .ka-head{grid-template-columns:24px minmax(0,1fr) auto;column-gap:6px;padding:6px 11px}.tk .ka-title{font-size:14.5px}.tk .nt-brand{gap:4px}.tk .nt-brand img{width:40px;height:37px}.tk .nt-brand b{font-size:11.5px}.tk-opt{gap:9px}.tk-opt .ic{width:36px;height:36px}.tk-opt .ic svg{width:28px;height:28px}.tk-opt b{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -3200,7 +3258,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <div class="pb-quick">
    <button class="pb-q" id="pbChat"><span class="ic" style="background:linear-gradient(145deg,#ffedd5,#fed7aa)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 7h32a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H20l-11 9v-9H8a4 4 0 0 1-4-4V11a4 4 0 0 1 4-4Z" fill="#f97316"/><circle cx="15" cy="21" r="3" fill="#fff"/><circle cx="24" cy="21" r="3" fill="#fff"/><circle cx="33" cy="21" r="3" fill="#fff"/></svg></span><b>Chat CS AI</b><span>Tanya CS AI ReangFood, jawaban otomatis</span><span class="pb-online"><i></i>Aktif</span></button>
    <button class="pb-q" id="pbCall"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M13 5h9l3 12-6 5a27 27 0 0 0 12 12l5-6 12 3v9a4 4 0 0 1-4 4C24 43 5 24 9 9a4 4 0 0 1 4-4Z" fill="#0b7a7a"/><path d="M31 8a12 12 0 0 1 9 9M31 15a6 6 0 0 1 4 4" fill="none" stroke="#14b8a6" stroke-width="4" stroke-linecap="round"/></svg></span><b>Hubungi Call Center</b><span>(0234) 712345 • DATA CONTOH<br>SEGERA hadir, belum aktif</span></button>
-   <button class="pb-q" id="pbTicket"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v9a6 6 0 0 0 0 12v9H6v-9a6 6 0 0 0 0-12Z" fill="#0e9594"/><path d="M30 14v4m0 6v4m0 6v4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M13 21h10M13 29h10" stroke="#ccfbf1" stroke-width="4" stroke-linecap="round"/></svg></span><b>Kirim Tiket Laporan</b><span>Laporkan masalah teknis<br>SEGERA hadir, belum aktif</span></button>
+   <button class="pb-q" id="pbTicket"><span class="ic" style="background:linear-gradient(145deg,#e0f2f2,#bfe6e6)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 14h36v9a6 6 0 0 0 0 12v9H6v-9a6 6 0 0 0 0-12Z" fill="#0e9594"/><path d="M30 14v4m0 6v4m0 6v4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M13 21h10M13 29h10" stroke="#ccfbf1" stroke-width="4" stroke-linecap="round"/></svg></span><b>Kirim Tiket Laporan</b><span>Laporkan masalah teknis</span></button>
   </div>
   <div class="pb-sec">Topik Bantuan Populer</div>
   <div class="pb-topics" id="pbTopics">
@@ -3237,6 +3295,46 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   <button class="ka-outline" id="pbDetailDone">Kembali ke Pusat Bantuan</button>
  </div>
 </div></div>
+<!-- Kirim Tiket Laporan Resto -->
+<div class="ka tk" id="tkView" aria-hidden="true"><div class="ka-in">
+ <div class="ka-head"><button class="ka-back" id="tkBack" aria-label="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-7-7 7 7 7"/></svg></button><div class="ka-title">Kirim Tiket Laporan</div><div class="nt-brand"><img id="tkLogo" alt=""><b>Mitra Resto</b></div></div>
+ <div class="ka-body">
+  <p class="ka-intro">Laporkan kendala operasional, masalah teknis, atau keluhan transaksi. Tim Dukungan Mitra akan merespons dalam waktu maks 1x24 jam.</p>
+  <div class="tk-card">
+   <div class="tk-lab"><span>Kategori Kendala</span><span class="tk-req">Wajib</span></div>
+   <button type="button" class="tk-in tk-catbtn" id="tkCatBtn" aria-haspopup="dialog"><span class="tx" id="tkCatName">Masalah Teknis &amp; Aplikasi</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
+   <p class="tk-hint">Kendala Pesanan / Driver, Keuangan &amp; Pencairan Dana, Kelola Menu &amp; Resto, Masalah Teknis, Lainnya</p>
+   <div class="tk-lab"><span>ID Pesanan / Transaksi (Opsional)</span></div>
+   <input class="tk-in" id="tkOrderId" type="text" placeholder="Contoh: RF-20261225-0982" autocomplete="off">
+   <div class="tk-lab"><span>Subjek Laporan</span><span class="tk-req">Wajib</span></div>
+   <input class="tk-in" id="tkSubject" type="text" placeholder="Contoh: Aplikasi hang saat menerima pesanan baru" autocomplete="off" maxlength="120">
+   <p class="tk-err" id="tkSubjectErr">Subjek laporan wajib diisi, minimal 5 karakter.</p>
+   <div class="tk-lab"><span>Detail Kronologi Masalah</span><span class="tk-req">Wajib</span></div>
+   <textarea class="tk-in" id="tkDetail" placeholder="Jelaskan kronologi dan kendala yang Anda hadapi secara rinci agar tim kami dapat membantu lebih cepat..." maxlength="1500"></textarea>
+   <p class="tk-err" id="tkDetailErr">Detail kronologi wajib diisi, minimal 15 karakter. Jangan tulis kata sandi, PIN, atau kode OTP.</p>
+   <div class="tk-lab"><span>Unggah Bukti Pendukung (Foto / Screenshot)</span></div>
+   <div class="tk-up">
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.4"/></svg>Unggah Foto / Screenshot Bukti</b>
+    <p>Maksimal 3 foto (Format JPG/PNG, maks 5MB per file)<br>Pratinjau lokal saja, belum terunggah • SEGERA</p>
+    <button type="button" class="tk-add" id="tkAddPhoto">+ Tambah Bukti</button>
+    <input type="file" id="tkFile" accept="image/jpeg,image/png" multiple hidden>
+    <div class="tk-thumbs" id="tkThumbs"></div>
+   </div>
+   <p class="tk-err" id="tkFileErr"></p>
+   <div class="tk-contact"><b>Kontak Pelapor:</b><br>Nama: Rizky Pratama • No. WA: +62 812-****-7890 • DATA CONTOH</div>
+   <div class="tk-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor"/></svg><div>Status tiket laporan Anda akan diinfokan secara berkala melalui WhatsApp dan menu Riwayat Tiket. Pengiriman tiket dan riwayat <b>SEGERA</b> hadir, belum aktif.</div></div>
+   <button class="ka-orange" id="tkSubmit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4Z"/></svg>KIRIM TIKET LAPORAN • SEGERA</button>
+   <button class="ka-outline" id="tkCancel">Batal</button>
+  </div>
+ </div>
+</div></div>
+<div class="tk-sheetwrap" id="tkSheetWrap" aria-hidden="true"><div class="tk-sheet" id="tkSheet" role="dialog" aria-label="Pilih Kategori Kendala">
+ <div class="tk-handle" id="tkHandle"></div>
+ <div class="tk-sheethead" id="tkSheetHead"><h3>Pilih Kategori Kendala</h3><button class="tk-x" id="tkSheetX" aria-label="Tutup pilihan kategori">✕</button></div>
+ <button type="button" class="tk-opt" data-tk-cat="driver" data-tk-name="Kendala Pesanan / Driver"><span class="ic" style="background:linear-gradient(145deg,#fee2e2,#fecaca)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="6" width="17" height="17" rx="4" fill="#f97316"/><rect x="1" y="6" width="17" height="5" rx="2.5" fill="#ea580c"/><circle cx="9.5" cy="16.5" r="3.6" fill="#fff7ed"/><path d="M9.5 13.2q2.2-2.6 4.4-1.9-.5 2.4-2.7 3.1" fill="#16a34a"/><path d="M13 23l2.5 6" stroke="#475569" stroke-width="3.4" stroke-linecap="round"/><path d="M8 37q-3.5-10 6-12l11 1q6 1 5 7l-1 4h-6a7 7 0 0 0-14 0Z" fill="#0b7a7a"/><path d="M16 24.5h14q4 0 3.5 4H17.5q-3.5 0-1.5-4Z" fill="#1e293b"/><path d="M23 36.5h12l2-4h-9Z" fill="#0f766e"/><path d="M35 12.5q8.5 1 9 11l-.8 9q-.3 4.5-4.2 4.5h-2.4q-3.8 0-3.6-4.5l1.2-15.5Q34.6 12.5 35 12.5Z" fill="#0e9594"/><path d="M37.8 20q4.4.7 4.7 5.2" fill="none" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round"/><circle cx="40.5" cy="17.5" r="3.4" fill="#fde68a" stroke="#f59e0b" stroke-width="1.8"/><path d="M36 13q-.5-5-5.5-6" fill="none" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="29.5" cy="6.2" rx="3.4" ry="2.4" fill="#334155"/><path d="M14 31q6-3 12-1" fill="none" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round"/><rect x="13" y="38.5" width="12" height="4.2" rx="2.1" fill="#94a3b8"/><circle cx="11.5" cy="38" r="7" fill="#1e293b"/><circle cx="11.5" cy="38" r="4" fill="#e2e8f0"/><circle cx="11.5" cy="38" r="1.8" fill="#475569"/><circle cx="38.5" cy="38" r="7" fill="#1e293b"/><circle cx="38.5" cy="38" r="4" fill="#e2e8f0"/><circle cx="38.5" cy="38" r="1.8" fill="#475569"/></svg></span><span class="tx"><b>Kendala Pesanan / Driver</b><span>Driver tidak datang, pembatalan, pesanan tidak sesuai, dll.</span></span><span class="tk-radio"></span></button><button type="button" class="tk-opt" data-tk-cat="keuangan" data-tk-name="Keuangan &amp; Pencairan Dana"><span class="ic" style="background:linear-gradient(145deg,#dcfce7,#bbf7d0)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 4h14l-3.5 8c8.5 3 13 9.5 13 17.5a16.5 14 0 0 1-33 0C7.5 21.5 12 15 20.5 12Z" fill="#16a34a"/><path d="M16 7h16" stroke="#14532d" stroke-width="4.4" stroke-linecap="round"/><circle cx="24" cy="31" r="9.5" fill="#bbf7d0"/><text x="24" y="35.5" text-anchor="middle" font-size="10" font-weight="800" fill="#14532d">Rp</text></svg></span><span class="tx"><b>Keuangan &amp; Pencairan Dana</b><span>Pencairan saldo tertunda, masalah komisi, salah transfer.</span></span><span class="tk-radio"></span></button><button type="button" class="tk-opt" data-tk-cat="menu" data-tk-name="Kelola Menu &amp; Resto"><span class="ic" style="background:linear-gradient(145deg,#ffedd5,#fed7aa)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="6" width="34" height="36" rx="5" fill="#fff" stroke="#d97706" stroke-width="3.4"/><path d="M14 16h20M14 24h20M14 32h12" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="34" r="8" fill="#f97316"/><path d="M36 29v10M31 34h10" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="tx"><b>Kelola Menu &amp; Resto</b><span>Masalah edit menu, harga, jam operasional, status toko.</span></span><span class="tk-radio"></span></button><button type="button" class="tk-opt" data-tk-cat="teknis" data-tk-name="Masalah Teknis &amp; Aplikasi"><span class="ic" style="background:linear-gradient(145deg,#e0f2fe,#bae6fd)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="6" fill="#0f2a3d"/><rect x="11" y="9" width="26" height="30" rx="3" fill="#e0f2fe"/><path d="M24 15a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 4.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z" fill="#0369a1"/><path d="M24 12v4M24 28v4M12 22h4M32 22h4M15.5 13.5l2.8 2.8M29.7 27.7l2.8 2.8M32.5 13.5l-2.8 2.8M18.3 27.7l-2.8 2.8" stroke="#0369a1" stroke-width="3.4" stroke-linecap="round"/></svg></span><span class="tx"><b>Masalah Teknis &amp; Aplikasi</b><span>Aplikasi error, tidak ada suara pesanan, tidak bisa login.</span></span><span class="tk-radio"></span></button><button type="button" class="tk-opt" data-tk-cat="keamanan" data-tk-name="Keamanan Akun &amp; Data"><span class="ic" style="background:linear-gradient(145deg,#ccfbf1,#99f6e4)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10Z" fill="#0b7a7a"/><path d="M24 8l12 4.5V22c0 8.6-5.2 14.3-12 17.6C17.2 36.3 12 30.6 12 22V12.5Z" fill="#ccfbf1"/><rect x="17" y="22" width="14" height="12" rx="3" fill="#0b5f63"/><path d="M20 22v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#0b5f63" stroke-width="3.6"/><circle cx="24" cy="28" r="2.4" fill="#fde68a"/></svg></span><span class="tx"><b>Keamanan Akun &amp; Data</b><span>Ubah nomor HP, email, KTP, rekening bank.</span></span><span class="tk-radio"></span></button><button type="button" class="tk-opt" data-tk-cat="lainnya" data-tk-name="Kendala Lainnya"><span class="ic" style="background:linear-gradient(145deg,#f1f5f9,#e2e8f0)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#64748b"/><circle cx="24" cy="24" r="15.5" fill="#f1f5f9"/><path d="M18.5 18a5.8 5.8 0 1 1 8.6 5c-1.9.8-3.1 1.8-3.1 4" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="33.5" r="2.6" fill="#334155"/></svg></span><span class="tx"><b>Kendala Lainnya</b><span>Pertanyaan atau masalah lainnya yang tidak ada di atas.</span></span><span class="tk-radio"></span></button>
+ <button class="tk-pilih" id="tkPilih">PILIH KATEGORI</button>
+</div></div>
+
 
 <div class="toast" id="toast"></div>
 
@@ -5491,9 +5589,53 @@ document.querySelectorAll('[data-pb]').forEach(function(r){r.onclick=function(){
 $('pbChat').onclick=function(){location.href='/bantuan'};
 $('pbDetailChat').onclick=function(){location.href='/bantuan'};
 $('pbCall').onclick=function(){toast('Call Center SEGERA hadir, belum aktif. Nomor (0234) 712345 hanya DATA CONTOH, tidak ditelepon.')};
-$('pbTicket').onclick=function(){toast('Kirim Tiket Laporan SEGERA hadir, belum aktif. Belum ada tiket yang terkirim.')};
+/* pbTicket membuka Kirim Tiket Laporan (di bawah) */
 $('pbHistory').onclick=function(){toast('Riwayat Laporan SEGERA hadir, belum aktif. Belum ada tiket laporan asli.')};
 $('pbTips').onclick=pbOpenTips;
+/* ---------- Kirim Tiket Laporan Resto ---------- */
+var tkPushed=false,tkSheetPushed=false,tkCat='teknis',tkCatPending='teknis',tkFiles=[];
+function tkLogo(){var lg=document.querySelector('.dl-logo'),el=$('tkLogo');if(lg&&el)el.src=lg.src}
+function tkDirty(){return $('tkSubject').value.trim()!==''||$('tkDetail').value.trim()!==''||$('tkOrderId').value.trim()!==''||tkFiles.length>0||tkCat!=='teknis'}
+function tkConfirmDiscard(){return !tkDirty()||confirm('Ada isi tiket yang belum terkirim. Buang dan kembali?')}
+function tkOpen(){tkLogo();$('tkView').classList.add('open');$('tkView').setAttribute('aria-hidden','false');$('tkView').scrollTop=0;if(!tkPushed){try{history.pushState({tk:1},'')}catch(e){}tkPushed=true}}
+function tkClose(){$('tkView').classList.remove('open');$('tkView').setAttribute('aria-hidden','true');tkPushed=false}
+function tkRequestClose(){if(!tkConfirmDiscard())return;if(tkPushed){tkPushed=false;try{history.back();return}catch(e){}}tkClose()}
+function tkSheetMark(){document.querySelectorAll('[data-tk-cat]').forEach(function(r){r.classList.toggle('sel',r.getAttribute('data-tk-cat')===tkCatPending)})}
+function tkSheetOpen(){tkCatPending=tkCat;tkSheetMark();var w=$('tkSheetWrap');w.classList.add('open');w.setAttribute('aria-hidden','false');$('tkSheet').style.transform='';if(!tkSheetPushed){try{history.pushState({tkSheet:1},'')}catch(e){}tkSheetPushed=true}}
+function tkSheetCloseUi(){var w=$('tkSheetWrap');w.classList.remove('open');w.setAttribute('aria-hidden','true');$('tkSheet').style.transform=''}
+function tkSheetRequestClose(){if(tkSheetPushed){tkSheetPushed=false;try{history.back();return}catch(e){}}tkSheetCloseUi()}
+$('pbTicket').onclick=tkOpen;
+$('tkBack').onclick=tkRequestClose;
+$('tkCancel').onclick=tkRequestClose;
+$('tkCatBtn').onclick=tkSheetOpen;
+$('tkSheetX').onclick=tkSheetRequestClose;
+$('tkSheetWrap').addEventListener('click',function(e){if(e.target===$('tkSheetWrap'))tkSheetRequestClose()});
+document.querySelectorAll('[data-tk-cat]').forEach(function(r){r.onclick=function(){tkCatPending=r.getAttribute('data-tk-cat');tkSheetMark()}});
+$('tkPilih').onclick=function(){tkCat=tkCatPending;var r=document.querySelector('[data-tk-cat="'+tkCat+'"]');if(r)$('tkCatName').textContent=r.getAttribute('data-tk-name');tkSheetRequestClose()};
+(function(){var startY=0,dy=0,drag=false,sheet=$('tkSheet');
+ function down(e){drag=true;dy=0;startY=(e.touches?e.touches[0].clientY:e.clientY);sheet.style.transition='none'}
+ function move(e){if(!drag)return;var y=(e.touches?e.touches[0].clientY:e.clientY);dy=Math.max(0,y-startY);sheet.style.transform='translateY('+dy+'px)';if(dy>4&&e.cancelable)e.preventDefault()}
+ function up(){if(!drag)return;drag=false;sheet.style.transition='transform .22s ease';if(dy>70){sheet.style.transform='translateY(105%)';setTimeout(function(){tkSheetRequestClose()},200)}else sheet.style.transform=''}
+ [$('tkHandle'),$('tkSheetHead')].forEach(function(el){el.addEventListener('touchstart',down,{passive:true});el.addEventListener('mousedown',down)});
+ document.addEventListener('touchmove',move,{passive:false});document.addEventListener('mousemove',move);
+ document.addEventListener('touchend',up);document.addEventListener('mouseup',up);
+})();
+function tkRenderThumbs(){var box=$('tkThumbs');box.innerHTML='';tkFiles.forEach(function(f,i){var d=document.createElement('div');d.className='tk-thumb';var img=document.createElement('img');img.alt='Pratinjau bukti '+(i+1);img.src=f.url;var b=document.createElement('button');b.type='button';b.textContent='✕';b.setAttribute('aria-label','Hapus bukti '+(i+1));b.onclick=function(){URL.revokeObjectURL(tkFiles[i].url);tkFiles.splice(i,1);tkRenderThumbs()};d.appendChild(img);d.appendChild(b);box.appendChild(d)})}
+$('tkAddPhoto').onclick=function(){$('tkFile').click()};
+$('tkFile').addEventListener('change',function(){var err=$('tkFileErr');err.textContent='';err.classList.remove('on');var files=Array.prototype.slice.call(this.files||[]);this.value='';
+ for(var i=0;i<files.length;i++){var f=files[i];
+  if(tkFiles.length>=3){err.textContent='Maksimal 3 foto bukti.';err.classList.add('on');break}
+  if(['image/jpeg','image/png'].indexOf(f.type)<0){err.textContent='Format harus JPG atau PNG: '+f.name;err.classList.add('on');continue}
+  if(f.size>5*1024*1024){err.textContent='Ukuran maksimal 5MB per file: '+f.name;err.classList.add('on');continue}
+  tkFiles.push({name:f.name,url:URL.createObjectURL(f)});}
+ tkRenderThumbs()});
+$('tkSubmit').onclick=function(){var ok=true;
+ var sub=$('tkSubject').value.trim(),det=$('tkDetail').value.trim();
+ $('tkSubjectErr').classList.toggle('on',sub.length<5);if(sub.length<5)ok=false;
+ $('tkDetailErr').classList.toggle('on',det.length<15);if(det.length<15)ok=false;
+ if(!ok){toast('Lengkapi subjek dan detail kronologi dulu.');return}
+ toast('Kirim Tiket Laporan SEGERA hadir, belum aktif. Belum ada tiket yang terkirim.')};
+
 $('pbDetailTips').onclick=pbOpenTips;
 
 
@@ -5516,6 +5658,8 @@ window.addEventListener('popstate',function(){
   else if($('laView').classList.contains('open')){laPushed=false;laClose()}
   else if($('anView').classList.contains('open')){anPushed=false;anClose()}
   else if($('pgView').classList.contains('open')){pgPushed=false;pgClose()}
+  else if($('tkSheetWrap').classList.contains('open')){tkSheetPushed=false;tkSheetCloseUi()}
+  else if($('tkView').classList.contains('open')){if(tkConfirmDiscard()){tkPushed=false;tkClose()}else{try{history.pushState({tk:1},'')}catch(e){}tkPushed=true}}
   else if($('pbDetailView').classList.contains('open')){pbDetailClose()}
   else if($('pbView').classList.contains('open')){pbClose()}
   else if($('rkSheetWrap').classList.contains('open')){rkSheetPushed=false;rkSheetCloseUi()}

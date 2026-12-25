@@ -13,16 +13,16 @@ body{font-family:Roboto,'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-
 button{font:inherit;cursor:pointer;background:none;border:none;color:inherit}
 .shell{width:100%;max-width:520px;margin:0 auto;background:#f5f7f8;min-height:100vh;position:relative;padding-bottom:86px;box-shadow:0 0 24px rgba(15,42,61,.08)}
 .hidden{display:none!important}
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e0e7eb;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px;padding:6px 12px}
-.hbtn{width:36px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 36px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e0e7eb;display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px;padding:7px 12px}
+.hbtn{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;flex:0 0 42px}
 .hbtn:active{background:#eef4f5}
-.hbtn svg{width:25px;height:25px}
-.badge14{position:absolute;top:0;right:-3px;background:#e02424;color:#fff;font-size:9.5px;font-weight:800;border-radius:999px;min-width:19px;height:19px;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff}
-.brand{display:flex;align-items:center;gap:8px;justify-content:flex-end;justify-self:end;min-width:0}
-.brand .dl-logo{width:47px;height:44px;flex:0 0 47px;object-fit:contain}
+.hbtn svg{width:29px;height:29px;display:block}
+.badge14{position:absolute;top:-3px;right:-5px;background:#e02424;color:#fff;font-size:10px;font-weight:800;border:2px solid #fff;border-radius:999px;min-width:21px;height:21px;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1}
+.brand{display:flex;align-items:center;gap:7px;justify-content:flex-end;justify-self:end;min-width:0}
+.brand .dl-logo{width:43px;height:40px;flex:0 0 43px;object-fit:contain;display:block}
 .brandtx{line-height:1.12;white-space:nowrap}
-.brandtx b{font-size:17.5px;color:#0f2a3d;letter-spacing:-.2px}
-.brandtx small{display:block;font-size:10.5px;margin-top:1px;color:#64748b;font-weight:600}
+.brandtx b{font-size:16.5px;color:#0f2a3d;letter-spacing:-.2px}
+.brandtx small{display:block;font-size:10px;margin-top:1px;color:#64748b;font-weight:600}
 main{padding:12px 12px 6px}
 .card{background:#fff;border:1px solid #e0e7eb;border-radius:14px;padding:13px 14px;box-shadow:0 1px 3px rgba(15,42,61,.04)}
 .greet h1{font-size:16px;color:#0f2a3d;line-height:1.32;font-weight:700}
@@ -139,10 +139,11 @@ nav button.aktif{background:linear-gradient(160deg,#1d7fe0,#1565d8);color:#fff;b
 .dfoot{padding:14px 18px 4px;color:#64748b;font-size:11.5px;line-height:1.6}
 body.drawer-buka{overflow:hidden}
 @media(max-width:380px){
-  .brand .dl-logo{width:40px;height:37px;flex-basis:40px}
-  .brandtx b{font-size:15.5px}
-  .brandtx small{font-size:9.8px}
-  .hbtn{width:32px;flex-basis:32px}
+  .brand .dl-logo{width:39px;height:36px;flex-basis:39px}
+  .brandtx b{font-size:15px}
+  .brandtx small{font-size:9.5px}
+  .hbtn{width:40px;height:40px;flex-basis:40px}
+  .hbtn svg{width:27px;height:27px}
   .stat{padding:11px 12px}
   .stat b{font-size:15.8px}
   .stat small{font-size:10.5px}
@@ -158,7 +159,7 @@ body.drawer-buka{overflow:hidden}
   .bar-row{grid-template-columns:126px 1fr 33px;gap:7px}
   .bar-row label{font-size:11.1px}
   main{padding:11px 10px 6px}
-  header{padding:6px 10px}
+  header{padding:6px 10px;gap:4px}
   .ditem{gap:10px;padding:9px 8px}
   .ditem b{font-size:12.8px}
   .dic{width:34px;height:34px;flex-basis:34px}

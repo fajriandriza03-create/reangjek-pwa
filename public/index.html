@@ -256,36 +256,34 @@
         repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,255,255,.055) 26px 28px,transparent 28px 54px),
         linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%);}
     .modal-backdrop.open{display:block}
-    .modal-sheet{width:100%;max-width:480px;margin:0 auto;padding:14px 16px 24px;animation:loginNaik .25s ease}
+    .modal-sheet{width:100%;max-width:420px;margin:0 auto;padding:12px 26px 20px;box-sizing:border-box;animation:loginNaik .25s ease}
     @keyframes loginNaik{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-    .login-hero{display:block;width:min(82%,330px);margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
-    .login-card{background:#fff;border-radius:28px;padding:24px 20px 20px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
-    .modal-title{font-size:24px;line-height:1.25;font-weight:900;color:#083f4d;text-align:center;letter-spacing:-.4px;padding:0 42px;text-wrap:balance;overflow-wrap:normal;word-break:normal}
-    .modal-desc{font-size:14.5px;color:#5b6b72;line-height:1.55;margin-top:8px;text-align:center;padding:0 42px;text-wrap:balance}
+    .login-hero{display:block;width:min(72%,270px);margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
+    .login-card{background:#fff;border-radius:24px;padding:22px 20px 18px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
+    .modal-title{font-size:19.5px;line-height:1.2;font-weight:900;color:#07384a;text-align:center;letter-spacing:-.5px;white-space:nowrap}
+    .modal-desc{font-size:13px;color:#5f666b;line-height:1.45;margin-top:7px;text-align:center;padding:0 16px;text-wrap:balance}
     .modal-alert{display:none;margin-top:14px;padding:11px 13px;border-radius:12px;font-size:12.5px;font-weight:700;text-align:center}
     .modal-alert.info{display:block;background:#eff6ff;color:#1d4ed8}
     .modal-alert.error{display:block;background:#fef2f2;color:#b91c1c}
-    .btn-google-full{width:100%;min-height:62px;margin-top:20px;background:#fff;color:#17211d;border:1.5px solid #d7e0e4;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 5px 16px rgba(8,63,77,.08)}
-    .btn-google-full:disabled,.btn-daftar-baru:disabled,.btn-wa-direct:disabled,.btn-email-login:disabled{opacity:.55;cursor:not-allowed}
-    .btn-daftar-baru{width:100%;min-height:62px;margin-top:12px;background:linear-gradient(90deg,#06707c,#07949b);color:#fff;border:none;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 10px 22px rgba(6,112,124,.30)}
-    .login-email-toggle{display:block;width:100%;min-height:48px;margin:6px auto 0;padding:12px 8px;background:none;border:none;color:#06707c;font-size:14px;font-weight:800;cursor:pointer;text-decoration:underline;text-align:center}
+    .btn-google-full{width:100%;min-height:52px;margin-top:18px;background:#fff;color:#1c1c1e;border:1.5px solid #d9dee6;border-radius:12px;padding:8px 14px;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 4px 14px rgba(8,63,77,.07)}
+    .btn-google-full:disabled,.btn-daftar-baru:disabled,.btn-email-login:disabled{opacity:.55;cursor:not-allowed}
+    .btn-daftar-baru{width:100%;min-height:52px;margin-top:11px;background:linear-gradient(90deg,#06707c,#078a91);color:#fff;border:none;border-radius:12px;padding:8px 14px;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 8px 20px rgba(6,112,124,.28)}
     .email-login{margin-top:16px}
     .email-login[hidden]{display:none}
     .email-login label{display:block;font-size:12.5px;font-weight:800;color:#40565e;margin:0 0 7px}
     .email-login input{width:100%;box-sizing:border-box;border:1.5px solid #d7e0e4;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:16px;color:#17211d;background:#fff}
-    .btn-email-login{width:100%;min-height:62px;background:#f5a800;color:#3d2b00;border:none;border-radius:16px;padding:10px 16px;font-size:15.5px;font-weight:900;cursor:pointer}
-    .divider-or{display:flex;align-items:center;gap:12px;margin:14px 0 12px;font-size:13px;font-weight:600;color:#7a8a91}
-    .divider-or::before,.divider-or::after{content:"";flex:1;height:1px;background:#dfe7ea}
-    .btn-wa-direct{width:100%;min-height:62px;background:linear-gradient(90deg,#19b85c,#25d366);color:#fff;border:none;border-radius:16px;padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 10px 22px rgba(25,184,92,.32);text-align:left}
-    .btn-wa-direct b{display:block;font-size:16px;font-weight:900;line-height:1.25}
-    .btn-wa-direct small{display:block;font-size:12.5px;font-weight:600;margin-top:2px}
-    .wa-belum{margin-top:10px;padding:0 8px;font-size:12px;line-height:1.5;font-weight:700;color:#8a6d00;text-align:center}
+    .btn-email-login{width:100%;min-height:60px;background:#f5a800;color:#3d2b00;border:none;border-radius:14px;padding:10px 16px;font-size:15.5px;font-weight:900;cursor:pointer}
+    .email-mode-toggle{display:block;width:100%;min-height:44px;margin:4px auto 0;padding:10px 8px;background:none;border:none;color:#06707c;font-size:14px;font-weight:800;cursor:pointer;text-decoration:underline;text-align:center}
+    .divider-or{display:flex;align-items:center;gap:11px;margin:17px 0 14px;font-size:12.5px;font-weight:500;color:#5f666b;white-space:nowrap}
+    .divider-or::before,.divider-or::after{content:"";flex:1;height:1px;background:#dfe3ea}
+    .btn-wa-direct{width:100%;min-height:63px;background:linear-gradient(90deg,#1fc75f,#25d366);color:#fff;border:none;border-radius:12px;padding:10px 10px 10px 14px;display:flex;align-items:center;justify-content:flex-start;gap:11px;cursor:pointer;box-shadow:0 10px 22px rgba(25,184,92,.32);text-align:left}
+    .btn-wa-direct b{display:block;font-size:13.5px;font-weight:800;line-height:1.25;white-space:nowrap}
+    .btn-wa-direct small{display:flex;align-items:center;gap:3px;font-size:10.5px;font-weight:500;margin-top:3px;white-space:nowrap}
+    .wa-belum{margin-top:10px;padding:0 8px;font-size:12.5px;line-height:1.5;font-weight:700;color:#8a6d00;text-align:center}
     .wa-belum[hidden]{display:none}
-    .login-syarat{margin-top:18px;padding:0 6px;font-size:12.5px;line-height:1.6;color:#5b6b72;text-align:center;text-wrap:balance}
-    .login-syarat b{color:#06707c}
-
-    .mitra-daftar{margin-top:18px}
-    .btn-cancel-modal{display:block;width:100%;min-height:56px;margin:16px auto 0;background:#f2f7f8;border:1.5px solid #d7e0e4;border-radius:16px;color:#40565e;padding:14px 16px;font-size:15px;font-weight:800;cursor:pointer;text-align:center}
+    .login-syarat{margin-top:18px;padding:0 2px;font-size:12px;line-height:1.55;color:#3f464b;text-align:center;text-wrap:balance}
+    .login-syarat b,.login-syarat a{color:#06707c;font-weight:800;text-decoration:none}
+    .login-bangga{margin-top:14px;font-size:12px;font-weight:500;color:#5f666b;text-align:center}
   
     /* Modern Polished Header Override */
     .hero, .hero-header, header.top-hero {
@@ -361,8 +359,6 @@
     }
 
   
-        .mitra-daftar-link{margin:16px 4px 4px;text-align:center;font-size:15px;line-height:1.7;color:#52606d}
-        .mitra-daftar-link a{color:#078794;font-weight:800;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   
@@ -650,29 +646,27 @@
         <p class="modal-desc" id="modalAuthDesc">Masuk atau daftar untuk mulai perjalananmu di Indramayu</p>
         <div id="modalAuthAlert" class="modal-alert"></div>
         <button type="button" id="btnGoogleModalLogin" class="btn-google-full" onclick="window.triggerGoogleLogin()">
-          <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span id="btnGoogleLabel">Masuk dengan Google</span>
+          <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span id="btnGoogleLabel">Masuk dengan Google</span>
         </button>
         <button type="button" class="btn-daftar-baru" onclick="window.bukaDaftarEmail()">
-          <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 21c.8-3.8 3.8-6 7.5-6 1.5 0 2.9.4 4 1.1M18 14v7M14.5 17.5h7"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="8" r="4"/><path d="M2.5 21c.8-3.8 3.8-6 7.5-6 1.5 0 2.9.4 4 1.1M18 14v7M14.5 17.5h7"/></svg>
           Daftar Akun Baru
         </button>
-
-        <p class="mitra-daftar-link">Mau jadi mitra? <a href="/driver?daftar=1">Daftar Mitra Driver</a> &middot; <a href="/lapak-umkm?daftar=1">Daftar Lapak UMKM</a> &middot; <a href="/resto?daftar=1">Daftar Resto</a></p>
-        <button type="button" class="login-email-toggle" onclick="window.bukaMasukEmail()">Sudah punya akun? Masuk dengan email</button>
         <div class="email-login" id="emailLoginBox" hidden>
           <label for="testEmailInput">Email</label>
           <input type="email" id="testEmailInput" placeholder="nama@email.com" autocomplete="email" inputmode="email" />
           <label for="testPasswordInput">Kata sandi</label>
           <input type="password" id="testPasswordInput" placeholder="Minimal 6 karakter" autocomplete="current-password" />
           <button type="button" id="btnEmailLogin" class="btn-email-login" onclick="window.triggerEmailLogin()">Masuk dengan Email</button>
+          <button type="button" class="email-mode-toggle" id="emailModeToggle" onclick="window.gantiModeEmail()">Sudah punya akun? Masuk dengan email</button>
         </div>
         <div class="divider-or">atau langsung pesan cepat lewat</div>
-        <button type="button" id="btnWhatsAppDirect" class="btn-wa-direct" onclick="window.triggerWhatsAppDirect()" disabled>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span><b>Pesan Langsung via WhatsApp</b><small>Tanpa ribet, langsung chat admin ReangJek!</small></span>
+        <button type="button" id="btnWhatsAppDirect" class="btn-wa-direct" onclick="window.triggerWhatsAppDirect()">
+          <svg width="28" height="28" style="flex:none" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg><span><b>Pesan Langsung via WhatsApp</b><small><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Tanpa ribet, langsung chat admin ReangJek!</small></span>
         </button>
-        <p class="wa-belum" id="waBelumAktif">Belum aktif: nomor WhatsApp admin belum diatur.</p>
-        <p class="login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat" style="color:#078794;font-weight:800">Syarat &amp; Ketentuan</a> dan <a href="/privasi" style="color:#078794;font-weight:800">Kebijakan Privasi</a> ReangJek.</p>
-        <button type="button" id="btnCloseModal" class="btn-cancel-modal" onclick="window.closeLoginModal()">Nanti saja, lihat-lihat dulu</button>
+        <p class="wa-belum" id="waBelumAktif" hidden>Belum aktif: nomor WhatsApp admin belum diatur. Silakan masuk dulu untuk memesan.</p>
+        <p class="login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p>
+        <p class="login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
       </div>
     </div>
   </div>
@@ -697,23 +691,29 @@
       document.getElementById('btnGoogleLabel').textContent = isReg ? 'Daftar dengan Google' : 'Masuk dengan Google';
       document.getElementById('btnEmailLogin').textContent = isReg ? 'Daftar dengan Email' : 'Masuk dengan Email';
       document.getElementById('testPasswordInput').autocomplete = isReg ? 'new-password' : 'current-password';
+      const tog = document.getElementById('emailModeToggle');
+      if (tog) tog.textContent = isReg ? 'Sudah punya akun? Masuk dengan email' : 'Belum punya akun? Daftar dengan email';
     };
     window.bukaDaftarEmail = function() {
       window.switchAuthTab('register');
       document.getElementById('emailLoginBox').hidden = false;
       document.getElementById('testEmailInput').focus();
     };
+    window.gantiModeEmail = function() {
+      if (window.authMode === 'register') window.bukaMasukEmail(); else window.bukaDaftarEmail();
+    };
     window.bukaMasukEmail = function() {
       window.switchAuthTab('login');
       document.getElementById('emailLoginBox').hidden = false;
       document.getElementById('testEmailInput').focus();
     };
+
     window.rjRefreshWaBtn = function() {
       const btn = document.getElementById('btnWhatsAppDirect');
       const note = document.getElementById('waBelumAktif');
       const aktif = !!(window.rjState && window.rjState.adminWhatsappNumber);
-      if (btn) btn.disabled = !aktif;
-      if (note) note.hidden = aktif;
+      if (btn) btn.disabled = false;
+      if (note && aktif) note.hidden = true;
     };
 
     window.openLoginModal = function(targetUrl, label) {
@@ -730,13 +730,27 @@
     alertEl.textContent = '';
     window.switchAuthTab('login');
     document.getElementById('emailLoginBox').hidden = true;
+    const waNote = document.getElementById('waBelumAktif');
+    if (waNote) waNote.hidden = true;
     window.rjRefreshWaBtn();
     document.getElementById('loginModal').classList.add('open');
     document.getElementById('loginModal').scrollTop = 0;
+    var robot = document.getElementById('csAiBubble');
+    if (robot && window._rjRobotPrevStyle == null) {
+      window._rjRobotPrevStyle = robot.getAttribute('style') || '';
+      robot.style.left = 'auto'; robot.style.right = '12px';
+      robot.style.top = '76px'; robot.style.bottom = 'auto';
+      robot.style.width = '58px'; robot.style.height = '58px';
+    }
   };
 
     window.closeLoginModal = function() {
       document.getElementById('loginModal').classList.remove('open');
+      var robot = document.getElementById('csAiBubble');
+      if (robot && window._rjRobotPrevStyle != null) {
+        robot.setAttribute('style', window._rjRobotPrevStyle);
+        window._rjRobotPrevStyle = null;
+      }
     };
 
     window.handleServiceClick = function(targetUrl, label) {
@@ -755,9 +769,11 @@
     }
   };
 
+
     window.triggerWhatsAppDirect = function() {
       if (!window.rjState.adminWhatsappNumber) {
-        window.showModalAlert('Pesan via WhatsApp belum aktif: nomor admin belum diatur. Silakan masuk dulu untuk memesan.', 'error');
+        const note = document.getElementById('waBelumAktif');
+        if (note) note.hidden = false;
         return;
       }
       const label = window.rjState.pendingServiceLabel || 'Layanan ReangJek';

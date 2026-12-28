@@ -123,6 +123,11 @@ label{display:block;font-weight:700;margin:12px 0 6px;font-size:14.5px}
   border:1.5px solid var(--brand);background:#fff;color:var(--brand-deep);
   font-size:14.5px;font-weight:700;box-shadow:0 2px 7px rgba(5,73,77,.10);white-space:nowrap}
 .chips button:active{background:#e2f2f3}
+.chips a.chipLink{flex:none;min-height:44px;padding:9px 16px;border-radius:999px;
+  border:1.5px solid var(--mango);background:#fff7e0;color:#8a5d00;font-size:14.5px;
+  font-weight:800;box-shadow:0 2px 7px rgba(5,73,77,.10);white-space:nowrap;
+  text-decoration:none;display:inline-flex;align-items:center}
+.chips a.chipLink[hidden]{display:none}
 .chips button.owner{border-color:var(--mango);background:#fff7e0;color:#8a5d00;
   display:inline-flex;align-items:center;gap:7px}
 .chips button.owner svg{width:18px;height:18px}
@@ -187,6 +192,9 @@ label{display:block;font-weight:700;margin:12px 0 6px;font-size:14.5px}
     </div>
     <div class="chips" id="quickRow">
       <button type="button" class="owner" id="btnOwner"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg><span id="ownerLabel">Hubungi admin</span></button>
+      <a class="chipLink" id="linkDaftarDriver" href="/driver?daftar=1" hidden>Buka Daftar Driver</a>
+      <a class="chipLink" id="linkDaftarLapak" href="/lapak-umkm?daftar=1" hidden>Buka Daftarkan Lapak</a>
+      <a class="chipLink" id="linkDaftarResto" href="/resto?daftar=1" hidden>Buka Daftar Resto</a>
       <button type="button" id="chip1" data-q="Pira tarif ReangBike?">Pira tarif motor?</button>
       <button type="button" id="chip2" data-q="Kepriben carane pesen panganan ning ReangFood?">Kepriben pesen panganan?</button>
       <button type="button" id="chip3" data-q="Kepriben carane bayar nganggo QRIS?">Kepriben bayar QRIS?</button>
@@ -495,7 +503,10 @@ var TEKS = {
     ownerSys:'Ya wis, keluhan sira ngko diterusaken meng admin ReangJek. Critakaken ning kene nomer pesenane baka ana, karo kedadeane kepriben. Nomer HP aja ditulis.',
     loginSalah:'Email bakabeli kata sandine salah. Deleng maning dikit.',
     googleGagal:'Manjing Google-ne gagal. Bukak halaman kien ning Chrome bae, bakabeli manjing nganggo email karo kata sandi.',
-    konfirmasi:'Ya wis, sekien tak jawab nganggo basa Indramayu. Sira arep takon apa?'
+    konfirmasi:'Ya wis, sekien tak jawab nganggo basa Indramayu. Sira arep takon apa?',
+    sambutanMitra:'Halo, reang CS ReangJek. Arep daftar dadi mitra tah? Ana telu: Mitra Driver, Lapak UMKM (kanggo sing durung due lapak tetap bakabeli lapake pindah-pindah, komisi 8%), karo Resto. Pilih bae ning ngisor, ngko tak pandu langkahe. Daftar dewek bisa, didaftaraken admin gah bisa. Aja ngirim kata sandi, kode OTP, bakabeli nomer dokumen ning chat kien; dokumen dicek manual, bli disimpen.',
+    chipsMitra:[['Daftar dadi driver','Reang arep daftar dadi mitra driver, kepriben langkahe?'],['Daftar Lapak UMKM','Reang arep daftar Lapak UMKM, kepriben langkahe?'],['Daftar dadi resto','Reang arep daftar dadi mitra resto, kepriben langkahe?']],
+    linkMitra:['Buka Daftar Driver','Buka Daftarkan Lapak','Buka Daftar Resto']
   },
   indonesia: {
     sub:'Online • balas otomatis', dina:'Hari ini',
@@ -514,7 +525,10 @@ var TEKS = {
     ownerSys:'Baik, keluhanmu nanti diteruskan ke pemilik ReangJek. Ceritakan di sini nomor pesanannya kalau ada, dan kejadiannya bagaimana. Nomor HP jangan ditulis.',
     loginSalah:'Email atau kata sandinya salah. Cek lagi dulu.',
     googleGagal:'Masuk Google-nya gagal. Buka halaman ini di Chrome saja, atau masuk pakai email dan kata sandi.',
-    konfirmasi:'Siap, sekarang saya jawab pakai Bahasa Indonesia. Mau tanya apa?'
+    konfirmasi:'Siap, sekarang saya jawab pakai Bahasa Indonesia. Mau tanya apa?',
+    sambutanMitra:'Halo, saya CS ReangJek. Mau daftar jadi mitra ya? Ada tiga: Mitra Driver, Lapak UMKM (untuk yang belum punya lapak tetap atau lapaknya pindah-pindah, komisi 8%), dan Resto. Pilih saja di bawah, nanti saya pandu langkahnya. Daftar sendiri bisa, didaftarkan admin juga bisa. Jangan kirim kata sandi, kode OTP, atau nomor dokumen di chat ini; dokumen dicek manual, tidak disimpan.',
+    chipsMitra:[['Daftar jadi driver','Saya mau daftar jadi mitra driver, bagaimana langkahnya?'],['Daftar Lapak UMKM','Saya mau daftar Lapak UMKM, bagaimana langkahnya?'],['Daftar jadi resto','Saya mau daftar jadi mitra resto, bagaimana langkahnya?']],
+    linkMitra:['Buka Daftar Driver','Buka Daftarkan Lapak','Buka Daftar Resto']
   },
   english: {
     sub:'Online • auto replies', dina:'Today',
@@ -533,10 +547,15 @@ var TEKS = {
     ownerSys:'Alright, your complaint will be passed to the ReangJek owner. Tell us here your order number if you have one, and what happened. Do not write your phone number.',
     loginSalah:'The email or password is wrong. Please check again.',
     googleGagal:'Google log in failed. Open this page in Chrome, or log in with email and password.',
-    konfirmasi:"Sure, I'll reply in English now. What would you like to ask?"
+    konfirmasi:"Sure, I'll reply in English now. What would you like to ask?",
+    sambutanMitra:'Hi, I am ReangJek CS. Want to register as a partner? There are three: Driver Partner, Lapak UMKM (for sellers without a fixed stall or whose stall moves around, 8% commission), and Restaurant. Just pick one below and I will guide you through the steps. You can register yourself, or an admin can register you. Do not send your password, OTP code, or document numbers in this chat; documents are checked manually, not stored.',
+    chipsMitra:[['Register as a driver','I want to register as a driver partner, what are the steps?'],['Register Lapak UMKM','I want to register a Lapak UMKM, what are the steps?'],['Register a restaurant','I want to register as a restaurant partner, what are the steps?']],
+    linkMitra:['Open Driver Registration','Open Lapak Registration','Open Restaurant Registration']
   }
 };
 var bahasa = 'dermayu';
+var topikMitra = false;
+try { topikMitra = new URLSearchParams(location.search).get('topik') === 'daftar-mitra'; } catch (e) {}
 try {
   var dariUrl = new URLSearchParams(location.search).get('bahasa');
   var tersimpan = localStorage.getItem('rj_cs_bahasa');
@@ -559,9 +578,14 @@ function pakaiBahasa(b, umumkan){
   $('ownerLabel').textContent = L().owner;
   $('askText').placeholder = L().placeholder;
   $('secureNote').textContent = L().secure;
-  L().chips.forEach(function(c, i){
+  var daftarChip = topikMitra ? L().chipsMitra.concat(L().chips.slice(3)) : L().chips;
+  daftarChip.forEach(function(c, i){
     var btn = $('chip' + (i + 1));
     if (btn) { btn.textContent = c[0]; btn.dataset.q = c[1]; }
+  });
+  ['linkDaftarDriver','linkDaftarLapak','linkDaftarResto'].forEach(function(id, i){
+    var a = $(id);
+    if (a) { a.hidden = !topikMitra; a.textContent = L().linkMitra[i]; }
   });
   document.querySelectorAll('#langRow button').forEach(function(btn){
     btn.classList.toggle('on', btn.dataset.bahasa === b);
@@ -660,6 +684,7 @@ $('btnGoogle').onclick=async function(){
     bubble(p.t, p.r==='me'?'me':(p.r==='sys'?'sys':undefined), {simpan:false,bahasaPesan:p.b||bahasa});
   });
   setUnread(0);
+  if (topikMitra) bubble(L().sambutanMitra, undefined, {simpan:false});
   document.addEventListener('visibilitychange',tandaiSemuaTerbaca);
   var bs=$('btnSuara');
   function gambarSuara(){

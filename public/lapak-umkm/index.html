@@ -77,6 +77,7 @@ header.app .spacer{flex:1}
 main{padding:16px 16px 190px}
 section.tab{display:none}
 section.tab.active{display:block}
+.asli{background:var(--green-soft)!important;color:var(--green)!important;border-color:#bfe3cd!important}
 .contoh{display:inline-flex;align-items:center;gap:7px;background:var(--mango-soft);color:#7a5600;border:1px solid #f0d48a;font-weight:800;font-size:12.5px;letter-spacing:.6px;border-radius:999px;padding:6px 12px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
 .card h2{font-size:18px;margin-bottom:6px}
@@ -189,7 +190,8 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
       <div class="divider" style="margin:2px 0">atau pakai email</div>
       <button class="btn btn-outline" id="btn-show-email" type="button">Masuk dengan Email</button>
     </div>
-    <div class="honest">Baru mau lihat-lihat? Tombol di atas membuka <strong>contoh dashboard</strong> dengan DATA CONTOH. Akun lapak asli dibuat lewat <strong>Daftarkan Lapak</strong> dan dicek admin dulu.</div>
+    <div class="honest" id="login-status">Masuk pakai Google atau email akun lapakmu untuk membuka dashboard <strong>data asli</strong>. Belum punya lapak? Tekan <strong>Daftarkan Lapak</strong>, lalu lapak dicek dan diverifikasi admin dulu sebelum bisa mangkal.</div>
+    <button class="btn btn-soft" id="btn-contoh" type="button" style="margin-top:12px">Lihat Contoh Dashboard (DATA CONTOH)</button>
     <p class="note" style="margin-top:14px">Komisi Lapak UMKM <strong>8%</strong> dari harga menu. Tanpa biaya daftar.</p>
     <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
   </div>
@@ -199,14 +201,24 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
     <button class="back-link" type="button" data-back-login>&larr; Kembali</button>
     <h1>Daftarkan Lapak</h1>
     <p class="lead">Untuk UMKM yang belum punya lapak tetap, atau lapaknya berpindah-pindah.</p>
+    <div class="honest" id="daftar-auth-status" style="margin:0 0 14px">Langkah 1: masuk dulu pakai Google, atau buat akun email di bawah. Langkah 2: isi data lapak lalu kirim.</div>
+    <div class="stack" style="margin-bottom:14px">
+      <button class="btn btn-google" id="btn-daftar-google" type="button">Masuk dengan Google</button>
+    </div>
     <form id="form-daftar">
+      <label class="field"><span>Email akun <span class="hint">(kosongkan kalau sudah masuk Google)</span></span>
+        <input type="email" id="daftar-email" placeholder="nama@email.com" autocomplete="email">
+      </label>
+      <label class="field"><span>Kata sandi <span class="hint">(minimal 6 huruf, untuk akun email baru)</span></span>
+        <input type="password" id="daftar-pass" placeholder="Kata sandi" autocomplete="new-password">
+      </label>
       <label class="field"><span>Nama lapak</span>
         <input type="text" id="daftar-nama" placeholder="Contoh: Sate Keliling Kang Udin" required>
       </label>
       <label class="field"><span>Jenis lapak</span>
         <select id="daftar-jenis">
-          <option value="Lapak Keliling">Lapak Keliling</option>
-          <option value="Jualan dari Rumah">Jualan dari Rumah</option>
+          <option value="keliling">Lapak Keliling</option>
+          <option value="rumahan">Jualan dari Rumah</option>
         </select>
       </label>
       <label class="field"><span>Wilayah jualan</span>
@@ -224,7 +236,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
     <div class="honest">
       Bisa juga <strong>didaftarkan oleh admin</strong> kalau kesulitan daftar sendiri.<br>
       Verifikasi sederhana: foto lapak dan menu dicek admin. Dokumen identitas <strong>tidak disimpan</strong>.<br>
-      Pendaftaran yang kamu isi dicatat untuk dicek admin; lapak aktif setelah disetujui.
+      Pendaftaran terkirim ke server dan dicek admin; lapak aktif setelah disetujui. Foto lapak disimpan kecil di profil lapakmu.
     </div>
   </div>
 
@@ -242,7 +254,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
       </label>
       <button class="btn btn-tosca" type="submit">Masuk</button>
     </form>
-    <div class="honest">Email dan kata sandi di sini <strong>tidak dikirim ke mana pun</strong>. Tombol Masuk membuka contoh dashboard dengan DATA CONTOH.</div>
+    <div class="honest" id="email-status">Masuk pakai email dan kata sandi akun lapakmu. Dashboard yang terbuka memakai <strong>data asli</strong> lapakmu.</div>
   </div>
 </div>
 
@@ -261,7 +273,8 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
   <main>
     <!-- ===== BERANDA ===== -->
     <section class="tab" id="tab-beranda">
-      <span class="contoh">DATA CONTOH</span>
+      <span class="contoh" data-badge-contoh>DATA CONTOH</span><span class="contoh asli hidden" data-badge-asli>DATA ASLI</span>
+      <div class="honest hidden" id="verify-banner" style="margin:0 0 14px"></div>
       <div class="card">
         <div class="big-status" id="big-status">
           <span class="dot"></span><span class="state" id="big-state">Lapak Tutup</span>
@@ -293,10 +306,10 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
       <div class="card">
         <h2>Ringkasan Hari Ini</h2>
         <div class="grid2" style="margin-top:10px">
-          <div class="stat"><div class="num" id="sum-pesanan">0</div><div class="lbl">Pesanan masuk (contoh)</div></div>
-          <div class="stat"><div class="num" id="sum-omzet">Rp0</div><div class="lbl">Omzet hari ini (contoh)</div></div>
-          <div class="stat"><div class="num" id="sum-komisi">Rp0</div><div class="lbl">Komisi 8% (contoh)</div></div>
-          <div class="stat"><div class="num" id="sum-bersih">Rp0</div><div class="lbl">Penghasilan bersih (contoh)</div></div>
+          <div class="stat"><div class="num" id="sum-pesanan">0</div><div class="lbl">Pesanan masuk</div></div>
+          <div class="stat"><div class="num" id="sum-omzet">Rp0</div><div class="lbl">Omzet hari ini</div></div>
+          <div class="stat"><div class="num" id="sum-komisi">Rp0</div><div class="lbl">Komisi 8%</div></div>
+          <div class="stat"><div class="num" id="sum-bersih">Rp0</div><div class="lbl">Penghasilan bersih</div></div>
         </div>
       </div>
 
@@ -311,29 +324,30 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
         <p class="muted small">Pesanan hanya diterima dari pembeli dalam radius ini. Maksimal <strong>5 km</strong> dari titik mangkal.</p>
         <div class="strong" style="font-size:20px;margin-top:10px"><span id="radius-val">5</span> km</div>
         <input type="range" id="radius-range" min="1" max="5" step="1" value="5" aria-label="Radius antar dalam kilometer">
-        <p class="small muted">Geser untuk mengubah. Tersimpan di HP ini (contoh).</p>
+        <p class="small muted" id="radius-note">Geser untuk mengubah radius antar lapakmu.</p>
       </div>
     </section>
 
     <!-- ===== PESANAN ===== -->
     <section class="tab" id="tab-pesanan">
-      <span class="contoh">DATA CONTOH</span>
+      <span class="contoh" data-badge-contoh>DATA CONTOH</span><span class="contoh asli hidden" data-badge-asli>DATA ASLI</span>
       <div class="alarm-banner hidden" id="alarm-banner">Pesanan baru masuk! Tekan Terima untuk berhenti bunyi.</div>
       <div class="card">
         <h2>Pesanan Masuk</h2>
         <p class="muted small">Yang tampil hanya nama depan pembeli. Nomor pembeli tidak ditampilkan; hubungi pembeli lewat chat dalam aplikasi saja.</p>
-        <button class="btn btn-mango" id="btn-simulasi" type="button" style="margin-top:14px">Simulasi Pesanan Masuk (Contoh)</button>
-        <p class="small muted" style="margin-top:10px">Simulasi memicu bunyi dan getar berulang sampai pesanan diterima, sama seperti pesanan asli nanti.</p>
+        <button class="btn btn-mango" id="btn-simulasi" type="button" style="margin-top:14px" data-contoh-only>Simulasi Pesanan Masuk (Contoh)</button>
+        <p class="small muted" style="margin-top:10px" data-contoh-only>Simulasi memicu bunyi dan getar berulang sampai pesanan diterima, sama seperti pesanan asli.</p>
+        <button class="btn btn-soft hidden" id="btn-refresh-orders" type="button" style="margin-top:14px">Muat Ulang Pesanan Asli</button>
       </div>
       <div id="order-list"></div>
     </section>
 
     <!-- ===== MENU ===== -->
     <section class="tab" id="tab-menu">
-      <span class="contoh">DATA CONTOH</span>
+      <span class="contoh" data-badge-contoh>DATA CONTOH</span><span class="contoh asli hidden" data-badge-asli>DATA ASLI</span>
       <div class="card">
         <h2>Menu / Produk</h2>
-        <p class="muted small">Menu tersimpan di HP ini. Foto diambil dari galeri HP.</p>
+        <p class="muted small" id="menu-note">Menu lapakmu. Foto diambil dari galeri HP dan dikecilkan sebelum disimpan.</p>
         <button class="btn btn-tosca" id="btn-tambah-menu" type="button" style="margin-top:14px">+ Tambah Menu</button>
       </div>
       <div id="menu-list"></div>
@@ -343,6 +357,10 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
         <form id="form-menu">
           <label class="field"><span>Nama menu</span>
             <input type="text" id="menu-nama" placeholder="Contoh: Mie Ayam Bakso" required>
+          </label>
+          <label class="field"><span>Kategori</span>
+            <input type="text" id="menu-kategori" placeholder="Contoh: Makanan" list="kategori-list" required>
+            <datalist id="kategori-list"></datalist>
           </label>
           <label class="field"><span>Harga (Rp)</span>
             <input type="number" id="menu-harga" min="0" step="500" placeholder="15000" required>
@@ -367,7 +385,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
 
     <!-- ===== TOKO ===== -->
     <section class="tab" id="tab-toko">
-      <span class="contoh">DATA CONTOH</span>
+      <span class="contoh" data-badge-contoh>DATA CONTOH</span><span class="contoh asli hidden" data-badge-asli>DATA ASLI</span>
       <div class="card">
         <h2>Profil Lapak</h2>
         <label class="field"><span>Nama lapak</span>
@@ -375,8 +393,8 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
         </label>
         <label class="field"><span>Jenis lapak</span>
           <select id="toko-jenis">
-            <option value="Lapak Keliling">Lapak Keliling</option>
-            <option value="Jualan dari Rumah">Jualan dari Rumah</option>
+            <option value="keliling">Lapak Keliling</option>
+            <option value="rumahan">Jualan dari Rumah</option>
           </select>
         </label>
         <label class="field"><span>Wilayah jualan</span>
@@ -399,22 +417,24 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
 
       <div class="card">
         <h2>QR Lapak <span class="badge badge-segera">SEGERA</span></h2>
-        <p class="muted small">Pembeli bisa memindai QR di lapak untuk langsung membuka menu. Fitur ini belum dibuat.</p>
-        <button class="btn btn-soft" type="button" data-segera="QR Lapak" style="margin-top:12px">Lihat QR Lapak</button>
+        <p class="muted small">Gambar QR untuk dipindai pembeli belum dibuat: halaman khusus lapak untuk pembeli dan pembuat QR di dalam aplikasi belum ada, dan layanan QR dari luar tidak dipakai. Tautan katalog asli lapakmu di bawah ini sudah bisa dibagikan.</p>
+        <p class="small" id="qr-link" style="margin-top:10px;word-break:break-all"></p>
+        <button class="btn btn-soft" type="button" id="btn-salin-link" style="margin-top:12px">Salin Tautan Lapak</button>
       </div>
 
       <div class="card">
-        <h2>Ikuti Lapak <span class="badge badge-segera">SEGERA</span></h2>
-        <p class="muted small">Pembeli bisa mengikuti lapak dan dapat kabar saat mulai mangkal. Fitur ini belum dibuat.</p>
-        <button class="btn btn-soft" type="button" data-segera="Ikuti Lapak" style="margin-top:12px">Lihat Pengikut</button>
+        <h2>Ikuti Lapak</h2>
+        <p class="muted small">Pembeli yang mengikuti lapakmu. Hanya nama depan yang tampil, nomor pembeli tidak ditampilkan.</p>
+        <div class="stat" style="margin-top:12px"><div class="num" id="follow-count">—</div><div class="lbl">Pengikut lapak</div></div>
+        <div id="follow-list" style="margin-top:6px"></div>
       </div>
 
       <div class="card">
         <h2>Laporan Sederhana</h2>
-        <p class="muted small">Pesanan per hari minggu ini (contoh).</p>
+        <p class="muted small">Pesanan per hari, 7 hari terakhir.</p>
         <div id="laporan-bars" style="margin-top:10px"></div>
         <div class="grid2" style="margin-top:12px">
-          <div class="stat"><div class="num">86</div><div class="lbl">Pesanan minggu ini (contoh)</div></div>
+          <div class="stat"><div class="num" id="laporan-total">0</div><div class="lbl">Pesanan 7 hari terakhir</div></div>
           <div class="stat"><div class="num">Menu terlaris</div><div class="lbl" id="laporan-terlaris">—</div></div>
         </div>
       </div>
@@ -424,18 +444,18 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
 
     <!-- ===== KEUANGAN ===== -->
     <section class="tab" id="tab-keuangan">
-      <span class="contoh">DATA CONTOH</span>
+      <span class="contoh" data-badge-contoh>DATA CONTOH</span><span class="contoh asli hidden" data-badge-asli>DATA ASLI</span>
       <div class="card" style="background:linear-gradient(130deg,var(--tosca2),var(--tosca));color:#fff;border:0">
-        <p class="small" style="opacity:.9">Saldo bisa ditarik (contoh)</p>
+        <p class="small" style="opacity:.9">Saldo bisa ditarik</p>
         <div style="font-size:34px;font-weight:800;margin:4px 0" id="fin-saldo">Rp0</div>
         <p class="small" style="opacity:.9">Sudah dipotong komisi 8%. Tidak ada potongan lain.</p>
       </div>
       <div class="card">
         <div class="grid2">
-          <div class="stat"><div class="num" id="fin-omzet">Rp0</div><div class="lbl">Omzet (contoh)</div></div>
+          <div class="stat"><div class="num" id="fin-omzet">Rp0</div><div class="lbl">Omzet pesanan selesai</div></div>
           <div class="stat"><div class="num" id="fin-komisi">Rp0</div><div class="lbl">Komisi 8% (contoh)</div></div>
         </div>
-        <h3 style="margin-top:18px">Contoh Hitungan per Pesanan</h3>
+        <h3 style="margin-top:18px">Hitungan Komisi per Pesanan Selesai</h3>
         <p class="muted small">Komisi 8% dihitung dari harga menu, ditampilkan terang di tiap pesanan.</p>
         <table>
           <thead><tr><th>Pesanan</th><th class="num">Total menu</th><th class="num">Komisi 8%</th><th class="num">Diterima lapak</th></tr></thead>
@@ -446,7 +466,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
         <h2>Pencairan</h2>
         <div id="pencairan-list"></div>
         <button class="btn btn-mango" type="button" data-segera="Tarik Dana" style="margin-top:14px">Tarik Dana</button>
-        <p class="small muted" style="margin-top:10px"><span class="badge badge-segera">SEGERA</span> Tarik dana asli menunggu backend pembayaran. Saldo di atas masih contoh.</p>
+        <p class="small muted" style="margin-top:10px"><span class="badge badge-segera">SEGERA</span> Tarik dana belum dibuka dari dashboard ini, menunggu keputusan pembayaran pemilik. Saldo dan riwayat pencairan di atas adalah data asli akunmu saat sudah masuk.</p>
       </div>
     </section>
   </main>
@@ -485,12 +505,23 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <h2 id="sheet-title">Info</h2>
     <p class="muted" id="sheet-body"></p>
+    <div id="chat-list" class="hidden" style="margin-top:14px;max-height:46dvh;overflow:auto"></div>
+    <div id="chat-form" class="hidden" style="margin-top:12px">
+      <label class="field"><span>Pesan ke pembeli</span>
+        <input type="text" id="chat-input" placeholder="Tulis pesan (tanpa nomor HP)" maxlength="300">
+      </label>
+      <button class="btn btn-tosca" id="chat-send" type="button">Kirim Pesan</button>
+    </div>
     <button class="btn btn-tosca" id="sheet-close" type="button" style="margin-top:20px">Tutup</button>
   </div>
 </div>
 <div id="toast" role="status"></div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="/assets/js/config/firebase-auth.js"></script>
+<script src="/assets/js/core/api.js"></script>
 <script>
 "use strict";
 var KOMISI = 0.08;
@@ -499,7 +530,7 @@ var HARI = ["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"];
 
 function defaultState(){
   return {
-    toko:{nama:"Sate Keliling Kang Udin", jenis:"Lapak Keliling", wilayah:"Jatibarang dan sekitarnya", foto:""},
+    toko:{nama:"Sate Keliling Kang Udin", jenis:"keliling", wilayah:"Jatibarang dan sekitarnya", foto:""},
     mangkal:{open:false, libur:false, tempat:"Depan Alun-alun Jatibarang", tutup:"21:00"},
     radius:5,
     menus:[
@@ -540,7 +571,10 @@ var simCount = 0;
 function loadState(){
   try{
     var raw = localStorage.getItem(LS_KEY);
-    if(raw){ var s = JSON.parse(raw); if(s && s.menus && s.schedule) return s; }
+    if(raw){ var s = JSON.parse(raw); if(s && s.menus && s.schedule){
+      if(s.toko && s.toko.jenis==="Lapak Keliling") s.toko.jenis="keliling";
+      if(s.toko && s.toko.jenis==="Jualan dari Rumah") s.toko.jenis="rumahan";
+      return s; } }
   }catch(e){}
   return defaultState();
 }
@@ -559,6 +593,8 @@ function toast(msg){
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
 }
 function showSheet(title, body){
+  $("chat-list").classList.add("hidden");
+  $("chat-form").classList.add("hidden");
   $("sheet-title").textContent = title;
   $("sheet-body").textContent = body;
   $("sheet-back").classList.add("show");
@@ -582,40 +618,48 @@ function enterApp(tab, msg){
   switchTab(tab || "beranda");
   if(msg) toast(msg);
 }
-$("btn-google").addEventListener("click", function(){
-  enterApp("beranda", "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
-});
+$("btn-google").addEventListener("click", function(){ loginGoogle("main"); });
+$("btn-daftar-google").addEventListener("click", function(){ loginGoogle("daftar"); });
+$("btn-contoh").addEventListener("click", function(){ enterContoh("beranda"); });
 $("form-email").addEventListener("submit", function(e){
   e.preventDefault();
-  enterApp("beranda", "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
+  loginEmail($("email-input").value.trim(), $("email-pass").value);
 });
 $("form-daftar").addEventListener("submit", function(e){
   e.preventDefault();
-  state.toko.nama = $("daftar-nama").value.trim() || state.toko.nama;
-  state.toko.jenis = $("daftar-jenis").value;
-  state.toko.wilayah = $("daftar-wilayah").value.trim() || state.toko.wilayah;
-  saveState(); renderAll();
-  enterApp("beranda", "Pendaftaran contoh tersimpan di HP ini. Verifikasi foto dan menu oleh admin menyusul dari server.");
+  submitDaftar();
 });
-$("btn-keluar").addEventListener("click", function(){
-  stopAlarm();
-  $("view-app").classList.add("hidden");
-  $("view-login").classList.remove("hidden");
-  showPanel("main");
-});
+$("btn-keluar").addEventListener("click", function(){ keluar(); });
 function previewPhoto(inputId, imgId, onData){
   $(inputId).addEventListener("change", function(){
     var f = this.files && this.files[0];
     if(!f) return;
     var r = new FileReader();
     r.onload = function(){
-      var img = $(imgId); img.src = r.result; img.style.display = "block";
-      if(onData) onData(r.result);
+      var raw = r.result;
+      var probe = new Image();
+      probe.onload = function(){
+        var maxSide = 800;
+        var scale = Math.min(1, maxSide / Math.max(probe.width, probe.height));
+        var canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(probe.width * scale));
+        canvas.height = Math.max(1, Math.round(probe.height * scale));
+        canvas.getContext("2d").drawImage(probe, 0, 0, canvas.width, canvas.height);
+        var small = canvas.toDataURL("image/jpeg", 0.72);
+        var img = $(imgId); img.src = small; img.style.display = "block";
+        if(onData) onData(small);
+      };
+      probe.onerror = function(){
+        var img = $(imgId); img.src = raw; img.style.display = "block";
+        if(onData) onData(raw);
+      };
+      probe.src = raw;
     };
     r.readAsDataURL(f);
   });
 }
-previewPhoto("daftar-foto","daftar-foto-preview", function(d){ state.toko.foto = d; });
+var daftarFotoData = "";
+previewPhoto("daftar-foto","daftar-foto-preview", function(d){ daftarFotoData = d; if(mode==="contoh") state.toko.foto = d; });
 
 /* ---------- tabs ---------- */
 function switchTab(tab){
@@ -635,6 +679,7 @@ document.querySelectorAll("nav.bottom button").forEach(function(b){
 
 /* ---------- mangkal ---------- */
 function mangkalExpired(){
+  if(state.mangkal.expiresAt) return Date.now() > state.mangkal.expiresAt;
   if(!state.mangkal.open || !state.mangkal.tutup) return false;
   var now = new Date();
   var parts = state.mangkal.tutup.split(":");
@@ -666,6 +711,7 @@ function renderMangkal(){
   $("header-lapak").textContent = state.toko.nama + " · ReangJek";
 }
 $("btn-mangkal").addEventListener("click", function(){
+  if(mode==="real"){ mangkalReal(); return; }
   var m = state.mangkal;
   if(m.open && !mangkalExpired() && !m.libur){
     m.open = false;
@@ -680,6 +726,7 @@ $("btn-mangkal").addEventListener("click", function(){
   saveState(); renderMangkal();
 });
 $("btn-simpan-titik").addEventListener("click", function(){
+  if(mode==="real"){ simpanTitikReal(); return; }
   state.mangkal.tempat = $("mangkal-tempat").value.trim();
   state.mangkal.tutup = $("mangkal-tutup").value || state.mangkal.tutup;
   state.mangkal.libur = false;
@@ -687,6 +734,7 @@ $("btn-simpan-titik").addEventListener("click", function(){
   toast("Tempat dan jam tutup disimpan. Bisa diubah kapan saja.");
 });
 $("btn-perpanjang").addEventListener("click", function(){
+  if(mode==="real" && state.mangkal.open && !mangkalExpired()){ perpanjangReal(); return; }
   var v = $("mangkal-tutup").value || state.mangkal.tutup || "21:00";
   var p = v.split(":"); var h = (+p[0] + 1) % 24;
   var nv = (h<10?"0":"") + h + ":" + (p[1]||"00");
@@ -696,6 +744,7 @@ $("btn-perpanjang").addEventListener("click", function(){
   toast("Jam tutup diperpanjang jadi " + nv + ".");
 });
 $("btn-libur").addEventListener("click", function(){
+  if(mode==="real"){ liburReal(); return; }
   state.mangkal.libur = true; state.mangkal.open = false;
   saveState(); renderMangkal();
   toast("Hari ini ditandai libur. Jadwal hari lain tidak berubah.");
@@ -703,7 +752,10 @@ $("btn-libur").addEventListener("click", function(){
 $("radius-range").addEventListener("input", function(){
   state.radius = +this.value;
   $("radius-val").textContent = this.value;
-  saveState(); renderMangkal();
+  if(mode==="contoh"){ saveState(); renderMangkal(); }
+});
+$("radius-range").addEventListener("change", function(){
+  if(mode==="real") simpanRadiusReal(+this.value);
 });
 
 /* ---------- stok + menu ---------- */
@@ -716,6 +768,10 @@ function toggleHTML(menu){
     '<div class="cap'+(menu.habis?" hab":"")+'">'+(menu.habis?"HABIS":"Tersedia")+'</div></div>';
 }
 function renderStokCepat(){
+  if(!state.menus.length){
+    $("stok-cepat").innerHTML = '<p class="small muted" style="margin-top:10px">Belum ada menu. Tambah menu di tab Menu.</p>';
+    return;
+  }
   $("stok-cepat").innerHTML = state.menus.map(function(m){
     return '<div class="list-row">'+thumbHTML(m)+
       '<div class="grow"><div class="strong">'+esc(m.nama)+'</div><div class="small muted">'+rp(m.harga)+'</div></div>'+
@@ -733,6 +789,10 @@ function varSummary(menu){
   }).join(" · ");
 }
 function renderMenus(){
+  if(!state.menus.length){
+    $("menu-list").innerHTML = '<div class="card"><p class="muted">Belum ada menu di lapak ini. Tekan + Tambah Menu untuk menu pertama.</p></div>';
+    return;
+  }
   $("menu-list").innerHTML = state.menus.map(function(m){
     return '<div class="card"><div class="list-row" style="border:0;padding:0">'+thumbHTML(m)+
       '<div class="grow"><div class="strong">'+esc(m.nama)+(m.habis?' <span class="badge badge-tolak">HABIS</span>':"")+'</div>'+
@@ -749,9 +809,10 @@ function renderMenus(){
   $("menu-list").querySelectorAll("[data-hapus-menu]").forEach(function(b){
     b.addEventListener("click", function(){
       var id = b.getAttribute("data-hapus-menu");
+      if(mode==="real"){ hapusMenuReal(id); return; }
       state.menus = state.menus.filter(function(m){ return m.id!==id; });
       saveState(); renderMenus(); renderStokCepat();
-      toast("Menu dihapus (contoh, tersimpan di HP ini).");
+      toast("Menu dihapus.");
     });
   });
 }
@@ -760,6 +821,7 @@ function bindToggles(root){
     b.addEventListener("click", function(){
       var m = state.menus.filter(function(x){ return x.id===b.getAttribute("data-toggle-habis"); })[0];
       if(!m) return;
+      if(mode==="real"){ toggleStokReal(m); return; }
       m.habis = !m.habis;
       saveState(); renderMenus(); renderStokCepat();
       toast(m.habis ? m.nama + " ditandai HABIS." : m.nama + " tersedia lagi.");
@@ -830,6 +892,9 @@ function openMenuForm(id){
   var m = id ? state.menus.filter(function(x){ return x.id===id; })[0] : null;
   $("menu-form-title").textContent = m ? "Ubah Menu" : "Tambah Menu";
   $("menu-nama").value = m ? m.nama : "";
+  $("menu-kategori").value = m ? (m.kategori || "") : "";
+  $("kategori-list").innerHTML = (real.categories||[]).map(function(c){
+    return '<option value="'+esc(c)+'">'; }).join("");
   $("menu-harga").value = m ? m.harga : "";
   formFotoData = m ? (m.foto||"") : "";
   var img = $("menu-foto-preview");
@@ -864,13 +929,15 @@ $("form-menu").addEventListener("submit", function(e){
   });
   var data = {
     nama: $("menu-nama").value.trim(),
+    kategori: $("menu-kategori").value.trim() || "Menu Lapak",
     harga: Math.max(0, +$("menu-harga").value || 0),
     foto: formFotoData,
     variasi: groups
   };
+  if(mode==="real"){ simpanMenuReal(data, editingMenuId); return; }
   if(editingMenuId){
     var m = state.menus.filter(function(x){ return x.id===editingMenuId; })[0];
-    if(m){ m.nama=data.nama; m.harga=data.harga; m.foto=data.foto; m.variasi=data.variasi; }
+    if(m){ m.nama=data.nama; m.kategori=data.kategori; m.harga=data.harga; m.foto=data.foto; m.variasi=data.variasi; }
     toast("Menu diubah (contoh, tersimpan di HP ini).");
   }else{
     data.id = "m" + Date.now(); data.habis = false;
@@ -919,6 +986,11 @@ function statusBadge(s){
           tolak:'<span class="badge badge-tolak">DITOLAK</span>'}[s] || s;
 }
 function renderOrders(){
+  if(!orders.length){
+    $("order-list").innerHTML = '<div class="card"><p class="muted">Belum ada pesanan masuk. Pesanan asli pembeli akan muncul di sini saat lapak mangkal.</p></div>';
+    var cnt0 = $("nav-order-count"); cnt0.textContent = 0; cnt0.classList.add("hidden");
+    return;
+  }
   $("order-list").innerHTML = orders.map(function(o){
     var items = o.items.map(function(it){
       return '<div class="list-row"><div class="grow"><div class="strong">'+it.qty+' x '+esc(it.nama)+'</div>'+
@@ -935,13 +1007,13 @@ function renderOrders(){
     }
     return '<div class="card"><div class="row" style="align-items:center">'+
       '<div class="grow"><div class="strong" style="font-size:17px">'+esc(o.pembeli)+'</div>'+
-      '<div class="small muted">Jam '+esc(o.waktu)+' · DATA CONTOH</div></div>'+statusBadge(o.status)+'</div>'+
+      '<div class="small muted">Jam '+esc(o.waktu)+(mode==="contoh"?' · DATA CONTOH':'')+(o.kode?' · '+esc(o.kode):'')+'</div></div>'+statusBadge(o.status)+'</div>'+
       items+
       '<div class="list-row"><div class="grow strong">Total menu</div><div class="price">'+rp(o.total)+'</div></div>'+
       '<div class="list-row"><div class="grow small muted">Komisi 8% · diterima lapak '+rp(o.total-komisiOf(o.total))+'</div>'+
       '<div class="small muted">-'+rp(komisiOf(o.total))+'</div></div>'+
       actions+
-      '<button type="button" class="btn btn-soft" data-chat="'+esc(o.pembeli)+'" style="margin-top:10px">Chat Pembeli (dalam aplikasi)</button></div>';
+      '<button type="button" class="btn btn-soft" data-chat="'+esc(o.pembeli)+'" data-chat-id="'+esc(o.id)+'" style="margin-top:10px">Chat Pembeli (dalam aplikasi)</button></div>';
   }).join("");
   var baru = orders.filter(function(o){ return o.status==="baru"; }).length;
   var cnt = $("nav-order-count");
@@ -951,6 +1023,7 @@ function renderOrders(){
       var o = orders.filter(function(x){ return x.id===b.getAttribute("data-id"); })[0];
       if(!o) return;
       var act = b.getAttribute("data-order");
+      if(mode==="real"){ aksiOrderReal(o, act); return; }
       if(act==="terima"){ o.status="proses"; stopAlarm(); toast("Pesanan "+o.pembeli+" diterima. Bunyi berhenti."); }
       if(act==="tolak"){ o.status="tolak"; stopAlarm(); toast("Pesanan "+o.pembeli+" ditolak (contoh)."); }
       if(act==="siap"){ o.status="siap"; toast("Pesanan "+o.pembeli+" ditandai siap (contoh)."); }
@@ -959,8 +1032,9 @@ function renderOrders(){
   });
   $("order-list").querySelectorAll("[data-chat]").forEach(function(b){
     b.addEventListener("click", function(){
-      showSheet("Chat dalam aplikasi — SEGERA",
-        "Chat dengan "+b.getAttribute("data-chat")+" akan ada di dalam aplikasi ReangJek. Fitur ini belum dibuat, jadi belum bisa dipakai. Nomor pembeli memang tidak ditampilkan di sini.");
+      if(mode==="real"){ bukaChatReal(b.getAttribute("data-chat-id"), b.getAttribute("data-chat")); return; }
+      showSheet("Chat dalam aplikasi (contoh)",
+        "Ini contoh dashboard. Chat asli dengan pembeli ada di dalam aplikasi ReangJek setelah masuk sebagai lapak; nomor pembeli memang tidak ditampilkan di sini.");
     });
   });
 }
@@ -987,13 +1061,14 @@ function totals(){
   return {count:aktif.length, omzet:omzet, komisi:komisiOf(omzet), bersih:omzet-komisiOf(omzet)};
 }
 function renderSummary(){
-  var t = totals();
+  var t = mode==="real" ? totalsHariIni() : totals();
   $("sum-pesanan").textContent = t.count;
   $("sum-omzet").textContent = rp(t.omzet);
   $("sum-komisi").textContent = rp(t.komisi);
   $("sum-bersih").textContent = rp(t.bersih);
 }
 function renderFinance(){
+  if(mode==="real"){ renderFinanceReal(); return; }
   var t = totals();
   $("fin-saldo").textContent = rp(t.bersih);
   $("fin-omzet").textContent = rp(t.omzet);
@@ -1010,7 +1085,7 @@ function renderFinance(){
 }
 
 /* ---------- toko + jadwal + laporan ---------- */
-previewPhoto("toko-foto","toko-foto-preview", function(d){ state.toko.foto = d; saveState(); });
+previewPhoto("toko-foto","toko-foto-preview", function(d){ state.toko.foto = d; if(mode==="contoh") saveState(); });
 function renderToko(){
   $("toko-nama").value = state.toko.nama;
   $("toko-jenis").value = state.toko.jenis;
@@ -1018,6 +1093,7 @@ function renderToko(){
   if(state.toko.foto){ var img=$("toko-foto-preview"); img.src=state.toko.foto; img.style.display="block"; }
 }
 $("btn-simpan-toko").addEventListener("click", function(){
+  if(mode==="real"){ simpanTokoReal(); return; }
   state.toko.nama = $("toko-nama").value.trim() || state.toko.nama;
   state.toko.jenis = $("toko-jenis").value;
   state.toko.wilayah = $("toko-wilayah").value.trim();
@@ -1042,6 +1118,7 @@ function renderSchedule(){
   });
 }
 $("btn-simpan-jadwal").addEventListener("click", function(){
+  if(mode==="real"){ simpanJadwalReal(); return; }
   document.querySelectorAll("#schedule-list .sched-row").forEach(function(row){
     var i = +row.getAttribute("data-sched");
     state.schedule[i].libur = row.querySelector(".sc-libur").checked;
@@ -1053,8 +1130,10 @@ $("btn-simpan-jadwal").addEventListener("click", function(){
   toast("Jadwal mangkal disimpan. Bisa diubah kapan saja.");
 });
 function renderLaporan(){
+  if(mode==="real"){ renderLaporanReal(); return; }
   var data = [["Sen",9],["Sel",11],["Rab",8],["Kam",13],["Jum",16],["Sab",19],["Min",10]];
   var max = 19;
+  $("laporan-total").textContent = data.reduce(function(a,d){ return a+d[1]; },0);
   $("laporan-bars").innerHTML = data.map(function(d){
     return '<div class="bar-row"><span class="day">'+d[0]+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.round(d[1]/max*100)+'%"></div></div><strong>'+d[1]+'</strong></div>';
   }).join("");
@@ -1068,23 +1147,812 @@ document.querySelectorAll("[data-segera]").forEach(function(b){
   });
 });
 
+/* ---------- data asli (auth + API) ---------- */
+/* Mode contoh tetap ada hanya untuk lihat-lihat sebelum masuk dan selalu
+   berlabel DATA CONTOH. Setelah masuk sebagai lapak_umkm, semua tab
+   memakai API asli: /api/lapak/profile, /api/resto/menu-crud,
+   /api/resto/orders, /api/resto/store-finance, /api/lapak/follow,
+   /api/shared/chat. Data contoh tidak dicampur ke akun asli. */
+var mode = "contoh";
+var contohSimpanan = { state: state, orders: orders, pencairan: pencairan };
+var real = {
+  user: null, profile: null, categories: [], variations: [],
+  finance: null, followers: null, knownBaruIds: null, pollTimer: null
+};
+var HARI_KEY = ["senin","selasa","rabu","kamis","jumat","sabtu","minggu"];
+
+function authSiap(){
+  return typeof firebase !== "undefined" && window.ReangAuth && window.ReangApi;
+}
+function pesanError(e, fallback){
+  return (e && e.message) ? e.message : (fallback || "Gagal. Periksa internet lalu coba lagi.");
+}
+function setModeBadges(){
+  document.querySelectorAll("[data-badge-contoh]").forEach(function(el){
+    el.classList.toggle("hidden", mode !== "contoh");
+  });
+  document.querySelectorAll("[data-badge-asli]").forEach(function(el){
+    el.classList.toggle("hidden", mode !== "real");
+  });
+  document.querySelectorAll("[data-contoh-only]").forEach(function(el){
+    el.classList.toggle("hidden", mode === "real");
+  });
+  $("btn-refresh-orders").classList.toggle("hidden", mode !== "real");
+  $("radius-note").textContent = mode === "real"
+    ? "Geser untuk mengubah. Tersimpan ke profil lapak asli (maksimal " +
+      ((real.profile && real.profile.deliveryRadiusMaxKm) || 5) + " km)."
+    : "Geser untuk mengubah radius antar (contoh, tersimpan di HP ini).";
+  $("menu-note").textContent = mode === "real"
+    ? "Menu asli lapakmu dari server. Foto dari galeri HP dikecilkan sebelum disimpan."
+    : "Menu contoh tersimpan di HP ini. Foto diambil dari galeri HP.";
+}
+function enterContoh(tab){
+  stopPolling();
+  mode = "contoh";
+  state = contohSimpanan.state;
+  orders = contohSimpanan.orders;
+  pencairan = contohSimpanan.pencairan;
+  $("verify-banner").classList.add("hidden");
+  setModeBadges();
+  renderAll();
+  enterApp(tab || "beranda", "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
+}
+function keluar(){
+  stopAlarm(); stopPolling();
+  mode = "contoh";
+  real.user = null; real.profile = null; real.knownBaruIds = null;
+  state = contohSimpanan.state;
+  orders = contohSimpanan.orders;
+  pencairan = contohSimpanan.pencairan;
+  setModeBadges();
+  var selesai = function(){
+    $("view-app").classList.add("hidden");
+    $("view-login").classList.remove("hidden");
+    showPanel("main");
+  };
+  if(authSiap() && firebase.auth().currentUser){
+    firebase.auth().signOut().then(selesai).catch(selesai);
+  }else{
+    selesai();
+  }
+}
+function statusLogin(teks){ $("login-status").innerHTML = teks; }
+function statusDaftar(teks){ $("daftar-auth-status").innerHTML = teks; }
+
+function loginGoogle(intent){
+  if(!authSiap()){
+    toast("Layanan masuk belum siap. Muat ulang halaman ini.");
+    return;
+  }
+  window.ReangAuth.signInWithGoogle().then(function(user){
+    if(user) return setelahMasuk(intent);
+    /* redirect: halaman dimuat ulang, sesi diteruskan onAuthStateChanged */
+  }).catch(function(){
+    toast("Masuk Google gagal. Buka halaman ini langsung di Chrome, atau pakai email.");
+  });
+}
+function loginEmail(email, pass){
+  if(!authSiap()){ toast("Layanan masuk belum siap. Muat ulang halaman ini."); return; }
+  if(!email || !pass){ toast("Isi email dan kata sandi dulu."); return; }
+  window.ReangAuth.auth.signInWithEmailAndPassword(email, pass).then(function(){
+    return setelahMasuk("main");
+  }).catch(function(){
+    $("email-status").innerHTML = "Masuk gagal. Periksa email dan kata sandi, atau daftarkan lapak dulu kalau belum punya akun.";
+  });
+}
+function setelahMasuk(intent){
+  return window.ReangApi.get("/api/auth/session").then(function(res){
+    var u = (res.data && res.data.user) || {};
+    real.user = u;
+    if(u.role === "lapak_umkm"){
+      return muatDataAsli().then(function(ok){
+        if(ok){
+          enterApp("beranda", "Masuk sebagai Lapak UMKM. Ini data asli lapakmu.");
+        }else{
+          showPanel("daftar");
+          statusDaftar("Akunmu sudah peran Lapak UMKM tapi profil lapaknya belum ada. Isi data lapak di bawah lalu kirim.");
+        }
+      });
+    }
+    if(u.role === "customer"){
+      showPanel("daftar");
+      statusDaftar("Kamu sudah masuk sebagai <strong>" + esc(u.email || "pembeli") +
+        "</strong>. Isi data lapak di bawah lalu tekan Kirim Pendaftaran. Setelah terkirim, lapak dicek dan diverifikasi admin.");
+      if(intent !== "daftar") toast("Akun ini belum punya lapak. Daftarkan lapak dulu ya.");
+      return;
+    }
+    $("view-app").classList.add("hidden");
+    $("view-login").classList.remove("hidden");
+    showPanel("main");
+    statusLogin("Akun ini berperan <strong>" + esc(u.role || "-") +
+      "</strong>, bukan Lapak UMKM, jadi dashboard lapak tidak dibuka. Keluar dari akun ini di halaman peranmu, atau masuk pakai akun lapak. Kamu tetap bisa lihat contoh dashboard di bawah.");
+  }).catch(function(e){
+    toast(pesanError(e, "Gagal memeriksa sesi. Muat ulang halaman ini."));
+  });
+}
+function submitDaftar(){
+  var nama = $("daftar-nama").value.trim();
+  var jenis = $("daftar-jenis").value;
+  var wilayah = $("daftar-wilayah").value.trim();
+  if(!nama || !wilayah){ toast("Isi nama lapak dan wilayah jualan dulu."); return; }
+  if(!authSiap()){ toast("Layanan masuk belum siap. Muat ulang halaman ini."); return; }
+  var email = $("daftar-email").value.trim();
+  var pass = $("daftar-pass").value;
+  var pastikanMasuk = function(){
+    if(firebase.auth().currentUser) return Promise.resolve();
+    if(!email || !pass){
+      return Promise.reject(new Error("Masuk dulu pakai Google, atau isi email dan kata sandi untuk buat akun."));
+    }
+    return window.ReangAuth.auth.createUserWithEmailAndPassword(email, pass)
+      .catch(function(e){
+        if(e && e.code === "auth/email-already-in-use"){
+          return window.ReangAuth.auth.signInWithEmailAndPassword(email, pass);
+        }
+        throw e;
+      });
+  };
+  statusDaftar("Mengirim pendaftaran lapak ke server…");
+  pastikanMasuk().then(function(){
+    return window.ReangApi.post("/api/lapak/profile", {
+      action: "REGISTER_LAPAK",
+      name: nama,
+      lapakType: jenis,
+      region: wilayah,
+      photoUrl: daftarFotoData || undefined
+    });
+  }).then(function(res){
+    var menuAwal = $("daftar-menu").value.trim();
+    var selesai = function(pesanMenu){
+      return muatDataAsli().then(function(){
+        enterApp("beranda", "Pendaftaran lapak terkirim. Lapak aktif setelah diverifikasi admin." + pesanMenu);
+      });
+    };
+    if(!menuAwal) return selesai("");
+    return buatMenuAwal(menuAwal).then(function(jumlah){
+      return selesai(jumlah ? " " + jumlah + " menu awal ikut tersimpan." : "");
+    }).catch(function(){
+      return selesai(" Menu awal belum tersimpan, tambahkan lewat tab Menu.");
+    });
+  }).catch(function(e){
+    statusDaftar("Pendaftaran belum terkirim: " + esc(pesanError(e)));
+  });
+}
+function buatMenuAwal(teks){
+  var baris = teks.split(/\n+/).map(function(x){ return x.trim(); }).filter(Boolean).slice(0, 20);
+  var items = [];
+  baris.forEach(function(line){
+    var m = line.match(/^(.*?)[\-\u2013:]\s*(?:Rp\.?\s*)?([\d.]+)\s*$/i);
+    if(m){
+      var harga = parseInt(m[2].replace(/\./g, ""), 10);
+      if(m[1].trim() && harga > 0) items.push({ name: m[1].trim().slice(0, 100), price: harga });
+    }
+  });
+  if(!items.length) return Promise.resolve(0);
+  return window.ReangApi.post("/api/resto/menu-crud", { action: "ADD_CATEGORY", name: "Menu Lapak" })
+    .catch(function(){ return null; })
+    .then(function(){
+      var rantai = Promise.resolve(0);
+      items.forEach(function(it){
+        rantai = rantai.then(function(jumlah){
+          return window.ReangApi.post("/api/resto/menu-crud", {
+            action: "SAVE_MENU", name: it.name, category: "Menu Lapak",
+            price: it.price, variationIds: [], isAvailable: true
+          }).then(function(){ return jumlah + 1; }).catch(function(){ return jumlah; });
+        });
+      });
+      return rantai;
+    });
+}
+
+/* ----- pemetaan data server ke bentuk tampilan ----- */
+function tsMs(v){
+  if(v == null) return null;
+  if(typeof v === "number") return v;
+  if(typeof v === "string"){ var t = Date.parse(v); return isNaN(t) ? null : t; }
+  if(typeof v === "object"){
+    if(typeof v._seconds === "number") return v._seconds * 1000;
+    if(typeof v.seconds === "number") return v.seconds * 1000;
+  }
+  return null;
+}
+function jamWib(ms){
+  if(!ms) return "-";
+  var d = new Date(ms + 7 * 60 * 60 * 1000);
+  var h = d.getUTCHours(), m = d.getUTCMinutes();
+  return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+}
+function petakanProfil(p){
+  var m = p.mangkalActive || null;
+  var expiresAt = m ? tsMs(m.expiresAt) : null;
+  var jadwal = p.mangkalSchedule || {};
+  var hariIniKey = HARI_KEY[(new Date(Date.now() + 7 * 3600 * 1000).getUTCDay() + 6) % 7];
+  state = {
+    toko: {
+      nama: p.name || "Lapak UMKM",
+      jenis: p.lapakType === "rumahan" ? "rumahan" : "keliling",
+      wilayah: p.region || p.district || "",
+      foto: p.photoUrl || ""
+    },
+    mangkal: {
+      open: Boolean(m && m.isActive),
+      libur: Boolean(jadwal[hariIniKey] && jadwal[hariIniKey].isLibur && !(m && m.isActive)),
+      tempat: (m && m.placeName) || (jadwal[hariIniKey] && jadwal[hariIniKey].placeName) || "",
+      tutup: expiresAt ? jamWib(expiresAt)
+        : ((jadwal[hariIniKey] && jadwal[hariIniKey].close) || "21:00"),
+      expiresAt: expiresAt
+    },
+    radius: p.deliveryRadiusKm || 5,
+    menus: [], /* diisi petakanMenu; menu contoh tidak boleh bocor ke akun asli */
+    schedule: HARI.map(function(hari, i){
+      var d = jadwal[HARI_KEY[i]] || {};
+      return {
+        hari: hari,
+        libur: Boolean(d.isLibur),
+        tempat: d.placeName || "",
+        buka: d.open || "16:00",
+        tutup: d.close || "21:00"
+      };
+    })
+  };
+  $("radius-range").max = p.deliveryRadiusMaxKm || 5;
+}
+function petakanMenu(data){
+  real.categories = data.categories || [];
+  real.variations = data.variations || [];
+  var grupById = {};
+  real.variations.forEach(function(g){ grupById[g.varId] = g; });
+  state.menus = (data.menus || []).map(function(m){
+    return {
+      id: m.menuId,
+      nama: m.name || "",
+      kategori: m.category || "",
+      harga: Number(m.price || 0),
+      habis: m.isAvailable === false,
+      foto: m.imageUrl || "",
+      variasi: (m.variationIds || []).map(function(id){
+        var g = grupById[id];
+        if(!g) return null;
+        return {
+          varId: g.varId,
+          nama: g.groupName || "",
+          wajib: Boolean(g.required),
+          mode: (g.maxChoose || 1) > 1 ? "banyak" : "satu",
+          min: g.minChoose || 0,
+          max: g.maxChoose || 1,
+          opsi: (g.options || []).map(function(o){
+            return { nama: o.label || "", harga: Number(o.extraPrice || 0) };
+          })
+        };
+      }).filter(Boolean)
+    };
+  });
+}
+function statusOrderUi(o){
+  var st = String(o.orderStatus || "").toUpperCase();
+  if(st === "WAITING_RESTO") return "baru";
+  if(st === "COMPLETED") return "selesai";
+  if(st === "REJECTED" || st === "CANCELLED") return "tolak";
+  if(o.kitchenReady) return "siap";
+  return "proses";
+}
+function petakanOrders(list){
+  orders = (list || []).map(function(o){
+    var ms = tsMs(o.createdAt);
+    return {
+      id: o.orderId,
+      kode: o.orderCode || "",
+      pembeli: o.customerFirstName || "Pembeli",
+      waktu: jamWib(ms),
+      createdMs: ms,
+      status: statusOrderUi(o),
+      rawStatus: String(o.orderStatus || "").toUpperCase(),
+      items: (o.items || []).map(function(it){
+        var catatan = "";
+        if(Array.isArray(it.variations) && it.variations.length){
+          catatan = it.variations.map(function(v){
+            return typeof v === "string" ? v : ((v.groupName || "") + ": " + (v.label || v.name || ""));
+          }).join(", ");
+        }else if(it.note || it.notes){
+          catatan = String(it.note || it.notes);
+        }
+        return {
+          nama: it.name || it.menuName || "Menu",
+          qty: Number(it.qty || it.quantity || 1),
+          harga: Number(it.price || 0),
+          catatan: catatan
+        };
+      }),
+      total: Number(o.itemsSubtotal || 0)
+    };
+  });
+}
+function muatDataAsli(){
+  return window.ReangApi.get("/api/lapak/profile").then(function(res){
+    real.profile = (res.data && (res.data.lapak || res.data.profile)) || null;
+    if(!real.profile) return false;
+    mode = "real";
+    orders = []; /* pesanan contoh tidak boleh bocor ke akun asli */
+    petakanProfil(real.profile);
+    return Promise.all([
+      window.ReangApi.get("/api/resto/menu-crud").catch(function(){ return null; }),
+      window.ReangApi.get("/api/resto/orders").catch(function(){ return null; }),
+      window.ReangApi.get("/api/resto/store-finance").catch(function(){ return null; }),
+      window.ReangApi.get("/api/lapak/follow").catch(function(){ return null; })
+    ]).then(function(hasil){
+      if(hasil[0] && hasil[0].data) petakanMenu(hasil[0].data);
+      if(hasil[1] && hasil[1].data) petakanOrders(hasil[1].data.orders);
+      real.finance = hasil[2] && hasil[2].data ? hasil[2].data : null;
+      real.followers = hasil[3] && hasil[3].data ? hasil[3].data : null;
+      real.knownBaruIds = {};
+      orders.forEach(function(o){ if(o.status === "baru") real.knownBaruIds[o.id] = true; });
+      var banner = $("verify-banner");
+      var vs = real.profile.verificationStatus || real.profile.status;
+      if(vs === "pending"){
+        banner.textContent = "Lapakmu menunggu verifikasi admin. Kamu sudah bisa isi menu dan jadwal; Mulai Mangkal dan terima pesanan aktif setelah diverifikasi.";
+        banner.classList.remove("hidden");
+      }else if(vs === "rejected" || vs === "suspended"){
+        banner.textContent = "Lapakmu berstatus " + vs + ". Hubungi admin ReangJek untuk keterangan.";
+        banner.classList.remove("hidden");
+      }else{
+        banner.classList.add("hidden");
+      }
+      setModeBadges();
+      renderAll();
+      mulaiPolling();
+      return true;
+    });
+  }).catch(function(e){
+    if(e && (e.code === "LAPAK_NOT_FOUND" || e.status === 404)) return false;
+    throw e;
+  });
+}
+function mulaiPolling(){
+  stopPolling();
+  real.pollTimer = setInterval(function(){
+    if(mode === "real" && !document.hidden) refreshOrders(true);
+  }, 45000);
+}
+function stopPolling(){
+  if(real.pollTimer){ clearInterval(real.pollTimer); real.pollTimer = null; }
+}
+function refreshOrders(umumkanBaru){
+  return window.ReangApi.get("/api/resto/orders").then(function(res){
+    petakanOrders(res.data && res.data.orders);
+    var adaBaru = false;
+    orders.forEach(function(o){
+      if(o.status === "baru" && real.knownBaruIds && !real.knownBaruIds[o.id]) adaBaru = true;
+    });
+    real.knownBaruIds = {};
+    orders.forEach(function(o){ if(o.status === "baru") real.knownBaruIds[o.id] = true; });
+    renderOrders(); renderSummary(); renderFinance(); renderLaporan();
+    if(umumkanBaru && adaBaru){
+      startAlarm();
+      toast("Pesanan baru masuk! Buka tab Pesanan lalu tekan Terima.");
+    }
+  }).catch(function(){ /* polling diam; tombol muat ulang memberi pesan */ });
+}
+$("btn-refresh-orders").addEventListener("click", function(){
+  refreshOrders(false).then(function(){ toast("Pesanan asli dimuat ulang."); });
+});
+function refreshMenus(){
+  return window.ReangApi.get("/api/resto/menu-crud").then(function(res){
+    petakanMenu(res.data || {});
+    renderMenus(); renderStokCepat();
+  });
+}
+function refreshFinance(){
+  return window.ReangApi.get("/api/resto/store-finance").then(function(res){
+    real.finance = res.data || null;
+    renderFinance();
+  }).catch(function(){});
+}
+function refreshProfil(){
+  return window.ReangApi.get("/api/lapak/profile").then(function(res){
+    real.profile = (res.data && (res.data.lapak || res.data.profile)) || real.profile;
+    var menus = state.menus;
+    petakanProfil(real.profile);
+    state.menus = menus;
+    setModeBadges();
+    renderAll();
+  });
+}
+
+/* ----- aksi asli: mangkal / jadwal / radius / profil ----- */
+function mangkalReal(){
+  var m = state.mangkal;
+  if(m.open && !mangkalExpired() && !m.libur){
+    window.ReangApi.post("/api/lapak/profile", { action: "STOP_MANGKAL" })
+      .then(function(){ return refreshProfil(); })
+      .then(function(){ toast("Lapak ditutup. Pembeli tidak bisa pesan lagi."); })
+      .catch(function(e){ toast(pesanError(e)); });
+    return;
+  }
+  var tempat = $("mangkal-tempat").value.trim() || m.tempat;
+  var tutup = $("mangkal-tutup").value || m.tutup;
+  if(!tempat){ toast("Isi dulu nama tempat mangkal hari ini."); return; }
+  if(!tutup){ toast("Isi dulu jam tutup mangkal."); return; }
+  if(!navigator.geolocation){
+    toast("HP ini tidak memberi titik lokasi. Mulai Mangkal butuh titik mangkal asli.");
+    return;
+  }
+  toast("Mengambil titik lokasi mangkal…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    window.ReangApi.post("/api/lapak/profile", {
+      action: "START_MANGKAL",
+      placeName: tempat,
+      lat: pos.coords.latitude,
+      lng: pos.coords.longitude,
+      closeTime: tutup
+    }).then(function(){ return refreshProfil(); })
+      .then(function(){ toast("Mulai mangkal di " + tempat + " sampai jam " + tutup + "."); })
+      .catch(function(e){ toast(pesanError(e)); });
+  }, function(){
+    toast("Izin lokasi ditolak. Mulai Mangkal butuh titik lokasi asli supaya pembeli dan driver tidak salah tempat.");
+  }, { enableHighAccuracy: true, timeout: 15000 });
+}
+function hariIniKey(){
+  return HARI_KEY[(new Date(Date.now() + 7 * 3600 * 1000).getUTCDay() + 6) % 7];
+}
+function jadwalHariIni(){
+  var idx = HARI_KEY.indexOf(hariIniKey());
+  return state.schedule[idx] || { buka: "16:00", tutup: "21:00", tempat: "" };
+}
+function simpanTitikReal(){
+  var tempat = $("mangkal-tempat").value.trim();
+  var tutup = $("mangkal-tutup").value || state.mangkal.tutup;
+  var jadwal = jadwalHariIni();
+  var body = { action: "UPDATE_SCHEDULE", day: hariIniKey(),
+    open: jadwal.buka || "16:00", close: tutup, placeName: tempat };
+  window.ReangApi.post("/api/lapak/profile", body)
+    .then(function(){ return refreshProfil(); })
+    .then(function(){ toast("Tempat dan jam tutup hari ini disimpan ke jadwal. Tekan Mulai Mangkal saat benar-benar buka."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+function perpanjangReal(){
+  window.ReangApi.post("/api/lapak/profile", { action: "EXTEND_MANGKAL", minutes: 60 })
+    .then(function(){ return refreshProfil(); })
+    .then(function(){ toast("Jam tutup mangkal diperpanjang 1 jam."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+function liburReal(){
+  var tutupDulu = state.mangkal.open
+    ? window.ReangApi.post("/api/lapak/profile", { action: "STOP_MANGKAL" }).catch(function(){})
+    : Promise.resolve();
+  tutupDulu.then(function(){
+    return window.ReangApi.post("/api/lapak/profile",
+      { action: "UPDATE_SCHEDULE", day: hariIniKey(), isLibur: true });
+  }).then(function(){ return refreshProfil(); })
+    .then(function(){ toast("Hari ini ditandai libur. Jadwal hari lain tidak berubah."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+function simpanRadiusReal(km){
+  window.ReangApi.post("/api/lapak/profile", { action: "UPDATE_PROFILE", deliveryRadiusKm: km })
+    .then(function(res){
+      real.profile = (res.data && (res.data.lapak || res.data.profile)) || real.profile;
+      state.radius = (real.profile && real.profile.deliveryRadiusKm) || km;
+      $("radius-range").value = state.radius;
+      $("radius-val").textContent = state.radius;
+      renderMangkal();
+      toast("Radius antar disimpan: " + state.radius + " km.");
+    })
+    .catch(function(e){ toast(pesanError(e)); refreshProfil(); });
+}
+function simpanTokoReal(){
+  var body = {
+    action: "UPDATE_PROFILE",
+    name: $("toko-nama").value.trim(),
+    lapakType: $("toko-jenis").value,
+    region: $("toko-wilayah").value.trim()
+  };
+  if(state.toko.foto) body.photoUrl = state.toko.foto;
+  window.ReangApi.post("/api/lapak/profile", body)
+    .then(function(){ return refreshProfil(); })
+    .then(function(){ toast("Profil lapak asli disimpan."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+function simpanJadwalReal(){
+  var jadwal = {};
+  document.querySelectorAll("#schedule-list .sched-row").forEach(function(row){
+    var i = +row.getAttribute("data-sched");
+    var libur = row.querySelector(".sc-libur").checked;
+    jadwal[HARI_KEY[i]] = libur
+      ? { isLibur: true }
+      : {
+          isLibur: false,
+          placeName: row.querySelector(".sc-tempat").value.trim(),
+          open: row.querySelector(".sc-buka").value,
+          close: row.querySelector(".sc-tutup").value
+        };
+  });
+  window.ReangApi.post("/api/lapak/profile", { action: "UPDATE_SCHEDULE", mangkalSchedule: jadwal })
+    .then(function(){ return refreshProfil(); })
+    .then(function(){ toast("Jadwal mangkal asli disimpan. Bisa diubah kapan saja."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+
+/* ----- aksi asli: menu + variasi ----- */
+function toggleStokReal(m){
+  window.ReangApi.post("/api/resto/menu-crud", { action: "TOGGLE_STOCK", menuId: m.id })
+    .then(function(){ return refreshMenus(); })
+    .then(function(){ toast(m.habis ? m.nama + " tersedia lagi." : m.nama + " ditandai HABIS."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+function hapusMenuReal(id){
+  window.ReangApi.delete("/api/resto/menu-crud?menuId=" + encodeURIComponent(id))
+    .then(function(){ return refreshMenus(); })
+    .then(function(){ toast("Menu asli dihapus dari katalog."); })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+function tandaTanganGrup(g){
+  return [g.nama.toLowerCase(), g.wajib ? "wajib" : "opsional", g.min, g.max,
+    g.opsi.map(function(o){ return o.nama.toLowerCase() + ":" + o.harga; }).join("|")].join("::");
+}
+function pastikanGrupVariasi(groups){
+  var ids = [];
+  var rantai = Promise.resolve();
+  groups.forEach(function(g){
+    rantai = rantai.then(function(){
+      var cocok = real.variations.filter(function(v){
+        return tandaTanganGrup({
+          nama: v.groupName || "", wajib: Boolean(v.required),
+          min: v.minChoose || 0, max: v.maxChoose || 1,
+          opsi: (v.options || []).map(function(o){
+            return { nama: o.label || "", harga: Number(o.extraPrice || 0) };
+          })
+        }) === tandaTanganGrup(g);
+      })[0];
+      if(cocok){ ids.push(cocok.varId); return; }
+      return window.ReangApi.post("/api/resto/menu-crud", {
+        action: "ADD_VARIATION",
+        groupName: g.nama,
+        required: g.wajib,
+        minChoose: g.min,
+        maxChoose: g.max,
+        options: g.opsi.map(function(o){ return { label: o.nama, extraPrice: o.harga }; })
+      }).then(function(res){
+        real.variations = (res.data && res.data.variations) || real.variations;
+        var baru = real.variations[real.variations.length - 1];
+        if(baru) ids.push(baru.varId);
+      });
+    });
+  });
+  return rantai.then(function(){ return ids; });
+}
+function simpanMenuReal(data, menuId){
+  var kategoriBaru = real.categories.indexOf(data.kategori) === -1;
+  var langkahKategori = kategoriBaru
+    ? window.ReangApi.post("/api/resto/menu-crud", { action: "ADD_CATEGORY", name: data.kategori })
+        .then(function(res){ real.categories = (res.data && res.data.categories) || real.categories; })
+        .catch(function(e){
+          if(e && e.code === "DUPLICATE_CATEGORY") return;
+          throw e;
+        })
+    : Promise.resolve();
+  langkahKategori.then(function(){
+    return pastikanGrupVariasi(data.variasi || []);
+  }).then(function(variationIds){
+    var lama = menuId ? state.menus.filter(function(x){ return x.id === menuId; })[0] : null;
+    return window.ReangApi.post("/api/resto/menu-crud", {
+      action: "SAVE_MENU",
+      menuId: menuId || undefined,
+      name: data.nama,
+      category: data.kategori,
+      price: data.harga,
+      imageUrl: data.foto || "",
+      variationIds: variationIds,
+      isAvailable: lama ? !lama.habis : true
+    });
+  }).then(function(){
+    $("menu-form-card").classList.add("hidden");
+    return refreshMenus();
+  }).then(function(){
+    toast(menuId ? "Menu asli diubah." : "Menu asli ditambah ke katalog lapak.");
+  }).catch(function(e){ toast(pesanError(e)); });
+}
+
+/* ----- aksi asli: pesanan + chat ----- */
+function aksiOrderReal(o, act){
+  var peta = { terima: "ACCEPT_ORDER", tolak: "REJECT_ORDER", siap: "MARK_READY" };
+  var body = { action: peta[act], orderId: o.id };
+  if(act === "tolak") body.reason = "Stok menu habis / lapak tutup sementara";
+  window.ReangApi.post("/api/resto/orders", body)
+    .then(function(){
+      stopAlarm();
+      return refreshOrders(false);
+    })
+    .then(function(){
+      refreshFinance();
+      toast(act === "terima" ? "Pesanan " + o.pembeli + " diterima. Driver akan dipanggil sistem."
+        : act === "tolak" ? "Pesanan " + o.pembeli + " ditolak."
+        : "Pesanan " + o.pembeli + " ditandai siap diambil driver.");
+    })
+    .catch(function(e){ toast(pesanError(e)); });
+}
+var chatOrderId = null;
+function bukaChatReal(orderId, nama){
+  chatOrderId = orderId;
+  $("sheet-title").textContent = "Chat dengan " + (nama || "Pembeli");
+  $("sheet-body").textContent = "Chat dalam aplikasi. Nomor pembeli tidak ditampilkan; jangan kirim nomor HP di chat.";
+  $("chat-list").classList.remove("hidden");
+  $("chat-form").classList.remove("hidden");
+  $("chat-list").innerHTML = '<p class="small muted">Memuat pesan…</p>';
+  $("sheet-back").classList.add("show");
+  muatChatReal();
+}
+function muatChatReal(){
+  if(!chatOrderId) return;
+  window.ReangApi.get("/api/shared/chat?orderId=" + encodeURIComponent(chatOrderId))
+    .then(function(res){
+      var msgs = (res.data && res.data.messages) || [];
+      $("chat-list").innerHTML = msgs.length ? msgs.map(function(m){
+        var dariSaya = m.senderRole === "lapak_umkm" || m.senderRole === "resto";
+        return '<div style="display:flex;justify-content:' + (dariSaya ? "flex-end" : "flex-start") + ';margin:6px 0">' +
+          '<div style="max-width:82%;padding:10px 13px;border-radius:16px;background:' +
+          (dariSaya ? "var(--tosca-soft)" : "#f1f5f5") + '">' +
+          '<div class="small muted">' + esc(m.senderName || (dariSaya ? "Lapak" : "Pembeli")) + '</div>' +
+          '<div>' + esc(m.text || "") + '</div></div></div>';
+      }).join("") : '<p class="small muted">Belum ada pesan. Tulis pesan pertama di bawah.</p>';
+      $("chat-list").scrollTop = $("chat-list").scrollHeight;
+    })
+    .catch(function(e){
+      $("chat-list").innerHTML = '<p class="small muted">' + esc(pesanError(e, "Chat belum bisa dimuat.")) + '</p>';
+    });
+}
+$("chat-send").addEventListener("click", function(){
+  var teks = $("chat-input").value.trim();
+  if(!teks || !chatOrderId) return;
+  window.ReangApi.post("/api/shared/chat", { orderId: chatOrderId, text: teks })
+    .then(function(){
+      $("chat-input").value = "";
+      muatChatReal();
+    })
+    .catch(function(e){ toast(pesanError(e)); });
+});
+$("sheet-close").addEventListener("click", function(){
+  $("chat-list").classList.add("hidden");
+  $("chat-form").classList.add("hidden");
+  chatOrderId = null;
+});
+
+/* ----- ringkasan / keuangan / laporan asli ----- */
+function awalHariWibMs(){
+  var wib = new Date(Date.now() + 7 * 3600 * 1000);
+  return Date.UTC(wib.getUTCFullYear(), wib.getUTCMonth(), wib.getUTCDate()) - 7 * 3600 * 1000;
+}
+function totalsHariIni(){
+  var mulai = awalHariWibMs();
+  var hariIni = orders.filter(function(o){ return o.createdMs && o.createdMs >= mulai; });
+  var omzet = hariIni.filter(function(o){ return o.status !== "tolak"; })
+    .reduce(function(s, o){ return s + o.total; }, 0);
+  return { count: hariIni.length, omzet: omzet, komisi: komisiOf(omzet), bersih: omzet - komisiOf(omzet) };
+}
+function renderFinanceReal(){
+  var stats = (real.finance && real.finance.stats) || {};
+  var omzet = Number(stats.totalGrossSales || 0);
+  var persen = Number(stats.commissionPercent || 8);
+  var komisi = Math.round(omzet * persen / 100);
+  $("fin-saldo").textContent = rp(Number(stats.withdrawableBalance || 0));
+  $("fin-omzet").textContent = rp(omzet);
+  $("fin-komisi").textContent = rp(komisi);
+  var selesai = orders.filter(function(o){ return o.status === "selesai"; });
+  $("fin-rows").innerHTML = selesai.length ? selesai.map(function(o){
+    var k = Math.round(o.total * persen / 100);
+    return '<tr><td>' + esc(o.pembeli) + ' · ' + esc(o.waktu) + '</td><td class="num">' + rp(o.total) +
+      '</td><td class="num">-' + rp(k) + '</td><td class="num strong">' + rp(o.total - k) + '</td></tr>';
+  }).join("") : '<tr><td colspan="4" class="muted">Belum ada pesanan selesai. Komisi ' + persen +
+    '% dihitung dari total menu pesanan selesai.</td></tr>';
+  var wd = (real.finance && real.finance.withdrawals) || [];
+  $("pencairan-list").innerHTML = wd.length ? wd.map(function(w){
+    var ms = tsMs(w.createdAt);
+    var tgl = ms ? new Date(ms + 7 * 3600 * 1000).toISOString().slice(0, 10) : "-";
+    return '<div class="list-row"><div class="grow"><div class="strong">' + rp(Number(w.amount || 0)) +
+      '</div><div class="small muted">' + esc(tgl) + '</div></div>' +
+      '<span class="badge ' + (w.status === "APPROVED" ? "badge-selesai" : "badge-baru") + '">' +
+      esc(w.status || "PENDING") + '</span></div>';
+  }).join("") : '<p class="small muted">Belum ada riwayat pencairan.</p>';
+}
+function renderLaporanReal(){
+  var mulai = awalHariWibMs() - 6 * 24 * 3600 * 1000;
+  var namaHari = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+  var data = [];
+  for(var i = 0; i < 7; i++){
+    var awal = mulai + i * 24 * 3600 * 1000;
+    var jumlah = orders.filter(function(o){
+      return o.createdMs && o.createdMs >= awal && o.createdMs < awal + 24 * 3600 * 1000;
+    }).length;
+    data.push([namaHari[new Date(awal + 7 * 3600 * 1000).getUTCDay()], jumlah]);
+  }
+  var max = Math.max(1, Math.max.apply(null, data.map(function(d){ return d[1]; })));
+  $("laporan-bars").innerHTML = data.map(function(d){
+    return '<div class="bar-row"><span class="day">' + d[0] + '</span><div class="bar-track">' +
+      '<div class="bar-fill" style="width:' + Math.round(d[1] / max * 100) + '%"></div></div><strong>' +
+      d[1] + '</strong></div>';
+  }).join("");
+  $("laporan-total").textContent = data.reduce(function(a, d){ return a + d[1]; }, 0);
+  var hitung = {};
+  orders.forEach(function(o){
+    o.items.forEach(function(it){ hitung[it.nama] = (hitung[it.nama] || 0) + it.qty; });
+  });
+  var terlaris = Object.keys(hitung).sort(function(a, b){ return hitung[b] - hitung[a]; })[0];
+  $("laporan-terlaris").textContent = terlaris || "Belum ada pesanan";
+}
+function renderIkutiQr(){
+  var link = location.origin + "/makanan";
+  $("qr-link").textContent = mode === "real"
+    ? "Tautan katalog ReangFood: " + link + " — lapakmu tampil di sana saat sedang mangkal dan sudah terverifikasi."
+    : "Contoh: tautan katalog lapak akan tampil di sini setelah masuk sebagai lapak.";
+  if(mode === "real" && real.followers){
+    $("follow-count").textContent = real.followers.followerCount || 0;
+    var list = real.followers.followers || [];
+    $("follow-list").innerHTML = list.length ? list.map(function(f){
+      return '<div class="list-row"><div class="grow"><div class="strong">' +
+        esc(f.firstName || "Pembeli") + '</div></div></div>';
+    }).join("") : '<p class="small muted">Belum ada pengikut. Pembeli bisa mengikuti lapakmu dari katalog.</p>';
+  }else{
+    $("follow-count").textContent = "—";
+    $("follow-list").innerHTML = '<p class="small muted">Jumlah pengikut asli tampil setelah masuk sebagai lapak.</p>';
+  }
+}
+$("btn-salin-link").addEventListener("click", function(){
+  var link = location.origin + "/makanan";
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).then(function(){ toast("Tautan lapak disalin."); })
+      .catch(function(){ toast(link); });
+  }else{
+    toast(link);
+  }
+});
+
 /* ---------- init ---------- */
 function renderAll(){
   $("radius-range").value = state.radius;
   $("radius-val").textContent = state.radius;
   renderMangkal(); renderStokCepat(); renderMenus(); renderOrders();
-  renderSummary(); renderFinance(); renderToko(); renderSchedule(); renderLaporan();
+  renderSummary(); renderFinance(); renderToko(); renderSchedule(); renderLaporan(); renderIkutiQr();
 }
+setModeBadges();
 renderAll();
 (function initFromQuery(){
   var params = new URLSearchParams(location.search);
   var tab = params.get("tab");
   var valid = ["beranda","pesanan","menu","toko","keuangan"];
-  if(tab && valid.indexOf(tab) !== -1){
-    enterApp(tab, "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
-  }else{
-    showPanel("main");
+  var mauDaftar = params.get("daftar") === "1";
+  showPanel(mauDaftar ? "daftar" : "main");
+  if(!authSiap()){
+    if(tab && valid.indexOf(tab) !== -1) enterContoh(tab);
+    return;
   }
+  var sesiDicek = false;
+  firebase.auth().onAuthStateChanged(function(user){
+    if(sesiDicek) return;
+    sesiDicek = true;
+    if(!user){
+      if(tab && valid.indexOf(tab) !== -1 && !mauDaftar) enterContoh(tab);
+      return;
+    }
+    /* Sudah masuk: peran lapak membuka data asli, pembeli diarahkan daftar.
+       Tab tujuan dipertahankan untuk akun lapak. */
+    window.ReangApi.get("/api/auth/session").then(function(res){
+      var u = (res.data && res.data.user) || {};
+      real.user = u;
+      if(u.role === "lapak_umkm"){
+        return muatDataAsli().then(function(ok){
+          if(ok) enterApp(valid.indexOf(tab) !== -1 ? tab : "beranda",
+            "Masuk sebagai Lapak UMKM. Ini data asli lapakmu.");
+          else { showPanel("daftar"); statusDaftar("Profil lapakmu belum ada. Isi data lapak di bawah lalu kirim."); }
+        });
+      }
+      if(mauDaftar || u.role === "customer"){
+        showPanel("daftar");
+        statusDaftar("Kamu sudah masuk sebagai <strong>" + esc(u.email || "pembeli") +
+          "</strong>. Isi data lapak di bawah lalu tekan Kirim Pendaftaran.");
+      }else if(tab && valid.indexOf(tab) !== -1){
+        enterContoh(tab);
+      }
+    }).catch(function(){
+      if(tab && valid.indexOf(tab) !== -1 && !mauDaftar) enterContoh(tab);
+    });
+  });
 })();
 </script>
 <script src="/assets/mangga-img.js"></script><script>(function(){function isi(){if(!window.RJ_MANGGA_IMG)return;document.querySelectorAll('img[data-mangga]').forEach(function(i){var s=window.RJ_MANGGA_IMG[i.getAttribute('data-mangga')];if(s&&i.getAttribute('src')!==s)i.src=s;});}isi();new MutationObserver(isi).observe(document.body,{childList:true,subtree:true});})();</script>

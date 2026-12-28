@@ -2,7 +2,7 @@
 <link rel='stylesheet' href='/assets/customer-premium.css'></head><body><div class='cp-wrap'>
 <a href='/' style='font-size:22px;text-decoration:none'>←</a><h1 style='display:inline;margin-left:12px'>Cek Resi Paket</h1>
 <div class='cp-last'><b id='resi'>RESI: -</b><p id='st' style='color:var(--mut)'>Memuat status…</p></div>
-<div class='cp-last'><h3>Status Pengiriman</h3><p>✓ Pesanan Dibuat</p><p>✓ Dijemput Driver</p><p>● Dalam Perjalanan</p><p style='color:var(--mut)'>○ Diterima Penerima</p>
+<div class='cp-last'><h3>Status Pengiriman</h3><div id='tl'><p style='color:var(--mut)'>Masuk sebagai pengirim untuk melihat status asli paket ini.</p></div>
 <p><a href='/bantuan'>Chat Bantuan</a></p></div>
 <button style='width:100%;padding:16px' onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Tautan resi disalin')">Salin Resi &amp; Bagikan</button></div>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
@@ -10,6 +10,21 @@
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
 <script>var id=new URLSearchParams(location.search).get('id')||'';
 document.getElementById('resi').textContent='RESI: '+(id||'belum ada');
-firebase.auth().onAuthStateChanged(async function(u){if(!u||!id)return;
-try{var r=await window.ReangApi.get('/api/customer/order-list');var os=(r&&(r.orders||r.data&&r.data.orders))||[];
-var o=os.filter(function(x){return x.id===id})[0];if(o)document.getElementById('st').textContent='Status: '+(o.status||'-')}catch(e){}});</script><script src='/assets/customer-premium.js'></script></body></html>
+var TAHAP=[['Pesanan Dibuat',0],['Mencari Driver',1],['Dijemput Driver',2],['Dalam Perjalanan',3],['Diterima Penerima',4]];
+var IDX={searching_driver:1,waiting_resto:1,driver_assigned:1,driver_arrived:2,picked_up:3,on_trip:3,in_progress:3,completed:4};
+function gambar(status){
+  var idx=status==='cancelled'?-1:(IDX[status]!=null?IDX[status]:0);
+  document.getElementById('tl').innerHTML=status==='cancelled'
+    ? '<p>✕ Pesanan dibatalkan</p>'
+    : TAHAP.map(function(t){var i=t[1];
+        return '<p style="'+(i>idx?'color:var(--mut)':'')+'">'+(i<idx?'✓':i===idx?'●':'○')+' '+t[0]+'</p>';}).join('');
+  document.getElementById('st').textContent='Status: '+status;
+}
+firebase.auth().onAuthStateChanged(async function(u){
+  if(!id){document.getElementById('st').textContent='Tautan resi tidak lengkap.';return;}
+  if(!u){document.getElementById('st').textContent='Masuk dulu sebagai pengirim untuk melihat status.';return;}
+  try{var r=await window.ReangApi.get('/api/customer/order-list');var os=(r&&(r.orders||r.data&&r.data.orders))||[];
+  var o=os.filter(function(x){return x.id===id||x.orderCode===id})[0];
+  if(o)gambar(o.status||'-');
+  else document.getElementById('st').textContent='Resi tidak ditemukan di akun ini.';
+  }catch(e){document.getElementById('st').textContent='Status belum bisa dimuat. Coba lagi.';}});</script><script src='/assets/customer-premium.js'></script></body></html>

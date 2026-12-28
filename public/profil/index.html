@@ -1,24 +1,24 @@
 <!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Profil — ReangJek</title>
 <link rel='stylesheet' href='/assets/mangga.css'></head><body>
 <header class='mg-pagehead mg-profile-head'><img class='latar' data-mangga='latar' alt=''><div class='mg-pagehead-in'>
-<div class='mg-profile'><span class='mg-ava-wrap'><span class='mg-ava' id='mgAva'>A</span><img class='mg-ava-frame' data-mangga='bingkai' alt=''></span><div class='mg-profile-txt'><div class='mg-profile-nama' id='mgNama'>Andri</div>
-<div class='mg-profile-email' id='mgKontak'>+62 812-3456-7890 • andri@email.com</div><div class='mg-profile-status'><span>Pelanggan Setia • Member Emas</span><span class='mg-medali' aria-hidden='true'>🏅</span></div></div></div>
+<div class='mg-profile'><span class='mg-ava-wrap'><span class='mg-ava' id='mgAva'>A</span><img class='mg-ava-frame' data-mangga='bingkai' alt=''></span><div class='mg-profile-txt'><div class='mg-profile-nama' id='mgNama'>Memuat…</div>
+<div class='mg-profile-email' id='mgKontak'></div><div class='mg-profile-status'><span id='mgStatus'>Pelanggan ReangJek</span><span class='mg-medali' aria-hidden='true'>🏅</span></div></div></div>
 </div></header>
 <main class='mg-sheet'>
-<section class='mg-stats'><div><small>ReangPay</small><b>Rp 150.000</b></div><div><small>Poin Reang</small><b>2.450</b></div><div><small>Voucher</small><b>3 Tiket</b></div></section>
+<section class='mg-stats'><div><small>ReangPay</small><b id='pfSaldo'>—</b></div><div><small>Poin Reang</small><b id='pfPoin'>—</b></div><div><small>Voucher</small><b id='pfVoucher'>—</b></div></section>
 <h2 class='mg-secttl'>Akun &amp; Keamanan</h2>
 <nav class='mg-menu'>
-<a href='#' onclick="alert('Ubah profil SEGERA.');return false"><span class='mg-akt'><img data-mangga='avatar' alt=''>Ubah Profil</span><span class='chev'>›</span></a>
-<a href='#' onclick="alert('Alamat tersimpan SEGERA.');return false"><span class='mg-akt'><img data-mangga='pin' alt=''><span>Alamat Tersimpan<small>Jl. Jenderal Sudirman, Rumah, Kantor</small></span></span><span class='chev'>›</span></a>
-<a href='/dompet'><span class='mg-akt'><img data-mangga='qris' alt=''><span>Metode Pembayaran<small>ReangPay, Bank, Tunai</small></span></span><span class='chev'>›</span></a>
+<a href='#' id='pfUbah'><span class='mg-akt'><img data-mangga='avatar' alt=''>Ubah Profil</span><span class='chev'>›</span></a>
+<a href='#' id='pfAlamat'><span class='mg-akt'><img data-mangga='pin' alt=''><span>Alamat Tersimpan<small id='pfAlamatRingkas'>Belum ada alamat tersimpan</small></span></span><span class='chev'>›</span></a>
+<a href='/dompet'><span class='mg-akt'><img data-mangga='qris' alt=''><span>Metode Pembayaran<small>Tunai, QRIS, Transfer SeaBank</small></span></span><span class='chev'>›</span></a>
 <a href='#' onclick="alert('Keamanan akun mengikuti login Google/email.');return false"><span class='mg-akt'><img data-mangga='keamanan' alt=''>Keamanan Akun &amp; PIN</span><span class='chev'>›</span></a>
 </nav>
 <h2 class='mg-secttl'>Aktivitas &amp; Reward</h2>
 <nav class='mg-menu'>
 <a href='/pesanan'><span class='mg-akt'><img data-mangga='riwayat' alt=''>Riwayat Transaksi</span><span class='chev'>›</span></a>
-<a href='#' onclick="alert('ReangMisi SEGERA hadir.');return false"><span class='mg-akt'><img data-mangga='koin' alt=''>Tantangan &amp; ReangMisi</span><span class='chev'>›</span></a>
-<a href='#' onclick="alert('Promo dan kupon SEGERA hadir.');return false"><span class='mg-akt'><img data-mangga='voucher' alt=''>Promo &amp; Kupon Saya</span><span class='chev'>›</span></a>
-<a href='#' onclick="alert('Undang teman SEGERA hadir.');return false"><span class='mg-akt'><img data-mangga='undang' alt=''>Undang Teman &amp; Dapat Saldo</span><span class='chev'>›</span></a>
+<a href='/#misi' id='pfMisi'><span class='mg-akt'><img data-mangga='koin' alt=''>Tantangan &amp; ReangMisi</span><span class='chev'>›</span></a>
+<a href='/dompet'><span class='mg-akt'><img data-mangga='voucher' alt=''>Promo &amp; Kupon Saya</span><span class='chev'>›</span></a>
+<a href='#' id='pfUndang'><span class='mg-akt'><img data-mangga='undang' alt=''>Undang Teman</span><span class='chev'>›</span></a>
 </nav>
 <h2 class='mg-secttl'>Bantuan &amp; Informasi</h2>
 <nav class='mg-menu'>
@@ -29,9 +29,75 @@
 <a href='#' onclick="alert('ReangJek, dari Indramayu untuk Indramayu.');return false"><span class='mg-akt'><img data-mangga='info' alt=''>Tentang ReangJek</span><span class='chev'>›</span></a>
 <button type='button' id='mgKeluar' style='color:#d32f2f;font-weight:700'><span class='mg-akt'><img data-mangga='keluar' alt=''>Keluar Akun</span></button>
 </nav>
-<p class='mg-muted' style='text-align:center'>ReangJek<br><small>Data contoh</small></p></main>
+<p class='mg-muted' style='text-align:center'>ReangJek<br><small>Bangga Produk Indramayu</small></p></main>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
-<script>firebase.auth().onAuthStateChanged(function(u){if(u){var n=u.displayName||'Pengguna ReangJek';document.getElementById('mgNama').textContent=n;document.getElementById('mgAva').textContent=n.charAt(0).toUpperCase();if(u.email)document.getElementById('mgKontak').textContent=u.email;}});</script>
+<script>
+(function(){
+  var me=null;
+  function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+  function tampil(u){
+    var n=(me&&me.name)||(u&&u.displayName)||'Pengguna ReangJek';
+    document.getElementById('mgNama').textContent=n;
+    document.getElementById('mgAva').textContent=n.charAt(0).toUpperCase();
+    var kontak=[me&&me.phone,u&&u.email].filter(Boolean).join(' • ');
+    document.getElementById('mgKontak').textContent=kontak;
+    if(me&&me.role)document.getElementById('mgStatus').textContent=
+      me.role==='lapak_umkm'?'Lapak UMKM':me.role==='resto'?'Mitra Restoran':me.role==='driver'?'Mitra Driver':'Pelanggan ReangJek';
+    var alamat=(me&&me.savedAddresses)||[];
+    document.getElementById('pfAlamatRingkas').textContent=alamat.length
+      ? alamat.map(function(a){return a.label;}).join(', ')+' ('+alamat.length+' alamat)'
+      : 'Belum ada alamat tersimpan';
+  }
+  firebase.auth().onAuthStateChanged(function(u){
+    if(!u){document.getElementById('mgNama').textContent='Tamu';return;}
+    tampil(u);
+    if(window.ReangApi){
+      window.ReangApi.get('/api/auth/session').then(function(j){
+        me=(j.data&&j.data.user)||null;tampil(u);
+      }).catch(function(){});
+      window.ReangApi.get('/api/customer/wallet').then(function(j){
+        var d=j.data||{};
+        document.getElementById('pfSaldo').textContent=rp(d.balance);
+        document.getElementById('pfPoin').textContent=Number(d.points||0).toLocaleString('id-ID');
+      }).catch(function(){});
+    }
+    fetch('/api/shared/promos').then(function(r){return r.json();}).then(function(j){
+      var n=((j&&j.data&&j.data.promos)||[]).length;
+      document.getElementById('pfVoucher').textContent=n+' Tiket';
+    }).catch(function(){});
+  });
+  document.getElementById('pfUbah').addEventListener('click',function(e){
+    e.preventDefault();
+    var nama=prompt('Nama kamu:',(me&&me.name)||'');
+    if(nama===null)return;
+    var hp=prompt('Nomor HP/WhatsApp:',(me&&me.phone)||'');
+    if(hp===null)return;
+    window.ReangApi.post('/api/auth/session',{name:nama,phone:hp}).then(function(j){
+      me=(j.data&&j.data.user)||me;tampil(firebase.auth().currentUser);alert('Profil tersimpan.');
+    }).catch(function(err){alert(err.message||'Gagal menyimpan profil.');});
+  });
+  document.getElementById('pfAlamat').addEventListener('click',function(e){
+    e.preventDefault();
+    var alamat=((me&&me.savedAddresses)||[]).slice();
+    var daftar=alamat.length?alamat.map(function(a,i){return (i+1)+'. '+a.label+': '+a.address;}).join(String.fromCharCode(10)):'Belum ada alamat tersimpan.';
+    var label=prompt(daftar+String.fromCharCode(10,10)+'Tambah alamat baru — labelnya apa? (mis. Rumah/Kantor)','Rumah');
+    if(!label)return;
+    var addr=prompt('Alamat lengkapnya:','');
+    if(!addr||addr.trim().length<8){alert('Isi alamat yang jelas dulu ya.');return;}
+    alamat.push({label:label,address:addr.trim()});
+    window.ReangApi.post('/api/auth/session',{savedAddresses:alamat.slice(-5)}).then(function(j){
+      me=(j.data&&j.data.user)||me;tampil(firebase.auth().currentUser);alert('Alamat tersimpan.');
+    }).catch(function(err){alert(err.message||'Gagal menyimpan alamat.');});
+  });
+  document.getElementById('pfUndang').addEventListener('click',function(e){
+    e.preventDefault();
+    var teks='Yuk pakai ReangJek, aplikasi lokal Indramayu: '+location.origin;
+    if(navigator.share){navigator.share({title:'ReangJek',text:teks,url:location.origin}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(teks).then(function(){alert('Tautan undangan disalin.');});}
+    else alert(teks);
+  });
+})();
+</script>
 <script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script><script>document.getElementById('mgTampilCs').addEventListener('click',function(){try{localStorage.removeItem('csAiBubbleHidden');}catch(e){}location.href='/';});</script></body></html>

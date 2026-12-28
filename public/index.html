@@ -439,7 +439,7 @@
 <a class='mg-search' href='/motor'><svg class='mg-cari-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' aria-hidden='true'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.8-3.8'/></svg>Mau ke mana hari ini?</a>
 </div></header>
 <main class='mg-main'>
-<section class='mg-wallet'><div><small><img class='mg-wallet-ikon' data-mangga='isisaldo' alt=''>Saldo</small><b class='mg-wallet-val' data-dummy='Rp 150.000'>Terkunci</b></div><div><small><img class='mg-wallet-ikon' data-mangga='koin' alt=''>Point</small><b class='mg-wallet-val' data-dummy='2.450'>Terkunci</b></div><div><small><img class='mg-wallet-ikon' data-mangga='voucher' alt=''>Voucher</small><b class='mg-wallet-val' data-dummy='3 Tiket'>Terkunci</b></div></section>
+<section class='mg-wallet'><div><small><img class='mg-wallet-ikon' data-mangga='isisaldo' alt=''>Saldo</small><b class='mg-wallet-val' id='mgSaldo'>Terkunci</b></div><div><small><img class='mg-wallet-ikon' data-mangga='koin' alt=''>Point</small><b class='mg-wallet-val' id='mgPoin'>Terkunci</b></div><div><small><img class='mg-wallet-ikon' data-mangga='voucher' alt=''>Voucher</small><b class='mg-wallet-val' id='mgVoucher'>Terkunci</b></div></section>
 <nav class='mg-grid'>
 <a class='mg-tile' href='/motor'><span class='box'><img data-mangga='ride' alt='ReangBike'></span>ReangBike</a>
 <a class='mg-tile' href='/motor?kendaraan=mobil'><span class='box'><img data-mangga='car' alt='ReangCar'></span>ReangCar</a>
@@ -449,31 +449,12 @@
 <a class='mg-tile' href='/belanja'><span class='box'><img data-mangga='mart' alt='ReangMart'></span>ReangMart</a>
 </nav>
 <section class='mg-iklan' aria-label='Iklan promo ReangJek'><div class='mg-iklan-track' id='mgIklanTrack'><a class='mg-iklan-slide' href='/motor' aria-label='Promo pengguna baru diskon 50 persen perjalanan pertama'><img data-mangga='promo' alt='Promo pengguna baru diskon 50 persen perjalanan pertama' loading='lazy'><span class='mg-iklan-syarat'>*Syarat &amp; Ketentuan Berlaku • Berlaku untuk ReangBike &amp; ReangCar</span></a><a class='mg-iklan-slide' data-kunci='1' href='/makanan' aria-label='Promo kuliner Indramayu diskon sampai 50 persen kode REANGMAKAN'><img data-mangga='promoMakan' alt='Promo kuliner Indramayu diskon sampai 50 persen kode REANGMAKAN' loading='lazy'></a><a class='mg-iklan-slide' href='/paket' aria-label='Promo kirim paket diskon 30 persen kode REANGKIRIM'><img data-mangga='promoKirim' alt='Promo kirim paket diskon 30 persen kode REANGKIRIM' loading='lazy'></a><a class='mg-iklan-slide' href='/jastip' aria-label='Promo jastip diskon ongkir 50 persen kode REANGJASTIP'><img data-mangga='promoJastip' alt='Promo jastip diskon ongkir 50 persen kode REANGJASTIP' loading='lazy'></a><a class='mg-iklan-slide' href='/belanja' aria-label='Promo ReangMart diskon sampai 40 persen kode REANGMARTCEPAT'><img data-mangga='promoMart' alt='Promo ReangMart diskon sampai 40 persen kode REANGMARTCEPAT' loading='lazy'></a><a class='mg-iklan-slide' href='/motor?kendaraan=mobil' aria-label='Promo ReangCar diskon 50 persen kode REANGCARNEW'><img data-mangga='promoCar' alt='Promo ReangCar diskon 50 persen kode REANGCARNEW' loading='lazy'></a></div><div class='mg-iklan-dots' id='mgIklanDots'></div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>Lapak UMKM Dekatmu <span class='mg-badge'>DATA CONTOH</span></h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner1' alt='Warung keliling Bu Ratna'><div class='in'><b>Warung Keliling Bu Ratna</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8</div><div class='rate'>Sedang mangkal di Alun-Alun Indramayu • 800 m (jarak jalan) • sampai 22.00</div><span class='price'>Rp 12.000</span><span class='mg-badge'>Lapak UMKM</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner2' alt='Gerobak es cuing Pak Dedi'><div class='in'><b>Gerobak Es Cuing Pak Dedi</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7</div><div class='rate'>Sedang mangkal di Jl. Jenderal Sudirman • 1,2 km (jarak jalan) • sampai 21.00</div><span class='price'>Rp 10.000</span><span class='mg-badge'>Lapak UMKM</span></div></a>
-<div class='mg-card' aria-disabled='true' style='opacity:.62'><img data-mangga='kuliner3' alt='Martabak Mang Ujang sedang tutup'><div class='in'><b>Martabak Mang Ujang</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9</div><div class='rate'>Tutup • mangkal lagi besok 16.00 • belum bisa dipesan</div><span class='price'>Rp 25.000</span><span class='mg-badge'>Lapak UMKM • Tutup</span></div></div>
-</div><p style='margin:8px 2px 0;font-size:12px;color:#5b6b72'>DATA CONTOH — lapak contoh untuk melihat tampilan, belum bisa dipesan. Jarak mengikuti jalan ke titik mangkal.</p></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>Kuliner Khas Terlaris</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner1' alt='Nasi Lengko'><div class='in'><b>Nasi Lengko Ibu Sunari</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8 (1.2 km)</div><span class='price'>Rp 12.000</span><span class='mg-badge'>Diskon 20%</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner2' alt='Pedesan Entog'><div class='in'><b>Pedesan Entog Doel</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9 (2.4 km)</div><span class='price'>Rp 25.000</span><span class='mg-badge'>Gratis Ongkir</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='kuliner3' alt='Pindang Gombyang'><div class='in'><b>Pindang Gombyang</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7 (3.1 km)</div><span class='price'>Rp 35.000</span><span class='mg-badge mg-badge-kosong' aria-hidden='true'>&nbsp;</span></div></a>
-</div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>ReangMisi - Tantangan Berhadiah</h2></div><div class='mg-misi'><h3><img class='mg-misi-ikon' data-mangga='koin' alt=''>Selesaikan Misi, Dapat Voucher!</h3><div class='in'><b>2/3 Perjalanan ReangBike</b><div class='mg-bar'><i></i></div><div class='mg-misi-row'><span>Hadiah: Voucher Diskon Rp 15.000</span><button class='mg-btn' type='button' onclick="alert('ReangMisi SEGERA hadir.')">Ambil Hadiah</button></div></div></div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>Belanja Hemat ReangMart</h2><a href='/belanja'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/belanja'><img data-mangga='martitem1' alt='Mangga Gedong Gincu'><div class='in'><b>Mangga Gincu (1 kg)</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9</div><span class='price'>Rp 22.000</span><span class='mg-badge'>Diskon 15%</span></div></a>
-<a class='mg-card' href='/belanja'><img data-mangga='martitem2' alt='Kerupuk Kulit Ikan'><div class='in'><b>Kerupuk Kulit Ikan</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8</div><span class='price'>Rp 14.000</span><span class='mg-badge mg-badge-kosong' aria-hidden='true'>&nbsp;</span></div></a>
-<a class='mg-card' href='/belanja'><img data-mangga='martitem3' alt='Beras Cianjur'><div class='in'><b>Beras Cianjur (5 kg)</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7</div><span class='price'>Rp 68.000</span><span class='mg-badge mg-badge-kosong' aria-hidden='true'>&nbsp;</span></div></a>
-</div></section>
-<section class='mg-sec'><div class='mg-sechead'><h2>Promo Merchant Terdekat</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards'>
-<a class='mg-card' href='/makanan'><img data-mangga='merchant1' alt='Oleh-Oleh Mangga'><div class='in'><b>Oleh-Oleh Mangga</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.9 • 1.5 km</div><span class='mg-badge' style='margin-top:auto'>Diskon 25%</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='merchant2' alt='Es Cuing Mangga'><div class='in'><b>Es Cuing Mangga</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.8 • 0.8 km</div><span class='mg-badge' style='margin-top:auto'>Voucher Rp 5.000</span></div></a>
-<a class='mg-card' href='/makanan'><img data-mangga='merchant3' alt='Sate Blengong'><div class='in'><b>Sate Blengong H. Darma</b><div class='rate'><svg class='mg-bintang' viewBox='0 0 24 24' fill='#ffb300' aria-hidden='true'><path d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/></svg> 4.7 • 2.1 km</div><span class='mg-badge'>Gratis Ongkir</span></div></a>
-</div></section>
-<section class='mg-sec' id='mgAktivitas' hidden><div class='mg-sechead'><h2>Aktivitas Terakhir Kamu</h2></div>
-<div class='mg-act'><span class='ico'><img data-mangga='ride' alt=''></span><div class='grow'><b>ReangBike • Ke Stasiun Jatibarang</b><small>12 Mar, 08:30 • Selesai • Kang Jaka • Rp 18.000</small></div><a class='mg-btn' href='/motor'>Pesan Lagi</a></div>
-<div class='mg-act'><span class='ico'><img data-mangga='food' alt=''></span><div class='grow'><b>ReangFood • Nasi Lengko Ibu Sunari</b><small>10 Mar, 12:15 • Selesai • Kang Roni • Rp 12.000</small></div><a class='mg-btn' href='/makanan'>Pesan Lagi</a></div>
-<div id="rjPwaInstallBanner" class="rj-install" hidden>
+<section class='mg-sec'><div class='mg-sechead'><h2>Lapak UMKM Dekatmu</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards' id='mgLapakCards'><p class='mg-muted' style='padding:8px 2px'>Memuat lapak yang sedang mangkal…</p></div><p style='margin:8px 2px 0;font-size:12px;color:#5b6b72'>Lapak asli yang sedang mangkal. Jarak mengikuti jalan ke titik mangkal.</p></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Kuliner Indramayu</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards' id='mgKulinerCards'><p class='mg-muted' style='padding:8px 2px'>Memuat restoran…</p></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>ReangMisi - Tantangan Berhadiah</h2></div><div class='mg-misi'><h3><img class='mg-misi-ikon' data-mangga='koin' alt=''>Selesaikan Misi, Dapat Voucher!</h3><div class='in'><b id='mgMisiJudul'>Masuk dulu untuk melihat progres misimu</b><div class='mg-bar'><i id='mgMisiBar' style='width:0%'></i></div><div class='mg-misi-row'><span id='mgMisiHadiah'>Hadiah mengikuti promo yang sedang aktif</span><button class='mg-btn' type='button' id='mgMisiBtn'>Lihat Promo</button></div></div></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Belanja Hemat ReangMart</h2><a href='/belanja'>Lihat Semua ›</a></div><div class='mg-cards' id='mgMartCards'><p class='mg-muted' style='padding:8px 2px'>Memuat toko ReangMart…</p></div></section>
+<section class='mg-sec'><div class='mg-sechead'><h2>Promo yang Sedang Aktif</h2><a href='/makanan'>Lihat Semua ›</a></div><div class='mg-cards' id='mgPromoCards'><p class='mg-muted' style='padding:8px 2px'>Memuat promo…</p></div></section>
+<section class='mg-sec' id='mgAktivitas' hidden><div class='mg-sechead'><h2>Aktivitas Terakhir Kamu</h2></div><div id='mgAktivitasList'></div><div id="rjPwaInstallBanner" class="rj-install" hidden>
   <img src="/assets/icons/icon-192x192.png" alt="REANG-JEK" />
   <div class="rj-install-txt">
     <b>Install Aplikasi REANG-JEK</b>
@@ -486,7 +467,7 @@
 </section>
 <section class='mg-iklan' aria-label='ReangPeduli dan wisata Indramayu'><div class='mg-iklan-track'><a class='mg-iklan-slide' data-kunci='1' href='/dompet' aria-label='ReangPeduli donasi nelayan Karangsong dan mangrove'><img data-mangga='promoPeduli' alt='ReangPeduli donasi nelayan Karangsong dan mangrove' loading='lazy'></a><a class='mg-iklan-slide' href='/motor?kendaraan=mobil' aria-label='Jalan-jalan ke Pantai Karangsong pake ReangCar hemat sampai 30 persen kode REANGWISATA'><img data-mangga='promoWisata' alt='Jalan-jalan ke Pantai Karangsong pake ReangCar hemat sampai 30 persen kode REANGWISATA' loading='lazy'></a></div><div class='mg-iklan-dots'></div></section>
 <section class='mg-sec'><div class='mg-sechead'><h2>Butuh Bantuan? ReangCare 24/7</h2></div><div class='mg-help'><a href='/bantuan'><b><img class='mg-help-ikon' data-mangga='bantuan' alt=''>Pusat Bantuan</b><small>Solusi cepat masalahmu</small></a><a href='/bantuan'><b><svg class='mg-help-ikon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z'/></svg>Hubungi Kami</b><small>Layanan pelanggan 24 jam</small></a></div></section>
-<footer class='mg-foot'><img data-mangga='logo' alt='Logo ReangJek' style='width:230px;margin:0 auto 14px'><h3>Dari Indramayu, Untuk Indramayu</h3><p>Bangga Produk Lokal • Kamu sudah sampai di akhir beranda</p><div class='dummy'>Tampilan dengan data contoh • ReangJek</div></footer>
+<footer class='mg-foot'><img data-mangga='logo' alt='Logo ReangJek' style='width:230px;margin:0 auto 14px'><h3>Dari Indramayu, Untuk Indramayu</h3><p>Bangga Produk Lokal • Kamu sudah sampai di akhir beranda</p><div class='dummy'>ReangJek • Bangga Produk Indramayu</div></footer>
 </main>
 
 <script>try { localStorage.removeItem('rj_last_active_order'); localStorage.removeItem('rj_express_resi_history'); } catch(_) {}</script>
@@ -1915,6 +1896,72 @@
   });
   mulai();
   });
+})();
+</script>
+<script>
+(function(){
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+  function card(href,img,title,sub,badge){
+    return "<a class='mg-card' href='"+href+"'><img data-mangga='"+img+"' alt=''><div class='in'><b>"+esc(title)+"</b><div class='rate'>"+esc(sub)+"</div>"+(badge?"<span class='mg-badge'>"+esc(badge)+"</span>":"")+"</div></a>";
+  }
+  function kosong(id,teks){var el=document.getElementById(id);if(el)el.innerHTML="<p class='mg-muted' style='padding:8px 2px'>"+esc(teks)+"</p>";}
+  function isi(id,html,teksKosong){var el=document.getElementById(id);if(!el)return;el.innerHTML=html||"<p class='mg-muted' style='padding:8px 2px'>"+esc(teksKosong)+"</p>";
+    if(window.ManggaImg&&window.ManggaImg.refresh)window.ManggaImg.refresh(el);}
+  // Katalog publik (lapak mangkal + resto + mart) — data asli server.
+  fetch('/api/shared/catalog').then(function(r){return r.json();}).then(function(j){
+    var list=(j&&j.data&&j.data.restaurants)||[];
+    var lapak=list.filter(function(x){return x.isLapakUmkm;});
+    isi('mgLapakCards',lapak.slice(0,6).map(function(x){
+      return card('/makanan','kuliner1',x.name,'Sedang mangkal di '+((x.mangkal&&x.mangkal.placeName)||x.address||x.region||'Indramayu')+(x.rating?' • ★ '+x.rating:''),'Lapak UMKM');
+    }).join(''),'Belum ada Lapak UMKM yang sedang mangkal.');
+    var resto=list.filter(function(x){return !x.isLapakUmkm&&x.storeType!=='mart';});
+    isi('mgKulinerCards',resto.slice(0,6).map(function(x){
+      return card('/makanan','kuliner2',x.name,(x.rating?'★ '+x.rating+' • ':'')+(x.address||x.region||'Indramayu'),x.isOpen?'Buka':'Tutup');
+    }).join(''),'Belum ada restoran yang buka.');
+    var mart=list.filter(function(x){return x.storeType==='mart';});
+    isi('mgMartCards',mart.slice(0,6).map(function(x){
+      return card('/belanja','martitem1',x.name,(x.rating?'★ '+x.rating+' • ':'')+(x.address||x.region||'Indramayu'),x.isOpen?'Buka':'Tutup');
+    }).join(''),'Belum ada toko ReangMart yang buka.');
+  }).catch(function(){kosong('mgLapakCards','Lapak belum bisa dimuat.');kosong('mgKulinerCards','Restoran belum bisa dimuat.');kosong('mgMartCards','Toko belum bisa dimuat.');});
+  fetch('/api/shared/promos').then(function(r){return r.json();}).then(function(j){
+    var list=(j&&j.data&&j.data.promos)||[];
+    isi('mgPromoCards',list.slice(0,6).map(function(x){
+      var disc=x.discountType==='percent'?('Diskon '+x.discountValue+'%'):('Potongan '+rp(x.discountValue));
+      return card('/makanan','merchant1',x.name||x.code,(x.storeName?x.storeName+' • ':'')+'Kode: '+x.code+(x.minOrder?' • min. '+rp(x.minOrder):''),disc);
+    }).join(''),'Belum ada promo aktif.');
+    var v=document.getElementById('mgVoucher');
+    if(v&&v.textContent!=='Terkunci')v.textContent=list.length+' Tiket';
+    window.__mgPromoCount=list.length;
+  }).catch(function(){kosong('mgPromoCards','Promo belum bisa dimuat.');});
+  var misiBtn=document.getElementById('mgMisiBtn');
+  if(misiBtn)misiBtn.addEventListener('click',function(){location.href='/dompet';});
+  // Data pribadi hanya bila login: saldo/poin/voucher, aktivitas, progres misi.
+  function muatPribadi(){
+    if(!window.ReangApi)return;
+    window.ReangApi.get('/api/customer/wallet').then(function(j){
+      var d=j.data||{};
+      var s=document.getElementById('mgSaldo');if(s)s.textContent=rp(d.balance);
+      var p=document.getElementById('mgPoin');if(p)p.textContent=Number(d.points||0).toLocaleString('id-ID');
+      var v=document.getElementById('mgVoucher');if(v)v.textContent=(window.__mgPromoCount||0)+' Tiket';
+      var act=d.activity||[];
+      var sec=document.getElementById('mgAktivitas');var box=document.getElementById('mgAktivitasList');
+      if(sec&&box&&act.length){
+        sec.hidden=false;
+        box.innerHTML=act.slice(0,3).map(function(o){
+          var tgl=o.createdAt?new Date(o.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'short'}):'';
+          return "<div class='mg-act'><span class='ico'><img data-mangga='ride' alt=''></span><div class='grow'><b>"+esc(o.serviceType||'Pesanan')+(o.orderCode?' • '+esc(o.orderCode):'')+"</b><small>"+esc(tgl)+' • '+esc(o.status||'')+' • '+rp(o.totalAmount)+"</small></div><a class='mg-btn' href='/pesanan'>Lihat</a></div>";
+        }).join('');
+        if(window.ManggaImg&&window.ManggaImg.refresh)window.ManggaImg.refresh(box);
+      }
+      var selesaiBike=act.filter(function(o){return o.status==='completed'&&/bike|motor|ride/i.test(o.serviceType||'');}).length;
+      var judul=document.getElementById('mgMisiJudul');
+      if(judul)judul.textContent=Math.min(selesaiBike,3)+'/3 Perjalanan ReangBike selesai';
+      var bar=document.getElementById('mgMisiBar');
+      if(bar)bar.style.width=Math.min(100,selesaiBike/3*100)+'%';
+    }).catch(function(){});
+  }
+  if(window.firebase&&firebase.auth){firebase.auth().onAuthStateChanged(function(u){if(u)muatPribadi();});}
 })();
 </script>
 </body>

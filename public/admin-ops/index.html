@@ -28,6 +28,7 @@ main{padding:12px 12px 6px}
 .greet h1{font-size:16px;color:#0f2a3d;line-height:1.32;font-weight:700}
 .greet p{color:#475569;font-size:12px;margin-top:4px;line-height:1.55}
 .greet .normal{color:#15803d;font-weight:700}
+.pill-asli{display:inline-block;background:#dcfce7;color:#166534;font-size:9px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:2px 7px;vertical-align:1px;margin-left:7px;white-space:nowrap}
 .pill-contoh{display:inline-block;background:#fef3c7;color:#92400e;font-size:9px;font-weight:800;letter-spacing:.4px;border-radius:999px;padding:2px 7px;vertical-align:1px;margin-left:7px;white-space:nowrap}
 h2.sec{font-size:14.5px;color:#0f2a3d;margin:16px 2px 8px;font-weight:700;letter-spacing:-.1px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:10px}
@@ -427,7 +428,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
 <div class="shell">
   <header>
     <button class="hbtn" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="#0f2a3d"><rect x="3.5" y="5.4" width="17" height="3" rx="1.5"/><rect x="3.5" y="10.5" width="17" height="3" rx="1.5"/><rect x="3.5" y="15.6" width="17" height="3" rx="1.5"/></svg></button>
-    <button class="hbtn" id="btnBell" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M12 3a6.2 6.2 0 0 1 6.2 6.2c0 4.6 1.8 6.3 2.6 7.1a1 1 0 0 1-.7 1.7H3.9a1 1 0 0 1-.7-1.7c.8-.8 2.6-2.5 2.6-7.1A6.2 6.2 0 0 1 12 3z" fill="#f59e0b"/><circle cx="12" cy="5.2" r="1.7" fill="#c2410c"/><path d="M9.6 19.6a2.5 2.5 0 0 0 4.8 0z" fill="#0f2a3d"/></svg><span class="badge14">14</span></button>
+    <button class="hbtn" id="btnBell" aria-label="Notifikasi"><svg viewBox="0 0 24 24"><path d="M12 3a6.2 6.2 0 0 1 6.2 6.2c0 4.6 1.8 6.3 2.6 7.1a1 1 0 0 1-.7 1.7H3.9a1 1 0 0 1-.7-1.7c.8-.8 2.6-2.5 2.6-7.1A6.2 6.2 0 0 1 12 3z" fill="#f59e0b"/><circle cx="12" cy="5.2" r="1.7" fill="#c2410c"/><path d="M9.6 19.6a2.5 2.5 0 0 0 4.8 0z" fill="#0f2a3d"/></svg><span class="badge14" id="badgeBell" style="display:none">0</span></button>
     <div class="brand" id="brandBeranda">
       <!-- Logo mangga sama seperti Resto -->
       <img class="dl-logo" alt="Logo ReangJek" src="data:image/webp;base64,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">
@@ -464,18 +465,18 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
     <section class="card greet">
       <h1 id="sapaJudul">Selamat Datang, Admin</h1>
       <p>Wilayah: Indramayu &amp; Sekitarnya • Level Akses: Admin Wilayah</p>
-      <p><span id="tglBeranda">—</span> • Status Sistem: <span class="normal">Normal ✓</span><span class="pill-contoh">DATA CONTOH</span></p>
+      <p><span id="tglBeranda">—</span> • <span class="normal" id="statusData">Memuat data asli…</span><span class="pill-contoh" id="pillBeranda">DATA CONTOH</span></p>
     </section>
 
     <h2 class="sec">Ringkasan Hari Ini</h2>
     <div class="grid2">
-      <div class="stat s-oranye"><small>Total Omset Hari Ini</small><b>Rp 24.850.000</b><span class="sub"><i><span class="up">▲ +15,4%</span> vs kemarin</i><i>684 transaksi</i></span></div>
-      <div class="stat s-teal"><small>Pesanan ReangFood</small><b>482 Pesanan</b><span class="sub"><i>Aktif 38 • Selesai 422</i><i>Batal 22 pesanan</i></span></div>
-      <div class="stat s-biru"><small>Driver Online</small><b>142 / 185 Driver</b><span class="sub"><i>Aktif jalan: 92 driver</i><i>Standby: 50 driver</i></span></div>
-      <div class="stat s-ungu"><small>Mitra Resto Aktif</small><b>218 / 294 Resto</b><span class="sub"><i>Buka &amp; menerima order:</i><i>218 resto</i></span></div>
+      <div class="stat s-oranye" id="statSatu"><small>Total Omset Hari Ini</small><b>Rp 24.850.000</b><span class="sub"><i><span class="up">▲ +15,4%</span> vs kemarin</i><i>684 transaksi</i></span></div>
+      <div class="stat s-teal" id="statDua"><small>Pesanan ReangFood</small><b>482 Pesanan</b><span class="sub"><i>Aktif 38 • Selesai 422</i><i>Batal 22 pesanan</i></span></div>
+      <div class="stat s-biru" id="statTiga"><small>Driver Online</small><b>142 / 185 Driver</b><span class="sub"><i>Aktif jalan: 92 driver</i><i>Standby: 50 driver</i></span></div>
+      <div class="stat s-ungu" id="statEmpat"><small>Mitra Resto Aktif</small><b>218 / 294 Resto</b><span class="sub"><i>Buka &amp; menerima order:</i><i>218 resto</i></span></div>
     </div>
 
-    <section class="alert">
+    <section class="alert" id="alertAntrean">
       <h3><svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 3 22 20H2z"/><path d="M12 10v4.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#fff"/></svg>Perlu Tindakan Segera (18 Antrean):</h3>
       <ul>
         <li>12 Mitra Resto Baru menunggu verifikasi berkas</li>
@@ -488,7 +489,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
     <div class="menu" id="menuUtama"></div>
 
     <h2 class="sec">Aktivitas Terbaru</h2>
-    <div class="rows">
+    <div class="rows" id="aktivitasBeranda">
       <button class="row" data-detail-pesanan="RF-10294"><span class="ric" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="10" y="6" width="28" height="37" rx="4.5" fill="#fff" stroke="#0b8a8a" stroke-width="2.8"/><rect x="17" y="3" width="14" height="8" rx="3.5" fill="#0b6b6b"/><circle cx="24" cy="7" r="2" fill="#ffd23e"/><path d="M16.5 18h15M16.5 24.5h15M16.5 31h8" stroke="#5b8a8a" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="35" r="8" fill="#f97316" stroke="#fff" stroke-width="2.4"/><path d="m30.5 35.2 2.6 2.6 4.6-5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="tx"><b>Pesanan #RF-10294 • Dapur Test Resto</b><p>Driver: Toni Supriatna (Menuju Resto) • Rp 74.000 • 10:12 WIB</p></span><span class="st st-oranye">Dalam Proses</span></button>
       <button class="row" data-tabgo="keuangan"><span class="ric" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#2563eb"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#1d4ed8"/><rect x="4" y="21" width="40" height="5.5" fill="#93c5fd"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#1e3a8a"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#dbeafe"/><circle cx="13" cy="10" r="6.4" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><text x="13" y="13" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="Arial">Rp</text></svg></span><span class="tx"><b>Pencairan Dana • Dapur Test Resto</b><p>BRI ****5421 • Rp 450.000 • Menunggu verifikasi</p></span><span class="st st-kuning">Perlu Verifikasi</span></button>
       <button class="row" data-layar="verifikasi"><span class="ric" style="background:#f3e8fd"><svg viewBox="0 0 48 48"><path d="M7 19 10.5 8h27L41 19a6.2 6.2 0 0 1-11.4 3.2A6.6 6.6 0 0 1 24 25a6.6 6.6 0 0 1-5.6-2.8A6.2 6.2 0 0 1 7 19z" fill="#9333ea"/><path d="M16.5 8.6 19 19a6.2 6.2 0 0 1-5.9 3.4L10.5 8.6zM31.5 8.6 29 19a6.2 6.2 0 0 0 5.9 3.4l2.6-13.8z" fill="#c084fc"/><path d="M11 28v12.5h26V28" fill="#faf5ff" stroke="#7e22ce" stroke-width="2.7"/><rect x="19.5" y="31.5" width="9" height="9" rx="1.8" fill="#9333ea"/><circle cx="37" cy="37" r="7.6" fill="#2563eb" stroke="#fff" stroke-width="2.4"/><path d="M37 33.4v4.4M34.8 35.6h4.4" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/></svg></span><span class="tx"><b>Mitra Baru • Warung Nasi Mang Jaka</b><p>Kec. Karangampel • Berkas pendaftaran terunggah</p></span><span class="st st-biru">Menunggu Cek</span></button>
@@ -496,7 +497,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
     </div>
 
     <h2 class="sec">Monitoring Driver &amp; Armada</h2>
-    <section class="card">
+    <section class="card" id="kartuDriver">
       <b class="cardttl"><span class="ric" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="2.5" y="10" width="15" height="15" rx="3.5" fill="#f97316"/><rect x="2.5" y="10" width="15" height="5" rx="2.5" fill="#ea580c"/><circle cx="10" cy="19.5" r="3.6" fill="#ffd23e"/><path d="M10 16.6c.8-1.6 2.8-2 4.2-1" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/><path d="M16 27.5h8.5l2.6-6.5h5.4l3.8 7.5h3.2" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 27.5c4.5 3.4 9.5 4.6 15 3.4l-1.6 4.4H20z" fill="#14a3a3"/><path d="M32.5 21 30.6 14h5.6" fill="none" stroke="#0f2a3d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.4" cy="13" r="2.4" fill="#0f2a3d"/><circle cx="41.5" cy="29.5" r="2.7" fill="#ffd23e" stroke="#ea580c" stroke-width="1.4"/><circle cx="13.5" cy="37" r="6.4" fill="#22303c"/><circle cx="13.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="13.5" cy="37" r="1.2" fill="#475569"/><circle cx="37.5" cy="37" r="6.4" fill="#22303c"/><circle cx="37.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="37.5" cy="37" r="1.2" fill="#475569"/><path d="M13.5 37h11l4.5-7" fill="none" stroke="#0b6b6b" stroke-width="3.3" stroke-linecap="round"/><path d="M20 40.5h9" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></svg></span>Status Driver Indramayu</b>
       <div class="bar-row"><label>Aktif Mengantar: 92 Driver</label><span class="pct" style="color:#0b8a8a">50%</span><div class="track"><div class="fill" style="width:50%;background:#14a3a3"></div></div></div>
       <div class="bar-row"><label>Standby / Online: 50 Driver</label><span class="pct" style="color:#16a34a">27%</span><div class="track"><div class="fill" style="width:27%;background:#22c55e"></div></div></div>
@@ -505,8 +506,8 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
       <button class="dashbtn" data-segera="Peta live tracking driver"><svg viewBox="0 0 48 48"><path d="M24 44S10 31.5 10 20a14 14 0 0 1 28 0c0 11.5-14 24-14 24z" fill="#0b8a8a"/><path d="M24 44S10 31.5 10 20a14 14 0 0 1 7-12.2C14 11 12.5 15 12.5 20c0 9 7.6 18.4 11.5 24z" fill="#14a3a3"/><circle cx="24" cy="20" r="6" fill="#fff"/><circle cx="24" cy="20" r="3.4" fill="#f97316"/></svg>Buka Peta Live Tracking Driver — SEGERA</button>
     </section>
 
-    <h2 class="sec">Status Keuangan &amp; Kas Hari Ini</h2>
-    <section class="card">
+    <h2 class="sec">Keuangan (Pantau Saja)</h2>
+    <section class="card" id="kartuKeuangan">
       <b class="cardttl"><span class="ric" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#2563eb"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#1d4ed8"/><rect x="4" y="21" width="40" height="5.5" fill="#93c5fd"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#1e3a8a"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#dbeafe"/><circle cx="13" cy="10" r="6.4" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><text x="13" y="13" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="Arial">Rp</text></svg></span>Keuangan Hari Ini (<span id="tglKeuangan">—</span>)</b>
       <div style="margin-top:8px">
         <div class="kv"><span>Total Dana Masuk (Gross)</span><b>Rp 24.850.000</b></div>
@@ -519,7 +520,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
     </section>
 
     <h2 class="sec">Tiket Bantuan &amp; Pengaduan Aktif</h2>
-    <div class="rows">
+    <div class="rows" id="tiketBeranda">
       <div class="row" style="cursor:default"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><path d="M6 14h36v8.5a5.5 5.5 0 0 0 0 11V42H6v-8.5a5.5 5.5 0 0 0 0-11z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.7"/><path d="M6 20h36" stroke="#fdba74" stroke-width="2.2"/><path d="M32 14v28" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><path d="m18 21 2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" fill="#f97316"/></svg></span><span class="tx"><b>Tiket Bantuan Belum Selesai (8 Tiket)</b></span></div>
       <button class="row" data-tabgo="tiket"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><path d="M6 14h36v8.5a5.5 5.5 0 0 0 0 11V42H6v-8.5a5.5 5.5 0 0 0 0-11z" fill="#ffedd5" stroke="#ea580c" stroke-width="2.7"/><path d="M6 20h36" stroke="#fdba74" stroke-width="2.2"/><path d="M32 14v28" stroke="#ea580c" stroke-width="2.4" stroke-dasharray="4 4"/><path d="m18 21 2.1 4.4 4.8.6-3.5 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.5-3.3 4.8-.6z" fill="#f97316"/></svg></span><span class="tx"><b>#TK-3029 • Resto Sate Ayam Indramayu</b><p>Kendala: Printer Bluetooth tidak mencetak pesanan • SLA: 12 mnt lagi</p></span><span class="st st-oranye">Berjalan</span></button>
       <button class="row" data-tabgo="tiket"><span class="ric" style="background:#fff1e6"><svg viewBox="0 0 48 48"><rect x="2.5" y="10" width="15" height="15" rx="3.5" fill="#f97316"/><rect x="2.5" y="10" width="15" height="5" rx="2.5" fill="#ea580c"/><circle cx="10" cy="19.5" r="3.6" fill="#ffd23e"/><path d="M10 16.6c.8-1.6 2.8-2 4.2-1" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/><path d="M16 27.5h8.5l2.6-6.5h5.4l3.8 7.5h3.2" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 27.5c4.5 3.4 9.5 4.6 15 3.4l-1.6 4.4H20z" fill="#14a3a3"/><path d="M32.5 21 30.6 14h5.6" fill="none" stroke="#0f2a3d" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.4" cy="13" r="2.4" fill="#0f2a3d"/><circle cx="41.5" cy="29.5" r="2.7" fill="#ffd23e" stroke="#ea580c" stroke-width="1.4"/><circle cx="13.5" cy="37" r="6.4" fill="#22303c"/><circle cx="13.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="13.5" cy="37" r="1.2" fill="#475569"/><circle cx="37.5" cy="37" r="6.4" fill="#22303c"/><circle cx="37.5" cy="37" r="3" fill="#e2e8f0"/><circle cx="37.5" cy="37" r="1.2" fill="#475569"/><path d="M13.5 37h11l4.5-7" fill="none" stroke="#0b6b6b" stroke-width="3.3" stroke-linecap="round"/><path d="M20 40.5h9" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/></svg></span><span class="tx"><b>#TK-3025 • Driver Ahmad Fauzi</b><p>Kendala: Salah nominal tunai COD • SLA: 28 mnt lagi</p></span><span class="st st-kuning">Menunggu</span></button>
@@ -527,7 +528,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
     </div>
 
     <h2 class="sec">Pengumuman Internal Admin</h2>
-    <section class="card announce">
+    <section class="card announce" id="kartuPengumuman">
       <h3><span class="ric"><svg viewBox="0 0 48 48"><path d="M5 19v10l7 1.2V17.8zM12 17.8 38 7v34L12 30.2z" fill="#f97316"/><path d="M12 17.8 38 7v6L12 22z" fill="#fb923c"/><path d="M17 31v7.5a5 5 0 0 0 10 0V34" fill="none" stroke="#c2410c" stroke-width="4" stroke-linecap="round"/><path d="M42.5 17c2.8 4.2 2.8 9.8 0 14" fill="none" stroke="#0b8a8a" stroke-width="3.6" stroke-linecap="round"/></svg></span>Pengumuman Operasional:</h3>
       <ul>
         <li>Pemeliharaan server terjadwal hari Minggu 27 Des 2026 pukul 01:00 - 03:00 WIB.</li>
@@ -535,17 +536,17 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
       </ul>
     </section>
 
-    <footer>PT ReangJek Ojek Online Indramayu • Panel Admin v3.8.2 (PWA)<br>Sesi aktif: <span id="sesiNama">Admin</span> • Terakhir sync: <span class="sync-jam">—</span><br><b>DATA CONTOH</b> — angka dan nama di layar ini contoh, belum data asli.</footer>
+    <footer id="footerBeranda">PT ReangJek Ojek Online Indramayu • Panel Admin Versi 3.2.0 (PWA)<br>Sesi aktif: <span id="sesiNama">Admin</span> • Terakhir sync: <span class="sync-jam">—</span><br><b>DATA CONTOH</b> — angka dan nama di layar ini contoh, belum data asli.</footer>
   </main>
 
   <main id="pesananView" class="hidden">
     <label class="cari" id="kotakCariPesanan" role="button" aria-label="Buka pencarian pesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#7d8b97" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="inputCariPesanan" type="search" placeholder="Cari ID Pesanan, Resto, atau Driver..." autocomplete="off" readonly tabindex="-1"></label>
     <div class="tabstatus" id="tabStatusPesanan"></div>
-    <section class="ringkasan-pesanan">Total Aktif: <b style="color:#15803d">38</b><span class="titik">•</span>Menunggu Resto: <b style="color:#ea580c">8</b><span class="titik">•</span>Menuju Resto: <b style="color:#ea580c">12</b><span class="titik">•</span>Diantar Driver: <b style="color:#1d4ed8">18</b><span class="pill-contoh">DATA CONTOH</span></section>
+    <section class="ringkasan-pesanan" id="ringkasanPesanan">Total Aktif: <b style="color:#15803d">38</b><span class="titik">•</span>Menunggu Resto: <b style="color:#ea580c">8</b><span class="titik">•</span>Menuju Resto: <b style="color:#ea580c">12</b><span class="titik">•</span>Diantar Driver: <b style="color:#1d4ed8">18</b><span class="pill-contoh">DATA CONTOH</span></section>
     <div id="daftarPesanan"></div>
     <p class="muat-info" id="muatInfo">Menampilkan 7 dari 38 pesanan aktif</p>
     <button class="btn-muat" id="btnMuatPesanan"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6b" stroke-width="2.3" stroke-linecap="round"><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg>Muat Pesanan Lebih Banyak (31) — SEGERA<span aria-hidden="true">⌄</span></button>
-    <p class="catatan-pesanan">Data diperbarui otomatis secara realtime • Terakhir diperbarui: <span class="sync-jam">—</span><br><b>DATA CONTOH</b> — pesanan, nama, dan alamat di layar ini contoh, belum data asli.</p>
+    <p class="catatan-pesanan" id="catatanPesanan">Data diperbarui otomatis secara realtime • Terakhir diperbarui: <span class="sync-jam">—</span><br><b>DATA CONTOH</b> — pesanan, nama, dan alamat di layar ini contoh, belum data asli.</p>
   </main>
 
   <main id="layarView" class="hidden"></main>
@@ -563,7 +564,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
       <h2 id="drawerNama">Admin</h2>
       <p class="dsub" id="drawerPeran">Admin Operasional Wilayah</p>
       <p class="dlok"><svg viewBox="0 0 24 24" fill="none" stroke="#0b6b6b" stroke-width="2.1"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.8" fill="#f97316" stroke="none"/></svg>Indramayu &amp; Sekitarnya</p>
-      <div class="dpills"><span class="dpill">Level: Admin Utama</span><span class="pill-contoh">DATA CONTOH</span></div>
+      <div class="dpills"><span class="dpill" id="drawerLevel">Admin Operasional</span><span class="pill-contoh" id="pillDrawer">DATA CONTOH</span></div>
     </section>
     <div id="drawerMenu"></div>
     <div class="dpisah">
@@ -585,7 +586,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
     <div id="hasilCari"></div>
     <div class="riwayat-kepala"><h2>Pencarian Terakhir</h2><button id="btnHapusRiwayat">Hapus Semua</button></div>
     <div id="riwayatCari"></div>
-    <p class="filter-catatan"><b>DATA CONTOH</b> — hasil pencarian di layar ini contoh, belum data asli. Tidak ada nomor HP di sini.</p>
+    <p class="filter-catatan" id="catatanCari"><b>DATA CONTOH</b> — hasil pencarian di layar ini contoh, belum data asli. Tidak ada nomor HP utuh di sini.</p>
   </div>
 </div>
 
@@ -605,7 +606,7 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
   <section id="detailSheet" role="dialog" aria-label="Detail">
     <div class="detail-kepala" id="detailKepala">
       <div class="filter-handle"></div>
-      <div class="detail-judulbar"><h2 id="detailJudul">Detail</h2><span class="pill-contoh" style="margin-left:0">DATA CONTOH</span><button id="btnDetailX" aria-label="Tutup detail"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a3d" stroke-width="2.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+      <div class="detail-judulbar"><h2 id="detailJudul">Detail</h2><span class="pill-contoh" id="pillDetail" style="margin-left:0">DATA CONTOH</span><button id="btnDetailX" aria-label="Tutup detail"><svg viewBox="0 0 24 24" fill="none" stroke="#0f2a3d" stroke-width="2.9" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     </div>
     <div class="detail-isi" id="detailIsi"></div>
     <div class="detail-kaki" id="detailKaki"></div>
@@ -622,8 +623,9 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
 'use strict';
 function $(id){return document.getElementById(id)}
 var toastTimer=null;
+var dataAsli=false,ringkasanAsli=null,teksSyncAsli='—';
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('tampil');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('tampil')},2600)}
-function segera(nama){toast(nama+' — SEGERA, belum aktif. Ini masih data contoh.')}
+function segera(nama){toast(dataAsli?(nama+' — belum dibuka untuk Admin Operasional, butuh keputusan Yuti / Super Admin.'):(nama+' — SEGERA, belum aktif. Ini masih data contoh.'))}
 
 /* ikon gambar 2D berwarna, digambar sendiri */
 var IKON={
@@ -646,10 +648,13 @@ var MENU=[
  ['promo','Manajemen Promo','','','#e6f4f4'],
  ['laporan','Laporan & Analisis','','','#e6f4f4']
 ];
+function renderMenuUtama(){
 $('menuUtama').innerHTML=MENU.map(function(m){
  var tujuan={pesanan:'data-tabgo="pesanan"',verifikasi:'data-layar="verifikasi"',driver:'data-layar="driver"',cair:'data-tabgo="keuangan"',tiket:'data-tabgo="tiket"',pelanggan:'data-layar="pelanggan"',promo:'data-layar="promo"',laporan:'data-layar="laporan"'}[m[0]];
  return '<button class="mcard" '+tujuan+'><span class="mic" style="background:'+m[4]+'">'+IKON[m[0]]+'</span><b>'+m[1]+'</b>'+(m[2]?'<span class="tag '+m[3]+'">'+m[2]+'</span>':'')+'</button>';
 }).join('');
+}
+renderMenuUtama();
 
 /* tombol bawah: terpilih biru, lain putih */
 var NAV=[
@@ -708,12 +713,12 @@ function ikonAksi(nama){
  return IKON_KP.cari;
 }
 /* filter contoh tab Pesanan: semua kartu contoh layanan ReangFood */
-var FILTER_AWAL={layanan:['ride','car','food'],status:['menunggu','diproses','diantar'],bayar:['semua'],urut:'terbaru'};
+var FILTER_AWAL={layanan:['ride','car','food','mart','jastip','express'],status:['semua'],bayar:['semua'],urut:'terbaru'};
 var filterTerap={layanan:FILTER_AWAL.layanan.slice(),status:FILTER_AWAL.status.slice(),bayar:FILTER_AWAL.bayar.slice(),urut:FILTER_AWAL.urut};
 PESANAN.forEach(function(o){
  o.layanan='food';
  o.fstatus=(o.status==='Menunggu Resto'||o.status==='Mencari Driver')?'menunggu':(o.status==='Sedang Diantar'?'diantar':'diproses');
- o.bayar=o.total.indexOf('Tunai')>-1?'tunai':'reangpay';
+ o.bayar=o.total.indexOf('Tunai')>-1?'tunai':'nontunai';
  o.nilai=parseInt(o.total.replace(/[^0-9]/g,''),10)||0;
 });
 function lolosFilter(o){
@@ -733,35 +738,35 @@ function renderPesanan(){
   b.onclick=function(){tabPesananAktif=b.getAttribute('data-tabpesanan');renderPesanan()};
  });
  var tampil=PESANAN.filter(function(o){
-  var cocokTab=tabPesananAktif==='aktif'||tabPesananAktif==='semua'||o.grup===tabPesananAktif;
+  var cocokTab=tabPesananAktif==='semua'||o.grup===tabPesananAktif||(tabPesananAktif==='aktif'&&['aktif','perlu','diantar'].indexOf(o.grup)>-1);
   return cocokTab&&lolosFilter(o);
  });
  if(filterTerap.urut==='terlama')tampil=tampil.slice().reverse();
- if(filterTerap.urut==='nilai')tampil=tampil.slice().sort(function(a,b){return b.nilai-a.nilai});
+ if(filterTerap.urut==='menunggu')tampil=tampil.slice().sort(function(a,b){return (b.menungguMenit||0)-(a.menungguMenit||0)});
  if(!tampil.length){
-  $('daftarPesanan').innerHTML='<div class="kp-kosong"><b>Tidak ada pesanan contoh yang cocok</b>DATA CONTOH — coba longgarkan filter atau pindah tab status.'
+  $('daftarPesanan').innerHTML='<div class="kp-kosong"><b>'+(dataAsli?'Tidak ada pesanan yang cocok':'Tidak ada pesanan contoh yang cocok')+'</b>'+(dataAsli?'Coba longgarkan filter atau pindah tab status.':'DATA CONTOH — coba longgarkan filter atau pindah tab status.')
   +(filterBerubahDariAwal()?'<br><button class="btn-muat" id="btnResetFilterPesanan" style="margin-top:14px">Reset Filter</button>':'')
   +'</div>';
   var br=$('btnResetFilterPesanan');
   if(br)br.onclick=function(){
    filterTerap={layanan:FILTER_AWAL.layanan.slice(),status:FILTER_AWAL.status.slice(),bayar:FILTER_AWAL.bayar.slice(),urut:FILTER_AWAL.urut};
-   renderPesanan();toast('Filter dikembalikan ke awal — data contoh.');
+   renderPesanan();toast(dataAsli?'Filter dikembalikan ke awal.':'Filter dikembalikan ke awal — data contoh.');
   };
  }else{
   $('daftarPesanan').innerHTML=tampil.map(function(o){
-   return '<article class="kartu-pesanan" data-kartu-pesanan="'+o.id+'">'
-   +'<div class="kp-atas"><b>ID: '+o.id+'</b><span style="color:#b6c2ca">•</span><time>'+o.jam+'</time><span class="kp-badge '+o.kelas+'">'+o.status+'</span></div>'
-   +'<div class="kp-baris">'+IKON_KP.toko+'<span>'+o.resto+'</span></div>'
-   +'<p class="kp-item">'+o.item+'</p>'
-   +'<div class="kp-baris">'+IKON_KP.motor+'<span>'+o.driver+'</span></div>'
-   +'<div class="kp-baris">'+IKON_KP.orang+'<span>'+o.pelanggan+' • '+o.alamat+'</span></div>'
-   +'<div class="kp-baris">'+IKON_KP.dompet+'<span>'+o.total+'</span></div>'
+   return '<article class="kartu-pesanan" data-kartu-pesanan="'+(o.docId||o.id)+'">'
+   +'<div class="kp-atas"><b>ID: '+(o.kode||o.id)+'</b><span style="color:#b6c2ca">•</span><time>'+o.jam+'</time><span class="kp-badge '+o.kelas+'">'+o.status+'</span></div>'
+   +'<div class="kp-baris">'+IKON_KP.toko+'<span>'+esc(o.resto)+'</span></div>'
+   +'<p class="kp-item">'+esc(o.item)+'</p>'
+   +'<div class="kp-baris">'+IKON_KP.motor+'<span>'+esc(o.driver)+'</span></div>'
+   +'<div class="kp-baris">'+IKON_KP.orang+'<span>'+esc(o.pelanggan)+' • '+esc(o.alamat)+'</span></div>'
+   +'<div class="kp-baris">'+IKON_KP.dompet+'<span>'+esc(o.total)+'</span></div>'
    +'<div class="kp-aksi">'+o.aksi.map(function(a){return '<button data-aksi-pesanan="'+a+'">'+ikonAksi(a)+a+' — SEGERA</button>'}).join('')
-   +'<button class="detail" data-detail-pesanan="'+o.id+'">Detail Pesanan</button></div>'
+   +'<button class="detail" data-detail-pesanan="'+(o.docId||o.id)+'">Detail Pesanan</button></div>'
    +'</article>';
   }).join('');
  }
- $('muatInfo').textContent='Menampilkan '+tampil.length+' dari 38 pesanan aktif';
+ $('muatInfo').textContent=dataAsli?('Menampilkan '+tampil.length+' dari '+PESANAN.length+' pesanan terakhir dari server'):'Menampilkan '+tampil.length+' dari 38 pesanan aktif';
 }
 $('btnCariPesanan').onclick=function(){bukaCari()};
 $('kotakCariPesanan').addEventListener('click',function(){bukaCari()});
@@ -772,13 +777,13 @@ document.addEventListener('click',function(e){
  var a=e.target.closest('[data-aksi-pesanan]');
  if(a){segera(a.getAttribute('data-aksi-pesanan'));return}
  var d=e.target.closest('[data-detail-pesanan]');
- if(d){var o=PESANAN.filter(function(x){return x.id===d.getAttribute('data-detail-pesanan')})[0];if(o)bukaDetailPesanan(o);return}
+ if(d){var o=PESANAN.filter(function(x){return (x.docId||x.id)===d.getAttribute('data-detail-pesanan')})[0];if(o)bukaDetailPesanan(o);return}
  var l=e.target.closest('[data-layar]');
  if(l){bukaLayar(l.getAttribute('data-layar'),false);return}
  var t=e.target.closest('[data-tabgo]');
  if(t){pilihTab(t.getAttribute('data-tabgo'));return}
  var k=e.target.closest('[data-kartu-pesanan]');
- if(k){var o2=PESANAN.filter(function(x){return x.id===k.getAttribute('data-kartu-pesanan')})[0];if(o2)bukaDetailPesanan(o2)}
+ if(k){var o2=PESANAN.filter(function(x){return (x.docId||x.id)===k.getAttribute('data-kartu-pesanan')})[0];if(o2)bukaDetailPesanan(o2)}
 });
 renderPesanan();
 
@@ -797,13 +802,13 @@ var LAYANAN_FILTER=[
  ['jastip','ReangJastip','Jasa Titip'],['express','ReangExpress','Kirim Barang']
 ];
 var STATUS_FILTER=[['semua','Semua'],['menunggu','Menunggu Konfirmasi'],['diproses','Sedang Diproses'],['diantar','Sedang Diantar'],['selesai','Selesai'],['batal','Dibatalkan']];
-var BAYAR_FILTER=[['semua','Semua'],['reangpay','ReangPay (E-Wallet)'],['tunai','Tunai / COD']];
-var URUT_FILTER=[['terbaru','Terbaru (Default)'],['terlama','Terlama'],['nilai','Nilai Tertinggi']];
+var BAYAR_FILTER=[['semua','Semua'],['nontunai','QRIS / Transfer'],['tunai','Tunai / COD']];
+var URUT_FILTER=[['terbaru','Terbaru (Default)'],['terlama','Terlama'],['menunggu','Paling Lama Menunggu']];
 
 var cariTerbuka=false,filterTerbuka=false,tutupCariSetelahFilter=false,abaikanPop=false;
 function mundurProgram(){abaikanPop=true;try{history.back()}catch(e){abaikanPop=false}}
 var katCariAktif='semua';
-var RIWAYAT_AWAL=['RF-10294','Toni Supriatna','Sate Ayam','Warung Nasi Mang Jaka'];
+var RIWAYAT_AWAL=[];
 function bacaRiwayat(){
  try{
   var v=localStorage.getItem('rj_admin_ops_cari_terakhir');
@@ -866,7 +871,12 @@ function renderCari(){
  Array.prototype.forEach.call($('chipKategoriCari').querySelectorAll('button'),function(b){
   b.onclick=function(){katCariAktif=b.getAttribute('data-katcari');renderCari()};
  });
- if(!q){
+ if(!q&&dataAsli){
+  var saranAsli=HASIL_CARI.slice(0,4).map(function(h){return h.judul});
+  $('hasilCari').innerHTML='<p class="cari-judul"><span>Cari pesanan, resto, driver &amp; pelanggan</span><span class="pill-asli">DATA ASLI</span></p>'
+   +'<p class="cari-saran-label">Ketik kode pesanan atau nama. Nomor HP tidak bisa dicari dan tidak ditampilkan utuh.</p>'
+   +(saranAsli.length?'<div class="cari-saran">'+saranAsli.map(function(x){return '<button data-saran="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div>':'');
+ }else if(!q){
   $('hasilCari').innerHTML='<p class="cari-judul"><span>Cari pesanan, resto &amp; driver</span><span class="pill-contoh">DATA CONTOH</span></p>'
    +'<p class="cari-saran-label">Coba pencarian contoh:</p><div class="cari-saran">'
    +['Dapur','RF-10294','Toni Supriatna','Sate Ayam'].map(function(x){return '<button data-saran="'+x+'"><svg viewBox="0 0 24 24" fill="none" stroke="#0b8a8a" stroke-width="2.6" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>'+x+'</button>'}).join('')+'</div>'
@@ -876,17 +886,17 @@ function renderCari(){
    +'<button data-saran="RF-10294"><span class="hk-ikon">'+IKON.pesanan+'</span><span><b>Pesanan RF-10294</b><small>Dapur Test Resto • Menuju Resto • Rp 74.000</small></span><span class="chev">›</span></button></div>';
  }else{
   var tampil=cocok.filter(function(h){return katCariAktif==='semua'||h.kat===katCariAktif});
-  var judul='<p class="cari-judul"><span>Hasil untuk &quot;'+q.replace(/</g,'&lt;')+'&quot; ('+cocok.length+' ditemukan)</span><span class="pill-contoh">DATA CONTOH</span></p>';
+  var judul='<p class="cari-judul"><span>Hasil untuk &quot;'+q.replace(/</g,'&lt;')+'&quot; ('+cocok.length+' ditemukan)</span>'+(dataAsli?'<span class="pill-asli">DATA ASLI</span>':'<span class="pill-contoh">DATA CONTOH</span>')+'</p>';
   if(!tampil.length){
-   $('hasilCari').innerHTML=judul+'<div class="cari-kosong"><b>Tidak ada hasil contoh</b>DATA CONTOH — coba kata lain, misalnya Dapur, Toni, atau RF-10294.</div>';
+   $('hasilCari').innerHTML=judul+(dataAsli?'<div class="cari-kosong"><b>Tidak ada hasil</b>Coba kata lain, misalnya kode pesanan atau nama resto/driver.</div>':'<div class="cari-kosong"><b>Tidak ada hasil contoh</b>DATA CONTOH — coba kata lain, misalnya Dapur, Toni, atau RF-10294.</div>');
   }else{
    $('hasilCari').innerHTML=judul+tampil.map(function(h){
-    return '<button class="hasil-kartu" data-hasilcari="'+h.kat+'" data-judulcari="'+h.judul.replace(/"/g,'')+'">'
+    return '<button class="hasil-kartu" data-hasilcari="'+h.kat+'" data-judulcari="'+esc(h.judul)+'" data-refcari="'+esc(h.refId||'')+'">'
     +'<span class="hk-atas"><span class="hk-badge hk-'+h.kat+'">'+LABEL_KAT[h.kat]+'</span>'
     +(h.meta?'<span class="hk-meta">• '+h.meta+'</span>':'')
     +(h.kat==='driver'&&h.badge?'<span class="hk-badge '+h.kelas+' hk-status">'+h.badge+'</span>':'')
     +'</span>'
-    +'<h3><span class="hk-ikon">'+h.ikon+'</span><span>'+h.judul+'</span></h3>'
+    +'<h3><span class="hk-ikon">'+h.ikon+'</span><span>'+esc(h.judul)+'</span></h3>'
     +'<p>'+h.sub+'</p>'
     +((h.kat!=='driver'&&h.badge)||h.bawah?'<span class="hk-bawah">'+(h.kat!=='driver'&&h.badge?'<span class="hk-badge '+h.kelas+'">'+h.badge+'</span>':'')+(h.bawah?'<span>• '+h.bawah+'</span>':'')+'</span>':'')
     +'</button>';
@@ -907,16 +917,18 @@ function renderCari(){
  Array.prototype.forEach.call($('hasilCari').querySelectorAll('[data-hasilcari]'),function(b){
   b.onclick=function(){
    catatRiwayat($('inputCariPenuh').value);
-   var kat=b.getAttribute('data-hasilcari'),judul=b.getAttribute('data-judulcari');
+   var kat=b.getAttribute('data-hasilcari'),judul=b.getAttribute('data-judulcari'),ref=b.getAttribute('data-refcari');
    if(kat==='pesanan'){
-    var o=PESANAN.filter(function(x){return judul.indexOf(x.resto)>-1})[0];
+    var o=PESANAN.filter(function(x){return (x.docId||x.id)===ref})[0]
+      ||PESANAN.filter(function(x){return judul.indexOf(x.resto)>-1})[0];
     if(o){bukaDetailPesanan(o);return}
    }
    var layarId={resto:'resto',driver:'driver',pelanggan:'pelanggan'}[kat];
-   var it=layarId?LAYAR[layarId].items.filter(function(x){
-     return judul.indexOf(x.judul.replace(/ \(REANG-[0-9]+\)/,''))>-1||x.judul.indexOf(judul.replace(/ \(REANG-[0-9]+\)/,''))>-1})[0]:null;
-   if(it)bukaDetail(it.judul,it.sub,it.detail,it.aksi);
-   else bukaDetail(judul,'Hasil pencarian contoh.',[['Jenis',LABEL_KAT[kat]],['Status','Data contoh']],[]);
+   var it=layarId?LAYAR[layarId].items.filter(function(x){return x.id===ref})[0]:null;
+   if(!it&&layarId)it=LAYAR[layarId].items.filter(function(x){
+     return judul.indexOf(x.judul.replace(/ \(REANG-[0-9]+\)/,''))>-1||x.judul.indexOf(judul.replace(/ \(REANG-[0-9]+\)/,''))>-1})[0];
+   if(it)bukaDetail(it.judul,it.sub,it.detail,it.aksi,it.asli);
+   else bukaDetail(judul,dataAsli?'Hasil pencarian data asli.':'Hasil pencarian contoh.',[['Jenis',LABEL_KAT[kat]],['Status',dataAsli?'Data asli tersamar':'Data contoh']],[],dataAsli);
   };
  });
 }
@@ -967,7 +979,7 @@ function renderFilter(){
     var pilih=filterDraf.urut===x[0];
     return '<button data-furut="'+x[0]+'" class="'+(pilih?'terpilih':'')+'" aria-pressed="'+pilih+'"><span class="lingkaran">'+(pilih?'✓':'')+'</span>'+x[1]+'</button>';
   }).join('')+'</div>'
-  +'<p class="filter-catatan"><b>DATA CONTOH</b> — 7 kartu contoh tab Pesanan semuanya ReangFood. Filter diterapkan ke kartu contoh itu.</p>';
+  +(dataAsli?'<p class="filter-catatan"><b>DATA ASLI</b> — filter diterapkan ke pesanan terakhir dari server. Nominal tidak ditampilkan di panel ini.</p>':'<p class="filter-catatan"><b>DATA CONTOH</b> — kartu contoh tab Pesanan semuanya ReangFood. Filter diterapkan ke kartu contoh itu.</p>');
  Array.prototype.forEach.call($('filterIsi').querySelectorAll('[data-fgrup]'),function(b){
   b.onclick=function(){
    var grup=b.getAttribute('data-fgrup'),nilai=b.getAttribute('data-fnilai');
@@ -1016,7 +1028,7 @@ $('btnFilterTerapkan').onclick=function(){
  renderPesanan();
  tutupCariSetelahFilter=cariTerbuka;
  tutupFilter(false);
- toast('Filter diterapkan ('+filterTerap.layanan.length+' layanan) — data contoh.');
+ toast('Filter diterapkan ('+filterTerap.layanan.length+' layanan)'+(dataAsli?'.':' — data contoh.'));
  if(tutupCariSetelahFilter&&!(history.state&&history.state.rjFilter)){
   /* bila history.back tidak berjalan, tutup cari langsung */
   setTimeout(function(){if(tutupCariSetelahFilter){tutupCariSetelahFilter=false;tutupCari(false)}},80);
@@ -1071,6 +1083,7 @@ var DRAWER=[
   ['atur','Pengaturan & Hak Akses','','#e6f4f4','pengaturan']
  ]]
 ];
+function renderDrawer(){
 $('drawerMenu').innerHTML=DRAWER.map(function(g){
  return '<p class="dgrup">'+g[0]+'</p>'+g[1].map(function(m){
   var ikon=IKON_DRAWER[m[0]]||IKON[m[0]];
@@ -1078,6 +1091,19 @@ $('drawerMenu').innerHTML=DRAWER.map(function(g){
   return '<button class="ditem'+(m[4]==='dasbor'?' aktif':'')+'" data-drawer="'+m[4]+'" data-nama="'+m[1]+'"><span class="dic" style="background:'+m[3]+'">'+ikon+'</span><b>'+m[1]+'</b>'+badge+'<span class="dchev">›</span></button>';
  }).join('');
 }).join('');
+Array.prototype.forEach.call(document.querySelectorAll('[data-drawer]'),function(b){
+ b.onclick=function(){
+  var tujuan=b.getAttribute('data-drawer');
+  tutupDrawer(true);
+  if(tujuan==='dasbor')pilihTab('beranda');
+  else if(tujuan==='pesanan')pilihTab('pesanan');
+  else if(tujuan==='keuangan')pilihTab('keuangan');
+  else if(tujuan==='tiket')pilihTab('tiket');
+  else bukaLayar(tujuan,true);
+ };
+});
+}
+renderDrawer();
 
 var drawerTerbuka=false;
 function bukaDrawer(){
@@ -1118,17 +1144,6 @@ window.addEventListener('popstate',function(){
 });
 $('btnDrawerX').onclick=function(){tutupDrawer(false)};
 $('drawerScrim').onclick=function(){tutupDrawer(false)};
-Array.prototype.forEach.call(document.querySelectorAll('[data-drawer]'),function(b){
- b.onclick=function(){
-  var tujuan=b.getAttribute('data-drawer');
-  tutupDrawer(true);
-  if(tujuan==='dasbor')pilihTab('beranda');
-  else if(tujuan==='pesanan')pilihTab('pesanan');
-  else if(tujuan==='keuangan')pilihTab('keuangan');
-  else if(tujuan==='tiket')pilihTab('tiket');
-  else bukaLayar(tujuan,true);
- };
-});
 $('btnDrawerKeluar').onclick=async function(){
  if(!confirm('Keluar dari Panel Admin Operasional?'))return;
  if(typeof firebase==='undefined'){segera('Keluar (Logout)');return}
@@ -1163,7 +1178,7 @@ document.addEventListener('click',function(e){
 document.addEventListener('gesturestart',function(e){e.preventDefault()},{passive:false});
 
 /* ===== layar operasional: dummy DATA CONTOH, aksi server jujur SEGERA ===== */
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 var LAYAR={
 verifikasi:{judul:'Verifikasi Mitra',sub:'Antrean mitra baru yang menunggu pemeriksaan berkas. Nomor dan dokumen tersamar.',ikon:'verifikasi',bg:'#fff4e0',cari:'Cari nama mitra atau kecamatan...',
  chips:[['semua','Semua'],['resto','Resto'],['driver','Driver'],['kurang','Berkas Kurang']],
@@ -1275,7 +1290,7 @@ LAYAR.aktivitas={judul:'Aktivitas Terbaru',sub:'Gerakan operasional terakhir. In
  ]};
 LAYAR.tentang={judul:'Tentang Aplikasi',sub:'Panel Admin Operasional ReangJek untuk Kabupaten Indramayu.',ikon:'laporan',bg:'#e6f4f4',cari:'',chips:[],
  items:[
-  {id:'TB-01',judul:'Versi Panel v3.8.2 (PWA)',sub:'Admin Operasional • Indramayu & Sekitarnya',meta:'Data di panel ini masih contoh',badge:'Info',kelas:'b-abu',grup:'semua',detail:[['Versi','v3.8.2 (PWA)'],['Wilayah','Kabupaten Indramayu'],['Data','Masih DATA CONTOH, belum terhubung']],aksi:[]},
+  {id:'TB-01',judul:'Versi Panel 3.2.0 (PWA)',sub:'Admin Operasional • Indramayu & Sekitarnya',meta:'Data di panel ini masih contoh',badge:'Info',kelas:'b-abu',grup:'semua',detail:[['Versi','3.2.0 (PWA)'],['Wilayah','Kabupaten Indramayu'],['Data','Masih DATA CONTOH, belum terhubung']],aksi:[]},
   {id:'TB-02',judul:'Batas Akses',sub:'Uang, bukti bayar, tarif, dan peran khusus Super Admin',meta:'Admin Operasional fokus operasional harian',badge:'Info',kelas:'b-abu',grup:'semua',detail:[['Fokus','Pesanan, mitra, tiket, pengumuman, laporan'],['Khusus Super Admin','Pencairan, bukti bayar, tarif, komisi, peran']],aksi:[]}
  ]};
 var layarAktif=null,layarChip='semua',layarCari='',sesiLolos=false,namaSesi='Admin',peranSesi='';
@@ -1289,22 +1304,37 @@ LAYAR.lapak={judul:'Lapak UMKM (Lihat Saja)',sub:'Lihat saja: status mangkal dan
 var TAB_LAYAR={verifikasi:'mitra',driver:'mitra',resto:'mitra',lapak:'mitra',pelanggan:'mitra',keuangan:'keuangan',rekonsiliasi:'keuangan',tiket:'tiket',promo:'beranda',pengumuman:'tiket',laporan:'keuangan',pengaturan:'beranda',notifikasi:'beranda',aktivitas:'beranda',tentang:'beranda',mitra:'mitra'};
 function ikonLayar(cfg){return IKON[cfg.ikon]||IKON.pesanan}
 function atasLayar(id){
- if(id==='mitra')return '<div class="atas-grid">'
-  +[['verifikasi','Verifikasi Mitra','12 Baru','t-merah'],['driver','Kelola Driver','185 Driver','t-merah'],['resto','Kelola Resto','294 Resto','t-teal'],['lapak','Lapak UMKM (Lihat Saja)','','t-teal'],['pelanggan','Kelola Pelanggan','2.410','t-teal']].map(function(m){
+ if(id==='mitra'){
+  var r=ringkasanAsli||{};
+  var tagMitra=dataAsli
+   ?[['verifikasi','Verifikasi Mitra',(r.partnerApplicationsPending||0)+' Baru','t-merah'],['driver','Kelola Driver',(r.driversTotal==null?'':r.driversTotal+' Driver'),'t-merah'],['resto','Kelola Resto',(r.restoTotal||0)+' Resto','t-teal'],['lapak','Lapak UMKM (Lihat Saja)',(r.lapakMangkal||0)+' Mangkal','t-teal'],['pelanggan','Kelola Pelanggan',(r.customersTotal==null?'':String(r.customersTotal)),'t-teal']]
+   :[['verifikasi','Verifikasi Mitra','12 Baru','t-merah'],['driver','Kelola Driver','185 Driver','t-merah'],['resto','Kelola Resto','294 Resto','t-teal'],['lapak','Lapak UMKM (Lihat Saja)','','t-teal'],['pelanggan','Kelola Pelanggan','2.410','t-teal']];
+  return '<div class="atas-grid">'
+  +tagMitra.map(function(m){
     return '<button class="mcard" data-layar="'+m[0]+'"><span class="mic" style="background:'+LAYAR[m[0]].bg+'">'+ikonLayar(LAYAR[m[0]])+'</span><b>'+m[1]+'</b><span class="tag '+m[3]+'">'+m[2]+'</span></button>'}).join('')
   +'</div><h2 class="sec">Antrean Verifikasi Terbaru</h2>';
- if(id==='keuangan')return '<div class="lihat-saja"><span><b>Lihat saja.</b> Persetujuan pencairan, bukti bayar, tarif, dan komisi hanya untuk Super Admin. Di sini tidak ada tombol setujui uang.</span></div>'
-  +'<section class="card"><b class="cardttl"><span class="ric" style="background:#e3ecfd">'+IKON.cair+'</span><span>Keuangan Hari Ini (<span class="tgl-pendek">—</span>)</span></b>'
-  +'<div style="margin-top:8px"><div class="kv"><span>Total Dana Masuk (Gross)</span><b>Rp 24.850.000</b></div>'
-  +'<div class="kv"><span>Komisi Platform (contoh 15%)</span><b>Rp 3.727.500</b></div>'
-  +'<div class="kv sep"><span>Dana Mitra Tersedia</span><b>Rp 21.122.500</b></div>'
-  +'<div class="kv"><span>Pencairan Menunggu Super Admin</span><b>6 antrean</b></div></div>'
-  +'<p class="note">Angka contoh. Tarif dan komisi tidak bisa diubah dari panel ini.</p></section>'
-  +'<h2 class="sec">Antrean Pencairan (Pantau Saja)</h2>';
+ }
+ if(id==='keuangan'){
+  var rk=ringkasanAsli||{};
+  var isiKeuangan=dataAsli
+   ?'<div style="margin-top:8px"><div class="kv"><span>Pesanan hari ini</span><b>'+(rk.ordersToday||0)+' pesanan</b></div>'
+    +'<div class="kv"><span>Selesai hari ini</span><b>'+(rk.ordersCompletedToday==null?'—':rk.ordersCompletedToday+' pesanan')+'</b></div>'
+    +'<div class="kv sep"><span>Pencairan menunggu Super Admin</span><b>'+(rk.withdrawalsPending==null?'—':rk.withdrawalsPending+' antrean')+'</b></div></div>'
+    +'<p class="note">Data asli berupa jumlah saja. Nominal, saldo, bukti bayar, tarif, dan komisi tidak ditampilkan di panel ini.</p>'
+   :'<div style="margin-top:8px"><div class="kv"><span>Total Dana Masuk (Gross)</span><b>Rp 24.850.000</b></div>'
+    +'<div class="kv"><span>Komisi Platform (contoh 15%)</span><b>Rp 3.727.500</b></div>'
+    +'<div class="kv sep"><span>Dana Mitra Tersedia</span><b>Rp 21.122.500</b></div>'
+    +'<div class="kv"><span>Pencairan Menunggu Super Admin</span><b>6 antrean</b></div></div>'
+    +'<p class="note">Angka contoh. Tarif dan komisi tidak bisa diubah dari panel ini.</p>';
+  return '<div class="lihat-saja"><span><b>Lihat saja.</b> Persetujuan pencairan, bukti bayar, tarif, dan komisi hanya untuk Super Admin. Di sini tidak ada tombol setujui uang.</span></div>'
+  +'<section class="card"><b class="cardttl"><span class="ric" style="background:#e3ecfd">'+IKON.cair+'</span><span>'+(dataAsli?'Ringkasan Hari Ini':'Keuangan Hari Ini')+' (<span class="tgl-pendek">—</span>)</span></b>'
+  +isiKeuangan+'</section>'
+  +'<h2 class="sec">'+(dataAsli?'Pantau Operasional':'Antrean Pencairan (Pantau Saja)')+'</h2>';
+ }
  return '';
 }
 function cfgLayar(id){
- if(id==='mitra'){var c=JSON.parse(JSON.stringify(LAYAR.verifikasi));c.judul='Mitra';c.sub='Verifikasi mitra baru, driver, resto, lapak UMKM (lihat saja), dan pelanggan. Semua nomor tersamar.';return c}
+ if(id==='mitra'){var c=JSON.parse(JSON.stringify(LAYAR.verifikasi));c.asli=LAYAR.verifikasi.asli;c.judul='Mitra';c.sub='Verifikasi mitra baru, driver, resto, lapak UMKM (lihat saja), dan pelanggan. Semua nomor tersamar.';return c}
  return LAYAR[id];
 }
 function renderLayar(id){
@@ -1315,7 +1345,7 @@ function renderLayar(id){
   var cocokCari=!q||(it.id+' '+it.judul+' '+it.sub+' '+it.meta).toLowerCase().indexOf(q)>-1;
   return cocokChip&&cocokCari;
  });
- var html='<div class="layar-kepala"><h1>'+esc(cfg.judul)+'</h1><span class="pill-contoh">DATA CONTOH</span></div>'
+ var html='<div class="layar-kepala"><h1>'+esc(cfg.judul)+'</h1>'+(cfg.asli?'<span class="pill-asli">DATA ASLI</span>':'<span class="pill-contoh">DATA CONTOH</span>')+'</div>'
   +'<p class="layar-sub">'+esc(cfg.sub)+'</p>'+atasLayar(id);
  if(cfg.cari)html+='<label class="layar-cari"><svg viewBox="0 0 24 24" fill="none" stroke="#7d8b97" stroke-width="2.4" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="inputCariLayar" type="search" placeholder="'+esc(cfg.cari)+'" autocomplete="off" value="'+esc(layarCari)+'"></label>';
  if(cfg.chips.length)html+='<div class="chip-baris">'+cfg.chips.map(function(c){
@@ -1324,8 +1354,8 @@ function renderLayar(id){
    return '<button class="lkartu" data-detail-item="'+esc(it.id)+'"><span class="ric" style="background:'+cfg.bg+'">'+ikonLayar(cfg)+'</span>'
     +'<span class="tx"><b>'+esc(it.judul)+'</b><p>'+esc(it.sub)+'</p><p class="meta">'+esc(it.meta)+'</p></span>'
     +(it.badge?'<span class="badge-l '+it.kelas+'">'+esc(it.badge)+'</span>':'')+'<span class="chev">›</span></button>';
-  }).join(''):'<div class="layar-kosong"><b>Tidak ada contoh yang cocok</b>DATA CONTOH — coba kata lain atau longgarkan filter.</div>')+'</div>';
- html+='<p class="layar-catatan"><b>DATA CONTOH</b> — isi layar ini contoh, belum data asli. Nomor HP, rekening, dan dokumen selalu tersamar.</p>';
+  }).join(''):'<div class="layar-kosong"><b>'+(cfg.asli?'Tidak ada data yang cocok':'Tidak ada contoh yang cocok')+'</b>'+(cfg.asli?'Coba kata lain atau longgarkan filter.':'DATA CONTOH — coba kata lain atau longgarkan filter.')+'</div>')+'</div>';
+ html+=(cfg.asli?'<p class="layar-catatan"><b>DATA ASLI</b> — dari server, baca-saja. Nomor HP, email, dan plat tersamar; nominal, saldo, rekening, dan bukti bayar tidak ditampilkan.</p>':'<p class="layar-catatan"><b>DATA CONTOH</b> — isi layar ini contoh, belum data asli. Nomor HP, rekening, dan dokumen selalu tersamar.</p>');
  if(!isTabLayar(id))html+='<button class="btn-bawah" id="btnLayarKembali">Kembali</button>';
  $('layarView').innerHTML=html;
  perbaruiWaktu();
@@ -1340,7 +1370,7 @@ function renderLayar(id){
  Array.prototype.forEach.call($('layarView').querySelectorAll('[data-detail-item]'),function(b){
   b.onclick=function(){
    var it=cfg.items.filter(function(x){return x.id===b.getAttribute('data-detail-item')})[0];
-   if(it)bukaDetail(it.judul,it.sub,it.detail,it.aksi);
+   if(it)bukaDetail(it.judul,it.sub,it.detail,it.aksi,it.asli);
   };
  });
  var bk=$('btnLayarKembali');
@@ -1372,16 +1402,24 @@ function tutupLayar(dariPop){
 }
 /* sheet detail generik: X, geser turun, dan tombol kembali */
 var detailTerbuka=false;
-function bukaDetail(judul,sub,detail,aksi){
+function bukaDetail(judul,sub,detail,aksi,asli){
  $('detailJudul').textContent=judul;
+ var pill=$('pillDetail');
+ if(pill){pill.textContent=asli?'DATA ASLI':'DATA CONTOH';pill.className=asli?'pill-asli':'pill-contoh';pill.style.marginLeft='0'}
  $('detailIsi').innerHTML=(sub?'<p class="dsub2">'+esc(sub)+'</p>':'')
   +(detail||[]).map(function(kv){return '<div class="kv"><span>'+esc(kv[0])+'</span><b>'+esc(kv[1])+'</b></div>'}).join('')
-  +'<p class="layar-catatan"><b>DATA CONTOH</b> — detail ini contoh. Nomor HP, rekening, dan dokumen tersamar.</p>';
+  +(asli?'<p class="layar-catatan"><b>DATA ASLI</b> — tersamar dan baca-saja. Nominal, bukti bayar, dan nomor utuh tidak ditampilkan.</p>':'<p class="layar-catatan"><b>DATA CONTOH</b> — detail ini contoh. Nomor HP, rekening, dan dokumen tersamar.</p>');
  $('detailKaki').innerHTML=(aksi||[]).map(function(a){
-   return '<button class="aksi-segera" data-aksi-detail="'+esc(a)+'">'+esc(a)+' — SEGERA</button>'}).join('')
+   var nyata=(a==='Unduh Laporan (CSV)'||a==='Kirim Email Atur Ulang Kata Sandi');
+   return '<button class="aksi-segera" data-aksi-detail="'+esc(a)+'">'+esc(a)+(nyata?'':' — SEGERA')+'</button>'}).join('')
   +'<button class="aksi-tutup" id="btnDetailTutup">Tutup</button>';
  Array.prototype.forEach.call($('detailKaki').querySelectorAll('[data-aksi-detail]'),function(b){
-  b.onclick=function(){segera(b.getAttribute('data-aksi-detail'))};
+  b.onclick=function(){
+   var a=b.getAttribute('data-aksi-detail');
+   if(a==='Unduh Laporan (CSV)')unduhLaporanCsv();
+   else if(a==='Kirim Email Atur Ulang Kata Sandi')kirimResetSandi();
+   else segera(a);
+  };
  });
  $('btnDetailTutup').onclick=function(){tutupDetail(false)};
  if(!detailTerbuka){
@@ -1402,11 +1440,22 @@ function tutupDetail(dariPop){
  if(!dariPop&&history.state&&history.state.rjDetail)mundurProgram();
 }
 function bukaDetailPesanan(o){
+ if(o.asli){
+  bukaDetail('Pesanan '+(o.kode||o.id),o.resto+' • '+o.status,[
+   ['Layanan',o.layananLabel||'-'],['Jam pesanan',o.jam],['Isi pesanan',o.item],
+   ['Driver',o.driver],['Pelanggan',o.pelanggan],
+   ['Nomor HP pelanggan',o.hpPelanggan||'Tersamar'],
+   ['Jemput / toko',o.jemput||'-'],['Alamat antar',o.alamat],
+   ['Metode bayar',o.total],['Menunggu',o.menungguMenit==null?'-':o.menungguMenit+' menit'],
+   ['Catatan',o.catatan||'-']
+  ],[],true);
+  return;
+ }
  bukaDetail('Pesanan '+o.id,o.resto+' • '+o.status,[
   ['Jam pesanan',o.jam],['Isi pesanan',o.item],['Driver',o.driver],
   ['Pelanggan',o.pelanggan],['Alamat antar',o.alamat],['Total',o.total],
   ['Nomor HP pelanggan','Tersamar, tidak ditampilkan']
- ],o.aksi.concat(['Batalkan Pesanan']));
+ ],o.aksi.concat(['Batalkan Pesanan']),false);
 }
 $('btnDetailX').onclick=function(){tutupDetail(false)};
 $('detailScrim').onclick=function(){tutupDetail(false)};
@@ -1445,8 +1494,8 @@ function perbaruiWaktu(){
  var pendek=p.day+' '+p.month+' '+p.year;
  el=$('tglKeuangan');if(el)el.textContent=pendek;
  Array.prototype.forEach.call(document.querySelectorAll('.tgl-pendek'),function(x){x.textContent=pendek});
- var sync=p.hour+':'+p.minute+':'+p.second+' WIB';
- Array.prototype.forEach.call(document.querySelectorAll('.sync-jam'),function(x){x.textContent=sync});
+ Array.prototype.forEach.call(document.querySelectorAll('.sync-jam'),function(x){x.textContent=teksSyncAsli});
+ el=$('drawerLevel');if(el)el.textContent=peran;
  el=$('sesiNama');if(el)el.textContent=namaSesi+' ('+peran+')';
  el=$('drawerNama');if(el)el.textContent=namaSesi;
  el=$('drawerPeran');if(el)el.textContent=peran+' Wilayah';
@@ -1458,8 +1507,492 @@ window.addEventListener('hashchange',function(){
  if(['beranda','pesanan','mitra','keuangan','tiket'].indexOf(h)>-1&&h!==tabAktif)pilihTab(h,true);
 });
 
-/* guard: hanya admin_ops (super admin boleh melihat). Data di layar ini dummy,
-   tidak memanggil endpoint admin super admin. */
+/* ===== data asli Admin Ops: endpoint terbatas /api/ops/* (baca-saja, tersamar) =====
+   Layar yang datanya berhasil dimuat diganti data asli + label DATA ASLI.
+   Layar yang gagal dimuat tetap DATA CONTOH berlabel jujur.
+   Nominal, saldo, rekening, bukti bayar, dan nomor utuh tidak pernah
+   dikirim server ke panel ini, jadi tidak ada yang perlu disembunyikan di sini. */
+var sedangMuatAsli=false;
+function fmtAngka(n){return n==null||!isFinite(Number(n))?'—':Number(n).toLocaleString('id-ID')}
+function waktuWIB(iso){
+ if(!iso)return '—';
+ try{
+  var p={};
+  new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})
+   .formatToParts(new Date(iso)).forEach(function(x){p[x.type]=x.value});
+  return p.day+' '+p.month+' '+p.year+', '+p.hour+'.'+p.minute+' WIB';
+ }catch(e){return '—'}
+}
+function jamWIB(iso){
+ if(!iso)return '—';
+ try{
+  var p={};
+  new Intl.DateTimeFormat('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hour12:false})
+   .formatToParts(new Date(iso)).forEach(function(x){p[x.type]=x.value});
+  return p.hour+'.'+p.minute+' WIB';
+ }catch(e){return '—'}
+}
+var LABEL_LAYANAN={reangbike:'ReangBike',reangcar:'ReangCar',reangfood:'ReangFood',reangmart:'ReangMart',reangbelanja:'ReangMart',reangjastip:'ReangJastip',reangexpress:'ReangExpress',all:'Semua layanan'};
+function labelLayanan(t){return LABEL_LAYANAN[t]||t||'-'}
+function kunciLayanan(t){return {reangbike:'ride',reangcar:'car',reangfood:'food',reangmart:'mart',reangbelanja:'mart',reangjastip:'jastip',reangexpress:'express'}[t]||'food'}
+var LABEL_STATUS_ORDER={waiting_resto:'Menunggu Resto',searching_driver:'Mencari Driver',driver_assigned:'Driver Ditugaskan',driver_arrived:'Driver Tiba',shopping_in_progress:'Sedang Belanja',picked_up:'Paket Diambil',on_the_way:'Sedang Diantar',completed:'Selesai',cancelled:'Dibatalkan'};
+function labelStatusOrder(st){return LABEL_STATUS_ORDER[st]||st||'-'}
+function labelBayar(m){return m==='cash'?'Tunai / COD':m==='qris'?'QRIS':m==='transfer'?'Transfer SeaBank':'Metode bayar tidak tercatat'}
+function itemAsli(id,judul,sub,meta,badge,kelas,grup,detail,aksi){
+ return {id:id,judul:judul,sub:sub,meta:meta,badge:badge,kelas:kelas,grup:grup,detail:detail,aksi:aksi||[],asli:true};
+}
+function petakanPesananAsli(o){
+ var grup=o.status==='waiting_resto'||o.status==='searching_driver'?'perlu'
+  :o.status==='on_the_way'||o.status==='picked_up'?'diantar'
+  :o.status==='completed'?'selesai':o.status==='cancelled'?'batal':'aktif';
+ var kelas=grup==='perlu'?'b-menunggu':grup==='diantar'?'b-diantar':grup==='selesai'?'b-tiba':grup==='batal'?'b-mencari':'b-menuju';
+ var isi=(o.items&&o.items.length)?o.items.map(function(it){return it.name+' ('+it.qty+')'}).join(', ')
+  :(o.packageType||labelLayanan(o.serviceType));
+ return {
+  id:o.id,docId:o.id,kode:o.orderCode||o.id,jam:jamWIB(o.createdAt),
+  status:labelStatusOrder(o.status),kelas:kelas,grup:grup,
+  resto:o.storeName||o.pickupAddress||labelLayanan(o.serviceType),
+  item:isi,
+  driver:o.driverName?(o.driverName+(o.driverPlateMasked&&o.driverPlateMasked!=='-'?' ('+o.driverPlateMasked+')':'')):'Belum ada driver',
+  pelanggan:o.customerName||'Pelanggan',alamat:o.dropoffAddress||'-',
+  total:labelBayar(o.paymentMethod)+' • nominal tidak ditampilkan',
+  aksi:[],layanan:kunciLayanan(o.serviceType),
+  fstatus:grup==='perlu'?'menunggu':grup==='diantar'?'diantar':grup==='selesai'?'selesai':grup==='batal'?'batal':'diproses',
+  bayar:o.paymentMethod==='cash'?'tunai':(o.paymentMethod==='qris'||o.paymentMethod==='transfer')?'nontunai':'lainnya',
+  menungguMenit:o.waitingMinutes,hpPelanggan:o.customerPhoneMasked,
+  jemput:o.pickupAddress,catatan:o.notes,layananLabel:labelLayanan(o.serviceType),asli:true
+ };
+}
+function labelAksiAktivitas(a){
+ var map={order_created:'Pesanan dibuat',order_accepted:'Driver menerima pesanan',order_completed:'Pesanan selesai',order_cancelled:'Pesanan dibatalkan',account_created:'Akun baru dibuat',partner_applied:'Pengajuan mitra masuk',sos_triggered:'SOS ditekan',store_opened:'Toko dibuka',store_closed:'Toko ditutup',store_updated:'Profil toko diubah',lapak_mangkal_started:'Lapak mulai mangkal',lapak_mangkal_stopped:'Lapak tutup',lapak_mangkal_extended:'Mangkal diperpanjang',lapak_schedule_updated:'Jadwal mangkal diubah'};
+ return map[a]||String(a||'Aktivitas').replace(/_/g,' ');
+}
+function unduhLaporanCsv(){
+ if(!ringkasanAsli){toast('Data asli belum termuat, laporan belum bisa diunduh.');return}
+ var r=ringkasanAsli,baris=[['Laporan Admin Operasional ReangJek',''],['Dibuat',waktuWIB(new Date().toISOString())],['',''],
+  ['Pesanan hari ini',r.ordersToday||0],['Pesanan aktif',r.ordersActive||0],
+  ['Menunggu resto',r.ordersWaitingResto||0],['Mencari driver',r.ordersSearching||0],
+  ['Selesai hari ini',r.ordersCompletedToday==null?'':r.ordersCompletedToday],
+  ['Batal hari ini',r.ordersCancelledToday==null?'':r.ordersCancelledToday],
+  ['Driver online',r.driversOnline||0],['Driver terdaftar',r.driversTotal==null?'':r.driversTotal],
+  ['Resto buka',r.restoOpen||0],['Resto terdaftar',r.restoTotal||0],
+  ['Lapak sedang mangkal',r.lapakMangkal||0],['Lapak terdaftar',r.lapakTotal||0],
+  ['Pengajuan mitra menunggu',r.partnerApplicationsPending||0],
+  ['SOS terbuka',r.sosOpen||0],['Komplain terbuka',r.reportsOpen||0],
+  ['Antrean pencairan (jumlah saja)',r.withdrawalsPending==null?'':r.withdrawalsPending],['',''],
+  ['Pesanan hari ini per layanan','']];
+ Object.keys(r.ordersByServiceToday||{}).forEach(function(k){baris.push([labelLayanan(k),r.ordersByServiceToday[k]])});
+ var csv=baris.map(function(b){return b.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
+ var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='laporan-admin-ops.csv';document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400);
+ toast('Laporan CSV diunduh (jumlah saja, tanpa nominal).');
+}
+function kirimResetSandi(){
+ try{
+  var user=firebase.auth().currentUser;
+  if(!user||!user.email){toast('Email akun tidak terbaca. Keluar lalu masuk lagi.');return}
+  firebase.auth().sendPasswordResetEmail(user.email).then(function(){
+   toast('Email atur ulang kata sandi terkirim ke email akun kamu.');
+  }).catch(function(){toast('Gagal mengirim email atur ulang. Coba lagi nanti.')});
+ }catch(e){toast('Gagal mengirim email atur ulang. Coba lagi nanti.')}
+}
+function terapkanLayarAsli(id,sub,chips,items){
+ var cfg=LAYAR[id];if(!cfg)return;
+ if(sub)cfg.sub=sub;
+ if(chips)cfg.chips=chips;
+ cfg.items=items;cfg.asli=true;
+}
+function bangunHasilCariAsli(sumber){
+ HASIL_CARI=[];
+ if(sumber.pesanan)PESANAN.forEach(function(o){
+  HASIL_CARI.push({kat:'pesanan',refId:o.docId,cari:(o.kode||'')+' '+o.resto+' '+o.item+' '+o.driver+' '+o.pelanggan,
+   meta:'<b>ID: '+esc(o.kode||o.id)+'</b> • '+o.jam,judul:o.resto,ikon:IKON_KP.toko,
+   sub:esc(o.item.split(',')[0]+' • Driver: '+o.driver),badge:o.status,kelas:o.kelas,bawah:o.layananLabel||'',asli:true});
+ });
+ if(sumber.resto)LAYAR.resto.items.forEach(function(it){
+  HASIL_CARI.push({kat:'resto',refId:it.id,cari:it.judul+' '+it.sub,meta:'',judul:it.judul,ikon:IKON_KP.toko,
+   sub:esc(it.sub),badge:it.badge,kelas:'b-tiba',bawah:'',asli:true});
+ });
+ if(sumber.driver)LAYAR.driver.items.forEach(function(it){
+  HASIL_CARI.push({kat:'driver',refId:it.id,cari:it.judul+' '+it.sub,meta:'',judul:it.judul,ikon:IKON_KP.motor,
+   sub:esc(it.sub),badge:it.badge,kelas:'b-diantar',bawah:'',asli:true});
+ });
+ if(sumber.pelanggan)LAYAR.pelanggan.items.forEach(function(it){
+  HASIL_CARI.push({kat:'pelanggan',refId:it.id,cari:it.judul,meta:'',judul:it.judul,ikon:IKON_KP.orang,
+   sub:esc(it.sub),badge:it.badge,kelas:'',bawah:'',asli:true});
+ });
+}
+function terapkanBerandaAsli(r,drivers,aktivitas,tiket){
+ var sibuk=drivers?drivers.filter(function(d){return d.busy}).length:0;
+ var online=r.driversOnline||0,totalDriver=r.driversTotal;
+ $('statSatu').innerHTML='<small>Pesanan Hari Ini</small><b>'+fmtAngka(r.ordersToday)+' Pesanan</b><span class="sub"><i>Aktif '+fmtAngka(r.ordersActive)+' • Selesai '+fmtAngka(r.ordersCompletedToday)+'</i><i>Batal '+fmtAngka(r.ordersCancelledToday)+' pesanan</i></span>';
+ $('statDua').innerHTML='<small>Pesanan Aktif</small><b>'+fmtAngka(r.ordersActive)+' Pesanan</b><span class="sub"><i>Menunggu resto '+fmtAngka(r.ordersWaitingResto)+'</i><i>Mencari driver '+fmtAngka(r.ordersSearching)+'</i></span>';
+ $('statTiga').innerHTML='<small>Driver Online</small><b>'+fmtAngka(online)+(totalDriver==null?'':' / '+fmtAngka(totalDriver))+' Driver</b><span class="sub"><i>Sedang jalan: '+fmtAngka(sibuk)+' driver</i><i>Standby: '+fmtAngka(Math.max(0,online-sibuk))+' driver</i></span>';
+ $('statEmpat').innerHTML='<small>Mitra Resto Buka</small><b>'+fmtAngka(r.restoOpen)+' / '+fmtAngka(r.restoTotal)+' Resto</b><span class="sub"><i>Lapak mangkal: '+fmtAngka(r.lapakMangkal)+' dari '+fmtAngka(r.lapakTotal)+'</i><i>Pelanggan terdaftar: '+fmtAngka(r.customersTotal)+'</i></span>';
+ var antrean=(r.sosOpen||0)+(r.reportsOpen||0)+(r.partnerApplicationsPending||0)+(r.lapakPending||0);
+ var baris=[];
+ if(r.sosOpen)baris.push('<li><b>'+r.sosOpen+' SOS terbuka</b> — tangani lebih dulu di tab Tiket</li>');
+ if(r.reportsOpen)baris.push('<li>'+r.reportsOpen+' komplain pesanan terbuka</li>');
+ if(r.partnerApplicationsPending)baris.push('<li>'+r.partnerApplicationsPending+' pengajuan mitra menunggu verifikasi Super Admin</li>');
+ if(r.lapakPending)baris.push('<li>'+r.lapakPending+' lapak UMKM menunggu verifikasi</li>');
+ $('alertAntrean').innerHTML='<h3>Perlu Tindakan ('+antrean+' Antrean):</h3>'
+  +(baris.length?'<ul>'+baris.join('')+'</ul>':'<ul><li>Tidak ada antrean mendesak saat ini.</li></ul>')
+  +'<button class="link" data-layar="verifikasi">Lihat Antrean Verifikasi <span>›</span></button>';
+ MENU[0][2]=fmtAngka(r.ordersActive)+' Aktif';
+ MENU[1][2]=fmtAngka(r.partnerApplicationsPending)+' Baru';
+ MENU[2][2]=totalDriver==null?'':fmtAngka(totalDriver)+' Driver';
+ MENU[3][2]=r.withdrawalsPending==null?'':fmtAngka(r.withdrawalsPending)+' Antrean';
+ MENU[4][2]=fmtAngka((r.sosOpen||0)+(r.reportsOpen||0))+' Tiket';
+ MENU[5][2]=r.customersTotal==null?'':fmtAngka(r.customersTotal);
+ renderMenuUtama();
+ DRAWER[0][1][1][2]=fmtAngka(r.ordersActive)+' Aktif';
+ DRAWER[0][1][4][2]=totalDriver==null?'':fmtAngka(totalDriver)+' Driver';
+ DRAWER[1][1][0][2]=r.withdrawalsPending==null?'':fmtAngka(r.withdrawalsPending)+' Antrean';
+ DRAWER[2][1][0][2]=fmtAngka((r.sosOpen||0)+(r.reportsOpen||0))+' Tiket';
+ renderDrawer();
+ if(aktivitas&&aktivitas.length){
+  $('aktivitasBeranda').innerHTML=aktivitas.slice(0,3).map(function(a){
+   return '<button class="row" data-layar="aktivitas"><span class="ric" style="background:#e6f4f4">'+IKON.pesanan+'</span><span class="tx"><b>'+esc(labelAksiAktivitas(a.action))+' • '+esc(a.actorName||'-')+'</b><p>'+esc(a.actorRole||'-')+' • '+waktuWIB(a.createdAt)+'</p></span><span class="st st-biru">'+esc(a.actorRole||'Aktivitas')+'</span></button>';
+  }).join('')+'<button class="center-link" data-layar="aktivitas">Lihat Semua Aktivitas &nbsp;›</button>';
+ }else if(aktivitas){
+  $('aktivitasBeranda').innerHTML='<div class="row" style="cursor:default"><span class="tx"><b>Belum ada aktivitas tercatat</b><p>Gerakan operasional terakhir akan tampil di sini.</p></span></div>';
+ }
+ var offline=totalDriver==null?0:Math.max(0,totalDriver-online);
+ var basis=Math.max(1,totalDriver||online||1);
+ function bar(label,jumlah,warna){
+  var pct=Math.round(jumlah/basis*100);
+  return '<div class="bar-row"><label>'+label+': '+fmtAngka(jumlah)+' Driver</label><span class="pct" style="color:'+warna+'">'+pct+'%</span><div class="track"><div class="fill" style="width:'+pct+'%;background:'+warna+'"></div></div></div>';
+ }
+ $('kartuDriver').innerHTML='<b class="cardttl"><span class="ric" style="background:#e6f4f4">'+IKON.driver+'</span>Status Driver Indramayu</b>'
+  +bar('Sedang Jalan',sibuk,'#14a3a3')+bar('Standby / Online',Math.max(0,online-sibuk),'#22c55e')+bar('Offline',offline,'#94a3b8')
+  +(r.usersSuspended?'<p class="warnline"><span>'+fmtAngka(r.usersSuspended)+' akun berstatus suspend sementara</span></p>':'')
+  +'<button class="dashbtn" data-segera="Peta live tracking driver">Buka Peta Live Tracking Driver — Belum Dibuka</button>';
+ $('kartuKeuangan').innerHTML='<b class="cardttl"><span class="ric" style="background:#e3ecfd">'+IKON.cair+'</span>Ringkasan Hari Ini (<span class="tgl-pendek">—</span>)</b>'
+  +'<div style="margin-top:8px"><div class="kv"><span>Pesanan hari ini</span><b>'+fmtAngka(r.ordersToday)+' pesanan</b></div>'
+  +'<div class="kv"><span>Selesai hari ini</span><b>'+fmtAngka(r.ordersCompletedToday)+' pesanan</b></div>'
+  +'<div class="kv sep"><span>Antrean pencairan (jumlah saja)</span><b>'+(r.withdrawalsPending==null?'—':fmtAngka(r.withdrawalsPending)+' antrean')+'</b></div></div>'
+  +'<p class="note">Nominal, saldo, dan bukti bayar khusus Super Admin. Panel ini hanya memantau jumlah.</p>'
+  +'<button class="bigbtn" data-tabgo="keuangan">Lihat Pantauan Keuangan</button>';
+ var tiketTerbuka=tiket?tiket.open:[];
+ var jumlahTiket=(r.sosOpen||0)+(r.reportsOpen||0);
+ $('tiketBeranda').innerHTML='<div class="row" style="cursor:default"><span class="ric" style="background:#fff1e6">'+IKON.tiket+'</span><span class="tx"><b>Tiket &amp; SOS Belum Selesai ('+fmtAngka(jumlahTiket)+')</b></span></div>'
+  +tiketTerbuka.slice(0,2).map(function(t){
+   return '<button class="row" data-tabgo="tiket"><span class="ric" style="background:#fff1e6">'+IKON.tiket+'</span><span class="tx"><b>'+(t.source==='sos'?'SOS • ':'Komplain • ')+esc(t.reporterName||'-')+'</b><p>'+esc(t.message||'-')+' • '+waktuWIB(t.createdAt)+'</p></span><span class="st '+(t.source==='sos'?'st-oranye':'st-kuning')+'">'+(t.source==='sos'?'SOS':'Terbuka')+'</span></button>';
+  }).join('')
+  +'<button class="center-link" data-tabgo="tiket">Lihat Semua Tiket &amp; SOS ('+fmtAngka(jumlahTiket)+')</button>';
+ var pengumuman=[];
+ if(r.sosOpen)pengumuman.push(r.sosOpen+' SOS terbuka, prioritaskan penanganan.');
+ if(r.partnerApplicationsPending)pengumuman.push(r.partnerApplicationsPending+' pengajuan mitra menunggu verifikasi Super Admin.');
+ if(r.lapakMangkal)pengumuman.push(r.lapakMangkal+' lapak UMKM sedang mangkal saat ini.');
+ $('kartuPengumuman').innerHTML='<h3>Pengumuman Operasional:</h3><ul>'
+  +(pengumuman.length?pengumuman.map(function(x){return '<li>'+esc(x)+'</li>'}).join(''):'<li>Tidak ada pengumuman operasional saat ini.</li>')
+  +'</ul>';
+ var pill=$('pillBeranda');if(pill){pill.textContent='DATA ASLI';pill.className='pill-asli'}
+ var sd=$('statusData');if(sd)sd.textContent='Data asli tersamar';
+ var pd=$('pillDrawer');if(pd){pd.textContent='DATA ASLI';pd.className='pill-asli'}
+ var badge=$('badgeBell');
+ if(badge){
+  var jumlahBadge=(r.sosOpen||0)+(r.reportsOpen||0)+(r.partnerApplicationsPending||0);
+  badge.textContent=jumlahBadge>99?'99+':String(jumlahBadge);
+  badge.style.display=jumlahBadge?'flex':'none';
+ }
+ $('footerBeranda').innerHTML='PT ReangJek Ojek Online Indramayu • Panel Admin Versi 3.2.0 (PWA)<br>Sesi aktif: <span id="sesiNama">Admin</span> • Terakhir muat data: <span class="sync-jam">'+teksSyncAsli+'</span><br><b>DATA ASLI</b> — tersamar dan baca-saja. Nominal, bukti bayar, dan nomor utuh tidak ditampilkan.';
+}
+async function muatDataAsli(){
+ if(sedangMuatAsli||!window.ReangApi)return;
+ sedangMuatAsli=true;
+ async function ambil(path){
+  try{var res=await window.ReangApi.get(path);return (res&&res.data)||null}catch(e){return null}
+ }
+ try{
+  var hasil=await Promise.all([
+   ambil('/api/ops/overview'),ambil('/api/ops/orders?limit=100'),
+   ambil('/api/ops/partners?type=driver&limit=100'),ambil('/api/ops/partners?type=resto&limit=100'),
+   ambil('/api/ops/partners?type=lapak&limit=100'),ambil('/api/ops/partners?type=applications&limit=100'),
+   ambil('/api/ops/customers?limit=100'),ambil('/api/ops/tickets?limit=50'),
+   ambil('/api/ops/promos?limit=50'),ambil('/api/ops/activity?limit=30')
+  ]);
+  var ringkasan=hasil[0],pesananData=hasil[1],driverData=hasil[2],restoData=hasil[3],
+      lapakData=hasil[4],aplikasiData=hasil[5],pelangganData=hasil[6],tiketData=hasil[7],
+      promoData=hasil[8],aktivitasData=hasil[9];
+  if(!ringkasan&&!pesananData){
+   var sd=$('statusData');if(sd)sd.textContent='Gagal memuat data asli — tampil contoh';
+   toast('Data asli gagal dimuat. Layar tetap data contoh berlabel.');
+   return;
+  }
+  teksSyncAsli=jamWIB(new Date().toISOString());
+  if(ringkasan)ringkasanAsli=ringkasan;
+  var sumberCari={};
+  if(pesananData&&Array.isArray(pesananData.orders)){
+   dataAsli=true;sumberCari.pesanan=true;
+   PESANAN.length=0;
+   pesananData.orders.forEach(function(o){PESANAN.push(petakanPesananAsli(o))});
+   function hitungGrup(g){return PESANAN.filter(function(o){return o.grup===g}).length}
+   TAB_PESANAN=[['aktif','Aktif ('+(hitungGrup('aktif')+hitungGrup('perlu')+hitungGrup('diantar'))+')'],
+    ['perlu','Perlu Diproses ('+hitungGrup('perlu')+')'],['diantar','Sedang Diantar ('+hitungGrup('diantar')+')'],
+    ['selesai','Selesai ('+hitungGrup('selesai')+')'],['batal','Dibatalkan ('+hitungGrup('batal')+')'],['semua','Semua']];
+   var diantar=PESANAN.filter(function(o){return o.fstatus==='diantar'}).length;
+   $('ringkasanPesanan').innerHTML='Total Aktif: <b style="color:#15803d">'+(ringkasan?fmtAngka(ringkasan.ordersActive):hitungGrup('aktif')+hitungGrup('perlu')+hitungGrup('diantar'))+'</b><span class="titik">•</span>Menunggu Resto: <b style="color:#ea580c">'+(ringkasan?fmtAngka(ringkasan.ordersWaitingResto):PESANAN.filter(function(o){return o.status==='Menunggu Resto'}).length)+'</b><span class="titik">•</span>Mencari Driver: <b style="color:#ea580c">'+(ringkasan?fmtAngka(ringkasan.ordersSearching):PESANAN.filter(function(o){return o.status==='Mencari Driver'}).length)+'</b><span class="titik">•</span>Diantar Driver: <b style="color:#1d4ed8">'+diantar+'</b><span class="pill-asli">DATA ASLI</span>';
+   $('catatanPesanan').innerHTML='Data asli dari server • Terakhir muat: <span class="sync-jam">'+teksSyncAsli+'</span><br><b>DATA ASLI</b> — nomor HP tersamar, nominal dan bukti bayar tidak ditampilkan.';
+   var btnMuat=$('btnMuatPesanan');
+   btnMuat.innerHTML='Muat Ulang Data Asli';
+   btnMuat.onclick=function(){muatDataAsli()};
+   var cc=$('catatanCari');
+   if(cc)cc.innerHTML='<b>DATA ASLI</b> — hasil pencarian dari data server terakhir dimuat. Tidak ada nomor HP utuh di sini.';
+   renderPesanan();
+  }
+  if(aplikasiData&&Array.isArray(aplikasiData.partners)){
+   terapkanLayarAsli('verifikasi',
+    'Antrean mitra baru dari server. Nomor tersamar; persetujuan mitra khusus Super Admin.',
+    [['semua','Semua'],['menunggu','Menunggu'],['resto','Resto'],['driver','Driver'],['riwayat','Riwayat']],
+    aplikasiData.partners.map(function(a){
+     var menunggu=a.status==='PENDING';
+     return itemAsli(a.id,(a.partnerType==='resto'?(a.storeName||a.applicantName):a.applicantName)||'Calon mitra',
+      (a.partnerType==='resto'?'Resto':'Driver '+(a.vehicleType==='CAR'?'Mobil':'Motor'))+' • Daftar '+waktuWIB(a.createdAt),
+      'HP '+a.phoneMasked+(a.partnerType==='driver'?' • Plat '+a.plateMasked:''),
+      menunggu?'Menunggu Cek':a.status==='APPROVED'?'Disetujui':'Ditolak',
+      menunggu?'b-kuning':a.status==='APPROVED'?'b-hijau':'b-merah',
+      (menunggu?'menunggu ':'riwayat ')+a.partnerType,
+      [['Jenis mitra',a.partnerType==='resto'?'Resto':'Driver'],['Nama pendaftar',a.applicantName||'-'],
+       ['Nomor HP',a.phoneMasked],
+       a.partnerType==='driver'?['Kendaraan',(a.vehicleType||'-')+' • Plat '+a.plateMasked+' • '+(a.vehicleModel||'-')]:['Nama usaha',a.storeName||'-'],
+       a.partnerType==='driver'?['SIM',a.hasSimNumber?'Ada (nomor tidak ditampilkan)':'Belum ada']:['Alamat usaha',a.storeAddress||'-'],
+       ['Status',a.status],['Persetujuan','Khusus Super Admin']]);
+    }));
+  }
+  if(driverData&&Array.isArray(driverData.partners)){
+   sumberCari.driver=true;
+   terapkanLayarAsli('driver',
+    'Driver asli dari server. Nomor HP dan plat tersamar, lokasi persis tidak ditampilkan.',
+    [['semua','Semua'],['online','Online'],['jalan','Sedang Jalan'],['offline','Offline'],['suspend','Suspend']],
+    driverData.partners.map(function(d){
+     var suspend=d.status==='suspended'||d.status==='banned';
+     return itemAsli(d.id,d.name||'Driver',
+      (d.vehicleType||'Kendaraan')+(d.vehicleModel?' • '+d.vehicleModel:'')+' • Rating '+(d.rating==null?'—':d.rating),
+      'HP '+d.phoneMasked+' • '+fmtAngka(d.totalTrips)+' perjalanan',
+      suspend?'Suspend':d.busy?'Sedang Jalan':d.isOnline?'Online':'Offline',
+      suspend?'b-merah':d.busy?'b-biru2':d.isOnline?'b-hijau':'b-abu',
+      suspend?'suspend':d.busy?'jalan online':d.isOnline?'online':'offline',
+      [['Kendaraan',(d.vehicleType||'-')+' • Plat '+d.plateMasked],['Nomor HP',d.phoneMasked],
+       ['Rating',(d.rating==null?'—':d.rating)+' dari '+fmtAngka(d.totalTrips)+' perjalanan'],
+       ['Verifikasi',d.verificationStatus||'-'],['Status akun',d.status||'active']]);
+    }));
+  }
+  if(restoData&&Array.isArray(restoData.partners)){
+   sumberCari.resto=true;
+   terapkanLayarAsli('resto',
+    'Mitra resto asli dari server, lihat saja. Saldo dan rekening tidak ditampilkan.',
+    [['semua','Semua'],['buka','Buka'],['sibuk','Sibuk'],['tutup','Tutup'],['pending','Menunggu Verifikasi']],
+    restoData.partners.map(function(r){
+     var pending=r.verificationStatus==='pending';
+     return itemAsli(r.id,r.name||'Resto',
+      (r.region||r.address||'Indramayu')+' • '+(r.category||'Kuliner')+' • Rating '+(r.rating==null?'—':r.rating),
+      (r.openHours?'Jam '+r.openHours+' • ':'')+(r.isOpen?'Sedang buka':'Sedang tutup'),
+      pending?'Menunggu Verifikasi':r.busyMode?'Sibuk':r.isOpen?'Buka':'Tutup',
+      pending?'b-kuning':r.busyMode?'b-oranye':r.isOpen?'b-hijau':'b-abu',
+      pending?'pending':r.busyMode?'sibuk buka':r.isOpen?'buka':'tutup',
+      [['Kategori',r.category||'-'],['Alamat usaha',r.address||'-'],['Jam buka',r.openHours||'-'],
+       ['Rating',r.rating==null?'—':String(r.rating)],['Verifikasi',r.verificationStatus||'-']]);
+    }));
+  }
+  if(lapakData&&Array.isArray(lapakData.partners)){
+   terapkanLayarAsli('lapak',
+    'Lihat saja: status mangkal dan titik lapak asli. Tidak ada chat, telepon, atau uang di sini; komisi Lapak UMKM 8% hanya info.',
+    [['semua','Semua'],['mangkal','Sedang Mangkal'],['tutup','Tutup'],['pending','Menunggu Verifikasi']],
+    lapakData.partners.map(function(l){
+     var pending=l.verificationStatus==='pending';
+     return itemAsli(l.id,l.name||'Lapak UMKM',
+      (l.category||'Lapak')+' • '+(l.isMangkal?'Sedang mangkal di '+(l.mangkalPlaceName||'-'):'Tutup')+(l.region?' • '+l.region:''),
+      (l.isMangkal?'Mangkal sampai '+jamWIB(l.mangkalExpiresAt):'Belum bisa dipesan saat tutup')+' • Komisi 8% (info saja)',
+      pending?'Menunggu Verifikasi':l.isMangkal?'Sedang Mangkal':'Tutup',
+      pending?'b-kuning':l.isMangkal?'b-hijau':'b-abu',
+      pending?'pending':l.isMangkal?'mangkal':'tutup',
+      [['Jenis mitra','Lapak UMKM '+(l.lapakType==='rumahan'?'rumahan':'keliling')],['Kategori',l.category||'-'],
+       ['Wilayah',l.region||'-'],['Status',l.isMangkal?'Sedang mangkal':'Tutup'],
+       ['Titik mangkal',l.isMangkal?(l.mangkalPlaceName||'-'):'-'],
+       ['Mangkal sampai',l.isMangkal?waktuWIB(l.mangkalExpiresAt):'-'],
+       ['Pendaftaran',l.registeredVia==='admin'?'Didaftarkan admin':'Daftar sendiri'],
+       ['Radius antar',l.deliveryRadiusKm==null?'-':l.deliveryRadiusKm+' km'],
+       ['Komisi','8% (info saja, tidak diubah di sini)'],['Akses admin','Lihat saja']]);
+    }));
+  }
+  if(pelangganData&&Array.isArray(pelangganData.customers)){
+   sumberCari.pelanggan=true;
+   var batasBaru=Date.now()-7*24*60*60*1000;
+   terapkanLayarAsli('pelanggan',
+    'Pelanggan asli tersamar, lihat saja. Blokir dan ubah peran khusus Super Admin.',
+    [['semua','Semua'],['aktif','Aktif'],['baru','Baru'],['suspend','Ditangguhkan']],
+    pelangganData.customers.map(function(c){
+     var suspend=c.status==='suspended'||c.status==='banned';
+     var baru=c.createdAt&&Date.parse(c.createdAt)>batasBaru;
+     return itemAsli(c.id,c.name||'Pelanggan',
+      'Daftar '+waktuWIB(c.createdAt),'HP '+c.phoneMasked+' • '+c.emailMasked,
+      suspend?'Ditangguhkan':baru?'Baru':'Aktif',
+      suspend?'b-merah':baru?'b-biru2':'b-hijau',
+      suspend?'suspend':baru?'baru aktif':'aktif',
+      [['Nomor HP',c.phoneMasked],['Email',c.emailMasked],['Status akun',c.status||'active'],
+       ['Daftar',waktuWIB(c.createdAt)]]);
+    }));
+  }
+  if(tiketData&&Array.isArray(tiketData.open)){
+   var semuaTiket=tiketData.open.concat(tiketData.resolved||[]);
+   terapkanLayarAsli('tiket',
+    'SOS dan komplain asli dari server. Nomor tersamar; menutup tiket tetap lewat Super Admin.',
+    [['semua','Semua'],['sos','SOS'],['komplain','Komplain'],['jalan','Belum Selesai'],['selesai','Selesai']],
+    semuaTiket.map(function(t){
+     var selesai=t.status==='RESOLVED'||t.status==='resolved';
+     var sos=t.source==='sos';
+     return itemAsli(t.id,(sos?'SOS • ':'Komplain • ')+(t.reporterName||'-'),
+      t.message||'-','Masuk '+waktuWIB(t.createdAt)+' • HP '+t.phoneMasked,
+      selesai?'Selesai':sos?'SOS DARURAT':'Terbuka',
+      selesai?'b-hijau':sos?'b-merah':'b-kuning',
+      (sos?'sos':'komplain')+' '+(selesai?'selesai':'jalan'),
+      [['Dari',(t.reporterName||'-')+' ('+(t.reporterRole||'-')+')'],['Kendala',t.message||'-'],
+       ['Nomor HP',t.phoneMasked],['Pesanan',t.orderCode||t.orderId||'-'],
+       ['Masuk',waktuWIB(t.createdAt)],['Status',t.status],
+       sos?['Titik SOS',(t.lat==null?'-':t.lat+', '+t.lng)]:['Penanganan','Lewat Super Admin']]);
+    }));
+  }
+  if(promoData&&Array.isArray(promoData.promos)){
+   var sekarang=Date.now();
+   terapkanLayarAsli('promo',
+    'Promo asli dari server untuk dipantau. Nilai diskon tidak ditampilkan; ubah promo khusus Super Admin.',
+    [['semua','Semua'],['jalan','Berjalan'],['terjadwal','Terjadwal'],['selesai','Selesai'],['nonaktif','Nonaktif']],
+    promoData.promos.map(function(pr){
+     var mulai=pr.startsAt?Date.parse(pr.startsAt):null;
+     var akhir=pr.expiresAt?Date.parse(pr.expiresAt):null;
+     var keadaan=!pr.isActive?'nonaktif':mulai&&mulai>sekarang?'terjadwal':akhir&&akhir<sekarang?'selesai':'jalan';
+     return itemAsli(pr.id,(pr.name||pr.code||'Promo')+(pr.code?' ('+pr.code+')':''),
+      labelLayanan(pr.serviceType)+' • Dipakai '+fmtAngka(pr.usedCount)+' kali'+(pr.usageLimit?' dari '+fmtAngka(pr.usageLimit):''),
+      'Berlaku '+(pr.startsAt?waktuWIB(pr.startsAt):'sekarang')+' — '+(pr.expiresAt?waktuWIB(pr.expiresAt):'tanpa batas'),
+      keadaan==='jalan'?'Berjalan':keadaan==='terjadwal'?'Terjadwal':keadaan==='selesai'?'Selesai':'Nonaktif',
+      keadaan==='jalan'?'b-hijau':keadaan==='terjadwal'?'b-biru2':'b-abu',keadaan,
+      [['Kode',pr.code||'-'],['Layanan',labelLayanan(pr.serviceType)],
+       ['Mulai',pr.startsAt?waktuWIB(pr.startsAt):'-'],['Berakhir',pr.expiresAt?waktuWIB(pr.expiresAt):'Tanpa batas'],
+       ['Dipakai',fmtAngka(pr.usedCount)+' kali'],['Perubahan promo','Khusus Super Admin']]);
+    }));
+  }
+  if(aktivitasData&&Array.isArray(aktivitasData.activities)){
+   terapkanLayarAsli('aktivitas',
+    'Gerakan operasional terakhir dari server. Ringkasan nominal tidak ditampilkan.',
+    [['semua','Semua'],['pesanan','Pesanan'],['mitra','Mitra'],['tiket','Tiket']],
+    aktivitasData.activities.map(function(a){
+     var grup=a.targetType==='order'?'pesanan':a.targetType==='partner_application'||a.targetType==='resto'?'mitra'
+      :a.targetType==='sos'||a.targetType==='order_report'?'tiket':'semua';
+     return itemAsli(a.id,labelAksiAktivitas(a.action)+' • '+(a.actorName||'-'),
+      (a.actorRole||'-')+' • '+waktuWIB(a.createdAt),'',a.actorRole||'Aktivitas','b-biru2',grup,
+      [['Kejadian',labelAksiAktivitas(a.action)],['Oleh',(a.actorName||'-')+' ('+(a.actorRole||'-')+')'],
+       ['Waktu',waktuWIB(a.createdAt)]]);
+    }));
+  }
+  if(ringkasan){
+   var r=ringkasan;
+   terapkanLayarAsli('keuangan',
+    'Pantau jumlah saja dari server. Admin Operasional tidak menyetujui uang dan tidak melihat bukti bayar.',
+    [['semua','Semua'],['antrean','Antrean'],['hariini','Hari Ini']],
+    [itemAsli('keu-antrean','Antrean Pencairan','Menunggu persetujuan Super Admin',
+      'Jumlah saja, nominal dan rekening tidak ditampilkan',
+      r.withdrawalsPending==null?'—':fmtAngka(r.withdrawalsPending)+' Antrean','b-kuning','antrean',
+      [['Antrean',r.withdrawalsPending==null?'—':fmtAngka(r.withdrawalsPending)+' pengajuan'],
+       ['Persetujuan','Khusus Super Admin'],['Nominal','Tidak ditampilkan di panel ini']]),
+     itemAsli('keu-hariini','Pesanan Hari Ini',fmtAngka(r.ordersToday)+' pesanan masuk hari ini',
+      'Aktif '+fmtAngka(r.ordersActive)+' • Selesai '+fmtAngka(r.ordersCompletedToday)+' • Batal '+fmtAngka(r.ordersCancelledToday),
+      'Hari Ini','b-biru2','hariini',
+      [['Pesanan hari ini',fmtAngka(r.ordersToday)],['Aktif',fmtAngka(r.ordersActive)],
+       ['Selesai hari ini',fmtAngka(r.ordersCompletedToday)],['Batal hari ini',fmtAngka(r.ordersCancelledToday)]])]);
+   var itemRekon=Object.keys(r.ordersByServiceToday||{}).map(function(k){
+    return itemAsli('rk-'+k,labelLayanan(k)+' • Hari ini',fmtAngka(r.ordersByServiceToday[k])+' pesanan',
+     'Jumlah pesanan saja, tanpa nominal','Terpantau','b-hijau','layanan',
+     [['Layanan',labelLayanan(k)],['Pesanan hari ini',fmtAngka(r.ordersByServiceToday[k])],
+      ['Nominal','Tidak ditampilkan, ditangani Super Admin']]);
+   });
+   itemRekon.push(itemAsli('rk-antrean','Antrean Pencairan','Menunggu Super Admin',
+    'Jumlah saja','Pantau','b-kuning','antrean',
+    [['Antrean',r.withdrawalsPending==null?'—':fmtAngka(r.withdrawalsPending)+' pengajuan'],
+     ['Persetujuan','Khusus Super Admin']]));
+   terapkanLayarAsli('rekonsiliasi',
+    'Pantau jumlah pesanan per layanan dari server. Selisih nominal dan bukti bayar ditangani Super Admin.',
+    [['semua','Semua'],['layanan','Per Layanan'],['antrean','Antrean']],itemRekon);
+   terapkanLayarAsli('laporan',
+    'Ringkasan operasional asli berupa jumlah. Unduh CSV tersedia; nominal tidak ikut.',
+    [['semua','Semua'],['harian','Harian'],['mitra','Mitra'],['tiket','Tiket']],
+    [itemAsli('lp-hariini','Operasional Hari Ini',fmtAngka(r.ordersToday)+' pesanan • '+fmtAngka(r.ordersActive)+' aktif',
+      'Driver online '+fmtAngka(r.driversOnline)+' • Resto buka '+fmtAngka(r.restoOpen),'Harian','b-biru2','harian',
+      [['Pesanan hari ini',fmtAngka(r.ordersToday)],['Pesanan aktif',fmtAngka(r.ordersActive)],
+       ['Selesai hari ini',fmtAngka(r.ordersCompletedToday)],['Batal hari ini',fmtAngka(r.ordersCancelledToday)]],
+      ['Unduh Laporan (CSV)']),
+     itemAsli('lp-mitra','Mitra & Pelanggan','Driver '+fmtAngka(r.driversTotal)+' • Resto '+fmtAngka(r.restoTotal)+' • Lapak '+fmtAngka(r.lapakTotal),
+      'Pelanggan '+fmtAngka(r.customersTotal)+' • Lapak mangkal '+fmtAngka(r.lapakMangkal),'Mitra','b-ungu2','mitra',
+      [['Driver terdaftar',fmtAngka(r.driversTotal)],['Driver online',fmtAngka(r.driversOnline)],
+       ['Resto buka',fmtAngka(r.restoOpen)+' dari '+fmtAngka(r.restoTotal)],
+       ['Lapak mangkal',fmtAngka(r.lapakMangkal)+' dari '+fmtAngka(r.lapakTotal)],
+       ['Pelanggan',fmtAngka(r.customersTotal)]],['Unduh Laporan (CSV)']),
+     itemAsli('lp-tiket','Tiket & SOS','SOS terbuka '+fmtAngka(r.sosOpen)+' • Komplain terbuka '+fmtAngka(r.reportsOpen),
+      'Pengajuan mitra menunggu '+fmtAngka(r.partnerApplicationsPending),'Tiket','b-kuning','tiket',
+      [['SOS terbuka',fmtAngka(r.sosOpen)],['Komplain terbuka',fmtAngka(r.reportsOpen)],
+       ['Pengajuan mitra',fmtAngka(r.partnerApplicationsPending)]],['Unduh Laporan (CSV)'])]);
+   var notif=[];
+   if(r.sosOpen)notif.push(itemAsli('nt-sos',r.sosOpen+' SOS terbuka','Tangani lebih dulu di tab Tiket','Data asli','Penting','b-merah','penting',
+    [['Isi',r.sosOpen+' sinyal SOS belum selesai. Buka tab Tiket untuk detail tersamar.']]));
+   if(r.reportsOpen)notif.push(itemAsli('nt-komplain',r.reportsOpen+' komplain terbuka','Komplain pesanan belum selesai','Data asli','Penting','b-merah','penting',
+    [['Isi',r.reportsOpen+' komplain pesanan belum selesai.']]));
+   if(r.partnerApplicationsPending)notif.push(itemAsli('nt-mitra',r.partnerApplicationsPending+' pengajuan mitra menunggu','Menunggu verifikasi Super Admin','Data asli','Biasa','b-abu','biasa',
+    [['Isi',r.partnerApplicationsPending+' pengajuan mitra menunggu verifikasi Super Admin.']]));
+   if(r.withdrawalsPending)notif.push(itemAsli('nt-cair',r.withdrawalsPending+' pencairan menunggu Super Admin','Admin Operasional hanya memantau jumlah','Data asli','Biasa','b-abu','biasa',
+    [['Isi',r.withdrawalsPending+' pengajuan pencairan menunggu Super Admin. Nominal tidak ditampilkan.']]));
+   if(!notif.length)notif.push(itemAsli('nt-kosong','Tidak ada notifikasi baru','Semua antrean terpantau bersih','Data asli','Biasa','b-hijau','biasa',
+    [['Isi','Tidak ada SOS, komplain, atau antrean baru saat data dimuat.']]));
+   terapkanLayarAsli('notifikasi','Kabar operasional asli dari server saat data dimuat.',
+    [['semua','Semua'],['penting','Penting'],['biasa','Biasa']],notif);
+   var pengumumanItems=notif.map(function(n){
+    return itemAsli('pg-'+n.id,n.judul,n.sub,'Pengumuman internal dari data asli',n.badge,n.kelas,'internal',n.detail,[]);
+   });
+   pengumumanItems.push(itemAsli('pg-broadcast','Broadcast ke Mitra / Pelanggan',
+    'Mengirim siaran belum dibuka untuk Admin Operasional','Butuh keputusan Yuti','Belum Dibuka','b-kuning','broadcast',
+    [['Status','Belum dibuka'],['Alasan','Siapa boleh mengirim siaran dan ke siapa, menunggu keputusan Yuti']],
+    ['Kirim Siaran']));
+   terapkanLayarAsli('pengumuman',
+    'Pengumuman internal dari data asli. Mengirim broadcast butuh keputusan Yuti.',
+    [['semua','Semua'],['internal','Internal'],['broadcast','Broadcast']],pengumumanItems);
+   terapkanBerandaAsli(r,driverData?driverData.partners:null,
+    aktivitasData?aktivitasData.activities:null,tiketData);
+  }
+  terapkanLayarAsli('pengaturan',
+   'Lihat saja. Mengubah hak akses, tarif, dan peran hanya bisa dilakukan Super Admin.',
+   [['semua','Semua'],['akun','Akun Saya'],['akses','Hak Akses']],
+   [itemAsli('at-akun','Akun '+(peranSesi==='super_admin'?'Super Admin':'Admin Operasional'),
+     namaSesi+' • Wilayah Indramayu & Sekitarnya','Peran: '+(peranSesi||'-'),'Akun Saya','b-biru2','akun',
+     [['Nama',namaSesi],['Peran',peranSesi==='super_admin'?'Super Admin':'Admin Operasional'],
+      ['Wilayah','Kabupaten Indramayu']],['Kirim Email Atur Ulang Kata Sandi']),
+    itemAsli('at-akses','Batas Akses Admin Operasional',
+     'Tidak bisa menyetujui uang atau melihat bukti bayar','Tidak bisa mengubah tarif, komisi, dan peran',
+     'Hak Akses','b-kuning','akses',
+     [['Boleh','Pantau pesanan, mitra, pelanggan tersamar, tiket/SOS, promo, laporan jumlah'],
+      ['Tidak boleh','Setujui pencairan, lihat bukti bayar, nominal, saldo, rekening'],
+      ['Tidak boleh','Ubah tarif, komisi, peran, blokir akun, nomor HP utuh']])]);
+  terapkanLayarAsli('tentang','Panel Admin Operasional ReangJek untuk Kabupaten Indramayu.',
+   [],[itemAsli('tb-versi','Versi Panel 3.2.0 (PWA)','Admin Operasional • Indramayu & Sekitarnya',
+     'Data asli tersamar, baca-saja','Info','b-abu','semua',
+     [['Versi','3.2.0 (PWA)'],['Wilayah','Kabupaten Indramayu'],
+      ['Data','Data asli dari server, tersamar dan baca-saja']]),
+    itemAsli('tb-akses','Batas Akses','Uang, bukti bayar, tarif, dan peran khusus Super Admin',
+     'Admin Operasional fokus operasional harian','Info','b-abu','semua',
+     [['Fokus','Pesanan, mitra, pelanggan tersamar, tiket/SOS, promo, laporan'],
+      ['Khusus Super Admin','Pencairan, bukti bayar, tarif, komisi, peran']])]);
+  if(Object.keys(sumberCari).length)bangunHasilCariAsli(sumberCari);
+  perbaruiWaktu();
+  if(layarAktif)renderLayar(layarAktif);
+  var gagal=hasil.filter(function(x){return !x}).length;
+  toast(gagal?'Data asli sebagian termuat; layar yang gagal tetap contoh berlabel.':'Data asli Admin Ops termuat (tersamar, baca-saja).');
+ }finally{
+  sedangMuatAsli=false;
+ }
+}
+
+/* guard: hanya admin_ops (super admin boleh melihat). Data asli diambil dari
+   endpoint terbatas /api/ops/*, bukan endpoint admin super admin. */
 function tolak(judul,pesan,masuk,keluar){
  $('guardJudul').textContent=judul;$('guardPesan').textContent=pesan;
  $('guardLoginForm').classList.toggle('hidden',!masuk);
@@ -1505,6 +2038,7 @@ if(typeof firebase==='undefined'||!window.ReangApi){
     var h=(location.hash||'').replace('#','');
     renderNav();
     pilihTab(['beranda','pesanan','mitra','keuangan','tiket'].indexOf(h)>-1?h:'beranda',true);
+    muatDataAsli();
    }else{
     tolak('Akun Ini Bukan Admin Operasional','Panel ini khusus admin operasional. Akun kamu tidak punya akses ke sini.',false,true);
    }

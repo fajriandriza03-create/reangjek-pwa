@@ -2,21 +2,63 @@
 <link rel='stylesheet' href='/assets/mangga.css'></head><body>
 <header class='mg-pagehead'><img class='latar' data-mangga='latar' alt=''><div class='mg-pagehead-in'><h1>Dompet</h1><p>ReangPay • Dompet Digital Anda ✔</p></div></header>
 <main class='mg-sheet'>
-<section class='mg-balance'><span class='tag'>Dompet Saya</span><div>Saldo ReangPay</div><div class='amt'>Rp 150.000</div>
-<div>ReangPoints: 2.450 Poin • 3 Voucher Aktif</div>
-<div class='mg-actions'><div><img data-mangga='isisaldo' alt=''>Isi Saldo</div><div><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4'/></svg>Transfer</div><div><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v10M7 9l5 5 5-5M4 19h16'/></svg>Tarik Tunai</div><div><img data-mangga='riwayat' alt=''>Riwayat</div></div></section>
-<div class='mg-quick'><div><img data-mangga='qris' alt=''>QRIS Bayar</div><div><img data-mangga='tagihan' alt=''>Tagihan &amp; Pulsa</div><div><img data-mangga='koin' alt=''>ReangKoin</div><div><img data-mangga='voucher' alt=''>Voucher Saya</div></div>
-<h2 class='mg-secttl'>Promo Spesial ReangPay</h2>
-<section class='mg-wide'><h3>Top Up Pertama<br><span style='color:#ffd54f'>Bonus 15.000 Poin!</span></h3><button class='mg-btn' type='button' onclick="alert('Top up ReangPay SEGERA hadir. Pembayaran sekarang: Tunai, QRIS wajib bukti, Transfer SeaBank wajib bukti cek admin.')">Isi Sekarang</button></section>
+<section class='mg-balance'><span class='tag'>Dompet Saya</span><div>Saldo ReangPay</div><div class='amt' id='dpSaldo'>Memuat…</div>
+<div id='dpPoinVoucher'>Memuat poin &amp; voucher…</div>
+<div class='mg-actions'><div data-dp='topup' role='button' tabindex='0'><img data-mangga='isisaldo' alt=''>Isi Saldo</div><div data-dp='transfer' role='button' tabindex='0'><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4'/></svg>Transfer</div><div data-dp='tarik' role='button' tabindex='0'><div><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v10M7 9l5 5 5-5M4 19h16'/></svg>Tarik Tunai</div><div data-dp='riwayat' role='button' tabindex='0'><img data-mangga='riwayat' alt=''>Riwayat</div></div></section>
+<div class='mg-quick'><div data-dp='qris' role='button' tabindex='0'><img data-mangga='qris' alt=''>QRIS Bayar</div><div data-dp='tagihan' role='button' tabindex='0'><img data-mangga='tagihan' alt=''>Tagihan &amp; Pulsa</div><div data-dp='koin' role='button' tabindex='0'><img data-mangga='koin' alt=''>ReangKoin</div><div data-dp='voucher' role='button' tabindex='0'><img data-mangga='voucher' alt=''>Voucher Saya</div></div>
+<h2 class='mg-secttl'>Promo yang Sedang Aktif</h2>
+<section class='mg-panel' id='dpPromo'><p class='mg-muted'>Memuat promo…</p></section>
 <h2 class='mg-secttl'>Aktivitas Terakhir</h2>
-<section class='mg-panel'>
-<div class='mg-row'><span class='mg-akt'><img data-mangga='ride' alt=''><span><b>Pembayaran ReangBike</b><br><small class='mg-muted'>Hari ini, 08:30</small></span></span><span style='text-align:right'><b>-Rp 16.000</b><br><small class='mg-muted'>Selesai</small></span></div>
-<div class='mg-row'><span class='mg-akt'><img data-mangga='isisaldo' alt=''><span><b>Top Up Via Bank Mandiri</b><br><small class='mg-muted'>Kemarin, 14:15</small></span></span><span style='text-align:right'><b style='color:var(--teal)'>+Rp 100.000</b><br><small class='mg-muted'>Selesai</small></span></div>
-<div class='mg-row'><span class='mg-akt'><img data-mangga='food' alt=''><span><b>Pembelian ReangFood</b><br><small class='mg-muted'>21 Des, 12:45</small></span></span><span style='text-align:right'><b>-Rp 24.000</b><br><small class='mg-muted'>Selesai</small></span></div>
-<div class='mg-row'><span class='mg-akt'><img data-mangga='koin' alt=''><span><b>Cashback Poin ReangPay</b><br><small class='mg-muted'>19 Des, 18:20</small></span></span><span style='text-align:right'><b style='color:var(--teal)'>+250 Poin</b><br><small class='mg-muted'>Selesai</small></span></div>
-</section>
-<p class='mg-muted' style='text-align:center;font-size:12px'>Data contoh • Saldo ReangPay belum aktif, pembayaran tetap Tunai / QRIS wajib bukti / Transfer SeaBank wajib bukti cek admin</p></main>
+<section class='mg-panel' id='dpAktivitas'><p class='mg-muted'>Memuat aktivitas…</p></section>
+<p class='mg-muted' style='text-align:center;font-size:12px'>Saldo &amp; poin di atas data asli akunmu. Isi saldo/transfer/tarik tunai belum dibuka (menunggu keputusan pemilik); pembayaran tetap Tunai / QRIS wajib bukti / Transfer SeaBank wajib bukti cek admin.</p></main>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
-<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script></body></html>
+<script src='/assets/mangga-img.js'></script><script src='/assets/mangga.js'></script><script src='/assets/kunci-login.js?v=87'></script><script>
+(function(){
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+  var promos=[];
+  fetch('/api/shared/promos').then(function(r){return r.json();}).then(function(j){
+    promos=(j&&j.data&&j.data.promos)||[];
+    var box=document.getElementById('dpPromo');
+    box.innerHTML=promos.length?promos.map(function(x){
+      var disc=x.discountType==='percent'?('Diskon '+x.discountValue+'%'):('Potongan '+rp(x.discountValue));
+      return "<div class='mg-row'><span class='mg-akt'><span><b>"+esc(x.name||x.code)+"</b><br><small class='mg-muted'>Kode: "+esc(x.code)+(x.minOrder?' • min. '+rp(x.minOrder):'')+"</small></span></span><b>"+esc(disc)+"</b></div>";
+    }).join(''):"<p class='mg-muted'>Belum ada promo aktif.</p>";
+    var pv=document.getElementById('dpPoinVoucher');
+    if(pv&&pv.dataset.poin)pv.textContent='ReangPoints: '+pv.dataset.poin+' Poin • '+promos.length+' Voucher Aktif';
+  }).catch(function(){document.getElementById('dpPromo').innerHTML="<p class='mg-muted'>Promo belum bisa dimuat.</p>";});
+  function muat(){
+    if(!window.ReangApi)return;
+    window.ReangApi.get('/api/customer/wallet').then(function(j){
+      var d=j.data||{};
+      document.getElementById('dpSaldo').textContent=rp(d.balance);
+      var pv=document.getElementById('dpPoinVoucher');
+      pv.dataset.poin=Number(d.points||0).toLocaleString('id-ID');
+      pv.textContent='ReangPoints: '+pv.dataset.poin+' Poin • '+promos.length+' Voucher Aktif';
+      var act=d.activity||[];
+      document.getElementById('dpAktivitas').innerHTML=act.length?act.slice(0,10).map(function(o){
+        var tgl=o.createdAt?new Date(o.createdAt).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+        return "<div class='mg-row'><span class='mg-akt'><span><b>"+esc(o.serviceType||'Pesanan')+(o.orderCode?' • '+esc(o.orderCode):'')+"</b><br><small class='mg-muted'>"+esc(tgl)+' • '+esc(o.paymentMethod||'')+"</small></span></span><span style='text-align:right'><b>"+rp(o.totalAmount)+"</b><br><small class='mg-muted'>"+esc(o.status||'')+"</small></span></div>";
+      }).join(''):"<p class='mg-muted'>Belum ada aktivitas. Pesananmu akan tampil di sini.</p>";
+    }).catch(function(){
+      document.getElementById('dpSaldo').textContent='—';
+      document.getElementById('dpAktivitas').innerHTML="<p class='mg-muted'>Masuk dulu untuk melihat dompetmu.</p>";
+    });
+  }
+  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(u)muat();});
+  document.querySelectorAll('[data-dp]').forEach(function(el){
+    el.style.cursor='pointer';
+    el.addEventListener('click',function(){
+      var k=el.dataset.dp;
+      if(k==='riwayat'){location.href='/pesanan';return;}
+      if(k==='voucher'){document.getElementById('dpPromo').scrollIntoView({behavior:'smooth'});return;}
+      if(k==='koin'){alert('Poinmu tampil di atas. Penukaran poin belum dibuka.');return;}
+      if(k==='qris'){alert('Bayar QRIS dilakukan saat checkout pesanan, wajib unggah bukti.');return;}
+      alert('Fitur ini belum dibuka karena menyangkut uang nyata dan menunggu keputusan pemilik. Pembayaran sekarang: Tunai, QRIS wajib bukti, Transfer SeaBank wajib bukti cek admin.');
+    });
+  });
+})();
+</script>
+</body></html>

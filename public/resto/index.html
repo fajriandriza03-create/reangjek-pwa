@@ -1716,7 +1716,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     </div>
     <div class="rb-store">
       <div style="flex:1;min-width:0"><h1 id="storeName">RM Sate &amp; Ayam Bakar Khas Indramayu</h1>
-      <div class="rb-rate">★ 4.8 ★ <span>(120 Ulasan)</span> <span class="rb-dummy" id="rbDummy1">DATA CONTOH</span></div></div>
+      <div class="rb-rate">★ <span id="rbRatingTx">belum ada ulasan</span> <span class="rb-dummy" id="rbDummy1">DATA CONTOH</span></div></div>
       <button class="rb-open" id="rbOpenBtn">● BUKA • Terima Pesanan</button>
     </div>
     <p class="sub hidden" id="storeMeta"></p>
@@ -1724,10 +1724,10 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     <b id="statNew">0</b><b id="statCooking">0</b><b id="statToday">0</b></div>
     <div class="rb-body">
       <div class="rb-card">
-        <h3>Ringkasan Hari Ini</h3><div class="rb-date">Rabu, 23 Des 2026 <span class="rb-dummy" id="rbDummy2">DATA CONTOH</span></div>
+        <h3>Ringkasan Hari Ini</h3><div class="rb-date">Hari ini <span class="rb-dummy" id="rbDummy2">DATA CONTOH</span></div>
         <div class="rb-cols">
-          <div class="rb-col" style="flex:1.5"><small>Pendapatan Hari Ini</small><div class="rb-big" id="rbIncome">Rp 1.245.000</div></div>
-          <div class="rb-col"><small>Pesanan Selesai</small><div class="rb-num" id="rbDone">28</div></div>
+          <div class="rb-col" style="flex:1.5"><small>Pendapatan Hari Ini</small><div class="rb-big" id="rbIncome">Rp 0</div></div>
+          <div class="rb-col"><small>Pesanan Selesai</small><div class="rb-num" id="rbDone">0</div></div>
           <div class="rb-col" style="flex:.6"><small>Batal</small><div class="rb-num" id="rbCancel">0</div></div>
         </div>
         <div class="rb-saldo"><span>Saldo Dompet Resto: <b id="rbSaldo">Rp 3.120.000</b></span>
@@ -1770,14 +1770,14 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
       <div style="height:16px"></div>
       <div class="rb2-card">
         <h3><span class="rb2-trend"><img src="data:image/webp;base64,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" alt=""></span>Menu Terlaris Hari Ini <span class="rb-dummy">DATA CONTOH</span></h3>
-        <div class="rb2-date">Rabu, 23 Des 2026</div>
+        <div class="rb2-date" id="rb2MenuDate">Rabu, 23 Des 2026</div>
         <div class="rb2-menu"><span class="no">1.</span><div><b>Sate Ayam Khas Indramayu</b><small>42 porsi terjual</small></div><div class="rb2-price">Rp 28.000<br><span class="rb2-best">Best Seller</span></div></div>
         <div class="rb2-menu"><span class="no">2.</span><div><b>Ayam Bakar Madu</b><small>35 porsi terjual</small></div><div class="rb2-price">Rp 25.000</div></div>
         <div class="rb2-menu"><span class="no">3.</span><div><b>Paket Bebek Goreng</b><small>21 porsi terjual</small></div><div class="rb2-price">Rp 32.000</div></div>
         <div class="rb2-foot"><button class="rb2-link" data-an-open="1">Lihat Analisis Menu &nbsp;›</button></div>
       </div>
       <div class="rb2-sec">Promo &amp; Kampanye Aktif <span class="rb-dummy">DATA CONTOH</span></div>
-      <div class="rb2-card">
+      <div class="rb2-card" id="rb2PromoCard">
         <div class="rb2-promo"><div><b class="rb2-promo-title">Diskon 20% Menu Favorit (ReangFood Promo)</b><small><span class="rb2-orange">Sedang Berjalan</span> • Berakhir 31 Des 2026</small></div>
         <div class="rb2-claim"><b>Total Klaim</b><small>114 digunakan hari ini</small></div></div>
         <div class="rb2-hr"></div>
@@ -1785,14 +1785,14 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
         <button class="rb2-buat" id="rb2BuatPromo">⊕&nbsp; Buat Promo Baru</button>
       </div>
       <div class="rb2-sec"><span class="rb2-sec-title">Ulasan Pelanggan Terbaru (4.8 <span style="color:#f5a800">★</span>)</span><span class="rb-dummy">DATA CONTOH</span><span class="sp"></span><button class="rb2-link" data-rv-open="1">Lihat Semua (120) &nbsp;›</button></div>
-      <div class="rb2-card">
+      <div class="rb2-card" id="rb2RevCard">
         <div class="rb2-rev"><b>Ahmad Fauzi</b> <span class="rb2-when">•</span> <span class="rb2-star">5 ★</span> <span class="rb2-when">• Hari ini, 12:40</span>
         <p>Sate empuk banget, bumbu kacangnya juara! Porsi pas dan bumbu meresap.</p></div>
         <div class="rb2-rev"><b>Siti Masitoh</b> <span class="rb2-when">•</span> <span class="rb2-star">4 ★</span> <span class="rb2-when">• Hari ini, 11:15</span>
         <p>Ayam bakarnya enak bumbunya manis gurih, sambalnya mantap. Pengiriman cepat.</p></div>
       </div>
       <div class="rb2-sec">Performa Resto &amp; Kecepatan <span class="rb-dummy">DATA CONTOH</span></div>
-      <div class="rb2-perf">
+      <div class="rb2-perf" id="rb2Perf">
         <div><small>Rata-rata Masak</small><b>11 menit</b><span>Sangat Cepat</span></div>
         <div><small>Akurasi Pesanan</small><b>99.5%</b><span>Sangat Baik</span></div>
         <div><small>Batal Otomatis</small><b>0%</b><span>Sempurna</span></div>
@@ -1812,7 +1812,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
         <button class="rb2-call" data-segera="Call Center Mitra"><svg class="ic" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-4px;color:#0b6e6e"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>&nbsp; Hubungi Call Center Mitra <span class="rb-dummy">SEGERA</span></button></div>
       </div>
       <div class="rb2-sec">Informasi Mitra &amp; Aplikasi <span class="rb-dummy">DATA CONTOH</span></div>
-      <div class="rb2-info">
+      <div class="rb2-info" id="rb2Info">
         <p>Nama Resto: <b>RM Sate &amp; Ayam Bakar Khas Indramayu</b></p>
         <p>ID Merchant: <b>RF-MERCH-8842</b></p>
         <p>Alamat: <b>Jl. Jenderal Sudirman No. 42, Karanganyar, Indramayu</b></p>
@@ -1871,7 +1871,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     <div class="kf-body">
       <div class="kf-saldo">
         <div class="lbl">Saldo Dompet Resto <span class="rb-dummy" id="kfDummy">DATA CONTOH</span></div>
-        <div class="amt" id="kfSaldo">Rp 1.245.000</div>
+        <div class="amt" id="kfSaldo">Rp 0</div>
         <div class="note">Tersedia untuk ditarik ke rekening bank</div>
         <div class="row">
           <button class="kf-tarik" id="kfTarik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5"/><path d="M19 5l-7 7"/><path d="M19 13v6H5V5h6"/></svg>Tarik Dana</button>
@@ -1940,7 +1940,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
       <label for="wdBank">Bank</label><input id="wdBank" placeholder="Contoh: BRI">
       <label for="wdAccount">Nomor rekening</label><input id="wdAccount" inputmode="numeric">
       <label for="wdHolder">Nama pemilik rekening</label><input id="wdHolder">
-      <p class="pf-note">Rekening tersimpan permanen SEGERA hadir. Penarikan di bawah diajukan ke pemilik untuk dicek.</p>
+      <p class="pf-note">Rekening tersimpan aman di server (tampil tersamar). Penarikan diajukan ke pemilik untuk dicek.</p>
       <button class="pf-save" id="btnWithdraw">AJUKAN PENARIKAN</button>
     </div>
 
@@ -2059,7 +2059,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
   <div class="jo-sec">Hari &amp; Jam Operasional Reguler</div>
   <div class="jo-days" id="joDays"></div>
   <div class="jo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/></svg><span>Pesanan otomatis dihentikan 15 menit sebelum jam tutup restoran untuk memberi waktu penyiapan makanan.</span></div>
-  <p class="jo-segera"><b>SEGERA</b> — jadwal per hari dan libur khusus belum aktif otomatis di server. Yang tersimpan asli hanya ringkasan jam buka restoran.</p>
+  <p class="jo-segera">Jadwal per hari tersimpan ke server. Toko tetap bisa dibuka/ditutup manual dari Beranda.</p>
  </div>
  <div class="jo-foot">
   <button class="jo-save" id="joSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>SIMPAN JADWAL OPERASIONAL</button>
@@ -2116,7 +2116,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     <li>Pastikan untuk memberi tahu karyawan dan kurir pengantaran internal (jika ada).</li>
    </ul>
   </div>
-  <p class="jo-segera"><b>SEGERA</b> — jadwal libur belum tersimpan ke server dan belum menutup restoran otomatis. Perubahan di layar ini contoh saja.</p>
+  <p class="jo-segera">Jadwal libur tersimpan ke server. Tutup toko manual dari Beranda saat libur. Perubahan di layar ini contoh saja.</p>
   <div class="jo-sec">Bantuan &amp; Kontak Dukungan</div>
   <div class="lb-help">
    <div class="ttl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1.6"/><rect x="17" y="13" width="4" height="6" rx="1.6"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg><b>Butuh bantuan mendadak atau ingin tutup karena darurat?</b></div>
@@ -2369,7 +2369,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
   <div class="la-card">
    <button class="la-dl" id="laDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10.2m0 0 4.2-4.2M12 13.7 7.8 9.5"/><path d="M4.5 16.5v2.2A2.3 2.3 0 0 0 6.8 21h10.4a2.3 2.3 0 0 0 2.3-2.3v-2.2"/></svg>UNDUH LAPORAN PENJUALAN (PDF)</button>
    <button class="la-mail" id="laMail">Kirim Laporan ke Email</button>
-   <div class="la-segera">SEGERA — unduh Excel/PDF dan kirim email belum aktif.<br>Laporan bulanan lengkap tersedia dalam format PDF &amp; Excel (CSV).</div>
+   <div class="la-segera">Unduh laporan CSV dari data penjualan asli, atau kirim ringkasannya lewat email.<br>Laporan bulanan lengkap tersedia dalam format PDF &amp; Excel (CSV).</div>
   </div>
   <div class="la-foot">Dikelola oleh PT ReangJek Ojek Online Indramayu • Laporan diperbarui otomatis setiap jam.</div>
  </div>
@@ -2428,7 +2428,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
   </div>
   <div class="an-foot" id="anFoot">Data diperberui setiap 24 jam • Periode 17 - 23 Des 2026</div>
   <button class="an-dl" id="anDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16"/></svg>UNDUH LAPORAN LENGKAP (.PDF)</button>
-  <div class="an-dlsegera">SEGERA — unduh PDF belum aktif</div>
+  <div class="an-dlsegera">Unduh laporan CSV dari data asli</div>
   <div class="an-pt">PT ReangJek Ojek Online Indramayu</div>
  </div>
 </div></div>
@@ -2486,7 +2486,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     </div>
 
     <button class="rt-confirm" id="rtConfirm">KONFIRMASI TARIK DANA</button>
-    <div class="rt-segera">SEGERA — penarikan dari layar ini belum aktif</div>
+    <div class="rt-segera">Penarikan diajukan ke pemilik untuk dicek &amp; ditransfer manual. Saldo terpotong saat pengajuan, kembali bila ditolak.</div>
   </div>
 </div></div>
 
@@ -2624,7 +2624,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     <p>Promo dapat dinonaktifkan sewaktu-waktu melalui menu Kelola Promo.</p></div>
     <div class="pr-err" id="prErr2"></div>
     <button class="pr-main grad" id="prActivate">AKTIFKAN PROMO SEKARANG</button>
-    <div class="rt-segera">SEGERA — aktivasi asli belum aktif, promo belum tampil ke pelanggan</div>
+    <div class="rt-segera">Promo aktif tampil ke pelanggan dan hanya berlaku di toko ini.</div>
     <button class="pr-ghost" id="prEdit">Ubah Pengaturan</button>
     </div>
   </div></div>
@@ -2680,7 +2680,7 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     <div class="pr-row"><span>Status</span><span class="pr-active">AKTIF • BERJALAN</span></div>
   </div>
   <p class="pr-note">Promo ini akan otomatis tampil di halaman restoran Anda pada aplikasi pelanggan ReangJek.</p>
-  <div class="rt-segera">DATA CONTOH — aktivasi asli SEGERA, promo belum tampil ke pelanggan</div>
+  <div class="rt-segera">Promo yang kamu buat tampil ke pelanggan ReangFood.</div>
   <button class="pr-main grad" id="prSeeMine">LIHAT PROMO SAYA</button>
   <button class="pr-ghost" id="prSuccessHome">Kembali ke Beranda</button>
 </div></div>
@@ -5014,11 +5014,7 @@ function pfMitraId(r){var m=String(r.mitraId||'').trim();if(/^RF-RESTO-\d+$/i.te
   var src=String(r.id||r.restoId||r.uid||m||r.name||''),h=0;for(var i=0;i<src.length;i++)h=((h*31)+src.charCodeAt(i))>>>0;
   return 'RF-RESTO-'+String(10000+(h%90000))}
 function pfReal(){var r=state.resto;if(!r)return null;
-  var name=(r.name||'').trim(),addr=(r.address||'').trim();
-  var rc=Number(r.reviewCount||r.ratingCount||0);
-  /* Masa contoh: profil server belum lengkap (alamat umum, tanpa ulasan/ID mitra resmi)
-     tidak menimpa dummy referensi. Asli hanya bila lengkap semua. */
-  if(!name||addr.length<20||!/\d/.test(addr)||rc<=0||!(r.mitraId||r.rating))return null;
+  if(!(r.name||'').trim())return null;
   return r}
 function pfRender(){
   var r=pfReal(),real=!!r;
@@ -5260,8 +5256,8 @@ window.kfRender=function(){
     $('kfRekSub').textContent=d.r.bank||'Belum terdaftar';
     $('kfPeriodSub').textContent='Data dari server ReangJek';$('kfMonthTx').textContent='Semua data server';
     $('kfRangeTx').textContent='Semua tanggal server';
-  }else{$('kfSaldo').textContent='Rp 1.245.000';$('kfSumIn').textContent='Rp 4.850.000';
-    $('kfSumOrders').textContent='112 Order';$('kfSumOut').textContent='Rp 3.500.000';$('kfRekSub').textContent='BRI ****5421';
+  }else{$('kfSaldo').textContent='Rp 0';$('kfSumIn').textContent='Rp 0';
+    $('kfSumOrders').textContent='0 Order';$('kfSumOut').textContent='Rp 0';$('kfRekSub').textContent='Belum terdaftar';
     $('kfPeriodSub').textContent='Bulan Ini (Desember 2026)';$('kfMonthTx').textContent='Desember 2026';
     $('kfRangeTx').textContent='1 Des 2026 - 23 Des 2026';}
   var main=d.tx.filter(function(t){return t.main&&(kfFilter==='semua'||t.kind===kfFilter)});
@@ -6482,5 +6478,355 @@ firebase.auth().onAuthStateChanged(async function(user){
   if(form&&note)form.addEventListener('submit',function(e){e.preventDefault();note.hidden=false;note.scrollIntoView({behavior:'smooth',block:'center'});});
 })();
 </script>
+<script>
+/* Data real resto: sambungan ke endpoint server yang sudah ada/baru.
+   Handler lama yang SEGERA diganti di sini; foto/PIN/2FA/biometrik
+   tetap jujur belum aktif (butuh layanan/keputusan pemilik). */
+(function(){
+  function el(id){return document.getElementById(id);}
+  function rpL(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+  function toastL(m){if(typeof toast==='function')toast(m);else alert(m);}
+  var fin=null;
+  async function muatFinance(){
+    try{
+      var res=await window.ReangApi.get('/api/resto/store-finance');
+      fin=res.data||{};
+      if(typeof state!=='undefined'){
+        state.financeData=fin;
+        if(state.resto&&fin.reviews)state.resto.reviews=fin.reviews.map(function(r){
+          return {id:r.orderId,orderId:r.orderId,name:r.customerName,rating:r.rating,
+            text:r.review,reply:r.restoReply,createdAt:r.createdAt};
+        });
+      }
+      if(typeof RT_SALDO!=='undefined'&&fin.stats){
+        RT_SALDO=Number(fin.stats.withdrawableBalance||0);
+        if(typeof rtRender==='function')rtRender();
+      }
+      window.__rjFin=fin;
+      return fin;
+    }catch(e){return null;}
+  }
+  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(u)muatFinance();});
+
+  /* Tarik dana layar baru -> REQUEST_WITHDRAW (rekening tersimpan/prompt) */
+  var rtBtn=el('rtConfirm');
+  if(rtBtn)rtBtn.onclick=async function(){
+    var amount=(typeof rtVal==='function')?rtVal():0;
+    var err=(typeof rtRender==='function')?rtRender():'';
+    if(err){toastL(err);return;}
+    if(!fin)await muatFinance();
+    var bank=(fin&&fin.bank)||{};
+    var payload={action:'REQUEST_WITHDRAW',amount:amount};
+    if(!bank.accountMasked){
+      var bankName=prompt('Nama bank/e-wallet tujuan:','');if(!bankName)return;
+      var acct=prompt('Nomor rekening tujuan:','');if(!acct)return;
+      var holder=prompt('Nama pemilik rekening:','');if(!holder)return;
+      payload.bankName=bankName;payload.accountNumber=acct;payload.accountHolder=holder;
+    }
+    if(!confirm('Ajukan tarik dana '+rpL(amount)+'? Saldo terpotong sekarang, ditransfer manual setelah disetujui pemilik.'))return;
+    rtBtn.disabled=true;
+    try{
+      await window.ReangApi.post('/api/resto/store-finance',payload);
+      toastL('Pengajuan tarik dana terkirim ke pemilik.');
+      await muatFinance();
+      if(typeof loadFinance==='function')loadFinance();
+    }catch(e){toastL(e.message||'Tarik dana gagal diajukan.');}
+    rtBtn.disabled=false;
+  };
+
+  /* Promo -> CREATE_PROMO terikat toko ini */
+  var prBtn=el('prActivate');
+  if(prBtn)prBtn.onclick=async function(){
+    if(el('prAgree')&&!el('prAgree').checked){
+      var e=el('prErr2');if(e){e.textContent='Centang persetujuan dulu sebelum mengaktifkan.';e.classList.add('show');}return;
+    }
+    var code=prompt('Kode promo untuk pelanggan (huruf/angka, mis. HEMAT10):','');
+    if(!code)return;
+    var persen=(typeof prType!=='undefined'&&prType==='persen');
+    var payload={action:'CREATE_PROMO',code:code.trim().toUpperCase(),
+      name:(el('prPrevTitle')?el('prPrevTitle').textContent.trim():'Promo toko'),
+      discountType:persen?'percent':'fixed',
+      discountValue:(typeof prNum==='function')?prNum('prValue'):0,
+      maxDiscount:(typeof prNum==='function')?prNum('prMax'):0,
+      minOrder:(typeof prNum==='function')?prNum('prMin'):0,
+      expiresAt:el('prEnd')&&el('prEnd').value?el('prEnd').value+'T23:59:59+07:00':null};
+    prBtn.disabled=true;
+    try{
+      var res=await window.ReangApi.post('/api/resto/store-finance',payload);
+      toastL('Promo '+payload.code+' aktif untuk pelanggan toko ini.');
+      var sc=el('prSuccess');if(sc){sc.classList.add('open');sc.setAttribute('aria-hidden','false');}
+      await muatFinance();
+    }catch(e){toastL(e.message||'Promo gagal dibuat.');}
+    prBtn.disabled=false;
+  };
+
+  /* Balas ulasan -> REPLY_REVIEW (delegasi, tombol dibuat rvRender) */
+  document.addEventListener('click',async function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-rv-send]');
+    if(!b)return;
+    var id=b.dataset.rvSend;
+    var ta=el('rvReplyText-'+id);
+    var v=ta?ta.value.trim():'';
+    if(!v)return;
+    try{
+      await window.ReangApi.post('/api/resto/store-finance',
+        {action:'REPLY_REVIEW',orderId:id,reply:v});
+      toastL('Balasan ulasan tersimpan.');
+      await muatFinance();
+      if(typeof rvRender==='function')rvRender();
+    }catch(e){toastL(e.message||'Balasan gagal disimpan.');}
+  },true);
+
+  /* Jadwal per hari + libur -> UPDATE_SCHEDULE */
+  var joBtn=el('joSave');
+  if(joBtn)joBtn.addEventListener('click',async function(){
+    try{
+      var days=['senin','selasa','rabu','kamis','jumat','sabtu','minggu'];
+      var schedule={};
+      var src=(typeof joDays!=='undefined'&&joDays)||[];
+      days.forEach(function(d,i){
+        var day=src[i]||{};
+        var range=(day.ranges&&day.ranges[0])||[];
+        schedule[d]={closed:day.on===false,open:range[0]||'',close:range[1]||''};
+      });
+      var holidays=(typeof lbUpcoming!=='undefined'&&lbUpcoming)||[];
+      await window.ReangApi.post('/api/resto/store-finance',
+        {action:'UPDATE_SCHEDULE',schedule:schedule,holidays:holidays});
+      toastL('Jadwal per hari tersimpan ke server.');
+    }catch(e){/* handler lama tetap jalan untuk ringkasan jam */}
+  });
+  var lbBtn=el('lbSave');
+  if(lbBtn)lbBtn.addEventListener('click',async function(){
+    setTimeout(async function(){
+      try{
+        var holidays=(typeof lbUpcoming!=='undefined'&&lbUpcoming)||[];
+        var schedule=(fin&&fin.schedule)||{};
+        await window.ReangApi.post('/api/resto/store-finance',
+          {action:'UPDATE_SCHEDULE',schedule:schedule,holidays:holidays});
+        toastL('Jadwal libur tersimpan ke server.');
+        await muatFinance();
+      }catch(e){}
+    },300);
+  });
+
+  /* Rekening -> UPDATE_BANK (tanpa PIN/NIK/foto buku) */
+  var rkBtn=el('rkUbahSubmit');
+  if(rkBtn)rkBtn.onclick=async function(){
+    var bankName=el('rkBank')?el('rkBank').value:'';
+    var acct=el('rkAcct')?el('rkAcct').value.replace(/\D/g,''):'';
+    var holder=el('rkName')?el('rkName').value.trim():'';
+    if(!bankName||acct.length<6||!holder){
+      toastL('Isi bank, nomor rekening (min 6 digit), dan nama pemilik dulu.');return;
+    }
+    if(!confirm('Simpan rekening '+bankName+' ••••'+acct.slice(-4)+' a.n. '+holder+' untuk pencairan?'))return;
+    rkBtn.disabled=true;
+    try{
+      await window.ReangApi.post('/api/resto/store-finance',
+        {action:'UPDATE_BANK',bankName:bankName,accountNumber:acct,accountHolder:holder});
+      toastL('Rekening pencairan tersimpan (tampil tersamar).');
+      await muatFinance();
+    }catch(e){toastL(e.message||'Rekening gagal disimpan.');}
+    rkBtn.disabled=false;
+  };
+
+  /* Laporan: unduh CSV data asli + email ringkasan */
+  function unduhCsv(){
+    var daily=(fin&&fin.dailySales)||{};
+    var rows=[['tanggal','penjualan_menu_rp']];
+    Object.keys(daily).sort().forEach(function(d){rows.push([d,daily[d]]);});
+    if(rows.length===1){toastL('Belum ada penjualan selesai untuk dilaporkan.');return;}
+    var csv=rows.map(function(r){return r.join(',');}).join('\n');
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+    a.download='laporan-reangjek.csv';a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    toastL('Laporan CSV data asli diunduh.');
+  }
+  ['laDownload','laDownload2','anDownload'].forEach(function(id){
+    var b=el(id);if(b)b.onclick=async function(){if(!fin)await muatFinance();unduhCsv();};
+  });
+  var mail=el('laMail');
+  if(mail)mail.onclick=async function(){
+    if(!fin)await muatFinance();
+    var st=(fin&&fin.stats)||{};
+    var body='Laporan ReangJek%0D%0AOrder selesai: '+(st.completedOrdersCount||0)
+      +'%0D%0ATotal penjualan menu: '+encodeURIComponent(rpL(st.totalGrossSales))
+      +'%0D%0ASaldo bisa ditarik: '+encodeURIComponent(rpL(st.withdrawableBalance));
+    location.href='mailto:?subject=Laporan%20Penjualan%20ReangJek&body='+body;
+  };
+  ['laDateBtn','kfMonth','kfRange','kfFilterBtn','anSearch','anFilter'].forEach(function(id){
+    var b=el(id);if(b)b.onclick=function(){
+      toastL('Data laporan di layar ini dari penjualan asli toko. Unduh CSV untuk rincian per hari.');
+    };
+  });
+  var laTabs=document.querySelectorAll('#laTabs button');
+  laTabs.forEach(function(b){
+    if(b.dataset.laPeriod==='kustom')b.onclick=function(){
+      var dari=prompt('Dari tanggal (YYYY-MM-DD):','');if(!dari)return;
+      var sampai=prompt('Sampai tanggal (YYYY-MM-DD):','');if(!sampai)return;
+      var daily=(fin&&fin.dailySales)||{};var total=0,hari=0;
+      Object.keys(daily).forEach(function(d){if(d>=dari&&d<=sampai){total+=daily[d];hari++;}});
+      toastL('Penjualan '+dari+' s.d. '+sampai+': '+rpL(total)+' ('+hari+' hari ada penjualan)');
+    };
+  });
+
+  /* Tiket bantuan asli + riwayat */
+  var tkBtn=el('tkSubmit');
+  if(tkBtn)tkBtn.onclick=async function(){
+    var subject=el('tkSubject')?el('tkSubject').value.trim():'';
+    var detail=el('tkDetail')?el('tkDetail').value.trim():'';
+    var cat=el('tkCatName')?el('tkCatName').textContent.trim():'';
+    if(subject.length<3||detail.length<5){toastL('Lengkapi subjek dan detail kronologi dulu.');return;}
+    tkBtn.disabled=true;
+    try{
+      await window.ReangApi.post('/api/shared/support-ticket',
+        {category:cat,subject:subject,detail:detail,
+         orderId:el('tkOrderId')?el('tkOrderId').value.trim():''});
+      toastL('Tiket laporan terkirim. Pantau di Riwayat Laporan.');
+    }catch(e){toastL(e.message||'Tiket gagal terkirim.');}
+    tkBtn.disabled=false;
+  };
+  var hist=el('pbHistory');
+  if(hist)hist.onclick=async function(){
+    try{
+      var res=await window.ReangApi.get('/api/shared/support-ticket');
+      var list=(res.data&&res.data.tickets)||[];
+      alert(list.length?list.map(function(t){
+        return '• '+t.subject+' — '+t.status+' ('+(t.createdAt||'').slice(0,10)+')';
+      }).join('\n'):'Belum ada tiket laporan.');
+    }catch(e){toastL(e.message||'Riwayat tiket gagal dimuat.');}
+  };
+  var call=el('pbCall');
+  if(call)call.onclick=async function(){
+    try{
+      var r=await fetch('/api/shared/config').then(function(x){return x.json();});
+      var wa=(r&&r.data&&(r.data.adminWhatsapp||r.data.whatsapp))||'';
+      if(wa)window.open('https://wa.me/'+String(wa).replace(/\D/g,''),'_blank');
+      else toastL('Nomor bantuan belum diatur pemilik. Pakai Chat CS AI.');
+    }catch(e){toastL('Nomor bantuan belum bisa dimuat. Pakai Chat CS AI.');}
+  };
+
+  /* Riwayat aktivitas akun asli */
+  var kaHist=el('kaRowHistory');
+  if(kaHist)kaHist.addEventListener('click',async function(){
+    try{
+      var res=await window.ReangApi.get('/api/auth/activity');
+      var list=(res.data&&res.data.activities)||[];
+      if(list.length)toastL('Aktivitas terakhir: '+list[0].summary);
+    }catch(e){}
+  });
+
+  /* Syarat: unduh teks */
+  var sy=el('syDownload');
+  if(sy)sy.onclick=function(){
+    var a=document.createElement('a');
+    a.href='/syarat';a.target='_blank';a.click();
+    toastL('Syarat & Ketentuan dibuka. Simpan/cetak dari halaman itu.');
+  };
+
+  /* Koordinat toko dari GPS perangkat */
+  var mapBtn=el('irMapBtn');
+  if(mapBtn)mapBtn.onclick=function(){
+    if(!navigator.geolocation){toastL('GPS tidak tersedia di perangkat ini.');return;}
+    navigator.geolocation.getCurrentPosition(async function(pos){
+      try{
+        await window.ReangApi.post('/api/resto/store-finance',
+          {action:'UPDATE_STORE',lat:pos.coords.latitude,lng:pos.coords.longitude});
+        toastL('Koordinat toko tersimpan dari GPS.');
+      }catch(e){toastL(e.message||'Koordinat gagal disimpan.');}
+    },function(){toastL('Izin lokasi ditolak. Koordinat belum berubah.');},
+    {enableHighAccuracy:true,timeout:10000});
+  };
+
+  /* Info resto: deskripsi/telepon/email/fasilitas ikut tersimpan */
+  var irBtn=el('irSave');
+  if(irBtn)irBtn.addEventListener('click',async function(){
+    try{
+      var facs=[];
+      document.querySelectorAll('#irFacs .on, #irFacs [aria-pressed="true"]').forEach(function(x){
+        facs.push(x.textContent.trim());
+      });
+      await window.ReangApi.post('/api/resto/store-finance',{action:'UPDATE_STORE',
+        description:el('irDesc')?el('irDesc').value:'',
+        phone:el('irPhone')?el('irPhone').value:'',
+        email:el('irEmail')?el('irEmail').value:'',
+        facilities:facs});
+    }catch(e){}
+  });
+})();
+</script>
+<script>
+(function(){
+  function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function rpL(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+  async function gambar(){
+    var fin=window.__rjFin;
+    if(!fin){try{var r=await window.ReangApi.get('/api/resto/store-finance');fin=r.data||{};window.__rjFin=fin;}catch(e){return;}}
+    var orders=(typeof state!=='undefined'&&state.orders)||[];
+    var menus=(typeof state!=='undefined'&&state.menus)||[];
+    // Menu terlaris dari item order selesai; kosong = menu tersedia.
+    var hitung={};
+    orders.forEach(function(o){(o.items||[]).forEach(function(it){
+      var n=it.name||it.menuName;if(n)hitung[n]=(hitung[n]||0)+Number(it.qty||1);
+    });});
+    var terlaris=Object.keys(hitung).sort(function(a,b){return hitung[b]-hitung[a];}).slice(0,3);
+    var dateEl=document.getElementById('rb2MenuDate');
+    if(dateEl){
+      dateEl.textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+      var card=dateEl.parentElement;
+      card.querySelectorAll('.rb2-menu').forEach(function(x){x.remove();});
+      var html=terlaris.length?terlaris.map(function(n,i){
+        return '<div class="rb2-menu"><span class="no">'+(i+1)+'.</span><div><b>'+esc(n)+'</b><small>'+hitung[n]+' porsi terjual</small></div></div>';
+      }).join(''):(menus.length?menus.slice(0,3).map(function(m,i){
+        return '<div class="rb2-menu"><span class="no">'+(i+1)+'.</span><div><b>'+esc(m.name)+'</b><small>Belum ada penjualan tercatat</small></div><div class="rb2-price">'+rpL(m.price)+'</div></div>';
+      }).join(''):'<p class="muted small">Belum ada menu. Tambah menu di tab Kelola Menu.</p>');
+      dateEl.insertAdjacentHTML('afterend',html);
+    }
+    var promo=document.getElementById('rb2PromoCard');
+    if(promo){
+      var list=(fin.promos||[]).filter(function(x){return x.isActive!==false;});
+      var buat=promo.querySelector('#rb2BuatPromo');
+      promo.innerHTML=(list.length?list.slice(0,3).map(function(x){
+        return '<div class="rb2-promo"><div><b class="rb2-promo-title">'+esc(x.name||x.code)+'</b><small><span class="rb2-orange">Sedang Berjalan</span> • Kode '+esc(x.code)+'</small></div>'
+          +'<div class="rb2-claim"><b>'+(x.discountType==='percent'?x.discountValue+'%':rpL(x.discountValue))+'</b><small>'+Number(x.usedCount||0)+' digunakan</small></div></div>';
+      }).join(''):'<p class="muted small">Belum ada promo aktif. Buat promo untuk pelanggan toko ini.</p>');
+      if(buat)promo.appendChild(buat);
+    }
+    var rev=document.getElementById('rb2RevCard');
+    if(rev){
+      var reviews=fin.reviews||[];
+      rev.innerHTML=reviews.length?reviews.slice(0,3).map(function(r){
+        return '<div class="rb2-rev"><b>'+esc(r.customerName||'Pembeli')+'</b> <span class="rb2-star">'+esc(r.rating)+' ★</span><p>'+esc(r.review||'')+'</p>'
+          +(r.restoReply?'<p><b>Balasan resto:</b> '+esc(r.restoReply)+'</p>':'')+'</div>';
+      }).join(''):'<p class="muted small">Belum ada ulasan pembeli.</p>';
+    }
+    var perf=document.getElementById('rb2Perf');
+    if(perf){
+      var selesai=orders.filter(function(o){return o.orderStatus==='COMPLETED'||o.status==='completed';}).length;
+      var batal=orders.filter(function(o){return o.orderStatus==='REJECTED'||o.status==='cancelled';}).length;
+      var total=orders.length;
+      perf.innerHTML='<div><small>Order Selesai</small><b>'+selesai+'</b><span>dari data server</span></div>'
+        +'<div><small>Total Order</small><b>'+total+'</b><span>tercatat</span></div>'
+        +'<div><small>Dibatalkan</small><b>'+(total?Math.round(batal/total*100):0)+'%</b><span>'+batal+' order</span></div>';
+    }
+    var info=document.getElementById('rb2Info');
+    if(info&&fin.resto){
+      var r=fin.resto;
+      info.innerHTML='<p>Nama Resto: <b>'+esc(r.name||'-')+'</b></p>'
+        +'<p>Alamat: <b>'+esc(r.address||'Belum diisi')+'</b></p>'
+        +'<p>Komisi: <b>'+esc((fin.stats&&fin.stats.commissionPercent)!=null?fin.stats.commissionPercent:(r.storeType==='lapak_umkm'?8:15))+'%</b></p>'
+        +'<p>Status: <b>'+esc(r.verificationStatus||r.status||'aktif')+'</b></p>'
+        +'<div class="rb2-hr"></div><p class="mut2">PT ReangJek Ojek Online Indramayu</p>';
+    }
+    document.querySelectorAll('.rb-dummy,.hd-dummy').forEach(function(x){
+      if(x.textContent.trim()==='DATA CONTOH')x.style.display='none';
+    });
+  }
+  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){
+    if(u){setTimeout(gambar,1500);setTimeout(gambar,5000);}
+  });
+})();
+</script>
 </body>
+
 </html>

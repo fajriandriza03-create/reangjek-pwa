@@ -349,18 +349,6 @@ function route(){
 $('btnBack').onclick=function(){location.hash=''};
 window.addEventListener('hashchange',route);
 
-var DUMMY=[
- {id:'contoh1',serviceType:'jastip',status:'driver_assigned',orderCode:'RJST-055842',
-  createdAt:Date.now()-3600e3,storeName:'Toko Oleh-Oleh Mangga Ibu Ida',
-  dropoffAddress:'Jl. Jenderal Sudirman No. 24, Indramayu',
-  items:[{name:'Mangga Gedong Gincu',qty:'2 kg'},{name:'Kerupuk Kulit Ikan Karangsong',qty:'2 bks'}],
-  driverName:'Agus Salim',driverVehicle:'Honda Vario Hitam',driverPlate:'E 4512 PB',
-  driverRating:'4.9',deliveryFee:8000,paymentMethod:'cash',notes:'Belikan di Toko Ibu Ida ya mas.'},
- {id:'contoh2',serviceType:'motor',status:'completed',createdAt:Date.now()-86400e3,
-  items:[{name:'Jl. Jenderal Sudirman → Alun-Alun Indramayu'}],deliveryFee:12000,paymentMethod:'cash'},
- {id:'contoh3',serviceType:'makanan',status:'completed',createdAt:Date.now()-3*86400e3,
-  items:[{name:'Nasi Goreng Mas Bro',qty:'1 Item'}],total:23000,paymentMethod:'cash'}
-];
 async function loadOrders(){
  try{
   var data=unwrap(await window.ReangApi.get('/api/customer/order-list'));
@@ -373,7 +361,7 @@ async function loadOrders(){
 function start(){
  loadOrders();
  clearInterval(pollT);
- pollT=setInterval(function(){if(!dummy)loadOrders()},15000);
+ pollT=setInterval(loadOrders,15000);
 }
 if(window.firebase&&firebase.auth){
  firebase.auth().onAuthStateChanged(function(u){if(u)start()});

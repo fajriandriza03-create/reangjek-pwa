@@ -1799,15 +1799,11 @@
 (function(){
   var badge=document.getElementById('csAiBadge'); if(!badge) return;
   function show(n){ if(n>0){badge.textContent=n>99?'99+':String(n);badge.style.display='block';}else{badge.style.display='none';} }
-  async function cek(){
-    try{
-      if(!window.ReangApi||!window.ReangApi.get) return;
-      var res=await window.ReangApi.get('/api/customer/notifications');
-      var list=Array.isArray(res&&res.notifications)?res.notifications:(res&&res.data&&Array.isArray(res.data.notifications)?res.data.notifications:[]);
-      show(list.filter(function(x){return x&&!x.read&&!x.isRead;}).length);
-    }catch(e){}
+  function cek(){
+    try{ show(Math.max(0,parseInt(localStorage.getItem('rj_cs_unread')||'0',10)||0)); }catch(e){ show(0); }
   }
-  cek(); setInterval(cek,30000);
+  cek(); setInterval(cek,1500);
+  window.addEventListener('storage',function(e){ if(e.key==='rj_cs_unread') cek(); });
 })();
 </script>
 <script>

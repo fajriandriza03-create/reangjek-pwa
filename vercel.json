@@ -63,12 +63,12 @@
       "permanent": true
     },
     {
-      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi|syarat|privasi)/index.html",
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|lapak-umkm|bantuan|pesanan|profil|dompet|resi|syarat|privasi)/index.html",
       "destination": "/:page",
       "permanent": true
     },
     {
-      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi|syarat|privasi).html",
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|lapak-umkm|bantuan|pesanan|profil|dompet|resi|syarat|privasi).html",
       "destination": "/:page",
       "permanent": true
     }
@@ -101,6 +101,10 @@
     {
       "source": "/driver",
       "destination": "/driver/index.html"
+    },
+    {
+      "source": "/lapak-umkm",
+      "destination": "/lapak-umkm/index.html"
     },
     {
       "source": "/resto",

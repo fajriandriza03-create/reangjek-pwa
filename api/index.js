@@ -23,6 +23,7 @@ const loaderMap = {
   "resto/menu-crud": () => require("../lib/api-handlers/resto/menu-crud"),
   "resto/orders": () => require("../lib/api-handlers/resto/orders"),
   "resto/store-finance": () => require("../lib/api-handlers/resto/store-finance"),
+  "lapak/profile": () => require("../lib/api-handlers/lapak/profile"),
   "shared/receipt-photo": () => require("../lib/api-handlers/shared/receipt-photo"),
   "shared/catalog": () => require("../lib/api-handlers/shared/catalog"),
   "shared/chat": () => require("../lib/api-handlers/shared/chat"),

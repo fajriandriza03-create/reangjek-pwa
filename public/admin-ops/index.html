@@ -1029,6 +1029,7 @@ var DRAWER=[
   ['dasbor','Dasbor Utama','','#e6f4f4','dasbor'],
   ['pesanan','Monitoring Pesanan','38 Aktif','#e6f4f4','pesanan'],
   ['resto','Manajemen Mitra Resto','','#fff4e0','resto'],
+  ['resto','Lapak UMKM (Lihat Saja)','','#fff4e0','lapak'],
   ['driver','Manajemen Driver','185 Driver','#e6f4f4','driver']
  ]],
  ['OPERASIONAL & TRANSAKSI',[
@@ -1252,11 +1253,18 @@ LAYAR.tentang={judul:'Tentang Aplikasi',sub:'Panel Admin Operasional ReangJek un
   {id:'TB-02',judul:'Batas Akses',sub:'Uang, bukti bayar, tarif, dan peran khusus Super Admin',meta:'Admin Operasional fokus operasional harian',badge:'Info',kelas:'b-abu',grup:'semua',detail:[['Fokus','Pesanan, mitra, tiket, pengumuman, laporan'],['Khusus Super Admin','Pencairan, bukti bayar, tarif, komisi, peran']],aksi:[]}
  ]};
 var layarAktif=null,layarChip='semua',layarCari='',sesiLolos=false,namaSesi='Admin',peranSesi='';
-var TAB_LAYAR={verifikasi:'mitra',driver:'mitra',resto:'mitra',pelanggan:'mitra',keuangan:'keuangan',rekonsiliasi:'keuangan',tiket:'tiket',promo:'beranda',pengumuman:'tiket',laporan:'keuangan',pengaturan:'beranda',notifikasi:'beranda',aktivitas:'beranda',tentang:'beranda',mitra:'mitra'};
+LAYAR.lapak={judul:'Lapak UMKM (Lihat Saja)',sub:'Lihat saja: status mangkal dan titik lapak. Tidak ada tombol chat, telepon, atau uang di sini; komisi Lapak UMKM 8% hanya info.',ikon:'verifikasi',bg:'#fff4e0',cari:'Cari nama lapak atau titik mangkal...',
+ chips:[['semua','Semua'],['mangkal','Sedang Mangkal'],['tutup','Tutup']],
+ items:[
+  {id:'LPK-301',judul:'Warung Keliling Bu Ratna',sub:'ReangFood • Sedang mangkal di Alun-Alun Indramayu',meta:'Mangkal sampai 22.00 • Komisi 8% (info saja)',badge:'Sedang Mangkal',kelas:'b-hijau',grup:'mangkal',detail:[['Jenis mitra','Lapak UMKM'],['Layanan','ReangFood'],['Status','Sedang mangkal'],['Titik mangkal','Alun-Alun Indramayu'],['Jam mangkal','16.00-22.00'],['Pendaftaran','Daftar sendiri'],['Komisi','8% (info saja, tidak diubah di sini)'],['Akses admin','Lihat saja']],aksi:[]},
+  {id:'LPK-302',judul:'Lapak Sayur Bu Tini',sub:'ReangMart • Sedang mangkal di Pasar Baru Indramayu',meta:'Mangkal sampai 20.00 • Komisi 8% (info saja)',badge:'Sedang Mangkal',kelas:'b-hijau',grup:'mangkal',detail:[['Jenis mitra','Lapak UMKM'],['Layanan','ReangMart'],['Status','Sedang mangkal'],['Titik mangkal','Pasar Baru Indramayu'],['Jam mangkal','06.00-20.00'],['Pendaftaran','Didaftarkan admin'],['Komisi','8% (info saja, tidak diubah di sini)'],['Akses admin','Lihat saja']],aksi:[]},
+  {id:'LPK-303',judul:'Martabak Mang Ujang',sub:'ReangFood • Tutup, mangkal lagi besok 16.00',meta:'Belum bisa dipesan saat tutup • Komisi 8% (info saja)',badge:'Tutup',kelas:'b-abu',grup:'tutup',detail:[['Jenis mitra','Lapak UMKM'],['Layanan','ReangFood'],['Status','Tutup, mangkal lagi besok 16.00'],['Titik mangkal','Jl. Jenderal Sudirman'],['Jam mangkal','16.00-23.00'],['Pendaftaran','Daftar sendiri'],['Komisi','8% (info saja, tidak diubah di sini)'],['Akses admin','Lihat saja']],aksi:[]}
+ ]};
+var TAB_LAYAR={verifikasi:'mitra',driver:'mitra',resto:'mitra',lapak:'mitra',pelanggan:'mitra',keuangan:'keuangan',rekonsiliasi:'keuangan',tiket:'tiket',promo:'beranda',pengumuman:'tiket',laporan:'keuangan',pengaturan:'beranda',notifikasi:'beranda',aktivitas:'beranda',tentang:'beranda',mitra:'mitra'};
 function ikonLayar(cfg){return IKON[cfg.ikon]||IKON.pesanan}
 function atasLayar(id){
  if(id==='mitra')return '<div class="atas-grid">'
-  +[['verifikasi','Verifikasi Mitra','12 Baru','t-merah'],['driver','Kelola Driver','185 Driver','t-merah'],['resto','Kelola Resto','294 Resto','t-teal'],['pelanggan','Kelola Pelanggan','2.410','t-teal']].map(function(m){
+  +[['verifikasi','Verifikasi Mitra','12 Baru','t-merah'],['driver','Kelola Driver','185 Driver','t-merah'],['resto','Kelola Resto','294 Resto','t-teal'],['lapak','Lapak UMKM (Lihat Saja)','','t-teal'],['pelanggan','Kelola Pelanggan','2.410','t-teal']].map(function(m){
     return '<button class="mcard" data-layar="'+m[0]+'"><span class="mic" style="background:'+LAYAR[m[0]].bg+'">'+ikonLayar(LAYAR[m[0]])+'</span><b>'+m[1]+'</b><span class="tag '+m[3]+'">'+m[2]+'</span></button>'}).join('')
   +'</div><h2 class="sec">Antrean Verifikasi Terbaru</h2>';
  if(id==='keuangan')return '<div class="lihat-saja"><span><b>Lihat saja.</b> Persetujuan pencairan, bukti bayar, tarif, dan komisi hanya untuk Super Admin. Di sini tidak ada tombol setujui uang.</span></div>'
@@ -1270,7 +1278,7 @@ function atasLayar(id){
  return '';
 }
 function cfgLayar(id){
- if(id==='mitra'){var c=JSON.parse(JSON.stringify(LAYAR.verifikasi));c.judul='Mitra';c.sub='Verifikasi mitra baru, driver, resto, dan pelanggan. Semua nomor tersamar.';return c}
+ if(id==='mitra'){var c=JSON.parse(JSON.stringify(LAYAR.verifikasi));c.judul='Mitra';c.sub='Verifikasi mitra baru, driver, resto, lapak UMKM (lihat saja), dan pelanggan. Semua nomor tersamar.';return c}
  return LAYAR[id];
 }
 function renderLayar(id){

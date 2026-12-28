@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ReangBike — ReangJek</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root{--teal:#08707a;--teal2:#0a8a94;--teal-dark:#065a63;--ink:#14232b;--muted:#5d6d75;
 --line:#dfe7ea;--soft:#e8f6f7;--gold:#f5b921;--orange:#f97316;--green:#16a34a;--bad:#b42318;--bad-bg:#fdecec}
@@ -98,7 +98,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 .locMapWrap{position:relative;margin-top:-40px}
 .locMapWrap #map{height:330px}
 .locMapWrap .driverChip{display:none}
-.locMapWrap .leaflet-control-zoom{display:none}
+.locMapWrap .maplibregl-ctrl-top-right{display:none}.maplibregl-ctrl-attrib{font-size:10px}.rjPin{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}.rjGpsDot{width:18px;height:18px;border-radius:50%;background:#08707a;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .centerPin{position:absolute;left:50%;top:50%;transform:translate(-50%,-100%);z-index:650;pointer-events:none;text-align:center}
 .centerPin img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));display:block;margin:0 auto}
 .pinBubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:78vw;
@@ -428,7 +428,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="/assets/js/config/firebase-auth.js"></script>
@@ -534,58 +534,41 @@ function isTerminal(){
   return s==='completed'||s==='cancelled';
 }
 
-/* ---------- Peta Leaflet + tile OpenStreetMap ---------- */
-var map=null, markers={}, routeLine=null;
-function pinIcon(kind,label){
-  return L.divIcon({
-    className:'pinIcon',
-    html:'<img class="pinImg" src="'+(kind==='pickup'?PIN_JEMPUT:PIN_TUJUAN)+'" alt="">',
-    iconSize:[42,42], iconAnchor:[21,40]
-  });
-}
-function initMap(){
-  if(map){setTimeout(function(){map.invalidateSize()},60);return}
-  if(typeof L==='undefined'){
-    showErr('mapErr','Peta gagal dimuat (internet?). Kamu tetap bisa cari alamat '
-      +'atau pakai GPS untuk memasang titik.');
-    return;
-  }
-  map=L.map('map',{zoomControl:true}).setView([-6.3275,108.3249],14);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
-    maxZoom:19,
-    attribution:'© OpenStreetMap contributors'
-  }).addTo(map);
-  map.on('click',function(ev){
-    if(locOpen){locSetDraft(ev.latlng.lat,ev.latlng.lng,null,true);return}
-    setPoint(state.mode,ev.latlng.lat,ev.latlng.lng,null,true);
-  });
-  map.on('moveend',function(){
-    if(!locOpen||locProgrammatic)return;
-    var c=map.getCenter();
-    locSetDraft(c.lat,c.lng,null,false);
-  });
-  setTimeout(function(){map.invalidateSize()},60);
-}
-function drawPins(){
-  if(!map||locOpen)return;
-  ['pickup','dropoff'].forEach(function(kind){
-    var p=state[kind];
-    if(p){
-      if(markers[kind])markers[kind].setLatLng([p.lat,p.lng]);
-      else markers[kind]=L.marker([p.lat,p.lng],
-        {icon:pinIcon(kind,kind==='pickup'?'J':'T')}).addTo(map);
-    }else if(markers[kind]){
-      map.removeLayer(markers[kind]);markers[kind]=null;
-    }
-  });
-  if(routeLine){map.removeLayer(routeLine);routeLine=null}
-  if(state.pickup&&state.dropoff){
-    routeLine=L.polyline(
-      [[state.pickup.lat,state.pickup.lng],[state.dropoff.lat,state.dropoff.lng]],
-      {color:'#08707a',weight:6,opacity:.95}).addTo(map);
-    map.fitBounds(routeLine.getBounds(),{padding:[36,36]});
-  }
-}
+/* ---------- Peta MapLibre + OpenFreeMap (vektor gratis, tanpa kunci) ---------- */
+var map=null, markers={}, gpsMarker=null, gpsWatchId=null;
+function pinEl(kind){ var img=document.createElement('img'); img.className='rjPin'; img.src=(kind==='pickup'?PIN_JEMPUT:PIN_TUJUAN); img.alt=''; return img; }
+function initMap(){ if(map){setTimeout(function(){map.resize()},60);return}
+ if(typeof maplibregl==='undefined'){ showErr('mapErr','Peta gagal dimuat (internet?). Kamu tetap bisa cari alamat atau pakai GPS untuk memasang titik.'); return; }
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[108.3249,-6.3275],zoom:14,attributionControl:{compact:true}});
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+ map.on('load',function(){ drawPins(); drawRoute(); });
+ map.on('click',function(ev){ if(locOpen){locSetDraft(ev.lngLat.lat,ev.lngLat.lng,null,true);return} setPoint(state.mode,ev.lngLat.lat,ev.lngLat.lng,null,true); });
+ map.on('moveend',function(){ if(!locOpen||locProgrammatic)return; var c=map.getCenter(); locSetDraft(c.lat,c.lng,null,false); });
+ setTimeout(function(){map.resize()},60); }
+function drawRoute(){ if(!map||!map.isStyleLoaded||!map.isStyleLoaded())return;
+ var geom=state.quote&&state.quote.routeGeometry;
+ var data={type:'Feature',geometry:{type:'LineString',coordinates:(geom&&geom.length>1)?geom:[]},properties:{}};
+ if(map.getSource('rj-route')){ map.getSource('rj-route').setData(data); }
+ else{ map.addSource('rj-route',{type:'geojson',data:data});
+  map.addLayer({id:'rj-route-casing',type:'line',source:'rj-route',paint:{'line-color':'#ffffff','line-width':9,'line-opacity':.9},layout:{'line-cap':'round','line-join':'round'}});
+  map.addLayer({id:'rj-route-line',type:'line',source:'rj-route',paint:{'line-color':'#08707a','line-width':6,'line-opacity':.95},layout:{'line-cap':'round','line-join':'round'}}); }
+ if(geom&&geom.length>1&&state.pickup&&state.dropoff&&!locOpen){
+  var b=new maplibregl.LngLatBounds(geom[0],geom[0]); geom.forEach(function(c){b.extend(c)});
+  map.fitBounds(b,{padding:44,maxZoom:16,duration:600}); } }
+function drawPins(){ if(!map||locOpen)return; ['pickup','dropoff'].forEach(function(kind){ var pt=state[kind];
+ if(pt){ if(markers[kind])markers[kind].setLngLat([pt.lng,pt.lat]);
+  else markers[kind]=new maplibregl.Marker({element:pinEl(kind),anchor:'bottom'}).setLngLat([pt.lng,pt.lat]).addTo(map); }
+ else if(markers[kind]){ markers[kind].remove();markers[kind]=null; } });
+ drawRoute(); }
+function showGps(pos){ if(!map)return; var lat=pos.coords.latitude,lng=pos.coords.longitude,acc=pos.coords.accuracy||0;
+ if(!gpsMarker){ var el=document.createElement('div'); el.className='rjGpsDot';
+  gpsMarker=new maplibregl.Marker({element:el}).setLngLat([lng,lat]).addTo(map); }
+ else gpsMarker.setLngLat([lng,lat]);
+ var data={type:'Feature',geometry:{type:'Point',coordinates:[lng,lat]},properties:{acc:acc}};
+ if(map.isStyleLoaded&&map.isStyleLoaded()){
+  if(map.getSource('rj-gps'))map.getSource('rj-gps').setData(data);
+  else{ map.addSource('rj-gps',{type:'geojson',data:data});
+   map.addLayer({id:'rj-gps-acc',type:'circle',source:'rj-gps',paint:{'circle-radius':['interpolate',['exponential',2],['zoom'],10,['/',['get','acc'],8],16,['/',['get','acc'],0.5]],'circle-color':'#08707a','circle-opacity':.15,'circle-stroke-color':'#08707a','circle-stroke-opacity':.35}}); } } }
 function setMode(mode){
   state.mode=mode;
   $('modePickup').classList.toggle('on',mode==='pickup');
@@ -668,7 +651,7 @@ function locMoveMap(toLoc){
   if(!wrap)return;
   if(toLoc)$('locMapSlot').appendChild(wrap);
   else $('mainView').insertBefore(wrap,$('mainView').firstChild);
-  if(map)setTimeout(function(){map.invalidateSize()},80);
+  if(map)setTimeout(function(){map.resize()},80);
 }
 function openLoc(kind){
   locKind=kind;locOpen=true;setMode(kind);
@@ -710,8 +693,8 @@ function openLoc(kind){
   }
   if(map){
     locProgrammatic=true;
-    map.setView([start.lat,start.lng],16);
-    setTimeout(function(){locProgrammatic=false;if(map)map.invalidateSize()},350);
+    map.jumpTo({center:[start.lng,start.lat],zoom:16});
+    setTimeout(function(){locProgrammatic=false;if(map)map.resize()},350);
   }
   if(!locDraftAddr)locReverse(start.lat,start.lng);
   window.scrollTo(0,0);
@@ -726,7 +709,7 @@ function closeLoc(silent){
   if(!silent){
     $('mainView').classList.remove('hidden');
     syncVehicleLabels();
-    if(map)setTimeout(function(){map.invalidateSize()},80);
+    if(map)setTimeout(function(){map.resize()},80);
     drawPins();
     window.scrollTo(0,0);
   }
@@ -751,7 +734,7 @@ function locSetDraft(lat,lng,address,moveMap){
   else{locDraftAddr='';locBubble();locReverse(lat,lng)}
   if(moveMap&&map){
     locProgrammatic=true;
-    map.setView([lat,lng],Math.max(map.getZoom(),16));
+    map.jumpTo({center:[lng,lat],zoom:Math.max(map.getZoom(),16)});
     setTimeout(function(){locProgrammatic=false},350);
   }
 }
@@ -820,18 +803,25 @@ function locUseSaved(key){
   locListDefault();
 }
 function locGps(){
-  if(!navigator.geolocation){
-    toast('HP ini tidak mendukung GPS. Geser peta atau cari alamat saja.');
-    return;
-  }
+  if(!navigator.geolocation){ toast('HP ini tidak mendukung GPS. Geser peta atau cari alamat saja.'); return; }
   toast('Mencari lokasi GPS kamu…');
-  navigator.geolocation.getCurrentPosition(function(pos){
-    locSetDraft(pos.coords.latitude,pos.coords.longitude,null,true);
-    toast('Titik dipasang dari GPS kamu.');
+  var best=null, deadline=Date.now()+12000;
+  if(gpsWatchId!=null)navigator.geolocation.clearWatch(gpsWatchId);
+  gpsWatchId=navigator.geolocation.watchPosition(function(pos){
+    showGps(pos);
+    if(!best||pos.coords.accuracy<best.coords.accuracy)best=pos;
+    if(pos.coords.accuracy<=25||Date.now()>deadline){
+      navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId=null;
+      locSetDraft(best.coords.latitude,best.coords.longitude,null,true);
+      toast('Titik dipasang dari GPS kamu (akurasi sekitar '+Math.round(best.coords.accuracy)+' m).');
+    }
   },function(){
-    toast('GPS tidak bisa dipakai. Izinkan lokasi di browser, atau geser peta saja.');
-  },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+    if(gpsWatchId!=null)navigator.geolocation.clearWatch(gpsWatchId); gpsWatchId=null;
+    if(best){ locSetDraft(best.coords.latitude,best.coords.longitude,null,true); toast('Titik dipasang dari GPS kamu.'); }
+    else toast('GPS tidak bisa dipakai. Izinkan lokasi di browser, atau geser peta saja.');
+  },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
+
 function locItemHtml(icon,isSvg,title,sub,idx){
   return '<button type="button" class="locItem" data-loc-item="'+idx+'">'
     +(isSvg?icon:'<img src="'+icon+'" alt="">')
@@ -978,7 +968,7 @@ function parseQuote(data){
   if(data.fare!=null||data.price!=null||data.totalAmount!=null){
     take(state.serviceType,data);
   }
-  return {distanceKm:dist,options:options};
+  return {distanceKm:dist,options:options,routeGeometry:data.routeGeometry||null,routeDurationMin:data.routeDurationMin||null,routeSource:data.routeSource||null};
 }
 var quoteSeq=0;
 async function fetchQuote(){
@@ -1004,7 +994,7 @@ async function fetchQuote(){
     if(seq!==quoteSeq)return;
     state.quote=null;
     renderQuote();
-    showErr('quoteErr',errText(e,'Tarif gagal dihitung server. Coba geser titik atau coba lagi.'));
+    showErr('quoteErr',errText(e,'Rute jalan belum bisa dihitung. Coba lagi sebentar.')); var qb=$('quoteErr'); var rb=document.createElement('button'); rb.type='button'; rb.textContent='Coba lagi hitung rute'; rb.style.cssText='display:block;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:14px;background:#08707a;color:#fff;font-weight:800;font-size:16px'; rb.onclick=function(){fetchQuote()}; qb.appendChild(rb); drawRoute();
   }finally{
     if(seq===quoteSeq){state.quoting=false;updateOrderButton()}
   }
@@ -1052,12 +1042,12 @@ function renderQuote(){
   $('quoteState').textContent='Tarif resmi dari server:';
   var dist=state.quote.distanceKm;
   var desc=(dist!=null&&isFinite(dist))
-    ? 'Jarak '+Number(dist).toFixed(1).replace('.',',')+' km • Lebih irit &amp; santai'
+    ? 'Jarak jalan '+Number(dist).toFixed(1).replace('.',',')+' km'+(state.quote.routeDurationMin?' • '+state.quote.routeDurationMin+' mnt':'')
     : dummyFares().hematDesc;
   box.innerHTML=svcCards(fare,null,desc);
   bindSvcCards(box);
   $('quoteDist').textContent=(dist!=null&&isFinite(dist))
-    ? 'Jarak perjalanan sekitar '+Number(dist).toFixed(1).replace('.',',')+' km.'
+    ? 'Jarak mengikuti jalan '+Number(dist).toFixed(1).replace('.',',')+' km'+(state.quote.routeDurationMin?' • sekitar '+state.quote.routeDurationMin+' menit':'')+'.'
     : '';
 }
 function selectedFare(){

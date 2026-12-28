@@ -28,6 +28,7 @@ const loaderMap = {
   "shared/chat": () => require("../lib/api-handlers/shared/chat"),
   "shared/config": () => require("../lib/api-handlers/shared/config"),
   "shared/ai-cs": () => require("../lib/api-handlers/shared/ai-cs"),
+  "shared/tts": () => require("../lib/api-handlers/shared/tts"),
   "admin/overview": () => require("../lib/api-handlers/admin/overview"),
   "admin/users": () => require("../lib/api-handlers/admin/users"),
   "admin/user-action": () => require("../lib/api-handlers/admin/user-action"),

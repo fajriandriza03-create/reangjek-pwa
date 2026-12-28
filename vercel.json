@@ -63,12 +63,12 @@
       "permanent": true
     },
     {
-      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi)/index.html",
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi|syarat|privasi)/index.html",
       "destination": "/:page",
       "permanent": true
     },
     {
-      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi).html",
+      "source": "/:page(motor|makanan|jastip|belanja|paket|driver|resto|admin|admin-ops|bantuan|pesanan|profil|dompet|resi|syarat|privasi).html",
       "destination": "/:page",
       "permanent": true
     }
@@ -133,6 +133,14 @@
     {
       "source": "/resi",
       "destination": "/resi/index.html"
+    },
+    {
+      "source": "/syarat",
+      "destination": "/syarat/index.html"
+    },
+    {
+      "source": "/privasi",
+      "destination": "/privasi/index.html"
     }
   ],
   "headers": [

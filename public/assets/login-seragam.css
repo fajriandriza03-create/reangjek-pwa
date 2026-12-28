@@ -217,3 +217,29 @@ body:has(> .wrap > #loginView:not(.hidden)) #loginTop {
   opacity: .55;
   cursor: not-allowed;
 }
+
+/* Hero Tugu Mangga + logo mangga bunderan/bersayap di atas kartu
+   login semua role, sama dengan login penumpang. */
+.rj-login-hero{display:block;width:min(82%,330px);margin:6px auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
+/* Tombol daftar mitra di login tiap role: 62px radius 16, teal gradasi. */
+.rj-btn-daftar{width:100%;min-height:62px;margin-top:12px;background:linear-gradient(90deg,#06707c,#07949b);color:#fff;border:none;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 10px 22px rgba(6,112,124,.30);text-decoration:none;box-sizing:border-box}
+.rj-daftar-panel{margin-top:18px;border-top:1.5px solid #e3eef0;padding-top:18px;text-align:left}
+.rj-daftar-panel[hidden]{display:none}
+.rj-daftar-panel h3{margin:0 0 6px;font-size:19px;font-weight:900;color:#083f4d;text-align:center}
+.rj-daftar-panel .rj-daftar-sub{margin:0 0 6px;font-size:13.5px;line-height:1.55;color:#5b6b72;text-align:center;text-wrap:balance}
+.rj-daftar-panel label{display:block;font-size:12.5px;font-weight:800;color:#40565e;margin:14px 0 7px}
+.rj-daftar-panel input,.rj-daftar-panel select,.rj-daftar-panel textarea{width:100%;box-sizing:border-box;min-height:56px;border:1.5px solid #d7e0e4;border-radius:14px;padding:14px 16px;font-size:16px;color:#17211d;background:#fff}
+.rj-daftar-panel textarea{min-height:78px;resize:vertical}
+.rj-daftar-note{margin-top:14px;background:#fff3d6;border:1px solid #f0d48a;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:#5c4300}
+.rj-daftar-note[hidden]{display:none}
+/* Resto: loginbox jadi latar teal batik + kartu putih penumpang. */
+body:has(> #loginView:not(.hidden)){min-height:100dvh;background:radial-gradient(circle at 15% 8%,rgba(255,193,7,.20),transparent 34%),radial-gradient(circle at 88% 22%,rgba(255,255,255,.14),transparent 30%),repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,255,255,.055) 26px 28px,transparent 28px 54px),linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%)}
+#loginView .rj-login-card{background:#fff;border-radius:28px;padding:24px 20px 20px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
+#loginView .rj-login-card h1{margin:0 0 8px;font-size:24px;line-height:1.25;font-weight:900;color:#083f4d;text-align:center;letter-spacing:-.4px;text-wrap:balance}
+#loginView .rj-login-card .sub{margin:0;font-size:14.5px;color:#5b6b72;line-height:1.55;text-align:center;text-wrap:balance}
+#loginView .rj-login-card label{display:block;font-size:12.5px;font-weight:800;color:#40565e;margin:16px 0 7px}
+#loginView .rj-login-card input{width:100%;box-sizing:border-box;min-height:56px;border:1.5px solid #d7e0e4;border-radius:14px;padding:14px 16px;font-size:16px;color:#17211d;background:#fff}
+#loginView .rj-login-card .btn{width:100%;min-height:62px;margin-top:12px;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer}
+#loginView .rj-login-card .btn.primary{background:linear-gradient(90deg,#06707c,#07949b);color:#fff;border:none;font-weight:900;box-shadow:0 10px 22px rgba(6,112,124,.30)}
+#loginView .rj-login-card #btnGoogle{background:#fff;color:#17211d;border:1.5px solid #d7e0e4;box-shadow:0 5px 16px rgba(8,63,77,.08)}
+#loginView:has(> .rj-login-card){background:transparent;box-shadow:none;border-radius:0;padding:14px 16px 40px;animation:none}

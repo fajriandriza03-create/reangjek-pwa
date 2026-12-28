@@ -1665,24 +1665,43 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
 .rp-open{padding:2px 7px;font-size:10px}
 }
 </style>
+<link rel="stylesheet" href="/assets/login-seragam.css">
 </head>
 <body>
 
 <!-- LOGIN -->
 <section id="loginView" class="loginbox hidden">
-  <div class="logo">R</div>
-  <h1>Admin Restoran</h1>
-  <p class="sub">Masuk dengan akun restoran ReangJek kamu.</p>
-  <div id="loginErr" class="err"></div>
-  <label for="email">Email</label>
-  <input id="email" type="email" autocomplete="username" placeholder="nama@email.com">
-  <label for="password">Kata sandi</label>
-  <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi">
-  <div style="height:16px"></div>
-  <button class="btn primary" id="btnLogin">Masuk</button>
-  <div style="height:10px"></div>
-  <button class="btn" id="btnGoogle">Masuk dengan Google</button>
-  <p class="muted" style="margin-top:16px">Belum jadi mitra? Daftar lewat aplikasi ReangJek, lalu tunggu persetujuan pemilik.</p>
+  <img class="rj-login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
+  <div class="rj-login-card">
+    <h1>Selamat Datang di ReangJek!</h1>
+    <p class="sub">Masuk dengan akun restoran ReangJek kamu.</p>
+    <div id="loginErr" class="err"></div>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" placeholder="nama@email.com">
+    <label for="password">Kata sandi</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi">
+    <button class="btn primary" id="btnLogin">Masuk</button>
+    <button class="btn" id="btnGoogle">Masuk dengan Google</button>
+    <button type="button" id="rjBtnDaftar" class="rj-btn-daftar" aria-expanded="false">Daftar Resto</button>
+    <div class="rj-daftar-panel" id="rjDaftarPanel" hidden>
+      <h3>Daftar Resto</h3>
+      <p class="rj-daftar-sub">Untuk restoran dan warung makan yang mau jualan di ReangFood.</p>
+      <form id="rjDaftarForm">
+        <label for="rjDaftarNama">Nama resto</label>
+        <input id="rjDaftarNama" type="text" placeholder="Contoh: Warung Nasi Mang Jaka" required>
+        <label for="rjDaftarPemilik">Nama pemilik</label>
+        <input id="rjDaftarPemilik" type="text" autocomplete="name" placeholder="Nama lengkap pemilik" required>
+        <label for="rjDaftarHp">Nomor HP / WhatsApp</label>
+        <input id="rjDaftarHp" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" required>
+        <label for="rjDaftarAlamat">Alamat resto</label>
+        <textarea id="rjDaftarAlamat" placeholder="Jalan, desa/kelurahan, kecamatan" required></textarea>
+        <label for="rjDaftarMenu">Menu awal</label>
+        <textarea id="rjDaftarMenu" placeholder="Contoh:&#10;Nasi goreng - Rp15.000&#10;Es teh - Rp5.000"></textarea>
+        <button type="submit" class="rj-btn-daftar">Kirim Pendaftaran Resto</button>
+      </form>
+      <div class="rj-daftar-note" id="rjDaftarNote" hidden><strong>Pendaftaran belum terkirim.</strong> Pendaftaran resto saat ini dibuka lewat pemilik ReangJek: siapkan foto resto dan menu untuk dicek (dokumen identitas tidak disimpan di aplikasi), lalu hubungi pemilik lewat menu Bantuan di beranda ReangJek. Setelah disetujui, masuk di halaman ini pakai Google atau email yang sama.</div>
+    </div>
+  </div>
 </section>
 
 <!-- APP -->
@@ -6449,5 +6468,17 @@ firebase.auth().onAuthStateChanged(async function(user){
 })();
 </script>
 <script>document.addEventListener("gesturestart",function(e){e.preventDefault()},{passive:false});</script>
+<script src="/assets/mangga-img.js"></script><script>(function(){function isi(){if(!window.RJ_MANGGA_IMG)return;document.querySelectorAll('img[data-mangga]').forEach(function(i){var s=window.RJ_MANGGA_IMG[i.getAttribute('data-mangga')];if(s&&i.getAttribute('src')!==s)i.src=s;});}isi();new MutationObserver(isi).observe(document.body,{childList:true,subtree:true});})();</script>
+<script>
+(function(){
+  var btn=document.getElementById('rjBtnDaftar'),panel=document.getElementById('rjDaftarPanel');
+  if(!btn||!panel)return;
+  function buka(){panel.hidden=false;btn.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'start'});}
+  btn.addEventListener('click',function(){if(panel.hidden)buka();else{panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
+  if(new URLSearchParams(location.search).get('daftar')==='1')setTimeout(buka,350);
+  var form=document.getElementById('rjDaftarForm'),note=document.getElementById('rjDaftarNote');
+  if(form&&note)form.addEventListener('submit',function(e){e.preventDefault();note.hidden=false;note.scrollIntoView({behavior:'smooth',block:'center'});});
+})();
+</script>
 </body>
 </html>

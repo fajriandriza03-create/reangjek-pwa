@@ -232,6 +232,7 @@ body.drawer-buka{overflow:hidden}
     <div class="toast ok-box" id="okBox" role="status"></div>
 
     <section id="loginGate" class="login-wrap">
+      <img class="rj-login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
       <div class="card login-card">
         <h2>Masuk, Pemilik</h2>
         <p class="section-sub">Panel ini hanya untuk akun pemilik ReangJek. Masuk pakai akun Google yang sama dengan email pemilik, atau pakai email dan kata sandi.</p>
@@ -1629,5 +1630,6 @@ body.drawer-buka{overflow:hidden}
       }
     })();
   </script>
+<script src="/assets/mangga-img.js"></script><script>(function(){function isi(){if(!window.RJ_MANGGA_IMG)return;document.querySelectorAll('img[data-mangga]').forEach(function(i){var s=window.RJ_MANGGA_IMG[i.getAttribute('data-mangga')];if(s&&i.getAttribute('src')!==s)i.src=s;});}isi();new MutationObserver(isi).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>

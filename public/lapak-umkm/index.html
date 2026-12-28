@@ -24,19 +24,19 @@ p{margin:0}
 .hidden{display:none!important}
 
 /* ---------- LOGIN ---------- */
-#view-login{min-height:100dvh;padding:28px 18px 40px;color:#fff;
+#view-login{min-height:100dvh;padding:14px 16px 40px;color:#fff;
   background:
-    radial-gradient(circle at 18px 18px, rgba(255,255,255,.14) 5px, transparent 6px),
-    radial-gradient(circle at 58px 58px, rgba(245,168,0,.20) 4px, transparent 5px),
-    radial-gradient(circle at 38px 8px, rgba(255,255,255,.08) 9px, transparent 10px),
-    linear-gradient(160deg,var(--tosca2) 0%,var(--tosca) 55%,var(--tosca-dark) 100%);
-  background-size:76px 76px,76px 76px,76px 76px,100% 100%}
+    radial-gradient(circle at 15% 8%, rgba(255,193,7,.20), transparent 34%),
+    radial-gradient(circle at 88% 22%, rgba(255,255,255,.14), transparent 30%),
+    repeating-radial-gradient(circle at 0 0, transparent 0 26px, rgba(255,255,255,.055) 26px 28px, transparent 28px 54px),
+    linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%)}
+.rj-login-hero{display:block;width:min(82%,330px);margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
 .login-brand{display:flex;align-items:center;gap:12px;margin:8px 2px 22px}
 .login-brand .brand-name{font-size:26px;font-weight:800;letter-spacing:.2px}
 .login-brand .brand-sub{font-size:14px;opacity:.9}
-.login-card{background:#fff;color:var(--ink);border-radius:28px;padding:26px 22px 22px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.login-card h1{font-size:25px;margin-bottom:8px}
-.login-card .lead{color:var(--muted);margin-bottom:20px}
+.login-card{background:#fff;color:var(--ink);border-radius:28px;padding:24px 20px 20px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
+.login-card h1{font-size:24px;line-height:1.25;font-weight:900;color:#083f4d;text-align:center;letter-spacing:-.4px;margin-bottom:8px;text-wrap:balance}
+.login-card .lead{font-size:14.5px;color:#5b6b72;line-height:1.55;text-align:center;margin-bottom:20px;text-wrap:balance}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:18px;border:2px solid transparent;font-size:17px;font-weight:700;padding:12px 16px;text-decoration:none}
 .btn:active{transform:scale(.99)}
 .btn-google{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -168,13 +168,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
 
 <!-- ================= LOGIN ================= -->
 <div id="view-login">
-  <div class="login-brand">
-    <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c2-4 7-6 11-5-1 4-4 7-8 8" fill="#2e9e5b"/><path d="M32 12c11 0 20 10 20 24S43 58 32 58 12 50 12 36 21 12 32 12z" fill="#f5a800"/><path d="M22 26c-3 4-4 9-3 14" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
-    <div>
-      <div class="brand-name">ReangJek</div>
-      <div class="brand-sub">Lapak UMKM &middot; Indramayu</div>
-    </div>
-  </div>
+  <img class="rj-login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
 
   <!-- panel utama -->
   <div class="login-card" id="panel-main">
@@ -185,10 +179,10 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
         <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
         Masuk dengan Google
       </button>
-      <button class="btn btn-mango" id="btn-show-daftar" type="button">Daftarkan Lapak</button>
+      <button class="btn btn-tosca" id="btn-show-daftar" type="button">Daftarkan Lapak</button>
       <button class="btn btn-outline" id="btn-show-email" type="button">Masuk dengan Email</button>
     </div>
-    <div class="honest"><strong>Mode contoh (staging).</strong> Login asli menyusul dari server. Tombol di atas membuka dashboard dengan DATA CONTOH, bukan akun asli.</div>
+    <div class="honest">Baru mau lihat-lihat? Tombol di atas membuka <strong>contoh dashboard</strong> dengan DATA CONTOH. Akun lapak asli dibuat lewat <strong>Daftarkan Lapak</strong> dan dicek admin dulu.</div>
     <p class="note" style="margin-top:14px">Komisi Lapak UMKM <strong>8%</strong> dari harga menu. Tanpa biaya daftar.</p>
   </div>
 
@@ -222,7 +216,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
     <div class="honest">
       Bisa juga <strong>didaftarkan oleh admin</strong> kalau kesulitan daftar sendiri.<br>
       Verifikasi sederhana: foto lapak dan menu dicek admin. Dokumen identitas <strong>tidak disimpan</strong>.<br>
-      Di staging ini pendaftaran hanya tersimpan di HP ini sebagai contoh; pengiriman asli menyusul dari server.
+      Pendaftaran yang kamu isi dicatat untuk dicek admin; lapak aktif setelah disetujui.
     </div>
   </div>
 
@@ -240,7 +234,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
       </label>
       <button class="btn btn-tosca" type="submit">Masuk</button>
     </form>
-    <div class="honest"><strong>Mode contoh (staging).</strong> Email dan kata sandi tidak dikirim ke mana pun. Tombol Masuk membuka dashboard DATA CONTOH; login asli menyusul dari server.</div>
+    <div class="honest">Email dan kata sandi di sini <strong>tidak dikirim ke mana pun</strong>. Tombol Masuk membuka contoh dashboard dengan DATA CONTOH.</div>
   </div>
 </div>
 
@@ -331,7 +325,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
       <span class="contoh">DATA CONTOH</span>
       <div class="card">
         <h2>Menu / Produk</h2>
-        <p class="muted small">Menu tersimpan di HP ini selama staging. Foto diambil dari galeri HP.</p>
+        <p class="muted small">Menu tersimpan di HP ini. Foto diambil dari galeri HP.</p>
         <button class="btn btn-tosca" id="btn-tambah-menu" type="button" style="margin-top:14px">+ Tambah Menu</button>
       </div>
       <div id="menu-list"></div>
@@ -581,11 +575,11 @@ function enterApp(tab, msg){
   if(msg) toast(msg);
 }
 $("btn-google").addEventListener("click", function(){
-  enterApp("beranda", "Mode contoh: login Google asli menyusul dari server. Ini DATA CONTOH.");
+  enterApp("beranda", "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
 });
 $("form-email").addEventListener("submit", function(e){
   e.preventDefault();
-  enterApp("beranda", "Mode contoh: login email asli menyusul dari server. Ini DATA CONTOH.");
+  enterApp("beranda", "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
 });
 $("form-daftar").addEventListener("submit", function(e){
   e.preventDefault();
@@ -1079,9 +1073,18 @@ renderAll();
   var tab = params.get("tab");
   var valid = ["beranda","pesanan","menu","toko","keuangan"];
   if(tab && valid.indexOf(tab) !== -1){
-    enterApp(tab, "Mode contoh (DATA CONTOH). Login asli menyusul dari server.");
+    enterApp(tab, "Ini contoh dashboard Lapak UMKM (DATA CONTOH).");
   }else{
     showPanel("main");
+  }
+})();
+</script>
+<script src="/assets/mangga-img.js"></script><script>(function(){function isi(){if(!window.RJ_MANGGA_IMG)return;document.querySelectorAll('img[data-mangga]').forEach(function(i){var s=window.RJ_MANGGA_IMG[i.getAttribute('data-mangga')];if(s&&i.getAttribute('src')!==s)i.src=s;});}isi();new MutationObserver(isi).observe(document.body,{childList:true,subtree:true});})();</script>
+<script>
+(function(){
+  if(new URLSearchParams(location.search).get('daftar')==='1'){
+    var b=document.getElementById('btn-show-daftar');
+    if(b)setTimeout(function(){b.click();},350);
   }
 })();
 </script>

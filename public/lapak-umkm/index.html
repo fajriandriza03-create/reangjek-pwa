@@ -30,13 +30,13 @@ p{margin:0}
     radial-gradient(circle at 88% 22%, rgba(255,255,255,.14), transparent 30%),
     repeating-radial-gradient(circle at 0 0, transparent 0 26px, rgba(255,255,255,.055) 26px 28px, transparent 28px 54px),
     linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%)}
-.rj-login-hero{display:block;width:min(82%,330px);margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
+.rj-login-hero{display:block;width:min(72%,270px);margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
 .login-brand{display:flex;align-items:center;gap:12px;margin:8px 2px 22px}
 .login-brand .brand-name{font-size:26px;font-weight:800;letter-spacing:.2px}
 .login-brand .brand-sub{font-size:14px;opacity:.9}
-.login-card{background:#fff;color:var(--ink);border-radius:28px;padding:24px 20px 20px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
-.login-card h1{font-size:24px;line-height:1.25;font-weight:900;color:#083f4d;text-align:center;letter-spacing:-.4px;margin-bottom:8px;text-wrap:balance}
-.login-card .lead{font-size:14.5px;color:#5b6b72;line-height:1.55;text-align:center;margin-bottom:20px;text-wrap:balance}
+.login-card{background:#fff;color:var(--ink);border-radius:24px;padding:22px 20px 18px;max-width:340px;margin-inline:auto;box-sizing:border-box;box-shadow:0 18px 42px rgba(2,44,48,.30)}
+.login-card h1{font-size:19.5px;white-space:nowrap;line-height:1.25;font-weight:900;color:#083f4d;text-align:center;letter-spacing:-.4px;margin-bottom:8px;text-wrap:balance}
+.login-card .lead{font-size:13px;color:#5f666b;line-height:1.45;text-align:center;margin-bottom:18px;text-wrap:balance}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:62px;border-radius:18px;border:2px solid transparent;font-size:17px;font-weight:700;padding:12px 16px;text-decoration:none}
 .btn:active{transform:scale(.99)}
 .btn-google{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -161,6 +161,10 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
 #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:160px;z-index:60;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:600;max-width:min(92vw,480px);text-align:center;opacity:0;pointer-events:none;transition:all .25s;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (min-width:560px){ .wrap{box-shadow:0 0 40px rgba(4,82,91,.15)} }
+#view-login .btn{min-height:52px;border-radius:12px;font-size:15px;padding:8px 14px}
+.rj-login-syarat{margin-top:18px;font-size:12px;line-height:1.55;color:#3f464b;text-align:center}
+.rj-login-syarat a{color:#078794;font-weight:800;text-decoration:none}
+.rj-login-bangga{margin-top:14px;font-size:12px;color:#5f666b;text-align:center}
 </style>
 </head>
 <body>
@@ -173,7 +177,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
   <!-- panel utama -->
   <div class="login-card" id="panel-main">
     <h1>Selamat Datang di ReangJek!</h1>
-    <p class="lead">Masuk untuk mengelola lapakmu. Lapak keliling atau jualan dari rumah, semua bisa di sini.</p>
+    <p class="lead">Masuk sebagai Lapak UMKM untuk mengelola lapakmu, keliling atau dari rumah.</p>
     <div class="stack">
       <button class="btn btn-google" id="btn-google" type="button">
         <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C41 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
@@ -184,6 +188,7 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
     </div>
     <div class="honest">Baru mau lihat-lihat? Tombol di atas membuka <strong>contoh dashboard</strong> dengan DATA CONTOH. Akun lapak asli dibuat lewat <strong>Daftarkan Lapak</strong> dan dicek admin dulu.</div>
     <p class="note" style="margin-top:14px">Komisi Lapak UMKM <strong>8%</strong> dari harga menu. Tanpa biaya daftar.</p>
+    <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
   </div>
 
   <!-- panel daftar -->

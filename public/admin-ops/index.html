@@ -409,6 +409,19 @@ body.detail-buka{overflow:hidden}
 }
 
 </style>
+<link rel="stylesheet" href="/assets/login-seragam.css">
+<style>
+body:has(#guardView:not(.hidden)){min-height:100dvh;background:radial-gradient(circle at 15% 8%,rgba(255,193,7,.20),transparent 34%),radial-gradient(circle at 88% 22%,rgba(255,255,255,.14),transparent 30%),repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,255,255,.055) 26px 28px,transparent 28px 54px),linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%)}
+body:has(#guardView:not(.hidden)) header{display:none}
+body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
+#guardView{padding:12px 26px 20px;box-sizing:border-box}
+#guardView .rj-login-card{background:#fff;border-radius:24px;padding:22px 20px 18px;box-shadow:0 18px 42px rgba(2,44,48,.30);max-width:340px;margin:0 auto;box-sizing:border-box;text-align:center}
+#guardView h2{margin:0 0 7px;font-size:19.5px;line-height:1.2;font-weight:900;color:#07384a;letter-spacing:-.5px;white-space:nowrap}
+#guardView p{margin:0;font-size:13px;color:#5f666b;line-height:1.45;text-wrap:balance}
+#guardView .btn-utama,#guardView .btn-putih{width:100%;min-height:52px;margin-top:18px;border-radius:12px;padding:8px 14px;font-size:15px;font-weight:800;cursor:pointer;box-sizing:border-box}
+#guardView .btn-utama{background:linear-gradient(90deg,#06707c,#078a91);color:#fff;border:none;box-shadow:0 8px 20px rgba(6,112,124,.30)}
+#guardView .btn-putih{background:#fff;color:#17211d;border:1.5px solid #d9dee6;margin-top:11px}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -428,10 +441,14 @@ body.detail-buka{overflow:hidden}
   </header>
 
   <div id="guardView" class="kosong">
-    <h2 id="guardJudul">Memeriksa sesi…</h2>
+    <img class="rj-login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
+    <div class="rj-login-card">
+    <h2 id="guardJudul">Selamat Datang di ReangJek!</h2>
     <p id="guardPesan">Panel Admin Operasional hanya untuk admin operasional ReangJek.</p>
     <button class="btn-utama hidden" id="btnMasuk">Masuk</button>
     <button class="btn-putih hidden" id="btnKeluar">Keluar Akun</button>
+    <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
+    </div>
   </div>
 
   <main id="appView" class="hidden">
@@ -1449,7 +1466,7 @@ if(typeof firebase==='undefined'||!window.ReangApi){
  tolak('Tidak bisa memeriksa sesi','Koneksi atau layanan masuk belum siap. Muat ulang halaman ini.',true,false);
 }else{
  firebase.auth().onAuthStateChanged(async function(user){
-  if(!user){tolak('Silakan Masuk Dulu','Panel Admin Operasional hanya untuk admin operasional ReangJek. Masuk dengan akun admin, nanti diarahkan ke panel ini.',true,false);return}
+  if(!user){tolak('Selamat Datang di ReangJek!','Masuk sebagai Admin Operasional pakai akun admin kamu, nanti diarahkan ke panel ini.',true,false);return}
   try{
    var res=await window.ReangApi.get('/api/auth/session');
    var u=(res&&res.data&&res.data.user)||{};
@@ -1473,5 +1490,6 @@ if(typeof firebase==='undefined'||!window.ReangApi){
 }
 })();
 </script>
+<script src="/assets/mangga-img.js"></script><script>(function(){function isi(){if(!window.RJ_MANGGA_IMG)return;document.querySelectorAll('img[data-mangga]').forEach(function(i){var s=window.RJ_MANGGA_IMG[i.getAttribute('data-mangga')];if(s&&i.getAttribute('src')!==s)i.src=s;});}isi();new MutationObserver(isi).observe(document.body,{childList:true,subtree:true});})();</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ReangJek — ReangRide Transport</title>
+  <title>ReangJek — ReangBike Transport</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
@@ -318,7 +318,7 @@
     <div class="card-box">
       <div class="ride-summary">
         <div>
-          <div class="ride-name">ReangRide Motor</div>
+          <div class="ride-name">ReangBike Motor</div>
           <div class="ride-dist" id="distanceDisplay">Jarak: - km</div>
         </div>
         <div class="ride-price" id="priceDisplay">Rp 0</div>
@@ -366,7 +366,7 @@
 
     <!-- Tombol Pesan -->
     <div class="bottom-bar">
-      <button type="button" id="btnSubmitRide" class="btn-submit" onclick="submitRideOrder()">Pesan ReangRide Sekarang</button>
+      <button type="button" id="btnSubmitRide" class="btn-submit" onclick="submitRideOrder()">Pesan ReangBike Sekarang</button>
     </div>
   </div>
 
@@ -741,7 +741,7 @@
 
       const payload = {
         serviceType: 'reangride',
-        serviceName: 'ReangRide Motor',
+        serviceName: 'ReangBike Motor',
         customerName: state.currentUser?.name || 'Pelanggan',
         customerPhone: state.currentUser?.phone || '',
         pickup: { address: `${state.pickup.street} (${state.pickup.detail})`, lat: state.pickup.lat, lng: state.pickup.lng },
@@ -759,7 +759,7 @@
         window.location.href = `/customer/active-order.html?orderId=${encodeURIComponent(orderId)}`;
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = 'Pesan ReangRide Sekarang';
+        btn.textContent = 'Pesan ReangBike Sekarang';
         showDialog('Gagal Membuat Pesanan', err?.message || 'Periksa koneksi internet lalu coba kembali.', true);
       }
     }
@@ -2220,7 +2220,7 @@
     const driverName = (order.driver && order.driver.name) ? order.driver.name : "Driver ReangJek";
     const driverInfo = (order.driver && (order.driver.vehicle || order.driver.plate))
       ? ((order.driver.vehicle || "") + (order.driver.plate ? " • " + order.driver.plate : ""))
-      : (MODE === "car" ? "ReangCar" : "ReangRide");
+      : (MODE === "car" ? "ReangCar" : "ReangBike");
 
     const backdrop = document.createElement("div");
     backdrop.id = "rjClosableRatingBackdrop";
@@ -2352,7 +2352,7 @@
     const drvName = (order.driver && order.driver.name) ? order.driver.name : "Driver Aktif";
     const drvMeta = (order.driver && (order.driver.vehicle || order.driver.plate))
       ? ((order.driver.vehicle || "") + (order.driver.plate ? " • " + order.driver.plate : ""))
-      : (MODE === "car" ? "Layanan ReangCar" : "Layanan ReangRide");
+      : (MODE === "car" ? "Layanan ReangCar" : "Layanan ReangBike");
 
     panel.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +

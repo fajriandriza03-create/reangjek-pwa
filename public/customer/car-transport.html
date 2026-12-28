@@ -2193,7 +2193,7 @@
     const driverName = (order.driver && order.driver.name) ? order.driver.name : "Driver ReangJek";
     const driverInfo = (order.driver && (order.driver.vehicle || order.driver.plate))
       ? ((order.driver.vehicle || "") + (order.driver.plate ? " • " + order.driver.plate : ""))
-      : (MODE === "car" ? "ReangCar" : "ReangRide");
+      : (MODE === "car" ? "ReangCar" : "ReangBike");
 
     const backdrop = document.createElement("div");
     backdrop.id = "rjClosableRatingBackdrop";
@@ -2325,7 +2325,7 @@
     const drvName = (order.driver && order.driver.name) ? order.driver.name : "Driver Aktif";
     const drvMeta = (order.driver && (order.driver.vehicle || order.driver.plate))
       ? ((order.driver.vehicle || "") + (order.driver.plate ? " • " + order.driver.plate : ""))
-      : (MODE === "car" ? "Layanan ReangCar" : "Layanan ReangRide");
+      : (MODE === "car" ? "Layanan ReangCar" : "Layanan ReangBike");
 
     panel.innerHTML =
       '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +

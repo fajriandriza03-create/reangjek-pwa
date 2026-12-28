@@ -5,8 +5,8 @@
   var path = location.pathname.replace(/\/+$/, '') || '/';
   var HALAMAN_TERKUNCI = ['/motor', '/jastip', '/paket', '/belanja', '/pesanan', '/dompet', '/profil'];
   var LABEL = {
-    '/motor': 'ReangRide / ReangCar', '/makanan': 'ReangFood', '/jastip': 'ReangJastip',
-    '/paket': 'ReangDelivery', '/belanja': 'ReangMart', '/pesanan': 'Pesanan',
+    '/motor': 'ReangBike / ReangCar', '/makanan': 'ReangFood', '/jastip': 'ReangJastip',
+    '/paket': 'ReangExpress', '/belanja': 'ReangMart', '/pesanan': 'Pesanan',
     '/dompet': 'Dompet', '/profil': 'Profile'
   };
 

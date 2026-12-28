@@ -97,8 +97,8 @@ function unwrap(r){return (r&&r.data!==undefined)?r.data:(r||{})}
 var toastT=null;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},3200)}
 
-var SVC={jastip:['ReangJastip','jastip'],belanja:['ReangMart','mart'],paket:['ReangDelivery','delivery'],
- motor:['ReangRide','ride'],reangride:['ReangRide','ride'],mobil:['ReangCar','car'],reangcar:['ReangCar','car'],
+var SVC={jastip:['ReangJastip','jastip'],belanja:['ReangMart','mart'],paket:['ReangExpress','delivery'],reangexpress:['ReangExpress','delivery'],
+ motor:['ReangBike','ride'],reangride:['ReangBike','ride'],reangbike:['ReangBike','ride'],mobil:['ReangCar','car'],reangcar:['ReangCar','car'],
  makanan:['ReangFood','food'],food:['ReangFood','food']};
 var STATUS={
  searching_driver:['Mencari Driver',0],pending:['Menunggu Driver',0],

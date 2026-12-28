@@ -766,7 +766,7 @@ var IKON_LAYANAN={
  express:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="43" rx="15" ry="2.4" fill="#0f2a3d" opacity=".12"/><path d="M8 16.5 24 8.5l16 8v19L24 43.5 8 35.5z" fill="#d97706"/><path d="M8 16.5 24 24.5v19L8 35.5z" fill="#b45309"/><path d="M40 16.5 24 24.5v19l16-8z" fill="#f59e0b"/><path d="M15.5 12.7l16 8" stroke="#fde68a" stroke-width="4.6"/><path d="M8 16.5l16 8 16-8" fill="none" stroke="#92400e" stroke-width="2.4" stroke-linejoin="round"/><rect x="29" y="29" width="8" height="6" rx="1.2" fill="#fff7ed" transform="skewY(14)"/><path d="M31 34.5h4.6M31 37h3" stroke="#ea580c" stroke-width="1.7" stroke-linecap="round"/></svg>'
 };
 var LAYANAN_FILTER=[
- ['ride','ReangRide','Ojek Motor'],['car','ReangCar','Taksimeter/Mobil'],
+ ['ride','ReangBike','Ojek Motor'],['car','ReangCar','Taksimeter/Mobil'],
  ['food','ReangFood','Pesan Antar Makanan'],['mart','ReangMart','Belanja Kebutuhan'],
  ['jastip','ReangJastip','Jasa Titip'],['express','ReangExpress','Kirim Barang']
 ];
@@ -1197,7 +1197,7 @@ LAYAR.rekonsiliasi={judul:'Rekonsiliasi & Keuangan',sub:'Cocokkan ringkasan hari
  chips:[['semua','Semua'],['cocok','Cocok'],['cek','Perlu Dicek']],
  items:[
   {id:'RK-01',judul:'ReangFood • Hari ini',sub:'482 pesanan • Gross Rp 24.850.000',meta:'Komisi contoh 15% • Rp 3.727.500',badge:'Cocok',kelas:'b-hijau',grup:'cocok',detail:[['Layanan','ReangFood'],['Pesanan','482 pesanan'],['Gross','Rp 24.850.000'],['Komisi contoh','15% • Rp 3.727.500'],['Status','Cocok (contoh)']],aksi:['Laporkan Selisih ke Super Admin']},
-  {id:'RK-02',judul:'ReangRide • Hari ini',sub:'196 perjalanan • Gross Rp 4.410.000',meta:'Komisi contoh 15% • Rp 661.500',badge:'Cocok',kelas:'b-hijau',grup:'cocok',detail:[['Layanan','ReangRide'],['Perjalanan','196 perjalanan'],['Gross','Rp 4.410.000'],['Komisi contoh','15% • Rp 661.500'],['Status','Cocok (contoh)']],aksi:['Laporkan Selisih ke Super Admin']},
+  {id:'RK-02',judul:'ReangBike • Hari ini',sub:'196 perjalanan • Gross Rp 4.410.000',meta:'Komisi contoh 15% • Rp 661.500',badge:'Cocok',kelas:'b-hijau',grup:'cocok',detail:[['Layanan','ReangBike'],['Perjalanan','196 perjalanan'],['Gross','Rp 4.410.000'],['Komisi contoh','15% • Rp 661.500'],['Status','Cocok (contoh)']],aksi:['Laporkan Selisih ke Super Admin']},
   {id:'RK-03',judul:'Tunai / COD • Hari ini',sub:'57 pesanan tunai • Rp 3.920.000',meta:'2 pesanan belum cocok nominalnya',badge:'Perlu Dicek',kelas:'b-kuning',grup:'cek',detail:[['Metode','Tunai / COD'],['Pesanan','57 pesanan'],['Total','Rp 3.920.000'],['Catatan','2 pesanan belum cocok nominalnya']],aksi:['Laporkan Selisih ke Super Admin']},
   {id:'RK-04',judul:'Kemarin • Semua layanan',sub:'913 transaksi • Gross Rp 31.240.000',meta:'Sudah cocok dan ditutup',badge:'Cocok',kelas:'b-hijau',grup:'cocok',detail:[['Periode','Kemarin'],['Transaksi','913 transaksi'],['Gross','Rp 31.240.000'],['Status','Cocok dan ditutup (contoh)']],aksi:[]}
  ]};
@@ -1205,7 +1205,7 @@ LAYAR.promo={judul:'Promo, Voucher & Banner',sub:'Lihat promo yang berjalan. Mem
  chips:[['semua','Semua'],['jalan','Berjalan'],['jadwal','Terjadwal'],['habis','Selesai']],
  items:[
   {id:'PR-01',judul:'Gratis Ongkir Indramayu Kota',sub:'ReangFood • Min. belanja Rp 40.000',meta:'Berjalan sampai akhir bulan • 1.204 dipakai',badge:'Berjalan',kelas:'b-hijau',grup:'jalan',detail:[['Layanan','ReangFood'],['Syarat','Min. belanja Rp 40.000'],['Dipakai','1.204 kali (contoh)'],['Berakhir','Akhir bulan ini']],aksi:['Ubah Promo','Hentikan Promo']},
-  {id:'PR-02',judul:'Diskon ReangRide Pagi',sub:'ReangRide • Potongan Rp 3.000 jam 06:00–09:00',meta:'Berjalan hari kerja • 860 dipakai',badge:'Berjalan',kelas:'b-hijau',grup:'jalan',detail:[['Layanan','ReangRide'],['Potongan','Rp 3.000'],['Jam','06:00–09:00 WIB hari kerja'],['Dipakai','860 kali (contoh)']],aksi:['Ubah Promo','Hentikan Promo']},
+  {id:'PR-02',judul:'Diskon ReangBike Pagi',sub:'ReangBike • Potongan Rp 3.000 jam 06:00–09:00',meta:'Berjalan hari kerja • 860 dipakai',badge:'Berjalan',kelas:'b-hijau',grup:'jalan',detail:[['Layanan','ReangBike'],['Potongan','Rp 3.000'],['Jam','06:00–09:00 WIB hari kerja'],['Dipakai','860 kali (contoh)']],aksi:['Ubah Promo','Hentikan Promo']},
   {id:'PR-03',judul:'Banner Karangsong Wisata',sub:'Banner Beranda pelanggan • 2 slot',meta:'Terjadwal mulai minggu depan',badge:'Terjadwal',kelas:'b-biru2',grup:'jadwal',detail:[['Letak','Beranda pelanggan'],['Slot','2 banner'],['Mulai','Minggu depan (contoh)']],aksi:['Ubah Banner']},
   {id:'PR-04',judul:'Promo Akhir Tahun Resto Baru',sub:'ReangFood • Sudah selesai',meta:'Dipakai 3.410 kali',badge:'Selesai',kelas:'b-abu',grup:'habis',detail:[['Layanan','ReangFood'],['Dipakai','3.410 kali (contoh)'],['Status','Selesai']],aksi:[]}
  ]};
@@ -1221,7 +1221,7 @@ LAYAR.laporan={judul:'Laporan & Analisis',sub:'Ringkasan operasional contoh. Und
  chips:[['semua','Semua'],['harian','Harian'],['mingguan','Mingguan'],['bulanan','Bulanan']],
  items:[
   {id:'LP-01',judul:'Operasional Hari Ini',sub:'684 transaksi • 38 pesanan aktif',meta:'Driver online 142 • Resto buka 218',badge:'Harian',kelas:'b-biru2',grup:'harian',detail:[['Transaksi','684 transaksi'],['Pesanan aktif','38 pesanan'],['Driver online','142 dari 185'],['Resto buka','218 dari 294']],aksi:['Unduh Laporan','Kirim ke Email']},
-  {id:'LP-02',judul:'Layanan Terlaris Minggu Ini',sub:'ReangFood 2.940 • ReangRide 1.180',meta:'ReangMart 420 • ReangJastip 96',badge:'Mingguan',kelas:'b-ungu2',grup:'mingguan',detail:[['ReangFood','2.940 pesanan'],['ReangRide','1.180 perjalanan'],['ReangMart','420 pesanan'],['ReangJastip','96 pesanan']],aksi:['Unduh Laporan','Kirim ke Email']},
+  {id:'LP-02',judul:'Layanan Terlaris Minggu Ini',sub:'ReangFood 2.940 • ReangBike 1.180',meta:'ReangMart 420 • ReangJastip 96',badge:'Mingguan',kelas:'b-ungu2',grup:'mingguan',detail:[['ReangFood','2.940 pesanan'],['ReangBike','1.180 perjalanan'],['ReangMart','420 pesanan'],['ReangJastip','96 pesanan']],aksi:['Unduh Laporan','Kirim ke Email']},
   {id:'LP-03',judul:'Kecamatan Tersibuk Bulan Ini',sub:'Indramayu Kota • Karangampel • Jatibarang',meta:'Jam sibuk 11:00–13:00 dan 17:00–19:00 WIB',badge:'Bulanan',kelas:'b-kuning',grup:'bulanan',detail:[['Tersibuk','Indramayu Kota'],['Berikutnya','Karangampel, Jatibarang'],['Jam sibuk','11:00–13:00 dan 17:00–19:00 WIB']],aksi:['Unduh Laporan','Kirim ke Email']},
   {id:'LP-04',judul:'Tiket & Komplain Bulan Ini',sub:'64 tiket • 91% selesai tepat waktu',meta:'Kendala terbanyak: alamat sulit ditemukan',badge:'Bulanan',kelas:'b-kuning',grup:'bulanan',detail:[['Total tiket','64 tiket'],['Tepat waktu','91% (contoh)'],['Kendala terbanyak','Alamat sulit ditemukan']],aksi:['Unduh Laporan','Kirim ke Email']}
  ]};

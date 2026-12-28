@@ -249,6 +249,21 @@ body:has(> #loginView:not(.hidden)){min-height:100dvh;background:radial-gradient
 #loginView:has(> .rj-login-card){background:transparent;box-shadow:none;border-radius:0;padding:14px 16px 40px;animation:none}
 
 /* Syarat + versi di bawah kartu, sama dengan login penumpang. */
-.rj-login-syarat{margin-top:18px;padding:0 2px;font-size:12px;line-height:1.55;color:#3f464b;text-align:center;text-wrap:balance}
+.rj-login-syarat{margin:18px 2px 0;padding:0 2px;font-size:12px;line-height:1.55;color:#3f464b;text-align:center;text-wrap:balance}
 .rj-login-syarat a{color:#078794;font-weight:800;text-decoration:none}
 .rj-login-bangga{margin-top:14px;font-size:12px;font-weight:500;color:#5f666b;text-align:center}
+
+/* Urutan login selaras penumpang: Google, pemisah email, isian, Masuk. */
+.rj-login-divider{display:flex;align-items:center;gap:12px;margin:16px 0 2px;font-size:13px;font-weight:600;color:#7a8a91;text-align:center}
+.rj-login-divider::before,.rj-login-divider::after{content:"";flex:1;height:1px;background:#dfe7ea}
+.rj-login-err{display:none;margin-top:14px;border-radius:12px;padding:10px 12px;background:#fee2e2;color:#991b1b;font-size:13px;font-weight:700;line-height:1.45;text-align:center}
+.rj-login-err.show{display:block}
+#guardView .rj-login-card label{display:block;text-align:left;font-size:12.5px;font-weight:800;color:#40565e;margin:14px 0 7px}
+#guardView .rj-login-card input{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid #d7e0e4;border-radius:14px;padding:14px 16px;font-size:16px;color:#17211d;background:#fff}
+#guardView .rj-login-card input:focus{outline:3px solid rgba(245,168,0,.45);border-color:#07808a}
+#guardView .btn-google{width:100%;min-height:52px;margin-top:18px;border-radius:12px;padding:10px 16px;font-size:15px;font-weight:800;cursor:pointer;box-sizing:border-box;background:#fff;color:#17211d;border:1.5px solid #d7e0e4;box-shadow:0 5px 16px rgba(8,63,77,.08);display:flex;align-items:center;justify-content:center;gap:12px}
+#guardView .btn-google svg{width:24px;height:24px;flex:none}
+#guardView .rj-login-syarat{margin-top:18px}
+#guardView .btn-utama{margin-top:14px}
+#guardView .btn-putih{margin-top:12px}
+#loginView .btn svg,#loginGate .btn svg{width:24px;height:24px;flex:none}

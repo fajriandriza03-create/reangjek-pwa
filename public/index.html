@@ -249,14 +249,17 @@
     .nav-btn span.nav-ico { font-size: 19px; }
 
     /* Login tema mangga: latar teal batik, tugu, kartu putih */
-    .modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;overflow-y:auto;
+    body.rj-login-open{overflow:hidden!important;position:fixed!important;left:0;right:0;width:100%}
+    body.rj-login-open .bottom-nav{display:none!important}
+    .modal-backdrop{position:fixed;inset:0;height:100dvh;z-index:1000;display:none;overflow:hidden;overscroll-behavior:contain;
       background:
         radial-gradient(circle at 15% 8%,rgba(255,193,7,.20),transparent 34%),
         radial-gradient(circle at 88% 22%,rgba(255,255,255,.14),transparent 30%),
         repeating-radial-gradient(circle at 0 0,transparent 0 26px,rgba(255,255,255,.055) 26px 28px,transparent 28px 54px),
         linear-gradient(180deg,#065a63 0%,#07808a 46%,#0a9a8c 78%,#d9a441 130%);}
     .modal-backdrop.open{display:block}
-    .modal-sheet{width:100%;max-width:420px;margin:0 auto;padding:12px 26px 20px;box-sizing:border-box;animation:loginNaik .25s ease}
+    .modal-sheet{width:100%;max-width:420px;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 auto;padding:12px 26px 20px;box-sizing:border-box;animation:loginNaik .25s ease;scrollbar-width:none}
+    .modal-sheet::-webkit-scrollbar{display:none}
     @keyframes loginNaik{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
     .login-hero{display:block;width:min(72%,270px);margin:0 auto 2px;filter:drop-shadow(0 10px 22px rgba(0,0,0,.28))}
     .login-card{background:#fff;border-radius:24px;padding:22px 20px 18px;box-shadow:0 18px 42px rgba(2,44,48,.30)}
@@ -638,7 +641,7 @@
   </div>
 
   <!-- Login tema mangga -->
-  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) window.closeLoginModal()">
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this||event.target.classList.contains('modal-sheet')) window.closeLoginModal()">
     <div class="modal-sheet">
       <img class="login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
       <div class="login-card">
@@ -733,8 +736,14 @@
     const waNote = document.getElementById('waBelumAktif');
     if (waNote) waNote.hidden = true;
     window.rjRefreshWaBtn();
+    if (!document.body.classList.contains('rj-login-open')) {
+      window._rjLoginScrollY = window.scrollY || window.pageYOffset || 0;
+      document.body.style.top = '-' + window._rjLoginScrollY + 'px';
+      document.body.classList.add('rj-login-open');
+    }
     document.getElementById('loginModal').classList.add('open');
-    document.getElementById('loginModal').scrollTop = 0;
+    var sheetEl = document.querySelector('#loginModal .modal-sheet');
+    if (sheetEl) sheetEl.scrollTop = 0;
     var robot = document.getElementById('csAiBubble');
     if (robot && window._rjRobotPrevStyle == null) {
       window._rjRobotPrevStyle = robot.getAttribute('style') || '';
@@ -746,6 +755,12 @@
 
     window.closeLoginModal = function() {
       document.getElementById('loginModal').classList.remove('open');
+      if (document.body.classList.contains('rj-login-open')) {
+        document.body.classList.remove('rj-login-open');
+        document.body.style.top = '';
+        window.scrollTo(0, window._rjLoginScrollY || 0);
+        window._rjLoginScrollY = null;
+      }
       var robot = document.getElementById('csAiBubble');
       if (robot && window._rjRobotPrevStyle != null) {
         robot.setAttribute('style', window._rjRobotPrevStyle);

@@ -411,7 +411,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
 
     <div class="card hidden" id="cancelCard">
       <h2 style="margin-top:0">Batalkan pesanan</h2>
-      <p class="muted small" style="margin-top:0">Pilih alasan dulu, lalu ketuk tombol batal.</p>
+      <p class="muted small" style="margin-top:0" id="cancelHint">Bisa batal saat mencari driver, atau maksimal 3 menit setelah driver menerima. Sesudah driver sampai/berangkat, hubungi Bantuan.</p>
       <div id="cancelReasons"></div>
       <div id="cancelErr" class="err"></div>
       <button id="btnCancel" class="btn btn-danger" style="margin-top:14px" type="button" disabled>
@@ -455,7 +455,7 @@ var CANCEL_REASONS=[
   'Salah menentukan titik jemput atau tujuan',
   'Waktu tunggu driver terlalu lama',
   'Ingin mengubah detail pesanan atau metode bayar',
-  'Perubahan rencana mendadak'
+  'Perubahan rencana mendadak','Driver meminta saya membatalkan'
 ];
 var QUICK_MSGS=[
   'Saya sudah di titik jemput.',
@@ -1208,11 +1208,23 @@ async function fetchStatus(){
     var data=unwrap(res);
     var order=data.order||data;
     if(order&&order.id||order&&order.status){
+      if(order.serviceType&&order.serviceType!==state.serviceType){
+        /* Pesanan tersimpan kendaraan lain (Bike vs Car): jangan
+           halangi pesan baru, langsung formulir kendaraan ini. */
+        try{localStorage.removeItem('rj_motor_order')}catch(e){}
+        state.orderId='';state.order=null;stopPolling();showView('main');
+        return;
+      }
       state.order=order;
       if(order.customerRating)state.rated=true;
       showErr('statusErr','');
       renderStatus();
-      if(isTerminal())stopPolling();
+      if(isTerminal()){
+        stopPolling();
+        /* Pesanan berakhir: hapus simpanan supaya kunjungan berikut
+           langsung formulir pesan baru, bukan pesanan lama. */
+        try{localStorage.removeItem('rj_motor_order')}catch(e){}
+      }
     }
   }catch(e){
     showErr('statusErr',navigator.onLine===false

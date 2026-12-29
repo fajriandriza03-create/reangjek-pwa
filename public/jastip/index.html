@@ -761,7 +761,7 @@ var CANCEL_REASONS=[
   'Salah menentukan titik jemput atau tujuan',
   'Waktu tunggu driver terlalu lama',
   'Ingin mengubah detail pesanan atau metode bayar',
-  'Perubahan rencana mendadak'
+  'Perubahan rencana mendadak','Driver meminta saya membatalkan'
 ];
 var ICON_PIN='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'
   +'<path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/>'
@@ -1241,7 +1241,10 @@ async function fetchStatus(){
       if(order.customerRating)state.rated=true;
       showErr('statusErr','');
       renderStatus();
-      if(isTerminal())stopPolling();
+      if(isTerminal()){
+        stopPolling();
+        try{localStorage.removeItem(CFG.storageKey)}catch(e){}
+      }
     }
   }catch(e){
     showErr('statusErr',navigator.onLine===false

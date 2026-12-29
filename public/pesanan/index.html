@@ -285,10 +285,10 @@ function renderDetail(o){
     : (o.totalAmount!=null?'<div class="line">Total dari server: <b>'+rp(o.totalAmount)+'</b></div>':''))
   +(o.paymentStatus?'<div class="line">Status bayar: <b>'+esc(o.paymentStatus)+'</b></div>':'')
   +'</div>';
- if(o.status==='searching_driver'||o.status==='driver_assigned'){
-  h+='<div class="card"><b>Batalkan pesanan</b><p class="muted">Pilih alasan dulu.</p>'
+ if(o.status==='waiting_resto'||o.status==='searching_driver'||o.status==='driver_assigned'){
+  h+='<div class="card"><b>Batalkan pesanan</b><p class="muted">Bisa batal sebelum dapur menerima, saat mencari driver, atau maksimal 3 menit setelah driver menerima. Sesudah dimasak/driver sampai, hubungi Bantuan. Pilih alasan dulu.</p>'
    +['Salah menentukan titik jemput atau tujuan','Waktu tunggu driver terlalu lama',
-     'Ingin mengubah detail pesanan atau metode bayar','Perubahan rencana mendadak']
+     'Ingin mengubah detail pesanan atau metode bayar','Perubahan rencana mendadak','Driver meminta saya membatalkan']
      .map(function(r){return '<label style="display:block;margin:8px 0"><input type="radio" name="cancelReason" value="'+esc(r)+'"> '+esc(r)+'</label>'}).join('')
    +'<button class="btn danger" id="btnCancel" type="button">Batalkan pesanan ini</button></div>';
  }

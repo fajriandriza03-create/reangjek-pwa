@@ -401,6 +401,15 @@ body.drawer-buka{overflow:hidden}
 .detail-kaki button{width:100%;min-height:52px;border-radius:13px;padding:13px 10px;font-weight:850;font-size:13.8px;line-height:1.35}
 .detail-kaki .aksi-segera{background:linear-gradient(160deg,#fb923c,#ea580c);color:#fff;box-shadow:0 7px 16px rgba(234,88,12,.28)}
 .detail-kaki .aksi-tutup{background:#fff;color:#0f2a3d;border:1.5px solid #cbd5e1}
+.detail-kaki .aksi-ops{background:linear-gradient(160deg,#14a3a3,#0b6b6b);color:#fff;box-shadow:0 7px 16px rgba(11,107,107,.28)}
+.detail-kaki .aksi-ops.merah{background:linear-gradient(160deg,#ef4444,#b91c1c);box-shadow:0 7px 16px rgba(185,28,28,.28)}
+.detail-kaki .aksi-ops.oranye{background:linear-gradient(160deg,#fb923c,#ea580c);box-shadow:0 7px 16px rgba(234,88,12,.28)}
+.detail-kaki button:disabled{opacity:.55}
+.form-ops{margin-top:14px;border-top:1px solid #e8edef;padding-top:12px}
+.form-ops label{display:block;font-size:12.5px;font-weight:800;color:#0f2a3d;margin:10px 0 5px}
+.form-ops input,.form-ops textarea,.form-ops select{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:12px;padding:13px;font-size:14.5px;font-family:inherit;background:#fff;color:#0f2a3d}
+.form-ops textarea{min-height:74px;resize:vertical}
+.form-ops .catatan{font-size:11.5px;color:#64748b;line-height:1.55;margin-top:8px}
 body.detail-buka{overflow:hidden}
 @media(max-width:380px){
   .chip-baris{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px}
@@ -455,6 +464,8 @@ body:has(#guardView:not(.hidden)) .shell{background:transparent;box-shadow:none}
       <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Kata sandi kamu">
       <div class="rj-login-err" id="guardErr" role="alert"></div>
       <button class="btn-utama" id="btnMasuk" type="button">Masuk</button>
+      <button class="rj-lupa-sandi" id="btnLupaSandi" type="button">Lupa Kata Sandi?</button>
+      <div class="rj-login-note" id="guardNote" role="status" hidden></div>
     </div>
     <button class="btn-putih hidden" id="btnKeluar">Keluar Akun</button>
     <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
@@ -927,7 +938,7 @@ function renderCari(){
    var it=layarId?LAYAR[layarId].items.filter(function(x){return x.id===ref})[0]:null;
    if(!it&&layarId)it=LAYAR[layarId].items.filter(function(x){
      return judul.indexOf(x.judul.replace(/ \(REANG-[0-9]+\)/,''))>-1||x.judul.indexOf(judul.replace(/ \(REANG-[0-9]+\)/,''))>-1})[0];
-   if(it)bukaDetail(it.judul,it.sub,it.detail,it.aksi,it.asli);
+   if(it)bukaDetail(it.judul,it.sub,it.detail,it.aksi,it.asli,it.ops);
    else bukaDetail(judul,dataAsli?'Hasil pencarian data asli.':'Hasil pencarian contoh.',[['Jenis',LABEL_KAT[kat]],['Status',dataAsli?'Data asli tersamar':'Data contoh']],[],dataAsli);
   };
  });
@@ -1355,8 +1366,9 @@ function renderLayar(id){
     +'<span class="tx"><b>'+esc(it.judul)+'</b><p>'+esc(it.sub)+'</p><p class="meta">'+esc(it.meta)+'</p></span>'
     +(it.badge?'<span class="badge-l '+it.kelas+'">'+esc(it.badge)+'</span>':'')+'<span class="chev">›</span></button>';
   }).join(''):'<div class="layar-kosong"><b>'+(cfg.asli?'Tidak ada data yang cocok':'Tidak ada contoh yang cocok')+'</b>'+(cfg.asli?'Coba kata lain atau longgarkan filter.':'DATA CONTOH — coba kata lain atau longgarkan filter.')+'</div>')+'</div>';
- html+=(cfg.asli?'<p class="layar-catatan"><b>DATA ASLI</b> — dari server, baca-saja. Nomor HP, email, dan plat tersamar; nominal, saldo, rekening, dan bukti bayar tidak ditampilkan.</p>':'<p class="layar-catatan"><b>DATA CONTOH</b> — isi layar ini contoh, belum data asli. Nomor HP, rekening, dan dokumen selalu tersamar.</p>');
- if(!isTabLayar(id))html+='<button class="btn-bawah" id="btnLayarKembali">Kembali</button>';
+ html+=(cfg.asli?'<p class="layar-catatan"><b>DATA ASLI</b> — dari server. Nomor HP, email, dan plat tersamar; nominal, saldo, rekening, dan bukti bayar tidak ditampilkan. Aksi aman wajib beralasan dan tercatat.</p>':'<p class="layar-catatan"><b>DATA CONTOH</b> — isi layar ini contoh, belum data asli. Nomor HP, rekening, dan dokumen selalu tersamar.</p>');
+ if(id==='pengumuman')html+='<button class="btn-bawah" id="btnBroadcastBaru">Kirim Pengumuman In-App'+(cfg.asli?'':' — SEGERA')+'</button>';
+ if(!isTabLayar(id))html+='<button class="btn-bawah putih" id="btnLayarKembali">Kembali</button>';
  $('layarView').innerHTML=html;
  perbaruiWaktu();
  var inp=$('inputCariLayar');
@@ -1375,6 +1387,9 @@ function renderLayar(id){
  });
  var bk=$('btnLayarKembali');
  if(bk)bk.onclick=function(){tutupLayar(false)};
+ var bb=$('btnBroadcastBaru');
+ if(bb)bb.onclick=function(){bukaFormBroadcast(cfg.asli)};
+ if(id==='pengumuman'&&cfg.asli)muatBroadcast();
 }
 function isTabLayar(id){return id==='mitra'||id==='keuangan'||id==='tiket'}
 function tampilLayar(id){
@@ -1401,18 +1416,25 @@ function tutupLayar(dariPop){
  if(!dariPop&&history.state&&history.state.rjLayar)mundurProgram();
 }
 /* sheet detail generik: X, geser turun, dan tombol kembali */
-var detailTerbuka=false;
-function bukaDetail(judul,sub,detail,aksi,asli){
+var detailTerbuka=false,detailOps=null;
+function bukaDetail(judul,sub,detail,aksi,asli,ops){
+ detailOps=ops||null;
  $('detailJudul').textContent=judul;
  var pill=$('pillDetail');
  if(pill){pill.textContent=asli?'DATA ASLI':'DATA CONTOH';pill.className=asli?'pill-asli':'pill-contoh';pill.style.marginLeft='0'}
  $('detailIsi').innerHTML=(sub?'<p class="dsub2">'+esc(sub)+'</p>':'')
   +(detail||[]).map(function(kv){return '<div class="kv"><span>'+esc(kv[0])+'</span><b>'+esc(kv[1])+'</b></div>'}).join('')
-  +(asli?'<p class="layar-catatan"><b>DATA ASLI</b> — tersamar dan baca-saja. Nominal, bukti bayar, dan nomor utuh tidak ditampilkan.</p>':'<p class="layar-catatan"><b>DATA CONTOH</b> — detail ini contoh. Nomor HP, rekening, dan dokumen tersamar.</p>');
- $('detailKaki').innerHTML=(aksi||[]).map(function(a){
+  +(asli?'<p class="layar-catatan"><b>DATA ASLI</b> — tersamar. Nominal, bukti bayar, dan nomor utuh tidak ditampilkan.</p>':'<p class="layar-catatan"><b>DATA CONTOH</b> — detail ini contoh. Nomor HP, rekening, dan dokumen tersamar.</p>')
+  +(detailOps?formOpsHtml(detailOps):'');
+ $('detailKaki').innerHTML=(detailOps?detailOps.actions.map(function(a,i){
+   return '<button class="aksi-ops '+(a.kelas||'')+'" data-aksi-ops="'+i+'">'+esc(a.label)+'</button>'}).join(''):'')
+  +(aksi||[]).map(function(a){
    var nyata=(a==='Unduh Laporan (CSV)'||a==='Kirim Email Atur Ulang Kata Sandi');
    return '<button class="aksi-segera" data-aksi-detail="'+esc(a)+'">'+esc(a)+(nyata?'':' — SEGERA')+'</button>'}).join('')
   +'<button class="aksi-tutup" id="btnDetailTutup">Tutup</button>';
+ Array.prototype.forEach.call($('detailKaki').querySelectorAll('[data-aksi-ops]'),function(b){
+  b.onclick=function(){jalankanAksiOps(detailOps.actions[Number(b.getAttribute('data-aksi-ops'))],b)};
+ });
  Array.prototype.forEach.call($('detailKaki').querySelectorAll('[data-aksi-detail]'),function(b){
   b.onclick=function(){
    var a=b.getAttribute('data-aksi-detail');
@@ -1439,16 +1461,73 @@ function tutupDetail(dariPop){
  document.body.classList.remove('detail-buka');
  if(!dariPop&&history.state&&history.state.rjDetail)mundurProgram();
 }
+/* Form aksi aman Admin Ops: tombol besar menempel di bawah sheet,
+   alasan wajib, tanpa uang/bukti/nomor utuh. Server memeriksa ulang. */
+function formOpsHtml(ops){
+ return '<div class="form-ops">'+ops.fields.map(function(f){
+  var id='opsF_'+f.key;
+  if(f.type==='select')return '<label for="'+id+'">'+esc(f.label)+'</label><select id="'+id+'">'
+   +f.options.map(function(o){return '<option value="'+esc(o[0])+'">'+esc(o[1])+'</option>'}).join('')+'</select>';
+  if(f.type==='textarea')return '<label for="'+id+'">'+esc(f.label)+'</label><textarea id="'+id+'" maxlength="'+(f.max||500)+'" placeholder="'+esc(f.placeholder||'')+'"></textarea>';
+  return '<label for="'+id+'">'+esc(f.label)+'</label><input id="'+id+'" maxlength="'+(f.max||120)+'" placeholder="'+esc(f.placeholder||'')+'">';
+ }).join('')+'<p class="catatan">'+esc(ops.catatan||'Alasan wajib diisi dan tercatat. Jangan tulis nomor HP, nominal, atau tautan bukti.')+'</p></div>';
+}
+var opsSedangKirim=false;
+async function jalankanAksiOps(aksi,btn){
+ if(!detailOps||opsSedangKirim)return;
+ var nilai={};
+ detailOps.fields.forEach(function(f){
+  var el=$('opsF_'+f.key);nilai[f.key]=el?String(el.value||'').trim():'';
+ });
+ var wajib=aksi.wajib||['reason'];
+ for(var i=0;i<wajib.length;i++){
+  if(!nilai[wajib[i]]||nilai[wajib[i]].length<3){
+   toast('Isi dulu: '+((detailOps.fields.filter(function(f){return f.key===wajib[i]})[0]||{}).label||wajib[i])+' (minimal 3 huruf).');
+   var el2=$('opsF_'+wajib[i]);if(el2)el2.focus();
+   return;
+  }
+ }
+ if(aksi.konfirmasi&&!window.confirm(aksi.konfirmasi))return;
+ if(!window.ReangApi){toast('Koneksi server belum siap. Coba lagi sebentar.');return}
+ opsSedangKirim=true;
+ Array.prototype.forEach.call($('detailKaki').querySelectorAll('button'),function(b){b.disabled=true});
+ try{
+  var payload=detailOps.payload(aksi,nilai);
+  var res=await window.ReangApi.post(detailOps.path,payload);
+  toast((res&&res.message)||aksi.sukses||'Berhasil dan tercatat.');
+  tutupDetail(false);
+  if(detailOps.sesudah==='broadcast'){broadcastTermuat=false;muatBroadcast(true)}
+  else muatDataAsli();
+ }catch(e){
+  toast((e&&e.message)||'Gagal. Periksa isian lalu coba lagi.');
+ }finally{
+  opsSedangKirim=false;
+  Array.prototype.forEach.call($('detailKaki').querySelectorAll('button'),function(b){b.disabled=false});
+ }
+}
 function bukaDetailPesanan(o){
  if(o.asli){
+  var oa=o.opsActions||{},aksiOps=[];
+  if(oa.canCancel)aksiOps.push({key:'cancel_unassigned',label:'Batalkan Pesanan (Belum Diambil Driver)',kelas:'merah',
+   konfirmasi:'Batalkan pesanan '+(o.kode||o.id)+' yang belum diambil driver? Alasanmu tercatat.',
+   sukses:'Pesanan dibatalkan dan alasannya tercatat.'});
+  if(oa.canReleaseDriver)aksiOps.push({key:'release_driver',label:'Lepas Driver — Cari Driver Lain',kelas:'oranye',
+   konfirmasi:'Lepas driver dari pesanan '+(o.kode||o.id)+' dan carikan driver lain? Alasanmu tercatat.',
+   sukses:'Driver dilepas, pesanan kembali dicarikan driver.'});
+  var ops=aksiOps.length?{
+   path:'/api/ops/orders',actions:aksiOps,
+   fields:[{key:'reason',label:'Alasan (wajib, tercatat)',type:'textarea',max:300,placeholder:'Contoh: pelanggan minta batal / driver tidak bergerak 20 menit'}],
+   payload:function(a,n){return {orderId:o.docId||o.id,action:a.key,reason:n.reason}}
+  }:null;
   bukaDetail('Pesanan '+(o.kode||o.id),o.resto+' • '+o.status,[
    ['Layanan',o.layananLabel||'-'],['Jam pesanan',o.jam],['Isi pesanan',o.item],
    ['Driver',o.driver],['Pelanggan',o.pelanggan],
    ['Nomor HP pelanggan',o.hpPelanggan||'Tersamar'],
    ['Jemput / toko',o.jemput||'-'],['Alamat antar',o.alamat],
    ['Metode bayar',o.total],['Menunggu',o.menungguMenit==null?'-':o.menungguMenit+' menit'],
-   ['Catatan',o.catatan||'-']
-  ],[],true);
+   ['Catatan',o.catatan||'-'],
+   ['Aksi Admin Ops',aksiOps.length?'Tombol besar di bawah, wajib alasan':'Tidak tersedia untuk pesanan ini — urusan uang/driver yang sudah berjalan lewat Super Admin']
+  ],[],true,ops);
   return;
  }
  bukaDetail('Pesanan '+o.id,o.resto+' • '+o.status,[
@@ -1507,7 +1586,7 @@ window.addEventListener('hashchange',function(){
  if(['beranda','pesanan','mitra','keuangan','tiket'].indexOf(h)>-1&&h!==tabAktif)pilihTab(h,true);
 });
 
-/* ===== data asli Admin Ops: endpoint terbatas /api/ops/* (baca-saja, tersamar) =====
+/* ===== data asli Admin Ops: endpoint terbatas /api/ops/* (tersamar, aksi aman beralasan) =====
    Layar yang datanya berhasil dimuat diganti data asli + label DATA ASLI.
    Layar yang gagal dimuat tetap DATA CONTOH berlabel jujur.
    Nominal, saldo, rekening, bukti bayar, dan nomor utuh tidak pernah
@@ -1538,8 +1617,8 @@ function kunciLayanan(t){return {reangbike:'ride',reangcar:'car',reangfood:'food
 var LABEL_STATUS_ORDER={waiting_resto:'Menunggu Resto',searching_driver:'Mencari Driver',driver_assigned:'Driver Ditugaskan',driver_arrived:'Driver Tiba',shopping_in_progress:'Sedang Belanja',picked_up:'Paket Diambil',on_the_way:'Sedang Diantar',completed:'Selesai',cancelled:'Dibatalkan'};
 function labelStatusOrder(st){return LABEL_STATUS_ORDER[st]||st||'-'}
 function labelBayar(m){return m==='cash'?'Tunai / COD':m==='qris'?'QRIS':m==='transfer'?'Transfer SeaBank':'Metode bayar tidak tercatat'}
-function itemAsli(id,judul,sub,meta,badge,kelas,grup,detail,aksi){
- return {id:id,judul:judul,sub:sub,meta:meta,badge:badge,kelas:kelas,grup:grup,detail:detail,aksi:aksi||[],asli:true};
+function itemAsli(id,judul,sub,meta,badge,kelas,grup,detail,aksi,ops){
+ return {id:id,judul:judul,sub:sub,meta:meta,badge:badge,kelas:kelas,grup:grup,detail:detail,aksi:aksi||[],asli:true,ops:ops||null};
 }
 function petakanPesananAsli(o){
  var grup=o.status==='waiting_resto'||o.status==='searching_driver'?'perlu'
@@ -1559,12 +1638,12 @@ function petakanPesananAsli(o){
   aksi:[],layanan:kunciLayanan(o.serviceType),
   fstatus:grup==='perlu'?'menunggu':grup==='diantar'?'diantar':grup==='selesai'?'selesai':grup==='batal'?'batal':'diproses',
   bayar:o.paymentMethod==='cash'?'tunai':(o.paymentMethod==='qris'||o.paymentMethod==='transfer')?'nontunai':'lainnya',
-  menungguMenit:o.waitingMinutes,hpPelanggan:o.customerPhoneMasked,
+  menungguMenit:o.waitingMinutes,hpPelanggan:o.customerPhoneMasked,opsActions:o.opsActions||null,
   jemput:o.pickupAddress,catatan:o.notes,layananLabel:labelLayanan(o.serviceType),asli:true
  };
 }
 function labelAksiAktivitas(a){
- var map={order_created:'Pesanan dibuat',order_accepted:'Driver menerima pesanan',order_completed:'Pesanan selesai',order_cancelled:'Pesanan dibatalkan',account_created:'Akun baru dibuat',partner_applied:'Pengajuan mitra masuk',sos_triggered:'SOS ditekan',store_opened:'Toko dibuka',store_closed:'Toko ditutup',store_updated:'Profil toko diubah',lapak_mangkal_started:'Lapak mulai mangkal',lapak_mangkal_stopped:'Lapak tutup',lapak_mangkal_extended:'Mangkal diperpanjang',lapak_schedule_updated:'Jadwal mangkal diubah'};
+ var map={order_created:'Pesanan dibuat',order_accepted:'Driver menerima pesanan',order_completed:'Pesanan selesai',order_cancelled:'Pesanan dibatalkan',account_created:'Akun baru dibuat',partner_applied:'Pengajuan mitra masuk',sos_triggered:'SOS ditekan',store_opened:'Toko dibuka',store_closed:'Toko ditutup',store_updated:'Profil toko diubah',lapak_mangkal_started:'Lapak mulai mangkal',lapak_mangkal_stopped:'Lapak tutup',lapak_mangkal_extended:'Mangkal diperpanjang',lapak_schedule_updated:'Jadwal mangkal diubah',ops_ticket_handled:'Tiket ditandai ditangani',ops_ticket_replied:'Tiket dibalas Admin Ops',ops_ticket_closed:'Tiket ditutup Admin Ops',ops_sos_handled:'SOS ditandai ditangani',ops_sos_closed:'SOS ditutup Admin Ops',ops_order_cancelled:'Pesanan dibatalkan Admin Ops',ops_order_released:'Driver dilepas Admin Ops',ops_broadcast_created:'Pengumuman in-app dikirim'};
  return map[a]||String(a||'Aktivitas').replace(/_/g,' ');
 }
 function unduhLaporanCsv(){
@@ -1698,7 +1777,48 @@ function terapkanBerandaAsli(r,drivers,aktivitas,tiket){
   badge.textContent=jumlahBadge>99?'99+':String(jumlahBadge);
   badge.style.display=jumlahBadge?'flex':'none';
  }
- $('footerBeranda').innerHTML='PT ReangJek Ojek Online Indramayu • Panel Admin Versi 3.2.0 (PWA)<br>Sesi aktif: <span id="sesiNama">Admin</span> • Terakhir muat data: <span class="sync-jam">'+teksSyncAsli+'</span><br><b>DATA ASLI</b> — tersamar dan baca-saja. Nominal, bukti bayar, dan nomor utuh tidak ditampilkan.';
+ $('footerBeranda').innerHTML='PT ReangJek Ojek Online Indramayu • Panel Admin Versi 3.2.0 (PWA)<br>Sesi aktif: <span id="sesiNama">Admin</span> • Terakhir muat data: <span class="sync-jam">'+teksSyncAsli+'</span><br><b>DATA ASLI</b> — tersamar; aksi aman wajib beralasan dan tercatat. Nominal, bukti bayar, dan nomor utuh tidak ditampilkan.';
+}
+var broadcastTermuat=false,broadcastSedangMuat=false;
+var LABEL_AUDIENS={all:'Semua pengguna',customer:'Pelanggan',driver:'Driver',resto:'Resto',lapak_umkm:'Lapak UMKM',mitra:'Semua mitra'};
+function bukaFormBroadcast(asli){
+ if(!asli){segera('Kirim pengumuman in-app');return}
+ bukaDetail('Kirim Pengumuman In-App','Tampil di aplikasi penerima, bukan WhatsApp dan bukan push.',
+  [['Batas isi','Tanpa nomor HP, nominal uang, janji pencairan, atau tautan bukti']],
+  [],true,{
+   path:'/api/ops/broadcast',sesudah:'broadcast',
+   actions:[{key:'kirim',label:'Kirim Pengumuman Sekarang',wajib:['title','body','reason'],
+    konfirmasi:'Kirim pengumuman ini ke penerima terpilih? Alasanmu tercatat.',
+    sukses:'Pengumuman terkirim ke aplikasi.'}],
+   fields:[
+    {key:'title',label:'Judul pengumuman (wajib)',type:'text',max:120,placeholder:'Contoh: Hujan deras di Indramayu sore ini'},
+    {key:'body',label:'Isi pengumuman (wajib)',type:'textarea',max:500,placeholder:'Tulis singkat dan jelas, tanpa nomor HP/nominal'},
+    {key:'audience',label:'Kirim ke',type:'select',options:[['all','Semua pengguna'],['customer','Pelanggan'],['driver','Driver'],['resto','Resto'],['lapak_umkm','Lapak UMKM'],['mitra','Semua mitra (driver+resto+lapak)']]},
+    {key:'expiresInDays',label:'Tayang berapa lama',type:'select',options:[['1','1 hari'],['3','3 hari'],['7','7 hari'],['14','14 hari'],['30','30 hari']]},
+    {key:'reason',label:'Alasan kirim (wajib, tercatat)',type:'textarea',max:300,placeholder:'Contoh: info cuaca untuk mitra sore ini'}],
+   payload:function(a,n){return {title:n.title,body:n.body,audience:n.audience,
+    expiresInDays:Number(n.expiresInDays||7),reason:n.reason}}
+  });
+}
+async function muatBroadcast(paksa){
+ if(broadcastSedangMuat||(broadcastTermuat&&!paksa)||!window.ReangApi)return;
+ broadcastSedangMuat=true;
+ try{
+  var res=await window.ReangApi.get('/api/ops/broadcast?limit=30');
+  var daftar=(res&&res.data&&res.data.broadcasts)||[];
+  var internal=LAYAR.pengumuman.items.filter(function(it){return it.grup==='internal'});
+  LAYAR.pengumuman.items=internal.concat(daftar.map(function(b){
+   return itemAsli('bc-'+b.id,b.title||'Pengumuman',b.body||'-',
+    'Ke '+(LABEL_AUDIENS[b.audience]||b.audience)+' • '+waktuWIB(b.createdAt),
+    b.isActive?'Tayang':'Berakhir',b.isActive?'b-hijau':'b-abu','broadcast',
+    [['Judul',b.title||'-'],['Isi',b.body||'-'],['Penerima',LABEL_AUDIENS[b.audience]||b.audience],
+     ['Dikirim',waktuWIB(b.createdAt)],['Berakhir',waktuWIB(b.expiresAt)],
+     ['Status',b.isActive?'Sedang tayang':'Sudah berakhir']]);
+  }));
+  broadcastTermuat=true;
+  if(layarAktif==='pengumuman')renderLayar('pengumuman');
+ }catch(e){/* daftar gagal: form kirim tetap bisa dipakai */}
+ finally{broadcastSedangMuat=false}
 }
 async function muatDataAsli(){
  if(sedangMuatAsli||!window.ReangApi)return;
@@ -1750,12 +1870,12 @@ async function muatDataAsli(){
     aplikasiData.partners.map(function(a){
      var menunggu=a.status==='PENDING';
      return itemAsli(a.id,(a.partnerType==='resto'?(a.storeName||a.applicantName):a.applicantName)||'Calon mitra',
-      (a.partnerType==='resto'?'Resto':'Driver '+(a.vehicleType==='CAR'?'Mobil':'Motor'))+' • Daftar '+waktuWIB(a.createdAt),
+      (a.partnerType==='resto'?'Resto':a.partnerType==='lapak_umkm'?'Lapak UMKM':'Driver '+(a.vehicleType==='CAR'?'Mobil':'Motor'))+' • Daftar '+waktuWIB(a.createdAt),
       'HP '+a.phoneMasked+(a.partnerType==='driver'?' • Plat '+a.plateMasked:''),
       menunggu?'Menunggu Cek':a.status==='APPROVED'?'Disetujui':'Ditolak',
       menunggu?'b-kuning':a.status==='APPROVED'?'b-hijau':'b-merah',
       (menunggu?'menunggu ':'riwayat ')+a.partnerType,
-      [['Jenis mitra',a.partnerType==='resto'?'Resto':'Driver'],['Nama pendaftar',a.applicantName||'-'],
+      [['Jenis mitra',a.partnerType==='resto'?'Resto':a.partnerType==='lapak_umkm'?'Lapak UMKM':'Driver'],['Nama pendaftar',a.applicantName||'-'],
        ['Nomor HP',a.phoneMasked],
        a.partnerType==='driver'?['Kendaraan',(a.vehicleType||'-')+' • Plat '+a.plateMasked+' • '+(a.vehicleModel||'-')]:['Nama usaha',a.storeName||'-'],
        a.partnerType==='driver'?['SIM',a.hasSimNumber?'Ada (nomor tidak ditampilkan)':'Belum ada']:['Alamat usaha',a.storeAddress||'-'],
@@ -1839,20 +1959,40 @@ async function muatDataAsli(){
   if(tiketData&&Array.isArray(tiketData.open)){
    var semuaTiket=tiketData.open.concat(tiketData.resolved||[]);
    terapkanLayarAsli('tiket',
-    'SOS dan komplain asli dari server. Nomor tersamar; menutup tiket tetap lewat Super Admin.',
+    'SOS, komplain, dan tiket bantuan asli dari server. Nomor tersamar; tandai, balas, dan tutup dengan alasan tercatat. Uang/bukti khusus Super Admin.',
     [['semua','Semua'],['sos','SOS'],['komplain','Komplain'],['jalan','Belum Selesai'],['selesai','Selesai']],
     semuaTiket.map(function(t){
-     var selesai=t.status==='RESOLVED'||t.status==='resolved';
+     var selesai=['RESOLVED','resolved','closed'].indexOf(t.status)>-1;
      var sos=t.source==='sos';
-     return itemAsli(t.id,(sos?'SOS • ':'Komplain • ')+(t.reporterName||'-'),
-      t.message||'-','Masuk '+waktuWIB(t.createdAt)+' • HP '+t.phoneMasked,
-      selesai?'Selesai':sos?'SOS DARURAT':'Terbuka',
-      selesai?'b-hijau':sos?'b-merah':'b-kuning',
-      (sos?'sos':'komplain')+' '+(selesai?'selesai':'jalan'),
-      [['Dari',(t.reporterName||'-')+' ('+(t.reporterRole||'-')+')'],['Kendala',t.message||'-'],
+     var labelJenis=sos?'SOS':t.source==='support_ticket'?'Tiket Bantuan':'Komplain';
+     var balasan=(t.replies&&t.replies.length)?t.replies.map(function(r){return r.message}).join(' | '):(t.adminReply||'');
+     var detail=[['Dari',(t.reporterName||'-')+' ('+(t.reporterRole||'-')+')'],
+       ['Perihal',t.subject||labelJenis],['Kendala',t.message||'-'],
        ['Nomor HP',t.phoneMasked],['Pesanan',t.orderCode||t.orderId||'-'],
-       ['Masuk',waktuWIB(t.createdAt)],['Status',t.status],
-       sos?['Titik SOS',(t.lat==null?'-':t.lat+', '+t.lng)]:['Penanganan','Lewat Super Admin']]);
+       ['Masuk',waktuWIB(t.createdAt)],['Status',t.status]];
+     if(balasan)detail.push(['Balasan admin',balasan]);
+     if(t.handledNote)detail.push(['Catatan penanganan',t.handledNote]);
+     if(t.closeReason)detail.push(['Alasan tutup',t.closeReason]);
+     detail.push(sos?['Titik SOS',selesai?'Tidak ditampilkan lagi (SOS sudah tutup)':(t.lat==null?'-':t.lat+', '+t.lng)]
+       :['Penanganan',selesai?'Sudah ditutup':'Tombol besar di bawah, wajib alasan']);
+     var ops=selesai?null:{
+      path:'/api/ops/tickets',
+      actions:[
+       {key:'mark_handled',label:sos?'Tandai SOS Sedang Ditangani':'Tandai Sedang Ditangani',sukses:'Ditandai sedang ditangani.'},
+       {key:'reply',label:'Kirim Balasan ke Pelapor',wajib:['message','reason'],sukses:'Balasan terkirim ke tiket.'},
+       {key:'close',label:sos?'Tutup SOS (Selesai)':'Tutup Tiket (Selesai)',kelas:'merah',
+        konfirmasi:'Tutup '+(sos?'SOS':'tiket')+' ini? Alasanmu tercatat dan tiket tidak bisa dibuka lagi.',
+        sukses:'Tiket ditutup dan alasannya tercatat.'}],
+      fields:[
+       {key:'message',label:'Balasan ke pelapor (wajib bila tombol Balas)',type:'textarea',max:500,placeholder:'Tulis kabar untuk pelapor, tanpa nomor HP'},
+       {key:'reason',label:'Alasan (wajib, tercatat)',type:'textarea',max:300,placeholder:'Contoh: sudah dicek ke resto / pelapor sudah aman'}],
+      payload:function(a,n){return {source:t.source,id:t.id,action:a.key,reason:n.reason,message:n.message}}
+     };
+     return itemAsli(t.source+':'+t.id,labelJenis+' • '+(t.reporterName||'-'),
+      (t.subject?t.subject+' — ':'')+(t.message||'-'),'Masuk '+waktuWIB(t.createdAt)+' • HP '+t.phoneMasked,
+      selesai?'Selesai':sos?'SOS DARURAT':t.status==='in_progress'||t.status==='IN_PROGRESS'?'Ditangani':'Terbuka',
+      selesai?'b-hijau':sos?'b-merah':'b-kuning',
+      (sos?'sos':'komplain')+' '+(selesai?'selesai':'jalan'),detail,[],ops);
     }));
   }
   if(promoData&&Array.isArray(promoData.promos)){
@@ -1949,13 +2089,10 @@ async function muatDataAsli(){
    var pengumumanItems=notif.map(function(n){
     return itemAsli('pg-'+n.id,n.judul,n.sub,'Pengumuman internal dari data asli',n.badge,n.kelas,'internal',n.detail,[]);
    });
-   pengumumanItems.push(itemAsli('pg-broadcast','Broadcast ke Mitra / Pelanggan',
-    'Mengirim siaran belum dibuka untuk Admin Operasional','Butuh keputusan Yuti','Belum Dibuka','b-kuning','broadcast',
-    [['Status','Belum dibuka'],['Alasan','Siapa boleh mengirim siaran dan ke siapa, menunggu keputusan Yuti']],
-    ['Kirim Siaran']));
    terapkanLayarAsli('pengumuman',
-    'Pengumuman internal dari data asli. Mengirim broadcast butuh keputusan Yuti.',
-    [['semua','Semua'],['internal','Internal'],['broadcast','Broadcast']],pengumumanItems);
+    'Kirim pengumuman in-app ke pelanggan/mitra dengan tombol besar di bawah, wajib alasan tercatat. Tanpa nomor HP, nominal, atau tautan bukti.',
+    [['semua','Semua'],['internal','Internal'],['broadcast','Broadcast Terkirim']],pengumumanItems);
+   broadcastTermuat=false;
    terapkanBerandaAsli(r,driverData?driverData.partners:null,
     aktivitasData?aktivitasData.activities:null,tiketData);
   }
@@ -1969,14 +2106,14 @@ async function muatDataAsli(){
     itemAsli('at-akses','Batas Akses Admin Operasional',
      'Tidak bisa menyetujui uang atau melihat bukti bayar','Tidak bisa mengubah tarif, komisi, dan peran',
      'Hak Akses','b-kuning','akses',
-     [['Boleh','Pantau pesanan, mitra, pelanggan tersamar, tiket/SOS, promo, laporan jumlah'],
+     [['Boleh','Pantau tersamar; tandai/balas/tutup tiket & SOS; batal pesanan belum diambil driver; lepas driver macet; kirim pengumuman in-app — semua wajib alasan tercatat'],
       ['Tidak boleh','Setujui pencairan, lihat bukti bayar, nominal, saldo, rekening'],
       ['Tidak boleh','Ubah tarif, komisi, peran, blokir akun, nomor HP utuh']])]);
   terapkanLayarAsli('tentang','Panel Admin Operasional ReangJek untuk Kabupaten Indramayu.',
    [],[itemAsli('tb-versi','Versi Panel 3.2.0 (PWA)','Admin Operasional • Indramayu & Sekitarnya',
-     'Data asli tersamar, baca-saja','Info','b-abu','semua',
+     'Data asli tersamar, aksi aman tercatat','Info','b-abu','semua',
      [['Versi','3.2.0 (PWA)'],['Wilayah','Kabupaten Indramayu'],
-      ['Data','Data asli dari server, tersamar dan baca-saja']]),
+      ['Data','Data asli dari server, tersamar; aksi aman beralasan tercatat']]),
     itemAsli('tb-akses','Batas Akses','Uang, bukti bayar, tarif, dan peran khusus Super Admin',
      'Admin Operasional fokus operasional harian','Info','b-abu','semua',
      [['Fokus','Pesanan, mitra, pelanggan tersamar, tiket/SOS, promo, laporan'],
@@ -1985,7 +2122,7 @@ async function muatDataAsli(){
   perbaruiWaktu();
   if(layarAktif)renderLayar(layarAktif);
   var gagal=hasil.filter(function(x){return !x}).length;
-  toast(gagal?'Data asli sebagian termuat; layar yang gagal tetap contoh berlabel.':'Data asli Admin Ops termuat (tersamar, baca-saja).');
+  toast(gagal?'Data asli sebagian termuat; layar yang gagal tetap contoh berlabel.':'Data asli Admin Ops termuat (tersamar).');
  }finally{
   sedangMuatAsli=false;
  }
@@ -2014,6 +2151,23 @@ $('btnMasuk').onclick=async function(){
  try{await guardAuth().signInWithEmailAndPassword(email,password)}
  catch(e){guardError('Login gagal. Periksa email dan kata sandi.')}
  finally{this.disabled=false}
+};
+$('btnLupaSandi').onclick=async function(){
+ var email=$('emailInput').value.trim().toLowerCase();
+ var note=$('guardNote');note.hidden=true;note.textContent='';guardError('');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){guardError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');return}
+ this.disabled=true;
+ try{
+  await guardAuth().sendPasswordResetEmail(email);
+  note.textContent='Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.';note.hidden=false;
+ }catch(e){
+  var code=e&&e.code?String(e.code):'';
+  if(code==='auth/user-not-found'){note.textContent='Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.';note.hidden=false}
+  else if(code==='auth/invalid-email')guardError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');
+  else if(code==='auth/too-many-requests')guardError('Terlalu sering meminta tautan. Tunggu sebentar lalu coba lagi.');
+  else if(code==='auth/network-request-failed')guardError('Koneksi terputus. Periksa internet lalu coba lagi.');
+  else guardError('Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.');
+ }finally{this.disabled=false}
 };
 $('passwordInput').addEventListener('keydown',function(ev){if(ev.key==='Enter')$('btnMasuk').click()});
 $('btnKeluar').onclick=async function(){

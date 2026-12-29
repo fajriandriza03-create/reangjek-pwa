@@ -53,6 +53,36 @@
       "permanent": false
     },
     {
+      "source": "/driver/trip",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/trip.html",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/earnings",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/earnings.html",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/settings",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
+      "source": "/driver/settings.html",
+      "destination": "/driver",
+      "permanent": false
+    },
+    {
       "source": "/customer/:path*",
       "destination": "/",
       "permanent": false

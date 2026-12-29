@@ -276,7 +276,11 @@
     .email-login label{display:block;font-size:12.5px;font-weight:800;color:#40565e;margin:0 0 7px}
     .email-login input{width:100%;box-sizing:border-box;border:1.5px solid #d7e0e4;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:16px;color:#17211d;background:#fff}
     .btn-email-login{width:100%;min-height:60px;background:#f5a800;color:#3d2b00;border:none;border-radius:14px;padding:10px 16px;font-size:15.5px;font-weight:900;cursor:pointer}
-    .email-mode-toggle{display:block;width:100%;min-height:44px;margin:4px auto 0;padding:10px 8px;background:none;border:none;color:#06707c;font-size:14px;font-weight:800;cursor:pointer;text-decoration:underline;text-align:center}
+    .email-mode-toggle{display:block;width:100%;min-height:52px;margin:4px auto 0;padding:12px 8px;background:none;border:none;color:#06707c;font-size:14px;font-weight:800;cursor:pointer;text-decoration:underline;text-align:center}
+    .email-lupa-sandi{display:block;width:100%;min-height:52px;margin:0 auto;padding:12px 8px;background:none;border:none;color:#06707c;font-size:15px;font-weight:800;cursor:pointer;text-decoration:underline;text-align:center}
+    .email-lupa-sandi[hidden]{display:none}
+    .email-lupa-sandi:disabled{opacity:.55;cursor:not-allowed}
+    .modal-alert.success{display:block;background:#e5f4ea;color:#14532d}
     .divider-or{display:flex;align-items:center;gap:11px;margin:17px 0 14px;font-size:12.5px;font-weight:500;color:#5f666b;white-space:nowrap}
     .divider-or::before,.divider-or::after{content:"";flex:1;height:1px;background:#dfe3ea}
     .btn-wa-direct{width:100%;min-height:63px;background:linear-gradient(90deg,#1fc75f,#25d366);color:#fff;border:none;border-radius:12px;padding:10px 10px 10px 14px;display:flex;align-items:center;justify-content:flex-start;gap:11px;cursor:pointer;box-shadow:0 10px 22px rgba(25,184,92,.32);text-align:left}
@@ -642,6 +646,7 @@
           <label for="testPasswordInput">Kata sandi</label>
           <input type="password" id="testPasswordInput" placeholder="Minimal 6 karakter" autocomplete="current-password" />
           <button type="button" id="btnEmailLogin" class="btn-email-login" onclick="window.triggerEmailLogin()">Masuk dengan Email</button>
+          <button type="button" class="email-lupa-sandi" id="btnLupaSandi" onclick="window.lupaKataSandi()">Lupa Kata Sandi?</button>
           <button type="button" class="email-mode-toggle" id="emailModeToggle" onclick="window.gantiModeEmail()">Sudah punya akun? Masuk dengan email</button>
         </div>
         <div class="divider-or">atau langsung pesan cepat lewat</div>
@@ -677,6 +682,8 @@
       document.getElementById('testPasswordInput').autocomplete = isReg ? 'new-password' : 'current-password';
       const tog = document.getElementById('emailModeToggle');
       if (tog) tog.textContent = isReg ? 'Sudah punya akun? Masuk dengan email' : 'Belum punya akun? Daftar dengan email';
+      const lupa = document.getElementById('btnLupaSandi');
+      if (lupa) lupa.hidden = isReg;
     };
     window.bukaDaftarEmail = function() {
       window.switchAuthTab('register');
@@ -838,6 +845,41 @@
         else if (code === 'auth/network-request-failed') msg = 'Koneksi terputus. Periksa internet lalu coba lagi.';
         else if (code === 'auth/too-many-requests') msg = 'Terlalu sering mencoba. Tunggu sebentar lalu coba lagi.';
         window.showModalAlert(msg, 'error');
+      }
+    };
+
+    // Lupa kata sandi: tautan atur ulang dikirim Firebase ke email.
+    // Pesan dibuat bersyarat supaya tidak membocorkan email terdaftar/tidak.
+    window.lupaKataSandi = async function() {
+      const email = (document.getElementById('testEmailInput').value || '').trim().toLowerCase();
+      const btn = document.getElementById('btnLupaSandi');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        window.showModalAlert('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.', 'error');
+        return;
+      }
+      if (typeof firebase === 'undefined' || !firebase.auth) {
+        window.showModalAlert('Layanan masuk belum siap atau koneksi terputus. Periksa internet lalu coba lagi.', 'error');
+        return;
+      }
+      btn.disabled = true;
+      try {
+        await firebase.auth().sendPasswordResetEmail(email);
+        window.showModalAlert('Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.', 'success');
+      } catch (err) {
+        const code = err && err.code ? String(err.code) : '';
+        if (code === 'auth/user-not-found') {
+          window.showModalAlert('Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.', 'success');
+        } else if (code === 'auth/invalid-email') {
+          window.showModalAlert('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.', 'error');
+        } else if (code === 'auth/too-many-requests') {
+          window.showModalAlert('Terlalu sering meminta tautan. Tunggu sebentar lalu coba lagi.', 'error');
+        } else if (code === 'auth/network-request-failed') {
+          window.showModalAlert('Koneksi terputus. Periksa internet lalu coba lagi.', 'error');
+        } else {
+          window.showModalAlert('Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.', 'error');
+        }
+      } finally {
+        btn.disabled = false;
       }
     };
 

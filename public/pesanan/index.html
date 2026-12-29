@@ -31,7 +31,6 @@ h2.sec{font-size:17px;margin:16px 2px 10px;font-weight:800}
 .total{font-weight:800;font-size:15px;margin-top:10px}
 .detailLink{display:flex;justify-content:space-between;align-items:center;color:#0a7d87;font-weight:700;text-decoration:none;font-size:14.5px}
 .ava{width:38px;height:38px;border-radius:50%;background:#d9f0e8;color:#065a63;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
-.dummy{display:inline-block;background:#fff3cd;color:#8a6d00;font-size:11px;font-weight:800;border-radius:6px;padding:2px 8px;margin-bottom:8px}
 .tl{list-style:none;margin:12px 0 4px;padding:0}
 .tl li{position:relative;padding:0 0 16px 34px;color:#8a94a0;font-size:14px}
 .tl li:before{content:"";position:absolute;left:9px;top:20px;bottom:-2px;border-left:2px dashed #cfd8de}
@@ -74,6 +73,11 @@ ul.items li{margin:4px 0;color:#3d4754}
     <button type="button" id="tabRiwayat">Riwayat</button>
   </div>
   <main>
+    <div id="notifCard" class="card hidden">
+      <div class="row"><b class="grow" id="notifTitle">Notifikasi</b>
+      <button class="btn" id="btnNotifRead" type="button">Tandai semua terbaca</button></div>
+      <div id="notifList" style="margin-top:8px"></div>
+    </div>
     <div id="aktifBox"><h2 class="sec">Pesanan Aktif</h2><div id="aktifList"></div></div>
     <div id="riwayatBox" class="hidden"><h2 class="sec">Pesanan Selesai / Riwayat</h2><div id="riwayatList"></div></div>
   </main>
@@ -97,20 +101,32 @@ function unwrap(r){return (r&&r.data!==undefined)?r.data:(r||{})}
 var toastT=null;
 function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},3200)}
 
-var SVC={jastip:['ReangJastip','jastip'],belanja:['ReangMart','mart'],paket:['ReangExpress','delivery'],reangexpress:['ReangExpress','delivery'],
+var SVC={jastip:['ReangJastip','jastip'],reangjastip:['ReangJastip','jastip'],
+ belanja:['ReangMart','mart'],reangbelanja:['ReangMart','mart'],reangmart:['ReangMart','mart'],
+ paket:['ReangExpress','delivery'],reangexpress:['ReangExpress','delivery'],
  motor:['ReangBike','ride'],reangride:['ReangBike','ride'],reangbike:['ReangBike','ride'],mobil:['ReangCar','car'],reangcar:['ReangCar','car'],
- makanan:['ReangFood','food'],food:['ReangFood','food']};
+ makanan:['ReangFood','food'],food:['ReangFood','food'],reangfood:['ReangFood','food']};
 var STATUS={
- searching_driver:['Mencari Driver',0],pending:['Menunggu Driver',0],
- driver_assigned:['Driver Menuju Toko',1],accepted:['Driver Menuju Toko',1],
- driver_arrived:['Driver Belanja di Toko',2],arrived_pickup:['Driver Belanja di Toko',2],
+ searching_driver:['Mencari Driver',0],pending:['Menunggu',0],waiting_resto:['Menunggu Restoran/Lapak',0],
+ driver_assigned:['Driver Ditemukan',1],accepted:['Driver Ditemukan',1],
+ driver_arrived:['Driver Sudah Sampai',2],arrived_pickup:['Driver Sudah Sampai',2],
  shopping:['Driver Belanja di Toko',2],shopping_in_progress:['Driver Belanja di Toko',2],
  awaiting_receipt_approval:['Menunggu Persetujuan Struk',3],receipt_rejected:['Struk Ditolak',3],
+ picked_up:['Dalam Perjalanan',3],on_trip:['Dalam Perjalanan',3],in_progress:['Dalam Perjalanan',3],
  on_the_way:['Driver Mengantar',3],delivering:['Driver Mengantar',3],
  completed:['Selesai',4],cancelled:['Dibatalkan',-1]};
-var STEPS=['Pesanan Dibuat','Driver Ditemukan','Menuju Toko','Membeli Belanjaan & Struk','Mengantar ke Rumahmu'];
+function stepsOf(o){
+ var t=o.serviceType||'';
+ if(t==='reangjastip'||t==='jastip'||t==='reangbelanja'||t==='belanja')
+   return ['Pesanan Dibuat','Driver Ditemukan','Driver di Toko','Struk & Mengantar','Selesai'];
+ if(t==='reangfood'||t==='makanan')
+   return ['Pesanan Dibuat','Restoran/Lapak Menyiapkan','Driver Mengambil','Driver Mengantar','Selesai'];
+ if(t==='reangexpress'||t==='paket')
+   return ['Pesanan Dibuat','Driver Ditemukan','Paket Dijemput','Dalam Perjalanan','Diterima Penerima'];
+ return ['Pesanan Dibuat','Driver Ditemukan','Driver Menjemput','Dalam Perjalanan','Selesai'];
+}
 
-var orders=[],dummy=false,detailId='',pollT=null,rating=0;
+var orders=[],detailId='',pollT=null,rating=0,loadErr='',lastDetailSig='';
 
 function isDone(o){return o.status==='completed'||o.status==='cancelled'}
 function svcOf(o){return SVC[o.serviceType]||['ReangJek','logo']}
@@ -142,7 +158,7 @@ function totalOf(o){
  if(struk>0&&ong>0)return rp(ong+struk);
  var t=o.total!=null?o.total:o.totalAmount;
  if(t!=null&&Number(t)>0)return rp(t);
- if(ong>0)return rp(ong)+(o.serviceType==='jastip'||o.serviceType==='belanja'?' (+ Belanja)':'');
+ if(ong>0)return rp(ong)+(['jastip','belanja','reangjastip','reangbelanja'].indexOf(o.serviceType)>-1?' (+ Belanja sesuai struk)':'');
  return '-';
 }
 function payLabel(o){
@@ -179,11 +195,17 @@ function renderList(){
  var aktif=orders.filter(function(o){return !isDone(o)});
  var riwayat=orders.filter(isDone);
  $('tabAktif').textContent='Aktif'+(aktif.length?' ('+aktif.length+')':'');
- var tag=dummy?'<span class="dummy">DATA CONTOH</span>':'';
- $('aktifList').innerHTML=tag+(aktif.length?aktif.map(cardAktif).join('')
-  :'<div class="card empty">Belum ada pesanan aktif.<br>Pesananmu akan muncul di sini.</div>');
- $('riwayatList').innerHTML=tag+(riwayat.length?riwayat.map(cardRiwayat).join('')
-  :'<div class="card empty">Belum ada riwayat pesanan.</div>');
+ if(loadErr&&!orders.length){
+   $('aktifList').innerHTML='<div class="card empty">'+esc(loadErr)
+     +'<br><button class="btn primary" id="btnRetryOrders" type="button" style="margin-top:12px">Coba lagi</button></div>';
+   $('riwayatList').innerHTML='<div class="card empty">Riwayat belum bisa dimuat.</div>';
+   var br=$('btnRetryOrders');if(br)br.onclick=function(){loadOrders();loadNotifs();};
+ }else{
+   $('aktifList').innerHTML=aktif.length?aktif.map(cardAktif).join('')
+     :'<div class="card empty">Belum ada pesanan aktif.<br>Pesanan aslimu akan muncul di sini setelah kamu pesan.</div>';
+   $('riwayatList').innerHTML=riwayat.length?riwayat.map(cardRiwayat).join('')
+     :'<div class="card empty">Belum ada riwayat pesanan.</div>';
+ }
  if(window.RJ_MANGGA_IMG)document.querySelectorAll('img[data-mangga]').forEach(function(i){
    var s=window.RJ_MANGGA_IMG[i.getAttribute('data-mangga')];if(s)i.src=s});
 }
@@ -199,9 +221,8 @@ function renderDetail(o){
  var svc=svcOf(o),st=statusOf(o),d=driverOf(o),idx=st[1];
  var drop=o.dropoffAddress||(o.dropoff&&o.dropoff.address)||'-';
  var h='';
- if(dummy)h+='<span class="dummy">DATA CONTOH</span>';
- h+='<div class="card"><span class="statusPill">🏍 Sedang Diproses • '+esc(st[0])+'</span>'
-  +'<ol class="tl">'+STEPS.map(function(label,i){
+ h+='<div class="card"><span class="statusPill">'+esc(svc[0])+' • '+esc(st[0])+'</span>'
+  +'<ol class="tl">'+stepsOf(o).map(function(label,i){
      var cls=o.status==='cancelled'?'':(i<idx?'done':(i===idx?'now':''));
      var mark=(i<idx&&o.status!=='cancelled')?'✓':'';
      var txt=label;
@@ -252,12 +273,18 @@ function renderDetail(o){
      :'<p class="muted">Struk diterima. Bayar ongkir + sesuai struk saat antar.</p>')
    +'</div>';
  }
+ var talangan=['jastip','belanja','reangjastip','reangbelanja'].indexOf(o.serviceType)>-1;
  h+='<h2 class="sec">Pembayaran &amp; Biaya</h2><div class="card">'
   +'<div class="line">Metode: <b>'+payLabel(o)+'</b></div>'
-  +'<div class="line">Ongkos Kirim Jastip: <b>'+rp(o.deliveryFee||o.ongkir||o.fare||0)+'</b></div>'
-  +'<div class="line">Biaya Belanjaan: <b>'+(struk>0?rp(struk):'Menunggu Driver Membeli')+'</b> '
-  +'<span class="muted">(Bayar Sesuai Struk Asli)</span></div>'
-  +'<div class="line muted">Driver akan mengunggah foto struk belanjaan asli setelah membeli barang.</div></div>';
+  +(o.deliveryFee!=null?'<div class="line">Ongkir: <b>'+rp(o.deliveryFee)+'</b>'
+     +(o.distanceKm!=null?' <span class="muted">(jarak jalan '+Number(o.distanceKm).toFixed(1).replace('.',',')+' km)</span>':'')+'</div>':'')
+  +(talangan
+    ? '<div class="line">Biaya Belanjaan: <b>'+(struk>0?rp(struk):'Menunggu driver membeli')+'</b> '
+      +'<span class="muted">(bayar sesuai struk asli)</span></div>'
+      +'<div class="line muted">Driver menalangi dulu dan mengunggah foto struk asli setelah membeli.</div>'
+    : (o.totalAmount!=null?'<div class="line">Total dari server: <b>'+rp(o.totalAmount)+'</b></div>':''))
+  +(o.paymentStatus?'<div class="line">Status bayar: <b>'+esc(o.paymentStatus)+'</b></div>':'')
+  +'</div>';
  if(o.status==='searching_driver'||o.status==='driver_assigned'){
   h+='<div class="card"><b>Batalkan pesanan</b><p class="muted">Pilih alasan dulu.</p>'
    +['Salah menentukan titik jemput atau tujuan','Waktu tunggu driver terlalu lama',
@@ -336,10 +363,12 @@ function route(){
  $('detailView').classList.toggle('hidden',!o);
  $('btnBack').classList.toggle('hidden',!o);
  if(o){
-   $('pageTitle').textContent='Detail Pesanan '+(o.serviceType==='jastip'?'Jastip':'');
+   $('pageTitle').textContent='Detail Pesanan '+svcOf(o)[0];
    $('pageSub').textContent='ID Pesanan: #'+(o.orderCode||o.code||o.id);
-   renderDetail(o);
+   var sig=[o.id,o.status,o.receiptStatus,o.receiptTotal,o.totalAmount,o.paymentStatus,o.customerRating].join('|');
+   if(sig!==lastDetailSig){lastDetailSig=sig;renderDetail(o);}
  }else{
+   lastDetailSig='';
    $('pageTitle').textContent='Pesanan';
    $('pageSub').textContent='Pesanan aktif & riwayatmu';
    renderList();
@@ -353,18 +382,61 @@ async function loadOrders(){
  try{
   var data=unwrap(await window.ReangApi.get('/api/customer/order-list'));
   var list=Array.isArray(data)?data:(data.orders||[]);
-  if(list.length){orders=list;dummy=false}
-  else{orders=DUMMY;dummy=true}
- }catch(e){orders=DUMMY;dummy=true}
+  orders=Array.isArray(list)?list:[];
+  loadErr='';
+ }catch(e){
+  /* Jujur: gagal muat bukan berarti ada pesanan contoh. */
+  if(!orders.length)loadErr='Pesananmu belum bisa dimuat. Periksa internetmu lalu coba lagi.';
+ }
  route();
 }
-function start(){
- loadOrders();
- clearInterval(pollT);
- pollT=setInterval(loadOrders,15000);
+/* Notifikasi asli dari API: unreadCount server, tandai terbaca ke server. */
+async function loadNotifs(){
+ try{
+  var data=unwrap(await window.ReangApi.get('/api/customer/notifications'));
+  var list=Array.isArray(data.notifications)?data.notifications:[];
+  var unread=Number(data.unreadCount||0);
+  var card=$('notifCard');
+  if(!list.length){card.classList.add('hidden');return;}
+  card.classList.remove('hidden');
+  $('notifTitle').textContent='Notifikasi'+(unread>0?' ('+unread+' belum terbaca)':'');
+  $('btnNotifRead').disabled=unread===0;
+  $('btnNotifRead').textContent=unread===0?'Semua sudah terbaca':'Tandai semua terbaca';
+  $('notifList').innerHTML=list.slice(0,5).map(function(n){
+    return '<div class="line">'+(n.read?'':'<b>● </b>')+'<b>'+esc(n.judul||n.title||'Pesanan')+'</b>'
+      +'<div class="meta">'+esc(n.isi||n.body||'')+'</div></div>';
+  }).join('');
+ }catch(e){/* notifikasi gagal: daftar pesanan tetap jalan */}
 }
+$('btnNotifRead').onclick=async function(){
+ try{
+  await window.ReangApi.post('/api/customer/notifications',{action:'mark_all_read'});
+  toast('Semua notifikasi ditandai terbaca.');
+  loadNotifs();
+ }catch(e){toast('Belum bisa menandai terbaca. Coba lagi.');}
+};
+/* Polling hemat: hanya tab terlihat; ada pesanan aktif 15 dtk,
+   tidak ada aktif 60 dtk. Balik terlihat = muat sekali. */
+function jadwalPoll(){
+ clearTimeout(pollT);
+ var adaAktif=orders.some(function(o){return !isDone(o)});
+ pollT=setTimeout(async function(){
+   if(!document.hidden){await loadOrders();}
+   jadwalPoll();
+ },adaAktif?15000:60000);
+}
+function start(){
+ loadOrders().then(jadwalPoll);
+ loadNotifs();
+}
+document.addEventListener('visibilitychange',function(){
+ if(!document.hidden){loadOrders();loadNotifs();}
+});
 if(window.firebase&&firebase.auth){
- firebase.auth().onAuthStateChanged(function(u){if(u)start()});
+ firebase.auth().onAuthStateChanged(function(u){
+   if(u)start();
+   else{$('aktifList').innerHTML='<div class="card empty">Masuk dulu untuk melihat pesananmu.</div>';}
+ });
 }else start();
 route();
 </script></body></html>

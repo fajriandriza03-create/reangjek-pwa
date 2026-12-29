@@ -66,6 +66,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(7,128,138,.30);bo
 input[type=file]{width:100%;padding:14px;border:2px dashed var(--line);border-radius:14px;background:#fbfdfe;font-size:14.5px}
 .photo-preview{width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin-top:10px;display:none}
 .back-link{background:none;border:0;color:var(--tosca);font-weight:700;font-size:16px;padding:10px 0;min-height:48px}
+.rj-lupa-sandi{display:block;width:100%;min-height:52px;margin-top:6px;padding:12px 8px;background:none;border:none;color:var(--tosca);font-size:15px;font-weight:800;text-decoration:underline;text-align:center;cursor:pointer;box-sizing:border-box}
+.rj-lupa-sandi:disabled{opacity:.55;cursor:not-allowed}
 
 /* ---------- APP SHELL ---------- */
 header.app{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,var(--tosca2),var(--tosca));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(4,82,91,.25)}
@@ -253,8 +255,20 @@ nav.bottom .count{position:absolute;top:4px;right:calc(50% - 24px);background:va
         <input type="password" id="email-pass" placeholder="Kata sandi" required>
       </label>
       <button class="btn btn-tosca" type="submit">Masuk</button>
+      <button class="btn rj-lupa-sandi" id="btn-lupa-sandi" type="button">Lupa Kata Sandi?</button>
     </form>
     <div class="honest" id="email-status">Masuk pakai email dan kata sandi akun lapakmu. Dashboard yang terbuka memakai <strong>data asli</strong> lapakmu.</div>
+  </div>
+
+  <!-- panel penolakan peran, meniru Admin Ops -->
+  <div class="login-card hidden" id="panel-denied">
+    <h1 id="denied-title">Akun Ini Bukan Lapak UMKM</h1>
+    <p class="lead" id="denied-text">Panel ini khusus Lapak UMKM.</p>
+    <div class="stack">
+      <button class="btn btn-outline" id="btn-coba-lagi-denied" type="button">Coba Lagi</button>
+      <button class="btn btn-tosca" id="btn-keluar-denied" type="button">Keluar Akun</button>
+    </div>
+    <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
   </div>
 </div>
 
@@ -604,7 +618,7 @@ $("sheet-back").addEventListener("click", function(e){ if(e.target===this) this.
 
 /* ---------- login ---------- */
 function showPanel(name){
-  ["main","daftar","email"].forEach(function(p){ $("panel-"+p).classList.toggle("hidden", p!==name); });
+  ["main","daftar","email","denied"].forEach(function(p){ $("panel-"+p).classList.toggle("hidden", p!==name); });
   window.scrollTo(0,0);
 }
 $("btn-show-daftar").addEventListener("click", function(){ showPanel("daftar"); });
@@ -630,6 +644,9 @@ $("form-daftar").addEventListener("submit", function(e){
   submitDaftar();
 });
 $("btn-keluar").addEventListener("click", function(){ keluar(); });
+$("btn-keluar-denied").addEventListener("click", function(){ keluar(); });
+$("btn-coba-lagi-denied").addEventListener("click", function(){ location.reload(); });
+$("btn-lupa-sandi").addEventListener("click", function(){ lupaKataSandi(this); });
 function previewPhoto(inputId, imgId, onData){
   $(inputId).addEventListener("change", function(){
     var f = this.files && this.files[0];
@@ -1219,6 +1236,40 @@ function keluar(){
 function statusLogin(teks){ $("login-status").innerHTML = teks; }
 function statusDaftar(teks){ $("daftar-auth-status").innerHTML = teks; }
 
+function labelPeran(role){
+  return {customer:"Penumpang",driver:"Mitra Driver",resto:"Mitra Resto",
+    lapak_umkm:"Lapak UMKM",admin_ops:"Admin Operasional",
+    super_admin:"Super Admin"}[role]||"peran lain";
+}
+function tampilDitolak(judul, pesan){
+  $("view-app").classList.add("hidden");
+  $("view-login").classList.remove("hidden");
+  $("denied-title").textContent = judul;
+  $("denied-text").textContent = pesan;
+  showPanel("denied");
+}
+function lupaKataSandi(btn){
+  var email = $("email-input").value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    $("email-status").textContent = "Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.";
+    return;
+  }
+  if(!authSiap()){
+    $("email-status").textContent = "Layanan masuk belum siap. Muat ulang halaman ini.";
+    return;
+  }
+  btn.disabled = true;
+  window.ReangAuth.auth.sendPasswordResetEmail(email).then(function(){
+    $("email-status").textContent = "Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.";
+  }).catch(function(e){
+    var code = e && e.code ? String(e.code) : "";
+    if(code === "auth/user-not-found") $("email-status").textContent = "Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.";
+    else if(code === "auth/invalid-email") $("email-status").textContent = "Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.";
+    else if(code === "auth/too-many-requests") $("email-status").textContent = "Terlalu sering meminta tautan. Tunggu sebentar lalu coba lagi.";
+    else if(code === "auth/network-request-failed") $("email-status").textContent = "Koneksi terputus. Periksa internet lalu coba lagi.";
+    else $("email-status").textContent = "Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.";
+  }).then(function(){ btn.disabled = false; });
+}
 function loginGoogle(intent){
   if(!authSiap()){
     toast("Layanan masuk belum siap. Muat ulang halaman ini.");
@@ -1261,13 +1312,13 @@ function setelahMasuk(intent){
       if(intent !== "daftar") toast("Akun ini belum punya lapak. Daftarkan lapak dulu ya.");
       return;
     }
-    $("view-app").classList.add("hidden");
-    $("view-login").classList.remove("hidden");
-    showPanel("main");
-    statusLogin("Akun ini berperan <strong>" + esc(u.role || "-") +
-      "</strong>, bukan Lapak UMKM, jadi dashboard lapak tidak dibuka. Keluar dari akun ini di halaman peranmu, atau masuk pakai akun lapak. Kamu tetap bisa lihat contoh dashboard di bawah.");
+    tampilDitolak("Akun Ini Bukan Lapak UMKM",
+      "Panel ini khusus Lapak UMKM. Akun kamu berperan sebagai " +
+      labelPeran(u.role) + ", jadi dashboard lapak tidak dibuka. " +
+      "Keluar lalu masuk pakai akun lapak.");
   }).catch(function(e){
-    toast(pesanError(e, "Gagal memeriksa sesi. Muat ulang halaman ini."));
+    tampilDitolak("Sesi Tidak Terbaca",
+      "Gagal memeriksa peran akun. Coba lagi, atau keluar lalu masuk lagi.");
   });
 }
 function submitDaftar(){
@@ -1942,15 +1993,19 @@ renderAll();
           else { showPanel("daftar"); statusDaftar("Profil lapakmu belum ada. Isi data lapak di bawah lalu kirim."); }
         });
       }
-      if(mauDaftar || u.role === "customer"){
+      if(u.role === "customer"){
         showPanel("daftar");
         statusDaftar("Kamu sudah masuk sebagai <strong>" + esc(u.email || "pembeli") +
           "</strong>. Isi data lapak di bawah lalu tekan Kirim Pendaftaran.");
-      }else if(tab && valid.indexOf(tab) !== -1){
-        enterContoh(tab);
+      }else{
+        tampilDitolak("Akun Ini Bukan Lapak UMKM",
+          "Panel ini khusus Lapak UMKM. Akun kamu berperan sebagai " +
+          labelPeran(u.role) + ", jadi dashboard lapak tidak dibuka. " +
+          "Keluar lalu masuk pakai akun lapak.");
       }
     }).catch(function(){
-      if(tab && valid.indexOf(tab) !== -1 && !mauDaftar) enterContoh(tab);
+      tampilDitolak("Sesi Tidak Terbaca",
+        "Gagal memeriksa peran akun. Coba lagi, atau keluar lalu masuk lagi.");
     });
   });
 })();

@@ -1,30 +1,81 @@
 <!DOCTYPE html><html lang='id'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Cek Resi Paket — ReangJek</title>
 <link rel='stylesheet' href='/assets/customer-premium.css'></head><body><div class='cp-wrap'>
-<a href='/' style='font-size:22px;text-decoration:none'>←</a><h1 style='display:inline;margin-left:12px'>Cek Resi Paket</h1>
+<a href='/' style='font-size:22px;text-decoration:none' aria-label='Kembali'>←</a><h1 style='display:inline;margin-left:12px'>Cek Resi Paket</h1>
 <div class='cp-last'><b id='resi'>RESI: -</b><p id='st' style='color:var(--mut)'>Memuat status…</p></div>
 <div class='cp-last'><h3>Status Pengiriman</h3><div id='tl'><p style='color:var(--mut)'>Masuk sebagai pengirim untuk melihat status asli paket ini.</p></div>
-<p><a href='/bantuan'>Chat Bantuan</a></p></div>
-<button style='width:100%;padding:16px' onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href);alert('Tautan resi disalin')">Salin Resi &amp; Bagikan</button></div>
+<p><a href='/bantuan'>Chat Bantuan</a> · <a href='/pesanan'>Pesanan Saya</a></p></div>
+<button id='btnSalin' style='width:100%;padding:16px;min-height:56px;font-size:16px;font-weight:700'>Salin Tautan Resi</button>
+<p id='salinMsg' style='color:var(--mut);text-align:center'></p></div>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js'></script>
 <script src='https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js'></script>
 <script src='/assets/js/config/firebase-auth.js'></script><script src='/assets/js/core/api.js'></script>
-<script>var id=new URLSearchParams(location.search).get('id')||'';
+<script>
+var id=new URLSearchParams(location.search).get('id')||'';
 document.getElementById('resi').textContent='RESI: '+(id||'belum ada');
-var TAHAP=[['Pesanan Dibuat',0],['Mencari Driver',1],['Dijemput Driver',2],['Dalam Perjalanan',3],['Diterima Penerima',4]];
-var IDX={searching_driver:1,waiting_resto:1,driver_assigned:1,driver_arrived:2,picked_up:3,on_trip:3,in_progress:3,completed:4};
+var TAHAP=[['Pesanan Dibuat',0],['Mencari Driver',1],['Paket Dijemput Driver',2],['Dalam Perjalanan',3],['Diterima Penerima',4]];
+var IDX={pending:0,waiting_resto:1,searching_driver:1,driver_assigned:1,accepted:1,
+  driver_arrived:2,arrived_pickup:2,picked_up:3,on_trip:3,in_progress:3,on_the_way:3,delivering:3,completed:4};
+var LABEL={pending:'Pesanan dibuat',waiting_resto:'Menunggu konfirmasi',searching_driver:'Mencari driver',
+  driver_assigned:'Driver ditemukan',accepted:'Driver ditemukan',driver_arrived:'Driver sudah sampai di titik jemput',
+  arrived_pickup:'Driver sudah sampai di titik jemput',picked_up:'Paket sudah dijemput, dalam perjalanan',
+  on_trip:'Dalam perjalanan',in_progress:'Dalam perjalanan',on_the_way:'Dalam perjalanan',
+  delivering:'Dalam perjalanan',completed:'Selesai, diterima penerima',cancelled:'Dibatalkan'};
+var selesai=false,pollT=null,masuk=false;
 function gambar(status){
   var idx=status==='cancelled'?-1:(IDX[status]!=null?IDX[status]:0);
   document.getElementById('tl').innerHTML=status==='cancelled'
     ? '<p>✕ Pesanan dibatalkan</p>'
     : TAHAP.map(function(t){var i=t[1];
         return '<p style="'+(i>idx?'color:var(--mut)':'')+'">'+(i<idx?'✓':i===idx?'●':'○')+' '+t[0]+'</p>';}).join('');
-  document.getElementById('st').textContent='Status: '+status;
+  document.getElementById('st').textContent='Status: '+(LABEL[status]||status||'-');
+  selesai=(status==='completed'||status==='cancelled');
+  if(selesai&&pollT){clearTimeout(pollT);pollT=null;}
 }
-firebase.auth().onAuthStateChanged(async function(u){
-  if(!id){document.getElementById('st').textContent='Tautan resi tidak lengkap.';return;}
-  if(!u){document.getElementById('st').textContent='Masuk dulu sebagai pengirim untuk melihat status.';return;}
-  try{var r=await window.ReangApi.get('/api/customer/order-list');var os=(r&&(r.orders||r.data&&r.data.orders))||[];
-  var o=os.filter(function(x){return x.id===id||x.orderCode===id})[0];
-  if(o)gambar(o.status||'-');
-  else document.getElementById('st').textContent='Resi tidak ditemukan di akun ini.';
-  }catch(e){document.getElementById('st').textContent='Status belum bisa dimuat. Coba lagi.';}});</script><script src='/assets/customer-premium.js'></script></body></html>
+async function muat(){
+  if(!id||!masuk||selesai)return;
+  try{
+    var o=null;
+    try{
+      var r1=await window.ReangApi.get('/api/customer/order-list?orderId='+encodeURIComponent(id));
+      var d1=(r1&&r1.data)||{};
+      o=d1.order||null;
+    }catch(e){o=null;}
+    if(!o){
+      var r=await window.ReangApi.get('/api/customer/order-list');
+      var os=(r&&((r.data&&r.data.orders)||r.orders))||[];
+      o=os.filter(function(x){return x.id===id||x.orderCode===id})[0]||null;
+    }
+    if(o)gambar(o.status||'-');
+    else document.getElementById('st').textContent='Resi tidak ditemukan di akun ini. Pastikan kamu masuk sebagai pengirim paket ini.';
+  }catch(e){
+    document.getElementById('st').textContent='Status belum bisa dimuat. Periksa internetmu, kami coba lagi otomatis.';
+  }
+}
+/* Polling hemat: hanya tab terlihat, 15 detik, berhenti saat selesai. */
+function jadwal(){
+  clearTimeout(pollT);
+  if(selesai)return;
+  pollT=setTimeout(async function(){
+    if(!document.hidden)await muat();
+    jadwal();
+  },15000);
+}
+document.addEventListener('visibilitychange',function(){
+  if(!document.hidden&&masuk&&!selesai)muat();
+});
+firebase.auth().onAuthStateChanged(function(u){
+  if(!id){document.getElementById('st').textContent='Tautan resi tidak lengkap, nomor resinya tidak ada.';return;}
+  if(!u){masuk=false;document.getElementById('st').textContent='Masuk dulu sebagai pengirim untuk melihat status asli paket ini.';return;}
+  masuk=true;muat().then(jadwal);
+});
+document.getElementById('btnSalin').onclick=async function(){
+  var msg=document.getElementById('salinMsg');
+  try{
+    if(navigator.share){await navigator.share({title:'Resi ReangJek',url:location.href});msg.textContent='';return;}
+    await navigator.clipboard.writeText(location.href);
+    msg.textContent='Tautan resi tersalin.';
+  }catch(e){
+    msg.textContent='Belum bisa menyalin otomatis. Salin alamat halaman ini dari kolom alamat browser ya.';
+  }
+};
+</script><script src='/assets/customer-premium.js'></script></body></html>

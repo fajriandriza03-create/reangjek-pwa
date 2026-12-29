@@ -325,7 +325,12 @@ header .logo img{width:100%;height:100%;object-fit:contain;object-position:right
   <button type="button" class="locCard" id="locGps"><svg class="ic2" aria-hidden="true"><use href="#i-pinT"/></svg><span style="flex:1"><b>Gunakan Lokasi Saat Ini</b><span id="locGpsText">Pakai GPS HP untuk titik antar</span></span><svg class="ic2" aria-hidden="true"><use href="#i-gps"/></svg></button>
   <button type="button" class="locCard" id="locMapBtn"><svg class="ic2" aria-hidden="true"><use href="#i-map"/></svg><span style="flex:1"><b>Pilih Lewat Peta</b><span>Tandai langsung titik pengantaran di peta</span></span></button>
   <div id="locMapBox" class="hidden"><div class="card">
-      <h2 style="margin-top:0">Diantar ke mana?</h2>
+      <h2 style="margin-top:0">Titik toko &amp; titik antar</h2>
+      <p class="muted small" style="margin:10px 0 0">Ongkir mengikuti jalan dari titik toko ke titik antar. Pilih dulu titik mana yang mau dipasang, lalu ketuk peta. Atau pilih kartu toko/Lapak UMKM di beranda untuk memasang titik tokonya.</p>
+      <div class="modeRow" style="margin-top:12px">
+        <button type="button" class="modeBtn on" id="modeDropoff">📍 Titik Antar</button>
+        <button type="button" class="modeBtn" id="modePickup">🏪 Titik Toko</button>
+      </div>
       <p class="muted small" id="mapHint" style="margin:10px 0 0"></p>
       <div class="mapWrap">
         <div id="map" aria-label="Peta Indramayu"></div>
@@ -346,11 +351,13 @@ header .logo img{width:100%;height:100%;object-fit:contain;object-position:right
       <div id="searchErr" class="err"></div>
       <div id="searchResults"></div>
 
+      <label for="pickupAddress">Nama / alamat toko (boleh diketik sendiri)</label>
+      <input id="pickupAddress" type="text" maxlength="250" placeholder="Contoh: Pasar Jatibarang / nama Lapak UMKM">
       <label for="dropoffAddress">Alamat antar (boleh diketik sendiri)</label>
       <textarea id="dropoffAddress" maxlength="250"
         placeholder="Contoh: Jl. Mayor Dasuki No. 10, dekat masjid, pagar hijau"></textarea>
-      <p class="muted small" style="margin-bottom:0">Pin di peta menentukan jarak dan ongkir.
-        Alamat tulisan membantu driver menemukan tempatnya persis.</p>
+      <p class="muted small" style="margin-bottom:0">Pin titik toko + pin titik antar menentukan jarak jalan dan ongkir.
+        Alamat tulisan membantu driver menemukan tempatnya persis. Kalau peta gagal dimuat, pakai GPS untuk titik antar dan cari alamat toko di kolom pencarian — tanpa pin, ongkir tidak ditebak dan pesanan belum bisa dikirim.</p>
     </div></div>
   <div class="secTitle">Alamat Tersimpan</div>
   <div id="savedList"></div>
@@ -360,7 +367,7 @@ header .logo img{width:100%;height:100%;object-fit:contain;object-position:right
 </div>
 <div id="screenCart" class="hidden">
   <button type="button" class="antarRow" id="cartAntarRow"><svg class="ic2" aria-hidden="true"><use href="#i-pinT"/></svg><span>Dikirim ke:</span><b id="cartAntarText">Pilih alamat pengantaran</b></button>
-  <div class="card" style="display:flex;gap:12px;align-items:center"><svg class="ic2 lg" aria-hidden="true"><use href="#i-store"/></svg><div><b>ReangMart Hub - Sudirman</b><div class="muted small">Pengiriman dari toko terdekat </div></div></div>
+  <div class="card" style="display:flex;gap:12px;align-items:center"><svg class="ic2 lg" aria-hidden="true"><use href="#i-store"/></svg><div><b id="cartStoreName">Toko belum dipilih</b><div class="muted small" id="cartStoreHint">Pilih kartu toko/Lapak UMKM di beranda, atau pasang pin titik toko di peta lokasi.</div></div></div>
   <div class="card">
       <h2 style="margin-top:0"><svg class="ic2" aria-hidden="true"><use href="#i-cart"/></svg> Keranjang ReangMart</h2>
       <p class="muted" style="margin-top:0">Tulis kebutuhanmu dan perkiraan harganya.
@@ -391,7 +398,7 @@ header .logo img{width:100%;height:100%;object-fit:contain;object-position:right
 <div id="screenConfirm" class="hidden">
   <p style="font-weight:700;margin:14px 0 0">Periksa kembali detail pesanan ReangMart Anda</p>
   <div class="card"><div style="display:flex;gap:10px"><svg class="ic2" aria-hidden="true"><use href="#i-pinT"/></svg><div><b>Alamat Pengantaran</b><div class="muted" id="confAddr">-</div></div></div></div>
-  <div class="card"><div style="display:flex;gap:10px;align-items:center"><svg class="ic2 lg" aria-hidden="true"><use href="#i-store"/></svg><b>Toko: ReangMart Hub - Sudirman</b> </div><div id="confItems" class="muted" style="margin-top:8px">-</div></div>
+  <div class="card"><div style="display:flex;gap:10px;align-items:center"><svg class="ic2 lg" aria-hidden="true"><use href="#i-store"/></svg><b id="confStoreName">Toko: belum dipilih</b> </div><div id="confItems" class="muted" style="margin-top:8px">-</div></div>
   <div class="voucher"><svg class="ic2" aria-hidden="true"><use href="#i-ticket"/></svg> Promo aktif lihat di beranda/dompet</div>
   <div class="card"><svg class="ic2" aria-hidden="true"><use href="#i-wallet"/></svg> <b>Saldo ReangPay</b> <span class="dummyTag">SEGERA</span><div class="muted small">Belum aktif, bayar saat antar pakai Tunai / QRIS / Transfer SeaBank.</div></div>
   <div class="card" id="quoteCard">
@@ -511,7 +518,7 @@ header .logo img{width:100%;height:100%;object-fit:contain;object-position:right
 <script src="/assets/js/config/firebase-auth.js"></script>
 <script src="/assets/js/core/api.js"></script>
 <script>
-var CFG={"service": "belanja", "title": "ReangMart", "short": "ReangMart", "sub": "Belanja kebutuhan diantar ke rumah", "storageKey": "rj_belanja_order", "modes": ["dropoff"], "gpsMode": "dropoff", "modeLabels": {"dropoff": "alamat antar"}, "quoteHint": "Pasang pin alamat antar dulu, ongkir dari server akan muncul di sini.", "payHintCash": "Tunai ke driver saat antar: ongkir + sesuai struk.", "payHintQris": "QRIS dibayar saat antar: nominal persis ongkir + struk berkode unik, batas 5 menit.", "payHintTransfer": "Transfer SeaBank dibayar saat antar: nominal persis ongkir + struk, unggah bukti, menunggu cek admin.", "payNote": "Driver talangi dulu, kamu bayar ongkir + sesuai struk saat antar.", "cashWhen": "ke driver saat antar: ongkir + sesuai struk.", "dropoffLabel": "Alamat antar", "steps": [{"key": "searching_driver", "label": "Mencari driver"}, {"key": "driver_assigned", "label": "Driver menuju toko"}, {"key": "driver_arrived", "label": "Driver belanja di toko"}, {"key": "on_the_way", "label": "Driver mengantar ke kamu"}, {"key": "completed", "label": "Selesai"}], "statusHead": {"driver_assigned": "Driver ditemukan! Driver menuju toko.", "driver_arrived": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "arrived_pickup": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "shopping": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "on_the_way": "Belanjaan dalam perjalanan ke kamu.", "delivering": "Belanjaan dalam perjalanan ke kamu.", "completed": "Pesanan selesai. Terima kasih!", "shopping_in_progress": "Driver sedang belanja dan menalangi dulu. Tunggu foto struknya ya.", "awaiting_receipt_approval": "Struk melebihi batas harga. Periksa foto struk, lalu setuju atau tolak.", "receipt_rejected": "Kamu menolak struk. Driver akan mengabari lewat chat."}, "quickMsgs": ["Kalau harga beda jauh, kabari saya ya.", "Ikuti patokan alamat yang saya tulis ya.", "Ditunggu, terima kasih."]};
+var CFG={"service": "belanja", "title": "ReangMart", "short": "ReangMart", "sub": "Belanja kebutuhan diantar ke rumah", "storageKey": "rj_belanja_order", "modes": ["dropoff", "pickup"], "gpsMode": "dropoff", "modeLabels": {"dropoff": "alamat antar", "pickup": "titik toko"}, "quoteHint": "Pasang pin titik toko dan pin alamat antar dulu, jarak jalan dari server akan muncul di sini.", "payHintCash": "Tunai ke driver saat antar: ongkir + sesuai struk.", "payHintQris": "QRIS dibayar saat antar: nominal persis ongkir + struk berkode unik, batas 5 menit.", "payHintTransfer": "Transfer SeaBank dibayar saat antar: nominal persis ongkir + struk, unggah bukti, menunggu cek admin.", "payNote": "Driver talangi dulu, kamu bayar ongkir + sesuai struk saat antar.", "cashWhen": "ke driver saat antar: ongkir + sesuai struk.", "dropoffLabel": "Alamat antar", "steps": [{"key": "searching_driver", "label": "Mencari driver"}, {"key": "driver_assigned", "label": "Driver menuju toko"}, {"key": "driver_arrived", "label": "Driver belanja di toko"}, {"key": "on_the_way", "label": "Driver mengantar ke kamu"}, {"key": "completed", "label": "Selesai"}], "statusHead": {"driver_assigned": "Driver ditemukan! Driver menuju toko.", "driver_arrived": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "arrived_pickup": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "shopping": "Driver sedang belanja. Tunggu kabar lewat chat ya.", "on_the_way": "Belanjaan dalam perjalanan ke kamu.", "delivering": "Belanjaan dalam perjalanan ke kamu.", "completed": "Pesanan selesai. Terima kasih!", "shopping_in_progress": "Driver sedang belanja dan menalangi dulu. Tunggu foto struknya ya.", "awaiting_receipt_approval": "Struk melebihi batas harga. Periksa foto struk, lalu setuju atau tolak.", "receipt_rejected": "Kamu menolak struk. Driver akan mengabari lewat chat."}, "quickMsgs": ["Kalau harga beda jauh, kabari saya ya.", "Ikuti patokan alamat yang saya tulis ya.", "Ditunggu, terima kasih."]};
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -542,6 +549,7 @@ var ICON_STAR='<svg class="ic2 sm" aria-hidden="true"><use href="#i-star"/></svg
 var state={
   user:null, view:'auth', mode:CFG.modes[0],
   pickup:null, dropoff:null, /* {lat,lng} */
+  storeId:'', storeName:'', storeExpiresAt:0,
   quote:null, /* {fare,distanceKm} dari server */
   paymentMethod:'cash',
   ordering:false, quoting:false,
@@ -628,10 +636,12 @@ function drawPins(){
     }
   });
   if(routeLine){map.removeLayer(routeLine);routeLine=null}
-  if(state.pickup&&state.dropoff){
-    routeLine=L.polyline(
-      [[state.pickup.lat,state.pickup.lng],[state.dropoff.lat,state.dropoff.lng]],
-      {color:'#075E63',weight:4,dashArray:'8 8'}).addTo(map);
+  /* Garis hanya dari geometri rute jalan server. Tanpa geometri,
+     jangan tarik garis lurus yang menyesatkan. */
+  var geom=state.quote&&state.quote.routeGeometry;
+  if(state.pickup&&state.dropoff&&geom&&geom.length>1){
+    routeLine=L.polyline(geom.map(function(c){return [c[1],c[0]]}),
+      {color:'#075E63',weight:5}).addTo(map);
     map.fitBounds(routeLine.getBounds(),{padding:[36,36]});
   }
 }
@@ -654,6 +664,12 @@ function setPoint(kind,lat,lng,address){
   lat=Number(lat);lng=Number(lng);
   if(!isFinite(lat)||!isFinite(lng))return;
   state[kind]={lat:lat,lng:lng};
+  if(kind==='pickup'&&!state._dariKartu){
+    state.storeId='';state.storeName='';state.storeExpiresAt=0;
+    var pi=$('pickupAddress');
+    if(pi&&!address){pi.value='';pi.dataset.auto='1';}
+  }
+  state.quote=null;
   var input=$(kind+'Address');
   if(input){
     if(address){input.value=address;input.dataset.auto=''}
@@ -775,14 +791,26 @@ function parseQuote(data){
     }
   }
   if(q==null&&(data.fare!=null||data.price!=null))q=data;
-  if(q==null)return null;
+  /* Endpoint quote saat ini hanya mengirim tarif ReangBike/ReangCar.
+     Tarif layanan ini TIDAK boleh ditebak dari tarif motor: ambil jarak
+     jalan + geometri rutenya saja, ongkir final dihitung server saat
+     pesan. Bila server nanti mengirim quotes[layanan ini], fare terisi. */
+  var dist=(q&&q.distanceKm!=null?q.distanceKm:data.distanceKm);
+  var geom=(q&&q.routeGeometry)||data.routeGeometry||null;
+  if(q==null){
+    return (dist!=null&&isFinite(Number(dist)))
+      ? {fare:null,distanceKm:Number(dist),routeGeometry:geom} : null;
+  }
   if(typeof q==='number')q={fare:q};
   var fare=(q.fare!=null?q.fare:(q.price!=null?q.price
     :(q.ongkir!=null?q.ongkir:q.amount)));
-  if(fare==null||!isFinite(Number(fare)))return null;
-  var dist=(q.distanceKm!=null?q.distanceKm:data.distanceKm);
+  if(fare==null||!isFinite(Number(fare))){
+    return (dist!=null&&isFinite(Number(dist)))
+      ? {fare:null,distanceKm:Number(dist),routeGeometry:geom} : null;
+  }
   return {fare:Number(fare),
-    distanceKm:(dist!=null&&isFinite(Number(dist)))?Number(dist):null};
+    distanceKm:(dist!=null&&isFinite(Number(dist)))?Number(dist):null,
+    routeGeometry:geom};
 }
 var quoteSeq=0, quoteTimer=null;
 function fetchQuote(){
@@ -818,17 +846,22 @@ async function doFetchQuote(){
   }
 }
 function renderQuote(){
-  if(state.quote){
+  if(state.quote&&state.quote.fare!=null){
     $('quoteState').innerHTML='Ongkir dari server: <span class="price" '
       +'style="font-size:20px">'+rp(state.quote.fare)+'</span>';
     var d=state.quote.distanceKm;
     $('quoteDist').textContent=(d!=null)
-      ? 'Jarak sekitar '+d.toFixed(1).replace('.',',')+' km. Ongkir final dari server saat pesan.'
+      ? 'Jarak jalan '+d.toFixed(1).replace('.',',')+' km. Ongkir final dari server saat pesan.'
       : 'Ongkir final dari server saat pesan.';
+  }else if(state.quote&&state.quote.distanceKm!=null){
+    $('quoteState').textContent='Jarak jalan dari titik toko ke titik antar: '
+      +state.quote.distanceKm.toFixed(1).replace('.',',')+' km.';
+    $('quoteDist').textContent='Ongkir dihitung server dari jarak jalan ini saat kamu pesan — tidak ditebak di HP.';
   }else{
-    $('quoteState').textContent='Belum bisa dihitung sekarang — ongkir dihitung server saat pesan.';
+    $('quoteState').textContent='Rute jalan belum bisa dihitung sekarang. Periksa titik toko & titik antar, lalu coba lagi — ongkir tidak akan ditebak.';
     $('quoteDist').textContent='';
   }
+  if(typeof drawPins==='function')drawPins();
 }
 function updateOrderButton(){
   var btn=$('btnOrder');
@@ -837,7 +870,7 @@ function updateOrderButton(){
   var label=PAGE.orderLabel();
   if(label){btn.textContent=label;return}
   btn.textContent='Pesan '+CFG.short
-    +(state.quote?(' · ongkir '+rp(state.quote.fare)):'');
+    +(state.quote&&state.quote.fare!=null?(' · ongkir '+rp(state.quote.fare)):'');
 }
 
 /* ---------- Bayar & pesan ---------- */
@@ -883,7 +916,7 @@ async function submitOrder(){
   }
 }
 
-/* ---------- Status pesanan (polling 5 detik, pola motor) ---------- */
+/* ---------- Status pesanan (polling hemat, lihat startPolling) ---------- */
 function statusIndex(s){
   var map2={arrived_pickup:'driver_arrived',shopping:'driver_arrived',shopping_in_progress:'driver_arrived',
     in_store:'driver_arrived',picked_up:'on_the_way',delivering:'on_the_way',
@@ -894,15 +927,38 @@ function statusIndex(s){
   }
   return 0;
 }
-function startPolling(){
-  stopPolling();
+/* Polling hemat kuota: tab terlihat saja; status 10 dtk, chat 20 dtk
+   (selang-seling). Tab disembunyikan = timer berhenti total, balik
+   terlihat = ambil sekali lalu jalan lagi. Order selesai = berhenti
+   (fetchStatus memanggil stopPolling saat terminal). */
+var pollWanted=false,pollTick=0;
+function pollOnce(){
+  if(document.hidden||!state.orderId||isTerminal())return;
+  pollTick++;
   fetchStatus();
-  fetchChat();
-  state.pollTimer=setInterval(function(){fetchStatus();fetchChat()},5000);
+  if(pollTick%2===1)fetchChat();
+}
+function pollTimerStart(){
+  if(state.pollTimer)clearInterval(state.pollTimer);
+  state.pollTimer=setInterval(pollOnce,10000);
+}
+function startPolling(){
+  pollWanted=true;pollTick=0;
+  if(document.hidden){if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}return}
+  fetchStatus();fetchChat();
+  pollTimerStart();
 }
 function stopPolling(){
+  pollWanted=false;
   if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
 }
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){
+    if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
+  }else if(pollWanted&&state.orderId&&!isTerminal()){
+    pollTick=0;fetchStatus();fetchChat();pollTimerStart();
+  }
+});
 async function fetchStatus(){
   if(!state.orderId)return;
   try{
@@ -917,7 +973,7 @@ async function fetchStatus(){
     if(!order&&Array.isArray(data))order=data[0]||null;
     if(!order&&(data.id||data.status))order=data;
     if(order&&(order.id||order.status)){
-      if(order.serviceType&&order.serviceType!==CFG.service){
+      if(order.serviceType&&['belanja','reangbelanja','reangmart'].indexOf(order.serviceType)===-1){
         /* Pesanan tersimpan bukan layanan halaman ini: jangan tampilkan. */
         try{localStorage.removeItem(CFG.storageKey)}catch(e){}
         state.orderId='';state.order=null;stopPolling();
@@ -933,7 +989,7 @@ async function fetchStatus(){
   }catch(e){
     showErr('statusErr',navigator.onLine===false
       ? 'Kamu offline. Status terakhir tetap ditampilkan; kami coba lagi otomatis.'
-      : 'Status gagal diperbarui. Kami coba lagi otomatis dalam 5 detik.');
+      : 'Status gagal diperbarui. Kami coba lagi otomatis sebentar lagi.');
   }
 }
 function driverInfo(o){
@@ -1380,7 +1436,7 @@ async function fetchChat(){
     if(key===state.lastChatKey)return;
     state.lastChatKey=key;
     renderChat(msgs);
-  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi 5 detik */}
+  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi sebentar lagi */}
 }
 function renderChat(msgs){
   var box=$('chatBox');
@@ -1592,6 +1648,7 @@ var PAGE={
   orderLabel:function(){
     if(!readItems().length)return 'Isi daftar kebutuhan dulu';
     if(!num($('maxBudget').value))return 'Isi batas harga belanja dulu (wajib)';
+    if(!state.pickup)return 'Pilih toko / pasang pin titik toko dulu';
     if(!state.dropoff)return 'Pasang pin alamat antar dulu';
     return '';
   },
@@ -1600,16 +1657,20 @@ var PAGE={
     var batas=num($('maxBudget').value);
     if(!batas)return 'Batas harga belanja wajib diisi ya, supaya driver tahu batas talangannya.';
     if(batas>5000000)return 'Batas harga belanja maksimal Rp 5.000.000 ya.';
+    if(state.storeExpiresAt&&Date.now()>state.storeExpiresAt)
+      return 'Lapak UMKM pilihanmu sudah selesai mangkal. Pilih lapak/toko lain dulu ya.';
+    if(!state.pickup)return 'Pilih toko/Lapak UMKM di beranda atau pasang pin titik toko di peta dulu ya, supaya ongkir mengikuti jalan dari toko itu.';
     if(!state.dropoff)return 'Pasang pin alamat antar di peta dulu ya.';
     if(!$('dropoffAddress').value.trim())return 'Isi alamat antar dulu ya.';
     return '';
   },
   quotePayload:function(){
-    if(!state.dropoff)return null;
-    /* Belanja tanpa toko/pin jemput tertentu: server menghitung ongkir,
-       gagal pun ongkir dihitung server saat pesan. */
+    /* Ongkir mengikuti jalan dari titik toko ke titik antar.
+       Tanpa pin toko tidak ada quote — jangan samakan titik toko
+       dengan titik antar (jarak nol = tarif karangan). */
+    if(!state.pickup||!state.dropoff)return null;
     return {service:'belanja',
-      pickupLat:state.dropoff.lat,pickupLng:state.dropoff.lng,dropoffLat:state.dropoff.lat,dropoffLng:state.dropoff.lng};
+      pickupLat:state.pickup.lat,pickupLng:state.pickup.lng,dropoffLat:state.dropoff.lat,dropoffLng:state.dropoff.lng};
   },
   collect:function(){
     return {
@@ -1621,7 +1682,10 @@ var PAGE={
       maxBudget:num($('maxBudget').value),
       budgetLimit:num($('maxBudget').value),
       dropoffAddress:$('dropoffAddress').value.trim(),
-      pickupLat:state.dropoff.lat,pickupLng:state.dropoff.lng,
+      storeName:($('pickupAddress')?$('pickupAddress').value.trim():'')||state.storeName||'',
+      storeId:state.storeId||'',
+      pickupAddress:($('pickupAddress')?$('pickupAddress').value.trim():'')||state.storeName||'',
+      pickupLat:state.pickup.lat,pickupLng:state.pickup.lng,
       dropoffLat:state.dropoff.lat,
       dropoffLng:state.dropoff.lng
     };
@@ -1662,7 +1726,7 @@ function addItemRow(){
 
 initPage();
 </script>
-<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});(function(){function tick(){document.querySelectorAll("[data-pay-expires]").forEach(function(el){var exp=Number(el.getAttribute("data-pay-expires"));if(!exp){el.textContent="Batas bayar 5 menit sejak kode dibuat";return}var sisa=Math.floor((exp-Date.now())/1000);if(sisa<=0){el.textContent="Kode kedaluwarsa, minta kode baru ke driver/admin";["btnQrisClaim","btnTransferClaim"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.disabled){b.disabled=true;b.textContent="Kode kedaluwarsa"}});return}var m=Math.floor(sisa/60),d=sisa%60;el.textContent="Batas bayar "+m+":"+(d<10?"0":"")+d;});}tick();setInterval(tick,1000);})();</script>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});(function(){function tick(){if(document.hidden)return;document.querySelectorAll("[data-pay-expires]").forEach(function(el){var exp=Number(el.getAttribute("data-pay-expires"));if(!exp){el.textContent="Batas bayar 5 menit sejak kode dibuat";return}var sisa=Math.floor((exp-Date.now())/1000);if(sisa<=0){el.textContent="Kode kedaluwarsa, minta kode baru ke driver/admin";["btnQrisClaim","btnTransferClaim"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.disabled){b.disabled=true;b.textContent="Kode kedaluwarsa"}});return}var m=Math.floor(sisa/60),d=sisa%60;el.textContent="Batas bayar "+m+":"+(d<10?"0":"")+d;});}tick();setInterval(tick,1000);})();</script>
 <script>
 window.renderTransferHtml=function(o){
   var pay=Number(o.transferPayAmount), esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
@@ -1782,6 +1846,12 @@ window.renderTransferHtml=function(o){
   function sync(){
     el('antarText').textContent=addrText();el('cartAntarText').textContent=addrText();
     el('confAddr').textContent=addrText();
+    var toko=(window.state&&state.storeName)||'';
+    if(el('cartStoreName'))el('cartStoreName').textContent=toko||'Toko belum dipilih';
+    if(el('cartStoreHint'))el('cartStoreHint').textContent=toko
+      ?'Ongkir mengikuti jalan dari titik toko ini ke titik antarmu.'
+      :'Pilih kartu toko/Lapak UMKM di beranda, atau pasang pin titik toko di peta lokasi.';
+    if(el('confStoreName'))el('confStoreName').textContent='Toko: '+(toko||'belum dipilih');
     var its=items();
     el('confItems').innerHTML=its.length?its.map(function(it){return '&bull; '+it.name.replace(/</g,'&lt;')+' ('+it.qty+'x)'}).join('<br>'):'Belum ada barang';
     el('cartSubtotal').textContent=rp(subtotal());el('confSubtotal').textContent=rp(subtotal());
@@ -1887,13 +1957,46 @@ window.renderTransferHtml=function(o){
 (function(){
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID');}
+  function jamSampai(r){
+    var exp=r.mangkal&&r.mangkal.expiresAt?Date.parse(r.mangkal.expiresAt):0;
+    if(!exp||exp<=Date.now())return '';
+    return new Date(exp).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  }
   function storeCard(r,lapak){
+    var adaTitik=(r.lat!=null&&r.lng!=null);
+    var bisa=adaTitik&&r.isOpen!==false&&(!lapak||r.isMangkalActive);
+    var sampai=lapak?jamSampai(r):'';
     return '<div class="storeCard" data-lapak="'+(lapak?'1':'0')+'">'
       +(lapak?'<span class="dummyTag" style="margin-left:0">Lapak UMKM</span>':'')
       +'<b style="margin-top:6px">'+esc(r.name)+'</b>'
       +'<span class="star">★ '+esc(r.rating!=null?r.rating:'Baru')+'</span> &middot; '
       +esc(lapak?('Sedang mangkal di '+((r.mangkal&&r.mangkal.placeName)||r.address||r.region||'Indramayu')):(r.address||r.region||'Indramayu'))
-      +'<br>'+esc(r.isOpen?'Buka':'Tutup')+(lapak?' &middot; radius antar '+esc(r.deliveryRadiusKm||5)+' km':'')+'</div>';
+      +'<br>'+esc(lapak?(r.isMangkalActive?'Sedang mangkal':'Tidak sedang mangkal'):(r.isOpen?'Buka':'Tutup'))
+      +(sampai?' &middot; sampai '+esc(sampai):'')
+      +(lapak?' &middot; radius antar '+esc(r.deliveryRadiusKm||5)+' km':'')
+      +'<br><button type="button" class="addBtn" style="margin-top:8px;min-height:48px" data-pilih-toko="'+esc(r.id)+'"'
+      +(bisa?'':' disabled')+'>'
+      +(bisa?'Pilih toko ini':(adaTitik?'Sedang tutup / tidak mangkal':'Titik toko belum ada'))+'</button></div>';
+  }
+  function bindPilihToko(list){
+    document.querySelectorAll('[data-pilih-toko]').forEach(function(btn){
+      btn.onclick=function(){
+        var r=list.filter(function(x){return String(x.id)===btn.getAttribute('data-pilih-toko')})[0];
+        if(!r||r.lat==null||r.lng==null)return;
+        if(r.isLapakUmkm&&!r.isMangkalActive){toast('Lapak ini sedang tidak mangkal, belum bisa dipesan.');return;}
+        state._dariKartu=true;
+        setPoint('pickup',Number(r.lat),Number(r.lng),r.name);
+        state._dariKartu=false;
+        state.storeId=r.id;state.storeName=r.name;
+        state.storeExpiresAt=(r.mangkal&&r.mangkal.expiresAt)?Date.parse(r.mangkal.expiresAt):0;
+        var inp=document.getElementById('pickupAddress');
+        if(inp){inp.value=r.name;inp.dataset.auto='';}
+        document.querySelectorAll('[data-pilih-toko]').forEach(function(b){b.textContent='Pilih toko ini';});
+        btn.textContent='✓ Toko dipilih';
+        toast('Toko dipilih: '+r.name+'. Ongkir dihitung dari titik '+(r.isLapakUmkm?'mangkal':'toko')+' ini.');
+        updateOrderButton();
+      };
+    });
   }
   fetch('/api/shared/catalog?menus=1').then(function(r){return r.json();}).then(function(j){
     var d=(j&&j.data)||{};var list=d.restaurants||[];var menus=d.menus||[];
@@ -1905,6 +2008,7 @@ window.renderTransferHtml=function(o){
     var lrow=document.getElementById('martLapakRow');
     if(lrow)lrow.innerHTML=lapak.length?lapak.slice(0,8).map(function(r){return storeCard(r,true);}).join('')
       :'<p class="muted small">Belum ada Lapak UMKM yang sedang mangkal.</p>';
+    bindPilihToko(list);
     var prod=document.getElementById('martProdRow');
     if(prod){
       prod.innerHTML=menus.length?menus.slice(0,9).map(function(m){
@@ -1925,6 +2029,7 @@ window.renderTransferHtml=function(o){
           target.querySelector('[data-field=estimatedPrice]').value=btn.getAttribute('data-price');
           target.querySelectorAll('input').forEach(function(i){i.dispatchEvent(new Event('input',{bubbles:true}));});
           btn.textContent='Ditambah ✓';setTimeout(function(){btn.textContent='+ Tambah';},1500);
+          if(!state.pickup)toast('Barang masuk keranjang. Jangan lupa pilih toko/Lapak UMKM-nya di atas supaya ongkir mengikuti jalan dari sana.');
         };
       });
     }

@@ -5,7 +5,7 @@
 <div class='mg-profile-email' id='mgKontak'></div><div class='mg-profile-status'><span id='mgStatus'>Pelanggan ReangJek</span><span class='mg-medali' aria-hidden='true'>🏅</span></div></div></div>
 </div></header>
 <main class='mg-sheet'>
-<section class='mg-stats'><div><small>ReangPay</small><b id='pfSaldo'>—</b></div><div><small>Poin Reang</small><b id='pfPoin'>—</b></div><div><small>Voucher</small><b id='pfVoucher'>—</b></div></section>
+<section class='mg-stats'><div><small>ReangPay</small><b id='pfSaldo'>—</b></div><div><small>Poin Reang</small><b id='pfPoin'>—</b></div><div><small>Promo Aktif</small><b id='pfVoucher'>—</b></div></section>
 <h2 class='mg-secttl'>Akun &amp; Keamanan</h2>
 <nav class='mg-menu'>
 <a href='#' id='pfUbah'><span class='mg-akt'><img data-mangga='avatar' alt=''>Ubah Profil</span><span class='chev'>›</span></a>
@@ -16,6 +16,7 @@
 <h2 class='mg-secttl'>Aktivitas &amp; Reward</h2>
 <nav class='mg-menu'>
 <a href='/pesanan'><span class='mg-akt'><img data-mangga='riwayat' alt=''>Riwayat Transaksi</span><span class='chev'>›</span></a>
+<a href='/pesanan'><span class='mg-akt'><img data-mangga='bantuan' alt=''><span>Notifikasi<small id='pfNotif'>Memuat…</small></span></span><span class='chev'>›</span></a>
 <a href='/#misi' id='pfMisi'><span class='mg-akt'><img data-mangga='koin' alt=''>Tantangan &amp; ReangMisi</span><span class='chev'>›</span></a>
 <a href='/dompet'><span class='mg-akt'><img data-mangga='voucher' alt=''>Promo &amp; Kupon Saya</span><span class='chev'>›</span></a>
 <a href='#' id='pfUndang'><span class='mg-akt'><img data-mangga='undang' alt=''>Undang Teman</span><span class='chev'>›</span></a>
@@ -51,12 +52,23 @@
       : 'Belum ada alamat tersimpan';
   }
   firebase.auth().onAuthStateChanged(function(u){
-    if(!u){document.getElementById('mgNama').textContent='Tamu';return;}
+    if(!u){
+      document.getElementById('mgNama').textContent='Tamu';
+      document.getElementById('mgKontak').textContent='Masuk dulu untuk melihat saldo, poin, dan notifikasimu.';
+      var pn=document.getElementById('pfNotif');if(pn)pn.textContent='Masuk dulu';
+      return;
+    }
     tampil(u);
     if(window.ReangApi){
       window.ReangApi.get('/api/auth/session').then(function(j){
         me=(j.data&&j.data.user)||null;tampil(u);
       }).catch(function(){});
+      window.ReangApi.get('/api/customer/notifications').then(function(j){
+        var n=Number((j.data&&j.data.unreadCount)||0);
+        document.getElementById('pfNotif').textContent=n>0?(n+' belum terbaca — ketuk untuk membuka'):'Semua sudah terbaca';
+      }).catch(function(){
+        document.getElementById('pfNotif').textContent='Belum bisa dimuat';
+      });
       window.ReangApi.get('/api/customer/wallet').then(function(j){
         var d=j.data||{};
         document.getElementById('pfSaldo').textContent=rp(d.balance);
@@ -65,7 +77,7 @@
     }
     fetch('/api/shared/promos').then(function(r){return r.json();}).then(function(j){
       var n=((j&&j.data&&j.data.promos)||[]).length;
-      document.getElementById('pfVoucher').textContent=n+' Tiket';
+      document.getElementById('pfVoucher').textContent=n+' Promo';
     }).catch(function(){});
   });
   document.getElementById('pfUbah').addEventListener('click',function(e){

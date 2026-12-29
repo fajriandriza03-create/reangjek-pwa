@@ -4,9 +4,12 @@
  */
 (function () {
   const ROLE_HOME = {
-    resto: '/resto/orders.html',
-    driver: '/driver/home.html',
-    customer: "/"
+    resto: '/resto',
+    driver: '/driver',
+    lapak_umkm: '/lapak-umkm',
+    admin_ops: '/admin-ops',
+    super_admin: '/admin',
+    customer: '/'
   };
 
   window.ReangGuard = {
@@ -22,7 +25,7 @@
         localStorage.setItem('rj_user_profile', JSON.stringify(user));
 
         if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
-          const target = ROLE_HOME[user.role] || '/index.html';
+          const target = ROLE_HOME[user.role] || '/';
           window.location.replace(target);
           throw new Error('Mengarahkan ke dashboard sesuai peran akun...');
         }
@@ -32,7 +35,8 @@
           partnerProfile: res.data.partnerProfile || null
         };
       } catch (err) {
-        if (err.status === 401 || err.status === 403) {
+        if ((err.status === 401 || err.status === 403)
+            && window.ReangAuth && window.ReangAuth.signOut) {
           await window.ReangAuth.signOut();
         }
         throw err;

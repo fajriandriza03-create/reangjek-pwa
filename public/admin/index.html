@@ -250,6 +250,8 @@ body.drawer-buka{overflow:hidden}
         <div class="actions">
           <button class="btn btn-primary" id="btnEmailLogin">Masuk</button>
         </div>
+        <button type="button" id="btnLupaSandi" class="rj-lupa-sandi">Lupa Kata Sandi?</button>
+        <div id="lupaNote" class="rj-login-note" role="status" hidden></div>
         <p class="field-help">Kalau masuk Google gagal di browser dalam aplikasi, buka panel ini langsung di Chrome.</p>
         <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
       </div>
@@ -261,7 +263,7 @@ body.drawer-buka{overflow:hidden}
         <h2>Akun ini bukan pemilik</h2>
         <p class="section-sub" id="deniedText">Akun ini tidak bisa membuka panel pemilik.</p>
         <div class="actions">
-          <button class="btn btn-danger" id="btnSignOutDenied">Keluar dan ganti akun</button>
+          <button class="btn btn-danger" id="btnSignOutDenied">Keluar Akun</button>
         </div>
         <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
       </div>
@@ -411,6 +413,7 @@ body.drawer-buka{overflow:hidden}
           <div class="menu-list">
           <button type="button" class="menu-row" data-open="keuangan:laporan"><span class="mic" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="6" fill="#eef7f7" stroke="#0b8a8a" stroke-width="2.7"/><path d="M13 13v22h22" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"/><rect x="17" y="27" width="5" height="8" rx="1.4" fill="#14a3a3"/><rect x="24.5" y="22" width="5" height="13" rx="1.4" fill="#f59e0b"/><rect x="32" y="16" width="5" height="19" rx="1.4" fill="#2563eb"/><path d="M15 24l7-6 5 3.5L35 13" fill="none" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 12.6h5.4V18" fill="none" stroke="#ea580c" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="menu-text"><b>Pendapatan per hari</b><small>Uang masuk dan bagian ReangJek</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:pencairan"><span class="mic" style="background:#e3ecfd"><svg viewBox="0 0 48 48"><rect x="4" y="12" width="40" height="27" rx="6" fill="#2563eb"/><path d="M4 18a6 6 0 0 1 6-6h34v7H4z" fill="#1d4ed8"/><rect x="4" y="21" width="40" height="5.5" fill="#93c5fd"/><rect x="29" y="29.5" width="11" height="6.5" rx="3.2" fill="#1e3a8a"/><circle cx="34.5" cy="32.7" r="2" fill="#ffd23e"/><rect x="9" y="30.5" width="12" height="4" rx="2" fill="#dbeafe"/><circle cx="13" cy="10" r="6.4" fill="#fbbf24" stroke="#d97706" stroke-width="1.8"/><text x="13" y="13" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle" font-family="Arial">Rp</text></svg></span><span class="menu-text"><b>Pencairan saldo driver</b><small>Driver minta saldonya ditransfer</small></span><span class="chev" aria-hidden="true">›</span></button>
+          <button type="button" class="menu-row" data-open="keuangan:refund"><span class="mic" style="background:#fdecec"><svg viewBox="0 0 48 48"><path d="M14 12a13 13 0 1 1-3 9" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><path d="M8 8v10h10" fill="none" stroke="#dc2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="27" y="31" font-size="9" font-weight="800" fill="#991b1b" text-anchor="middle" font-family="Arial">Rp</text></svg></span><span class="menu-text"><b>Refund pesanan batal</b><small>Pesanan batal yang sudah lunas, uang kembali ke saldo pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:bukti"><span class="mic" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><rect x="9" y="7" width="30" height="34" rx="4" fill="#fff" stroke="#0b8a8a" stroke-width="2.8"/><path d="M9 13a4 4 0 0 1 4-4h22a4 4 0 0 1 4 4v3H9z" fill="#0b6b6b"/><circle cx="24" cy="25" r="7" fill="#e6f4f4" stroke="#0b8a8a" stroke-width="2.8"/><circle cx="24" cy="25" r="3.2" fill="#f97316"/><path d="M16 37h16" stroke="#5b8a8a" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="13" r="1.8" fill="#ffd23e"/></svg></span><span class="menu-text"><b>Bukti pembayaran</b><small>Foto bukti bayar dari pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:qris"><span class="mic" style="background:#fff4e0"><svg viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="34" rx="6" fill="#fff" stroke="#0b8a8a" stroke-width="2.8"/><rect x="13" y="13" width="9" height="9" rx="2" fill="#0f2a3d"/><rect x="15.6" y="15.6" width="3.8" height="3.8" fill="#ffd23e"/><rect x="26" y="13" width="9" height="9" rx="2" fill="#0b8a8a"/><rect x="28.6" y="15.6" width="3.8" height="3.8" fill="#fff"/><rect x="13" y="26" width="9" height="9" rx="2" fill="#f97316"/><rect x="15.6" y="28.6" width="3.8" height="3.8" fill="#fff"/><path d="M26 26h4v4h-4zM32 30h3v5h-3zM26 33h3v2h-3z" fill="#0f2a3d"/></svg></span><span class="menu-text"><b>Verifikasi QRIS, Transfer &amp; Struk</b><small>QRIS otomatis dicek, transfer SeaBank wajib kamu setujui, struk talangan menunggu/anomali</small></span><span class="chev" aria-hidden="true">›</span></button>
           <button type="button" class="menu-row" data-open="keuangan:promo"><span class="mic" style="background:#e6f4f4"><svg viewBox="0 0 48 48"><path d="M7 7h18l16 16-18 18L7 25z" fill="#0b8a8a"/><path d="M7 7h18l4 4H11z" fill="#14a3a3"/><circle cx="16" cy="16" r="4.2" fill="#fff"/><circle cx="16" cy="16" r="2" fill="#f97316"/><path d="M19.5 34.5 34.5 19.5" stroke="#ffd23e" stroke-width="3.8" stroke-linecap="round"/><circle cx="22" cy="22" r="3.1" fill="#ffd23e"/><circle cx="32" cy="32" r="3.1" fill="#ffd23e"/></svg></span><span class="menu-text"><b>Promo</b><small>Kode promo untuk pelanggan</small></span><span class="chev" aria-hidden="true">›</span></button>
@@ -431,6 +434,13 @@ body.drawer-buka{overflow:hidden}
           <div class="sub-head"><h2>Pencairan saldo driver</h2><p>Transfer dulu uangnya ke rekening driver, baru ketuk tombol hijau. Kalau ditolak, saldo kembali ke dompet driver.</p></div>
           <div class="sub-body">
             <div id="withdrawalsList"><div class="empty loading">Memuat…</div></div>
+            <button class="btn btn-ghost refresh-btn" data-refresh="keuangan">Muat ulang data</button>
+          </div>
+        </div>
+        <div class="subpage" id="sub-keuangan-refund">
+          <div class="sub-head"><h2>Refund pesanan batal</h2><p>Pesanan yang dibatalkan resto/lapak/admin padahal sudah lunas QRIS/transfer. Ketuk tombolnya, uang kembali ke saldo pelanggan di aplikasi (sekali saja).</p></div>
+          <div class="sub-body">
+            <div id="refundList"><div class="empty loading">Memuat…</div></div>
             <button class="btn btn-ghost refresh-btn" data-refresh="keuangan">Muat ulang data</button>
           </div>
         </div>
@@ -1065,26 +1075,41 @@ body.drawer-buka{overflow:hidden}
         var wds = d.withdrawals || [];
         document.getElementById('withdrawalsList').innerHTML = wds.length ? wds.map(function (w) {
           return '<div class="row"><div class="main">' +
-            '<div class="title">' + rupiah(w.amount) + ' <span class="badge amber">Menunggu</span></div>' +
-            '<div class="meta">' + esc(w.bankName) + ' ' + esc(w.accountNumber) + ' a.n. ' + esc(w.accountHolder) + '</div>' +
-            '<div class="meta">Pengajuan ' + esc(roleLabel(w.role || 'driver')) + ' • ' + esc(fmtDate(w.createdAt)) + '</div>' +
+            '<div class="title">' + rupiah(w.amount) + ' <span class="badge amber">Menunggu</span> ' +
+              '<span class="badge">' + esc(roleLabel(w.role || 'driver')) + '</span></div>' +
+            '<div class="meta">' + esc(w.bankName) + ' ' + esc(w.accountMasked || '') + ' a.n. ' + esc(w.accountHolder) + '</div>' +
+            '<div class="meta">Tarik dana ' + esc(roleLabel(w.role || 'driver')) + ' • diajukan ' + esc(fmtDate(w.createdAt)) + '</div>' +
             '<div class="actions">' +
-              '<button class="btn btn-sm btn-primary" data-cashout="approve_cashout" data-source="' + esc(w.source || '') + '" data-id="' + esc(w.id) + '" data-amount="' + esc(w.amount) + '">Sudah saya transfer</button>' +
-              '<button class="btn btn-sm btn-danger" data-cashout="reject_cashout" data-source="' + esc(w.source || '') + '" data-id="' + esc(w.id) + '" data-amount="' + esc(w.amount) + '">Tolak</button>' +
+              '<button class="btn btn-sm btn-primary" data-cashout="approve_cashout" data-source="' + esc(w.source || '') + '" data-role="' + esc(w.role || 'driver') + '" data-id="' + esc(w.id) + '" data-amount="' + esc(w.amount) + '">Sudah saya transfer — setujui</button>' +
+              '<button class="btn btn-sm btn-danger" data-cashout="reject_cashout" data-source="' + esc(w.source || '') + '" data-role="' + esc(w.role || 'driver') + '" data-id="' + esc(w.id) + '" data-amount="' + esc(w.amount) + '">Tolak — saldo kembali</button>' +
             '</div></div></div>';
-        }).join('') : '<div class="empty">Tidak ada permintaan pencairan.<span>Semua saldo mitra sudah beres.</span></div>';
+        }).join('') : '<div class="empty">Tidak ada permintaan tarik dana.<span>Pengajuan driver, resto, dan Lapak UMKM akan muncul di sini.</span></div>';
 
         var proofs = d.paymentProofs || [];
         document.getElementById('proofsList').innerHTML = proofs.length ? proofs.map(function (p) {
           return '<div class="row"><div class="main">' +
             '<div class="title">' + esc(p.orderCode || p.orderId) + ' • ' + rupiah(p.totalAmount) + '</div>' +
             '<div class="meta">' + esc(p.customerName) + ' • ' + esc(p.paymentMethod || '-') + ' • ' + esc(fmtDate(p.createdAt)) + '</div>' +
-            (p.paymentProofUrl ? '<img class="proof-img" alt="Bukti pembayaran" src="' + esc(p.paymentProofUrl) + '" />' : '<div class="meta">Foto bukti tidak tersedia.</div>') +
+            (p.proofDataUrl ? '<img class="proof-img" alt="Bukti pembayaran" src="' + esc(p.proofDataUrl) + '" />'
+              : '<div class="meta">' + (p.hasLegacyProof
+                  ? 'Foto bukti lama tidak ditampilkan demi keamanan. Minta pelanggan unggah ulang, atau cek mutasi dulu sebelum menyetujui.'
+                  : 'Foto bukti tidak tersedia.') + '</div>') +
             '<div class="actions">' +
               '<button class="btn btn-sm btn-primary" data-proof="verify_payment" data-id="' + esc(p.orderId) + '">Uang masuk, setujui</button>' +
               '<button class="btn btn-sm btn-danger" data-proof="reject_payment" data-id="' + esc(p.orderId) + '">Tolak</button>' +
             '</div></div></div>';
         }).join('') : '<div class="empty">Tidak ada bukti pembayaran.<span>Bukti baru akan muncul di sini untuk dicek.</span></div>';
+        var refunds = d.refundQueue || [];
+        document.getElementById('refundList').innerHTML = refunds.length ? refunds.map(function (r) {
+          return '<div class="row"><div class="main">' +
+            '<div class="title">' + esc(r.orderCode || r.orderId) + ' • ' + rupiah(r.refundAmount) + ' <span class="badge amber">Belum refund</span></div>' +
+            '<div class="meta">' + esc(r.customerName || 'Pelanggan') + ' • batal oleh ' + esc(r.cancelledBy || '-') +
+              (r.cancelReason ? ' • ' + esc(r.cancelReason) : '') + '</div>' +
+            '<div class="meta">Bayar ' + esc(r.paymentMethod || '-') + ' • batal ' + esc(fmtDate(r.cancelledAt)) + '</div>' +
+            '<div class="actions">' +
+              '<button class="btn btn-sm btn-primary" data-refund="' + esc(r.orderId) + '" data-code="' + esc(r.orderCode || r.orderId) + '" data-amount="' + esc(r.refundAmount) + '">Kembalikan ke saldo pelanggan</button>' +
+            '</div></div></div>';
+        }).join('') : '<div class="empty">Tidak ada refund menunggu.<span>Pesanan batal yang sudah lunas akan muncul di sini.</span></div>';
       }
 
       async function loadPromos() {
@@ -1434,13 +1459,25 @@ body.drawer-buka{overflow:hidden}
             loaded.ringkasan = false;
           } else if (btn.dataset.cashout) {
             var approveCashout = btn.dataset.cashout === 'approve_cashout';
+            var siapa = roleLabel(btn.dataset.role || 'driver');
             var msg = approveCashout
-              ? 'Pastikan uang ' + rupiah(btn.dataset.amount) + ' sudah benar-benar kamu transfer ke driver. Lanjutkan?'
-              : 'Tolak pencairan ' + rupiah(btn.dataset.amount) + '? Saldo akan kembali ke dompet driver.';
+              ? 'Pastikan uang ' + rupiah(btn.dataset.amount) + ' sudah benar-benar kamu transfer ke ' + siapa + ' ini. Setujui tarik dana?'
+              : 'Tolak tarik dana ' + rupiah(btn.dataset.amount) + ' milik ' + siapa + '? Saldo kembali ke saldo asal ' + siapa + ', bukan ke pihak lain.';
             if (!window.confirm(msg)) return;
             btn.disabled = true;
-            await window.ReangApi.post('/api/admin/finance', { withdrawalId: btn.dataset.id, action: btn.dataset.cashout, source: btn.dataset.source || '' });
-            showOk('Pencairan saldo selesai diproses.');
+            try {
+              await window.ReangApi.post('/api/admin/finance', { withdrawalId: btn.dataset.id, action: btn.dataset.cashout, source: btn.dataset.source || '' });
+            } catch (errCashout) {
+              btn.disabled = false;
+              throw errCashout;
+            }
+            showOk(approveCashout ? 'Tarik dana ' + siapa + ' disetujui.' : 'Tarik dana ' + siapa + ' ditolak, saldo kembali ke asalnya.');
+            await loadTab('keuangan', true);
+          } else if (btn.dataset.refund) {
+            if (!window.confirm('Kembalikan ' + rupiah(btn.dataset.amount) + ' ke saldo pelanggan untuk pesanan batal ' + btn.dataset.code + '?')) return;
+            btn.disabled = true;
+            await window.ReangApi.post('/api/admin/finance', { orderId: btn.dataset.refund, action: 'process_refund' });
+            showOk('Refund masuk saldo pelanggan.');
             await loadTab('keuangan', true);
           } else if (btn.dataset.proof) {
             var okProof = btn.dataset.proof === 'verify_payment';
@@ -1552,6 +1589,39 @@ body.drawer-buka{overflow:hidden}
         } catch (err) { showError('Login gagal. Periksa email dan kata sandi.'); }
       });
 
+
+      document.getElementById('btnLupaSandi').addEventListener('click', async function () {
+        var email = document.getElementById('emailInput').value.trim().toLowerCase();
+        var note = document.getElementById('lupaNote');
+        note.hidden = true; note.textContent = '';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');
+          return;
+        }
+        this.disabled = true;
+        try {
+          clearBoxes();
+          await window.ReangAuth.auth.sendPasswordResetEmail(email);
+          note.textContent = 'Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.';
+          note.hidden = false;
+        } catch (err) {
+          var code = err && err.code ? String(err.code) : '';
+          if (code === 'auth/user-not-found') {
+            note.textContent = 'Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.';
+            note.hidden = false;
+          } else if (code === 'auth/invalid-email') {
+            showError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');
+          } else if (code === 'auth/too-many-requests') {
+            showError('Terlalu sering meminta tautan. Tunggu sebentar lalu coba lagi.');
+          } else if (code === 'auth/network-request-failed') {
+            showError('Koneksi terputus. Periksa internet lalu coba lagi.');
+          } else {
+            showError('Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.');
+          }
+        } finally {
+          this.disabled = false;
+        }
+      });
 
       /* --- cangkang Panel Pemilik: drawer, hash tab, sapaan WIB --- */
       var ownerReady = false;

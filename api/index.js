@@ -14,13 +14,9 @@ const loaderMap = {
   "customer/transfer-claim": () => require("../lib/api-handlers/customer/transfer-claim"),
   "customer/receipt-approve": () => require("../lib/api-handlers/customer/receipt-approve"),
   "customer/support-sos": () => require("../lib/api-handlers/customer/support-sos"),
-  "driver/extra-fee": () => require("../lib/api-handlers/driver/extra-fee"),
   "driver/orders": () => require("../lib/api-handlers/driver/orders"),
   "driver/profile": () => require("../lib/api-handlers/driver/profile"),
   "driver/receipt": () => require("../lib/api-handlers/driver/receipt"),
-  "driver/order-flow": () => require("../lib/api-handlers/driver/order-flow"),
-  "driver/status-location": () => require("../lib/api-handlers/driver/status-location"),
-  "driver/wallet-cashout": () => require("../lib/api-handlers/driver/wallet-cashout"),
   "maps/geocode": () => require("../lib/api-handlers/maps/geocode"),
   "maps/tile": () => require("../lib/api-handlers/maps/tile"),
   "resto/menu-crud": () => require("../lib/api-handlers/resto/menu-crud"),
@@ -57,7 +53,8 @@ const loaderMap = {
   "ops/customers": () => require("../lib/api-handlers/ops/customers"),
   "ops/tickets": () => require("../lib/api-handlers/ops/tickets"),
   "ops/promos": () => require("../lib/api-handlers/ops/promos"),
-  "ops/activity": () => require("../lib/api-handlers/ops/activity")
+  "ops/activity": () => require("../lib/api-handlers/ops/activity"),
+  "ops/broadcast": () => require("../lib/api-handlers/ops/broadcast")
 };
 
 module.exports = async (req, res) => {

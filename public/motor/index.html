@@ -273,7 +273,7 @@ svg.ic{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;strok
       </div>
 
       <h2 id="layananTitle">Pilih Layanan ReangBike</h2>
-      <div id="quoteState" class="muted small" aria-live="polite">Harga contoh dulu ya. Pasang titik jemput dan tujuan, tarif asli dari server akan menggantikannya.</div>
+      <div id="quoteState" class="muted small" aria-live="polite">Pasang titik jemput dan tujuan dulu ya. Tarif asli dihitung server dari jarak jalan.</div>
       <div id="quoteOptions"></div>
       <div id="quoteDist" class="muted small" style="margin-top:10px"></div>
       <div id="quoteErr" class="err"></div>
@@ -487,8 +487,8 @@ var state={
 function isCar(){return state.serviceType==='reangcar'}
 function vehicleName(){return isCar()?'ReangCar':'ReangBike'}
 function dummyFares(){return isCar()
-  ?{hemat:15000,coret:20000,kilat:25000,hematDesc:'Mobil nyaman untuk keluarga • Tiba dalam 5 mnt',kilatDesc:'Prioritas cepat &amp; ekspres • Tiba dalam 3 mnt'}
-  :{hemat:8000,coret:12000,kilat:14000,hematDesc:'Lebih irit &amp; santai • Tiba dalam 4 mnt',kilatDesc:'Prioritas cepat &amp; ekspres • Tiba dalam 2 mnt'}}
+  ?{hemat:null,coret:null,kilat:null,hematDesc:'Mobil nyaman untuk keluarga',kilatDesc:'Prioritas cepat &amp; ekspres'}
+  :{hemat:null,coret:null,kilat:null,hematDesc:'Lebih irit &amp; santai',kilatDesc:'Prioritas cepat &amp; ekspres'}}
 function syncVehicleLabels(){
   document.title=vehicleName()+' — ReangJek';
   $('vehBike').classList.toggle('on',!isCar());
@@ -1007,14 +1007,15 @@ function svcCards(hematFare,hematCoret,hematDesc){
     +'<img class="svc" data-mangga="'+img+'" alt="">'
     +'<span><span class="svcName">Reang Hemat</span><span class="badge">HEMAT</span>'
     +'<div class="svcDesc">'+hematDesc+'</div></span>'
-    +'<span class="fareBox"><span class="price">'+rp(hematFare)+'</span>'
+    +'<span class="fareBox">'
+    +(hematFare!=null?'<span class="price">'+rp(hematFare)+'</span>'
+      :'<span class="soon">Tarif dari server setelah titik dipasang</span>')
     +(hematCoret?'<span class="coret">'+rp(hematCoret)+'</span>':'')+'</span></button>'
     +'<button type="button" class="optbtn" data-svc="kilat">'
     +'<img class="svc" data-mangga="'+img+'" alt="">'
     +'<span><span class="svcName">Reang Kilat</span><span class="badge">⚡ KILAT</span>'
     +'<div class="svcDesc">'+dummy.kilatDesc+'</div></span>'
-    +'<span class="fareBox"><span class="price">'+rp(dummy.kilat)+'</span>'
-    +'<span class="soon">Contoh • Segera hadir</span></span></button>';
+    +'<span class="fareBox"><span class="soon">Segera hadir</span></span></button>';
 }
 function bindSvcCards(box){
   var k=box.querySelector('[data-svc="kilat"]');
@@ -1026,7 +1027,7 @@ function renderQuote(){
   if(!state.pickup||!state.dropoff){
     var dummy=dummyFares();
     if(!state.quoting)$('quoteState').textContent=
-      'Harga contoh '+vehicleName()+' dulu ya. Pasang titik jemput dan tujuan, tarif asli dari server akan menggantikannya.';
+      'Pasang titik jemput dan tujuan dulu ya. Tarif asli '+vehicleName()+' dihitung server dari jarak jalan, tidak ditebak di sini.';
     box.innerHTML=svcCards(dummy.hemat,dummy.coret,dummy.hematDesc);
     bindSvcCards(box);
     $('quoteDist').textContent='';
@@ -1067,7 +1068,7 @@ function updateOrderButton(){
   if(state.ordering){btn.disabled=true;isi('Mengirim pesanan…',null);return}
   if(!state.pickup||!state.dropoff){
     btn.disabled=true;
-    isi(!state.pickup?'Pasang titik jemput dulu':'Pasang titik tujuan dulu',dummyFares().hemat);
+    isi(!state.pickup?'Pasang titik jemput dulu':'Pasang titik tujuan dulu',null);
     return;
   }
   if(state.quoting){btn.disabled=true;isi('Menghitung tarif…',null);return}
@@ -1167,15 +1168,38 @@ function statusIndex(s){
   }
   return 0;
 }
-function startPolling(){
-  stopPolling();
+/* Polling hemat kuota: tab terlihat saja; status 10 dtk, chat 20 dtk
+   (selang-seling). Tab disembunyikan = timer berhenti total, balik
+   terlihat = ambil sekali lalu jalan lagi. Order selesai = berhenti
+   (fetchStatus memanggil stopPolling saat terminal). */
+var pollWanted=false,pollTick=0;
+function pollOnce(){
+  if(document.hidden||!state.orderId||isTerminal())return;
+  pollTick++;
   fetchStatus();
-  fetchChat();
-  state.pollTimer=setInterval(function(){fetchStatus();fetchChat()},5000);
+  if(pollTick%2===1)fetchChat();
+}
+function pollTimerStart(){
+  if(state.pollTimer)clearInterval(state.pollTimer);
+  state.pollTimer=setInterval(pollOnce,10000);
+}
+function startPolling(){
+  pollWanted=true;pollTick=0;
+  if(document.hidden){if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}return}
+  fetchStatus();fetchChat();
+  pollTimerStart();
 }
 function stopPolling(){
+  pollWanted=false;
   if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
 }
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){
+    if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
+  }else if(pollWanted&&state.orderId&&!isTerminal()){
+    pollTick=0;fetchStatus();fetchChat();pollTimerStart();
+  }
+});
 async function fetchStatus(){
   if(!state.orderId)return;
   try{
@@ -1193,7 +1217,7 @@ async function fetchStatus(){
   }catch(e){
     showErr('statusErr',navigator.onLine===false
       ? 'Kamu offline. Status terakhir tetap ditampilkan; kami coba lagi otomatis.'
-      : 'Status gagal diperbarui. Kami coba lagi otomatis dalam 5 detik.');
+      : 'Status gagal diperbarui. Kami coba lagi otomatis sebentar lagi.');
   }
 }
 function driverInfo(o){
@@ -1394,7 +1418,7 @@ async function fetchChat(){
     if(key===state.lastChatKey)return;
     state.lastChatKey=key;
     renderChat(msgs);
-  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi 5 detik */}
+  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi sebentar lagi */}
 }
 function renderChat(msgs){
   var box=$('chatBox');
@@ -1552,6 +1576,7 @@ window.addEventListener('offline',function(){toast('Kamu sedang offline.')});
   function parseExp(v){ if(!v) return 0; var n=Number(v); if(isFinite(n)&&n>0) return n<1e12?n*1000:n;
     var t=Date.parse(v); return isFinite(t)?t:0; }
   function tick(){
+    if(document.hidden)return;
     document.querySelectorAll('[data-qris-expires]').forEach(function(el){
       var exp=parseExp(el.getAttribute('data-qris-expires'));
       if(!exp){ el.textContent='Batas bayar 5 menit sejak kode dibuat'; return; }

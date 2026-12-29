@@ -844,7 +844,10 @@ function renderConfirm(){
   $('confPhoto').classList.toggle('hidden',!(fp&&fp.files&&fp.files[0]));
   $('confPayLabel').textContent=state.paymentMethod==='qris'?'QRIS saat antar'
     :state.paymentMethod==='transfer'?'Transfer SeaBank saat antar':'Tunai saat antar';
-  var fare=state.quote?rp(state.quote.fare):'-';
+  var fare=(state.quote&&state.quote.fare!=null)?rp(state.quote.fare)
+    :(state.quote&&state.quote.distanceKm!=null
+      ? 'Jarak jalan '+state.quote.distanceKm.toFixed(1).replace('.',',')+' km, ongkir dari server saat pesan'
+      : 'Ongkir dari server saat pesan');
   $('confFare').textContent=fare;
   $('confTotal').textContent=fare;
 }
@@ -893,10 +896,12 @@ function drawPins(){
     }
   });
   if(routeLine){map.removeLayer(routeLine);routeLine=null}
-  if(state.pickup&&state.dropoff){
-    routeLine=L.polyline(
-      [[state.pickup.lat,state.pickup.lng],[state.dropoff.lat,state.dropoff.lng]],
-      {color:'#075E63',weight:4,dashArray:'8 8'}).addTo(map);
+  /* Garis hanya dari geometri rute jalan server. Tanpa geometri,
+     jangan tarik garis lurus yang menyesatkan. */
+  var geom=state.quote&&state.quote.routeGeometry;
+  if(state.pickup&&state.dropoff&&geom&&geom.length>1){
+    routeLine=L.polyline(geom.map(function(c){return [c[1],c[0]]}),
+      {color:'#075E63',weight:5}).addTo(map);
     map.fitBounds(routeLine.getBounds(),{padding:[36,36]});
   }
 }
@@ -1040,14 +1045,26 @@ function parseQuote(data){
     }
   }
   if(q==null&&(data.fare!=null||data.price!=null))q=data;
-  if(q==null)return null;
+  /* Endpoint quote saat ini hanya mengirim tarif ReangBike/ReangCar.
+     Tarif layanan ini TIDAK boleh ditebak dari tarif motor: ambil jarak
+     jalan + geometri rutenya saja, ongkir final dihitung server saat
+     pesan. Bila server nanti mengirim quotes[layanan ini], fare terisi. */
+  var dist=(q&&q.distanceKm!=null?q.distanceKm:data.distanceKm);
+  var geom=(q&&q.routeGeometry)||data.routeGeometry||null;
+  if(q==null){
+    return (dist!=null&&isFinite(Number(dist)))
+      ? {fare:null,distanceKm:Number(dist),routeGeometry:geom} : null;
+  }
   if(typeof q==='number')q={fare:q};
   var fare=(q.fare!=null?q.fare:(q.price!=null?q.price
     :(q.ongkir!=null?q.ongkir:q.amount)));
-  if(fare==null||!isFinite(Number(fare)))return null;
-  var dist=(q.distanceKm!=null?q.distanceKm:data.distanceKm);
+  if(fare==null||!isFinite(Number(fare))){
+    return (dist!=null&&isFinite(Number(dist)))
+      ? {fare:null,distanceKm:Number(dist),routeGeometry:geom} : null;
+  }
   return {fare:Number(fare),
-    distanceKm:(dist!=null&&isFinite(Number(dist)))?Number(dist):null};
+    distanceKm:(dist!=null&&isFinite(Number(dist)))?Number(dist):null,
+    routeGeometry:geom};
 }
 var quoteSeq=0, quoteTimer=null;
 function fetchQuote(){
@@ -1083,17 +1100,22 @@ async function doFetchQuote(){
   }
 }
 function renderQuote(){
-  if(state.quote){
+  if(state.quote&&state.quote.fare!=null){
     $('quoteState').innerHTML='Ongkir dari server: <span class="price" '
       +'style="font-size:20px">'+rp(state.quote.fare)+'</span>';
     var d=state.quote.distanceKm;
     $('quoteDist').textContent=(d!=null)
-      ? 'Jarak sekitar '+d.toFixed(1).replace('.',',')+' km. Ongkir final dari server saat pesan.'
+      ? 'Jarak jalan '+d.toFixed(1).replace('.',',')+' km. Ongkir final dari server saat pesan.'
       : 'Ongkir final dari server saat pesan.';
+  }else if(state.quote&&state.quote.distanceKm!=null){
+    $('quoteState').textContent='Jarak jalan dari titik toko ke titik antar: '
+      +state.quote.distanceKm.toFixed(1).replace('.',',')+' km.';
+    $('quoteDist').textContent='Ongkir dihitung server dari jarak jalan ini saat kamu pesan — tidak ditebak di HP.';
   }else{
-    $('quoteState').textContent='Belum bisa dihitung sekarang — ongkir dihitung server saat pesan.';
+    $('quoteState').textContent='Rute jalan belum bisa dihitung sekarang. Periksa titik toko & titik antar, lalu coba lagi — ongkir tidak akan ditebak.';
     $('quoteDist').textContent='';
   }
+  if(typeof drawPins==='function')drawPins();
 }
 function updateOrderButton(){
   if(state.step===2)renderConfirm();
@@ -1103,7 +1125,7 @@ function updateOrderButton(){
   var label=PAGE.orderLabel();
   if(label){btn.textContent=label;return}
   btn.textContent='Pesan Sekarang'
-    +(state.quote?(' • '+rp(state.quote.fare)):'')+' (+ Biaya Struk) →';
+    +(state.quote&&state.quote.fare!=null?(' • '+rp(state.quote.fare)):'')+' (+ Biaya Struk) →';
 }
 
 /* ---------- Bayar & pesan ---------- */
@@ -1151,7 +1173,7 @@ async function submitOrder(){
   }
 }
 
-/* ---------- Status pesanan (polling 5 detik, pola motor) ---------- */
+/* ---------- Status pesanan (polling hemat, lihat startPolling) ---------- */
 function statusIndex(s){
   var map2={arrived_pickup:'driver_arrived',shopping:'driver_arrived',shopping_in_progress:'driver_arrived',
     in_store:'driver_arrived',picked_up:'on_the_way',delivering:'on_the_way',
@@ -1162,15 +1184,38 @@ function statusIndex(s){
   }
   return 0;
 }
-function startPolling(){
-  stopPolling();
+/* Polling hemat kuota: tab terlihat saja; status 10 dtk, chat 20 dtk
+   (selang-seling). Tab disembunyikan = timer berhenti total, balik
+   terlihat = ambil sekali lalu jalan lagi. Order selesai = berhenti
+   (fetchStatus memanggil stopPolling saat terminal). */
+var pollWanted=false,pollTick=0;
+function pollOnce(){
+  if(document.hidden||!state.orderId||isTerminal())return;
+  pollTick++;
   fetchStatus();
-  fetchChat();
-  state.pollTimer=setInterval(function(){fetchStatus();fetchChat()},5000);
+  if(pollTick%2===1)fetchChat();
+}
+function pollTimerStart(){
+  if(state.pollTimer)clearInterval(state.pollTimer);
+  state.pollTimer=setInterval(pollOnce,10000);
+}
+function startPolling(){
+  pollWanted=true;pollTick=0;
+  if(document.hidden){if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}return}
+  fetchStatus();fetchChat();
+  pollTimerStart();
 }
 function stopPolling(){
+  pollWanted=false;
   if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
 }
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){
+    if(state.pollTimer){clearInterval(state.pollTimer);state.pollTimer=null}
+  }else if(pollWanted&&state.orderId&&!isTerminal()){
+    pollTick=0;fetchStatus();fetchChat();pollTimerStart();
+  }
+});
 async function fetchStatus(){
   if(!state.orderId)return;
   try{
@@ -1185,7 +1230,7 @@ async function fetchStatus(){
     if(!order&&Array.isArray(data))order=data[0]||null;
     if(!order&&(data.id||data.status))order=data;
     if(order&&(order.id||order.status)){
-      if(order.serviceType&&order.serviceType!==CFG.service){
+      if(order.serviceType&&['jastip','reangjastip'].indexOf(order.serviceType)===-1){
         /* Pesanan tersimpan bukan layanan halaman ini: jangan tampilkan. */
         try{localStorage.removeItem(CFG.storageKey)}catch(e){}
         state.orderId='';state.order=null;stopPolling();
@@ -1201,7 +1246,7 @@ async function fetchStatus(){
   }catch(e){
     showErr('statusErr',navigator.onLine===false
       ? 'Kamu offline. Status terakhir tetap ditampilkan; kami coba lagi otomatis.'
-      : 'Status gagal diperbarui. Kami coba lagi otomatis dalam 5 detik.');
+      : 'Status gagal diperbarui. Kami coba lagi otomatis sebentar lagi.');
   }
 }
 function driverInfo(o){
@@ -1648,7 +1693,7 @@ async function fetchChat(){
     if(key===state.lastChatKey)return;
     state.lastChatKey=key;
     renderChat(msgs);
-  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi 5 detik */}
+  }catch(e){/* chat gagal dimuat: status tetap jalan, coba lagi sebentar lagi */}
 }
 function renderChat(msgs){
   var box=$('chatBox');
@@ -1873,6 +1918,7 @@ var PAGE={
   orderLabel:function(){
     if(state.step===1)return 'Lanjut Pesan Jastip →';
     if(!num($('maxBudget').value))return 'Isi batas harga dulu';
+    if(!state.pickup)return 'Pasang pin titik toko dulu';
     if(!state.dropoff)return 'Pasang pin alamat antar dulu';
     return '';
   },
@@ -1882,16 +1928,18 @@ var PAGE={
     var batas=num($('maxBudget').value);
     if(!batas)return 'Batas harga belanja wajib diisi ya, supaya driver tahu batas talangannya.';
     if(batas>5000000)return 'Batas harga belanja maksimal Rp 5.000.000 ya.';
+    if(!state.pickup)return 'Pasang pin titik toko di peta dulu ya, supaya ongkir mengikuti jalan dari toko itu.';
     if(!state.dropoff)return 'Pasang pin alamat antar di peta dulu ya.';
     if(!$('dropoffAddress').value.trim())return 'Isi alamat antar dulu ya.';
     return '';
   },
   quotePayload:function(){
-    if(!state.dropoff)return null;
-    /* Toko tujuan bebas (tanpa pin), jadi titik jemput tidak dikirim;
-       server menghitung ongkir, gagal pun ongkir dihitung server saat pesan. */
+    /* Ongkir mengikuti jalan dari titik toko ke titik antar.
+       Tanpa pin toko tidak ada quote — jangan samakan titik toko
+       dengan titik antar (jarak nol = tarif karangan). */
+    if(!state.pickup||!state.dropoff)return null;
     return {service:'jastip',
-      pickupLat:(state.pickup||state.dropoff).lat,pickupLng:(state.pickup||state.dropoff).lng,dropoffLat:state.dropoff.lat,dropoffLng:state.dropoff.lng};
+      pickupLat:state.pickup.lat,pickupLng:state.pickup.lng,dropoffLat:state.dropoff.lat,dropoffLng:state.dropoff.lng};
   },
   collect:function(){
     return {
@@ -1903,7 +1951,7 @@ var PAGE={
       maxBudget:num($('maxBudget').value),
       budgetLimit:num($('maxBudget').value),
       dropoffAddress:$('dropoffAddress').value.trim(),
-      pickupLat:(state.pickup||state.dropoff).lat,pickupLng:(state.pickup||state.dropoff).lng,
+      pickupLat:state.pickup.lat,pickupLng:state.pickup.lng,
       dropoffLat:state.dropoff.lat,
       dropoffLng:state.dropoff.lng
     };
@@ -1998,7 +2046,7 @@ function renderRecent(which){
     :[{name:'Alun-Alun Indramayu',addr:'Margadadi, Indramayu'},{name:'Kantor Bupati Indramayu',addr:'Margadadi, Indramayu'},{name:'RSUD Indramayu',addr:'Sindang, Indramayu'}];
   var list=a.length?a:dummy;
   var box=$(which==='shop'?'shopRecent':'dropRecent');
-  box.innerHTML=(a.length?'':'<p class="muted small">Belum ada alamat tersimpan.</p>')
+  box.innerHTML=(a.length?'':'<p class="muted small">Belum ada riwayat. Di bawah ini saran tempat, bukan alamat tersimpanmu:</p>')
     +list.map(function(x,i){
       return '<button type="button" class="pickRow pickHist" data-i="'+i+'">'+PIN_SVG+'<span style="margin:0"><b>'+esc(x.name)+'</b>'+(x.addr?'<span>'+esc(x.addr)+'</span>':'')+'</span>'+HIST_SVG+'</button>'}).join('');
   box.querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){
@@ -2094,7 +2142,7 @@ function initPicker(){
 
 initPage();initPicker();
 </script>
-<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});(function(){function tick(){document.querySelectorAll("[data-pay-expires]").forEach(function(el){var exp=Number(el.getAttribute("data-pay-expires"));if(!exp){el.textContent="Batas bayar 5 menit sejak kode dibuat";return}var sisa=Math.floor((exp-Date.now())/1000);if(sisa<=0){el.textContent="Kode kedaluwarsa, minta kode baru ke driver/admin";["btnQrisClaim","btnTransferClaim"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.disabled){b.disabled=true;b.textContent="Kode kedaluwarsa"}});return}var m=Math.floor(sisa/60),d=sisa%60;el.textContent="Batas bayar "+m+":"+(d<10?"0":"")+d;});}tick();setInterval(tick,1000);})();</script>
+<script src="/assets/qris-img.js"></script><script>document.querySelectorAll("[data-qris-img]").forEach(function(i){i.src=window.QRIS_IMG});new MutationObserver(function(){document.querySelectorAll("[data-qris-img]").forEach(function(i){if(!i.src||i.src===location.href)i.src=window.QRIS_IMG})}).observe(document.body,{childList:true,subtree:true});(function(){function tick(){if(document.hidden)return;document.querySelectorAll("[data-pay-expires]").forEach(function(el){var exp=Number(el.getAttribute("data-pay-expires"));if(!exp){el.textContent="Batas bayar 5 menit sejak kode dibuat";return}var sisa=Math.floor((exp-Date.now())/1000);if(sisa<=0){el.textContent="Kode kedaluwarsa, minta kode baru ke driver/admin";["btnQrisClaim","btnTransferClaim"].forEach(function(id){var b=document.getElementById(id);if(b&&!b.disabled){b.disabled=true;b.textContent="Kode kedaluwarsa"}});return}var m=Math.floor(sisa/60),d=sisa%60;el.textContent="Batas bayar "+m+":"+(d<10?"0":"")+d;});}tick();setInterval(tick,1000);})();</script>
 <script>
 window.renderTransferHtml=function(o){
   var pay=Number(o.transferPayAmount), esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};

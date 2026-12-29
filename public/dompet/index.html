@@ -4,8 +4,8 @@
 <main class='mg-sheet'>
 <section class='mg-balance'><span class='tag'>Dompet Saya</span><div>Saldo ReangPay</div><div class='amt' id='dpSaldo'>Memuat…</div>
 <div id='dpPoinVoucher'>Memuat poin &amp; voucher…</div>
-<div class='mg-actions'><div data-dp='topup' role='button' tabindex='0'><img data-mangga='isisaldo' alt=''>Isi Saldo</div><div data-dp='transfer' role='button' tabindex='0'><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4'/></svg>Transfer</div><div data-dp='tarik' role='button' tabindex='0'><div><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v10M7 9l5 5 5-5M4 19h16'/></svg>Tarik Tunai</div><div data-dp='riwayat' role='button' tabindex='0'><img data-mangga='riwayat' alt=''>Riwayat</div></div></section>
-<div class='mg-quick'><div data-dp='qris' role='button' tabindex='0'><img data-mangga='qris' alt=''>QRIS Bayar</div><div data-dp='tagihan' role='button' tabindex='0'><img data-mangga='tagihan' alt=''>Tagihan &amp; Pulsa</div><div data-dp='koin' role='button' tabindex='0'><img data-mangga='koin' alt=''>ReangKoin</div><div data-dp='voucher' role='button' tabindex='0'><img data-mangga='voucher' alt=''>Voucher Saya</div></div>
+<div class='mg-actions'><div data-dp='topup' role='button' tabindex='0' aria-label='Isi Saldo, segera'><img data-mangga='isisaldo' alt=''>Isi Saldo<br><small>SEGERA</small></div><div data-dp='transfer' role='button' tabindex='0'><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4'/></svg>Transfer<br><small>SEGERA</small></div><div data-dp='tarik' role='button' tabindex='0' aria-label='Tarik Tunai, segera'><svg class='mg-ikon-garis' viewBox='0 0 24 24' fill='none' stroke='#fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v10M7 9l5 5 5-5M4 19h16'/></svg>Tarik Tunai<br><small>SEGERA</small></div><div data-dp='riwayat' role='button' tabindex='0'><img data-mangga='riwayat' alt=''>Riwayat</div></div></section>
+<div class='mg-quick'><div data-dp='qris' role='button' tabindex='0'><img data-mangga='qris' alt=''>QRIS Bayar</div><div data-dp='tagihan' role='button' tabindex='0' aria-label='Tagihan dan Pulsa, segera'><img data-mangga='tagihan' alt=''>Tagihan &amp; Pulsa<br><small>SEGERA</small></div><div data-dp='koin' role='button' tabindex='0'><img data-mangga='koin' alt=''>ReangKoin</div><div data-dp='voucher' role='button' tabindex='0'><img data-mangga='voucher' alt=''>Promo Aktif</div></div>
 <h2 class='mg-secttl'>Promo yang Sedang Aktif</h2>
 <section class='mg-panel' id='dpPromo'><p class='mg-muted'>Memuat promo…</p></section>
 <h2 class='mg-secttl'>Aktivitas Terakhir</h2>
@@ -27,7 +27,7 @@
       return "<div class='mg-row'><span class='mg-akt'><span><b>"+esc(x.name||x.code)+"</b><br><small class='mg-muted'>Kode: "+esc(x.code)+(x.minOrder?' • min. '+rp(x.minOrder):'')+"</small></span></span><b>"+esc(disc)+"</b></div>";
     }).join(''):"<p class='mg-muted'>Belum ada promo aktif.</p>";
     var pv=document.getElementById('dpPoinVoucher');
-    if(pv&&pv.dataset.poin)pv.textContent='ReangPoints: '+pv.dataset.poin+' Poin • '+promos.length+' Voucher Aktif';
+    if(pv&&pv.dataset.poin)pv.textContent='ReangPoints: '+pv.dataset.poin+' Poin • '+promos.length+' Promo Aktif (bukan voucher milikmu)';
   }).catch(function(){document.getElementById('dpPromo').innerHTML="<p class='mg-muted'>Promo belum bisa dimuat.</p>";});
   function muat(){
     if(!window.ReangApi)return;
@@ -36,7 +36,7 @@
       document.getElementById('dpSaldo').textContent=rp(d.balance);
       var pv=document.getElementById('dpPoinVoucher');
       pv.dataset.poin=Number(d.points||0).toLocaleString('id-ID');
-      pv.textContent='ReangPoints: '+pv.dataset.poin+' Poin • '+promos.length+' Voucher Aktif';
+      pv.textContent='ReangPoints: '+pv.dataset.poin+' Poin • '+promos.length+' Promo Aktif (bukan voucher milikmu)';
       var act=d.activity||[];
       document.getElementById('dpAktivitas').innerHTML=act.length?act.slice(0,10).map(function(o){
         var tgl=o.createdAt?new Date(o.createdAt).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
@@ -44,10 +44,18 @@
       }).join(''):"<p class='mg-muted'>Belum ada aktivitas. Pesananmu akan tampil di sini.</p>";
     }).catch(function(){
       document.getElementById('dpSaldo').textContent='—';
+      document.getElementById('dpPoinVoucher').textContent='Saldo & poin belum bisa dimuat. Masuk dulu, lalu coba lagi.';
       document.getElementById('dpAktivitas').innerHTML="<p class='mg-muted'>Masuk dulu untuk melihat dompetmu.</p>";
     });
   }
-  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(u)muat();});
+  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){
+    if(u)muat();
+    else{
+      document.getElementById('dpSaldo').textContent='—';
+      document.getElementById('dpPoinVoucher').textContent='Masuk dulu untuk melihat saldo & poin aslimu.';
+      document.getElementById('dpAktivitas').innerHTML="<p class='mg-muted'>Masuk dulu untuk melihat dompetmu.</p>";
+    }
+  });
   document.querySelectorAll('[data-dp]').forEach(function(el){
     el.style.cursor='pointer';
     el.addEventListener('click',function(){

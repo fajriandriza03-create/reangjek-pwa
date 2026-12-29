@@ -1683,25 +1683,28 @@ textarea.tk-in{min-height:76px;resize:vertical;line-height:1.5}
     <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandi">
     <div id="loginErr" class="err"></div>
     <button class="btn primary" id="btnLogin" style="margin-top:14px">Masuk</button>
+    <button type="button" id="btnLupaSandi" class="rj-lupa-sandi">Lupa Kata Sandi?</button>
+    <div id="loginNote" class="rj-login-note" role="status" hidden></div>
     <button type="button" id="rjBtnDaftar" class="rj-btn-daftar" aria-expanded="false">Daftar Resto</button>
     <div class="rj-daftar-panel" id="rjDaftarPanel" hidden>
       <h3>Daftar Resto</h3>
-      <p class="rj-daftar-sub">Untuk restoran dan warung makan yang mau jualan di ReangFood.</p>
-      <form id="rjDaftarForm">
-        <label for="rjDaftarNama">Nama resto</label>
-        <input id="rjDaftarNama" type="text" placeholder="Contoh: Warung Nasi Mang Jaka" required>
-        <label for="rjDaftarPemilik">Nama pemilik</label>
-        <input id="rjDaftarPemilik" type="text" autocomplete="name" placeholder="Nama lengkap pemilik" required>
-        <label for="rjDaftarHp">Nomor HP / WhatsApp</label>
-        <input id="rjDaftarHp" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" required>
-        <label for="rjDaftarAlamat">Alamat resto</label>
-        <textarea id="rjDaftarAlamat" placeholder="Jalan, desa/kelurahan, kecamatan" required></textarea>
-        <label for="rjDaftarMenu">Menu awal</label>
-        <textarea id="rjDaftarMenu" placeholder="Contoh:&#10;Nasi goreng - Rp15.000&#10;Es teh - Rp5.000"></textarea>
-        <button type="submit" class="rj-btn-daftar">Kirim Pendaftaran Resto</button>
-      </form>
-      <div class="rj-daftar-note" id="rjDaftarNote" hidden><strong>Pendaftaran belum terkirim.</strong> Pendaftaran resto saat ini dibuka lewat pemilik ReangJek: siapkan foto resto dan menu untuk dicek (dokumen identitas tidak disimpan di aplikasi), lalu hubungi pemilik lewat menu Bantuan di beranda ReangJek. Setelah disetujui, masuk di halaman ini pakai Google atau email yang sama.</div>
+      <p class="rj-daftar-sub">Untuk restoran dan warung makan yang mau jualan di ReangFood. Pendaftaran resto belum bisa dikirim dari halaman ini, jadi tidak perlu mengisi data apa pun di sini.</p>
+      <div class="rj-daftar-note" id="rjDaftarNote"><strong>Pendaftaran belum terkirim dari halaman ini.</strong> Pendaftaran resto saat ini dibuka lewat pemilik ReangJek: siapkan foto resto dan menu untuk dicek (dokumen identitas tidak disimpan di aplikasi), lalu hubungi pemilik lewat Bantuan. Setelah disetujui, masuk di halaman ini pakai Google atau email yang sama.</div>
+      <a class="rj-btn-daftar" href="/bantuan">Hubungi Pemilik lewat Bantuan</a>
     </div>
+    <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
+  </div>
+</section>
+
+<div id="authWait" class="hidden" aria-live="polite">Memeriksa login…</div>
+
+<section id="deniedView" class="loginbox hidden">
+  <img class="rj-login-hero" data-mangga="loginhero" alt="Tugu Mangga dan logo ReangJek">
+  <div class="rj-login-card">
+    <h1 id="deniedTitle">Akun Ini Bukan Resto</h1>
+    <p class="sub" id="deniedText">Panel ini khusus Mitra Resto.</p>
+    <button type="button" id="btnCobaLagiDenied" class="btn">Coba Lagi</button>
+    <button type="button" id="btnKeluarDenied" class="btn primary">Keluar Akun</button>
     <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
   </div>
 </section>
@@ -6441,15 +6444,85 @@ $('btnGoogle').onclick=async function(){
 };
 $('btnLogout').onclick=async function(){stopAlert();rnClose(false);await window.ReangAuth.auth.signOut()};
 
+
+function loginNote(msg){var e=$('loginNote');e.textContent=msg||'';e.hidden=!msg}
+$('btnLupaSandi').onclick=async function(){
+  var email=$('email').value.trim().toLowerCase();
+  loginNote('');var le=$('loginErr');le.textContent='';le.classList.remove('show');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');return}
+  this.disabled=true;
+  try{
+    await window.ReangAuth.auth.sendPasswordResetEmail(email);
+    loginNote('Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.');
+  }catch(e){
+    var code=e&&e.code?String(e.code):'';
+    if(code==='auth/user-not-found')loginNote('Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.');
+    else if(code==='auth/invalid-email')loginError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');
+    else if(code==='auth/too-many-requests')loginError('Terlalu sering meminta tautan. Tunggu sebentar lalu coba lagi.');
+    else if(code==='auth/network-request-failed')loginError('Koneksi terputus. Periksa internet lalu coba lagi.');
+    else loginError('Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.');
+  }finally{this.disabled=false}
+};
+function labelPeran(role){
+  return {customer:'Penumpang',driver:'Mitra Driver',resto:'Mitra Resto',
+    lapak_umkm:'Lapak UMKM',admin_ops:'Admin Operasional',
+    super_admin:'Super Admin'}[role]||'peran lain';
+}
+
+function tampilDitolak(judul,pesan){
+  if(pollTimer)clearInterval(pollTimer);
+  $('loginView').classList.add('hidden');$('authWait').classList.add('hidden');
+  $('appView').classList.add('hidden');$('tabBar').classList.add('hidden');$('actionBar').classList.add('hidden');
+  $('deniedTitle').textContent=judul;
+  $('deniedText').textContent=pesan;
+  $('deniedView').classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+$('btnCobaLagiDenied').onclick=function(){location.reload()};
+$('btnKeluarDenied').onclick=async function(){
+  this.disabled=true;
+  try{localStorage.removeItem('rj_user_profile')}catch(e){}
+  try{stopAlert();rnClose(false);await window.ReangAuth.auth.signOut()}catch(e){}
+  this.disabled=false;
+  $('deniedView').classList.add('hidden');
+  $('loginView').classList.remove('hidden');
+};
 var pollTimer=null;
+var authSeq=0;
 firebase.auth().onAuthStateChanged(async function(user){
+  var seq=++authSeq;
   if(!user){
     $('loginView').classList.remove('hidden');
+    $('authWait').classList.add('hidden');$('deniedView').classList.add('hidden');
     $('appView').classList.add('hidden');$('tabBar').classList.add('hidden');$('actionBar').classList.add('hidden');
     if(pollTimer)clearInterval(pollTimer);
     return;
   }
-  $('loginView').classList.add('hidden');
+  /* Gerbang peran: dashboard hanya untuk akun resto, peran dicek
+     dari sesi server (bukan sekadar sudah login Firebase). */
+  $('loginView').classList.add('hidden');$('deniedView').classList.add('hidden');
+  $('appView').classList.add('hidden');$('tabBar').classList.add('hidden');$('actionBar').classList.add('hidden');
+  $('authWait').classList.remove('hidden');
+  try{
+    var res=await window.ReangApi.get('/api/auth/session');
+    if(seq!==authSeq)return;
+    var u=(res&&res.data&&res.data.user)||{};
+    if(u.role!=='resto'){
+      tampilDitolak('Akun Ini Bukan Resto',
+        'Panel ini khusus Mitra Resto. Akun kamu berperan sebagai '
+        +labelPeran(u.role)+', jadi dashboard resto tidak dibuka. '
+        +'Keluar lalu masuk pakai akun resto. Kalau baru mendaftar, '
+        +'tunggu disetujui pemilik dulu.');
+      return;
+    }
+    try{localStorage.setItem('rj_user_profile',JSON.stringify(u))}catch(e){}
+  }catch(e){
+    if(seq!==authSeq)return;
+    tampilDitolak('Sesi Tidak Terbaca',
+      'Gagal memeriksa peran akun. Coba lagi, atau keluar lalu masuk lagi.');
+    return;
+  }
+  $('authWait').classList.add('hidden');
   $('appView').classList.remove('hidden');$('tabBar').classList.remove('hidden');$('actionBar').classList.remove('hidden');
   showTab('beranda');
   try{
@@ -6474,8 +6547,6 @@ firebase.auth().onAuthStateChanged(async function(user){
   function buka(){panel.hidden=false;btn.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'start'});}
   btn.addEventListener('click',function(){if(panel.hidden)buka();else{panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
   if(new URLSearchParams(location.search).get('daftar')==='1')setTimeout(buka,350);
-  var form=document.getElementById('rjDaftarForm'),note=document.getElementById('rjDaftarNote');
-  if(form&&note)form.addEventListener('submit',function(e){e.preventDefault();note.hidden=false;note.scrollIntoView({behavior:'smooth',block:'center'});});
 })();
 </script>
 <script>

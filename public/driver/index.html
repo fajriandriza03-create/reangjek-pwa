@@ -772,25 +772,21 @@ body.pr-tab .tabNav{z-index:810}
     <input id="password" type="password" autocomplete="current-password" placeholder="Kata sandimu">
     <div id="loginErr" class="err"></div>
     <button id="btnLogin" class="btn btn-primary" style="margin-top:14px">Masuk</button>
+    <button type="button" id="btnLupaSandi" class="rj-lupa-sandi">Lupa Kata Sandi?</button>
+    <div id="loginNote" class="rj-login-note" role="status" hidden></div>
     <button type="button" id="rjBtnDaftar" class="rj-btn-daftar" aria-expanded="false">Daftar Driver</button>
     <div class="rj-daftar-panel" id="rjDaftarPanel" hidden>
       <h3>Daftar Mitra Driver</h3>
-      <p class="rj-daftar-sub">Isi data awalmu. Pendaftaran driver dicek dan disetujui pemilik ReangJek sebelum bisa menerima pesanan.</p>
-      <form id="rjDaftarForm">
-        <label for="rjDaftarNama">Nama lengkap</label>
-        <input id="rjDaftarNama" type="text" autocomplete="name" placeholder="Nama sesuai KTP" required>
-        <label for="rjDaftarHp">Nomor HP / WhatsApp</label>
-        <input id="rjDaftarHp" type="tel" autocomplete="tel" inputmode="tel" placeholder="08xxxxxxxxxx" required>
-        <label for="rjDaftarKendaraan">Kendaraan</label>
-        <select id="rjDaftarKendaraan"><option>Motor</option><option>Mobil</option></select>
-        <label for="rjDaftarPlat">Nomor plat kendaraan</label>
-        <input id="rjDaftarPlat" type="text" placeholder="Contoh: E 1234 ABC" required>
-        <label for="rjDaftarWilayah">Wilayah narik</label>
-        <input id="rjDaftarWilayah" type="text" placeholder="Contoh: Indramayu Kota dan sekitarnya" required>
-        <button type="submit" class="rj-btn-daftar">Kirim Pendaftaran Driver</button>
-      </form>
-      <div class="rj-daftar-note" id="rjDaftarNote" hidden><strong>Pendaftaran belum terkirim.</strong> Pendaftaran driver saat ini dibuka lewat pemilik ReangJek: siapkan KTP, SIM, dan STNK untuk dicek manual (dokumen tidak disimpan di aplikasi), lalu hubungi pemilik lewat menu Bantuan di beranda ReangJek. Setelah disetujui, masuk di halaman ini pakai Google atau email yang sama.</div>
+      <p class="rj-daftar-sub">Pendaftaran driver belum bisa dikirim dari halaman ini, jadi tidak perlu mengisi data apa pun di sini.</p>
+      <div class="rj-daftar-note" id="rjDaftarNote"><strong>Pendaftaran belum terkirim dari halaman ini.</strong> Pendaftaran driver saat ini dibuka lewat pemilik ReangJek: siapkan KTP, SIM, dan STNK untuk dicek manual (dokumen tidak disimpan di aplikasi), lalu hubungi pemilik lewat Bantuan. Setelah disetujui, masuk di halaman ini pakai Google atau email yang sama.</div>
+      <a class="rj-btn-daftar" href="/bantuan">Hubungi Pemilik lewat Bantuan</a>
     </div>
+    <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
+  </section>
+  <section id="deniedView" class="card hidden">
+    <p style="margin-top:0"><b id="deniedTitle">Akun Ini Bukan Driver</b><span id="deniedText">Panel ini khusus Mitra Driver.</span></p>
+    <button type="button" id="btnCobaLagiDenied" class="btn">Coba Lagi</button>
+    <button type="button" id="btnKeluarDenied" class="btn btn-primary">Keluar Akun</button>
     <p class="rj-login-syarat">Dengan masuk, Anda menyetujui <a href="/syarat">Syarat &amp; Ketentuan</a> dan <a href="/privasi">Kebijakan Privasi</a> ReangJek.</p><p class="rj-login-bangga">Bangga Produk Indramayu &bull; Versi 3.2.0</p>
   </section>
   <div id="authWait" class="card empty" aria-live="polite">Memeriksa login…</div>
@@ -1316,6 +1312,7 @@ var state={
   user:null, view:'auth',
   driver:null, activeOrder:null, offers:[], history:[],
   pollTimer:null, countTimer:null, chatTimer:null,
+  locTimer:null, locBusy:false, locLastSent:null, locLastAt:0,
   offerFirstSeen:{}, offerExpired:{}, knownOfferIds:{},
   toggling:false, acting:{}, stageBusy:false, chatBusy:false,
   lastChatKey:'', lastChatOrderId:'', audioCtx:null,
@@ -1400,6 +1397,7 @@ function showView(view){
   state.view=view;
   $('authWait').classList.toggle('hidden',view!=='auth');
   $('loginView').classList.toggle('hidden',view!=='login');
+  $('deniedView').classList.toggle('hidden',view!=='denied');
   $('mainView').classList.toggle('hidden',view!=='main');
   $('tabNav').classList.toggle('hidden',view!=='main');
   document.body.classList.toggle('beranda-aktif',view==='main'&&state.tab==='beranda');
@@ -1648,6 +1646,7 @@ function renderOffers(){
   tickCountdown();
 }
 function tickCountdown(){
+  if(document.visibilityState==='hidden')return;
   var now=Date.now();
   visibleOffers().forEach(function(o){
     var first=state.offerFirstSeen[o.id]||now;
@@ -2038,6 +2037,12 @@ $('btnStage').onclick=async function(){
   try{
     var payload={action:'update_status',orderId:o.id,nextStatus:stage.next};
     if(needCode)payload.deliveryCode=code;
+    /* Selesai tunai (termasuk jastip/belanja talangan): tombol ini
+       sesudah konfirmasi "sudah terima uang", jadi kirim cashReceived
+       agar server tidak menolak penyelesaian tunai talangan. */
+    if(stage.next==='completed'&&(o.paymentMethod==='cash'||!o.paymentMethod)){
+      payload.cashReceived=true;
+    }
     await window.ReangApi.post('/api/driver/orders',payload);
     if(needCode)$('deliveryCodeInput').value='';
     if(stage.next==='completed'){
@@ -2447,9 +2452,10 @@ function updateMap(){
   else if(pts.length===1)state.map.setView(pts[0],14);
 }
 
-/* ---------- Ambil data (polling 7 detik) ---------- */
+/* ---------- Ambil data (polling 7 detik, jeda saat tab tersembunyi) ---------- */
+function tabTersembunyi(){return document.visibilityState==='hidden'}
 async function fetchOrders(){
-  if(!state.user)return;
+  if(!state.user||tabTersembunyi())return;
   try{
     var res=await window.ReangApi.get('/api/driver/orders');
     var data=unwrap(res);
@@ -2476,6 +2482,7 @@ async function fetchOrders(){
       }
     });
     state.offers=offers;
+    syncLocationPing();
     showErr('mainErr','');
     $('pollNote').textContent='';
     renderAll();
@@ -2487,7 +2494,7 @@ async function fetchOrders(){
   }catch(e){
     $('pollNote').textContent=navigator.onLine===false
       ? 'Kamu offline. Data terakhir tetap ditampilkan; kami coba lagi otomatis.'
-      : 'Data gagal diperbarui. Kami coba lagi otomatis dalam 7 detik.';
+      : 'Data gagal diperbarui. Kami coba lagi otomatis.';
     if(!state.driver){
       showErr('mainErr',errText(e,
         'Data driver gagal dimuat. Pastikan akun ini terdaftar sebagai driver.'));
@@ -2500,12 +2507,79 @@ function startPolling(){
   state.pollTimer=setInterval(fetchOrders,7000);
   state.countTimer=setInterval(tickCountdown,1000);
   state.chatTimer=setInterval(fetchChat,5000);
+  syncLocationPing();
 }
 function stopPolling(){
   if(state.pollTimer)clearInterval(state.pollTimer);
   if(state.countTimer)clearInterval(state.countTimer);
   if(state.chatTimer)clearInterval(state.chatTimer);
   state.pollTimer=state.countTimer=state.chatTimer=null;
+  stopLocationPing();
+}
+/* Tab tersembunyi: polling tawaran/chat dan ping lokasi berhenti
+   (hemat kuota + baterai). Kembali terlihat: muat ulang sekali dan
+   ping lokasi jalan lagi bila masih online. */
+document.addEventListener('visibilitychange',function(){
+  if(tabTersembunyi()){stopLocationPing();return}
+  if(!state.user)return;
+  fetchOrders();fetchChat();syncLocationPing(true);
+});
+
+/* ---------- Lokasi hidup hemat kuota ----------
+   Ping HANYA saat online dan tab terlihat. Interval adaptif:
+   bergerak (pindah >=75 m dari ping terakhir / kecepatan terbaca)
+   15 detik saat ada order aktif, 30 detik saat standby; diam
+   60 detik. Offline / tab tersembunyi / keluar: berhenti total. */
+function jarakMeter(a,b){
+  var r=6371000,dLat=(b.lat-a.lat)*Math.PI/180,dLng=(b.lng-a.lng)*Math.PI/180;
+  var x=Math.sin(dLat/2)*Math.sin(dLat/2)
+    +Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)
+    *Math.sin(dLng/2)*Math.sin(dLng/2);
+  return 2*r*Math.asin(Math.sqrt(x));
+}
+function bolehPingLokasi(){
+  return Boolean(state.user&&state.driver&&state.driver.isOnline
+    &&!tabTersembunyi()&&navigator.geolocation);
+}
+function stopLocationPing(){
+  if(state.locTimer)clearTimeout(state.locTimer);
+  state.locTimer=null;
+}
+function jadwalPingBerikutnya(ms){
+  stopLocationPing();
+  if(!bolehPingLokasi())return;
+  state.locTimer=setTimeout(pingLokasi,ms);
+}
+function syncLocationPing(segera){
+  if(!bolehPingLokasi()){stopLocationPing();return}
+  if(state.locTimer&&!segera)return;
+  jadwalPingBerikutnya(segera?0:1000);
+}
+async function pingLokasi(){
+  state.locTimer=null;
+  if(!bolehPingLokasi()||state.locBusy)return;
+  state.locBusy=true;
+  try{
+    var pos=await new Promise(function(resolve){
+      navigator.geolocation.getCurrentPosition(resolve,function(){resolve(null)},
+        {enableHighAccuracy:true,timeout:8000,maximumAge:10000});
+    });
+    if(!pos||!bolehPingLokasi()){jadwalPingBerikutnya(60000);return}
+    var titik={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    var bergerak=Boolean(state.locLastSent
+      &&jarakMeter(state.locLastSent,titik)>=75)
+      ||(pos.coords.speed!=null&&pos.coords.speed>1);
+    var payload={action:'ping_location',lat:titik.lat,lng:titik.lng};
+    if(state.activeOrder&&state.activeOrder.id)payload.orderId=state.activeOrder.id;
+    await window.ReangApi.post('/api/driver/orders',payload);
+    state.locLastSent=titik;state.locLastAt=Date.now();
+    jadwalPingBerikutnya(bergerak?(state.activeOrder?15000:30000):60000);
+  }catch(e){
+    /* Gagal kirim/GPS: coba lagi 60 detik, jangan spam server. */
+    jadwalPingBerikutnya(60000);
+  }finally{
+    state.locBusy=false;
+  }
 }
 
 /* ---------- Aktif / berhenti (dengan GPS bila ada) ---------- */
@@ -2545,6 +2619,12 @@ $('btnToggle').onclick=async function(){
     }
     await window.ReangApi.post('/api/driver/orders',payload);
     if(state.driver)state.driver.isOnline=wantOnline;
+    if(wantOnline){
+      if(payload.lat!=null)state.locLastSent={lat:payload.lat,lng:payload.lng};
+      syncLocationPing(true);
+    }else{
+      stopLocationPing();state.locLastSent=null;
+    }
     toast(wantOnline?'Kamu aktif. Menunggu order masuk…'
       :'Kamu berhenti terima order.');
     await fetchOrders();
@@ -2598,7 +2678,7 @@ function renderQuick(){
 }
 async function fetchChat(){
   var o=state.activeOrder;
-  if(!o)return;
+  if(!o||tabTersembunyi())return;
   try{
     var res=await window.ReangApi.get('/api/shared/chat?orderId='
       +encodeURIComponent(o.id));
@@ -2669,17 +2749,84 @@ $('btnGoogle').onclick=async function(){
       +'atau pakai email dan kata sandi.');
   }
 };
-function onAuth(user){
-  clearTimeout(window.__dvAuthTimer);
+
+function loginNote(msg){var e=$('loginNote');e.textContent=msg||'';e.hidden=!msg}
+$('btnLupaSandi').onclick=async function(){
+  var email=$('email').value.trim().toLowerCase();
+  loginNote('');var le=$('loginErr');le.textContent='';le.classList.remove('show');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){loginError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');return}
+  this.disabled=true;
+  try{
+    await window.ReangAuth.auth.sendPasswordResetEmail(email);
+    loginNote('Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.');
+  }catch(e){
+    var code=e&&e.code?String(e.code):'';
+    if(code==='auth/user-not-found')loginNote('Kalau email itu terdaftar, tautan atur ulang kata sandi terkirim ke email tersebut. Periksa kotak masuk dan spam.');
+    else if(code==='auth/invalid-email')loginError('Isi email akunmu dengan benar dulu, lalu tekan Lupa Kata Sandi.');
+    else if(code==='auth/too-many-requests')loginError('Terlalu sering meminta tautan. Tunggu sebentar lalu coba lagi.');
+    else if(code==='auth/network-request-failed')loginError('Koneksi terputus. Periksa internet lalu coba lagi.');
+    else loginError('Tautan atur ulang belum bisa dikirim. Coba lagi sebentar.');
+  }finally{this.disabled=false}
+};
+function labelPeran(role){
+  return {customer:'Penumpang',driver:'Mitra Driver',resto:'Mitra Resto',
+    lapak_umkm:'Lapak UMKM',admin_ops:'Admin Operasional',
+    super_admin:'Super Admin'}[role]||'peran lain';
+}
+
+function tampilDitolak(judul,pesan){
+  stopPolling();
+  $('deniedTitle').textContent=judul;
+  $('deniedText').textContent=pesan;
+  showView('denied');
+}
+$('btnCobaLagiDenied').onclick=function(){location.reload()};
+$('btnKeluarDenied').onclick=async function(){
+  this.disabled=true;
+  try{localStorage.removeItem('rj_user_profile')}catch(e){}
+  try{
+    if(window.ReangAuth&&window.ReangAuth.auth)await window.ReangAuth.auth.signOut();
+    else await firebase.auth().signOut();
+  }catch(e){}
+  this.disabled=false;
+  showView('login');
+};
+var authSeq=0;
+async function onAuth(user){
+  var seq=++authSeq;
   state.user=user||null;
   if(!user){
+    clearTimeout(window.__dvAuthTimer);
     stopPolling();
     try{localStorage.removeItem('rj_user_profile')}catch(e){}
     showView('login');
     return;
   }
-  showView('main');
-  startPolling();
+  /* Gerbang peran: dashboard hanya untuk akun driver, peran dicek
+     dari sesi server (bukan sekadar sudah login Firebase). */
+  showView('auth');
+  try{
+    var res=await window.ReangApi.get('/api/auth/session');
+    if(seq!==authSeq)return;
+    clearTimeout(window.__dvAuthTimer);
+    var u=(res&&res.data&&res.data.user)||{};
+    if(u.role==='driver'){
+      try{localStorage.setItem('rj_user_profile',JSON.stringify(u))}catch(e){}
+      showView('main');
+      startPolling();
+    }else{
+      tampilDitolak('Akun Ini Bukan Driver',
+        'Panel ini khusus Mitra Driver. Akun kamu berperan sebagai '
+        +labelPeran(u.role)+', jadi dashboard driver tidak dibuka. '
+        +'Keluar lalu masuk pakai akun driver. Kalau baru mendaftar, '
+        +'tunggu disetujui pemilik dulu.');
+    }
+  }catch(e){
+    if(seq!==authSeq)return;
+    clearTimeout(window.__dvAuthTimer);
+    tampilDitolak('Sesi Tidak Terbaca',
+      'Gagal memeriksa peran akun. Coba lagi, atau keluar lalu masuk lagi.');
+  }
 }
 try{
   firebase.auth().onAuthStateChanged(onAuth,function(){
@@ -2984,8 +3131,6 @@ var PF_ICONS={"photo": "data:image/webp;base64,UklGRkY0AABXRUJQVlA4WAoAAAAQAAAA3
   function buka(){panel.hidden=false;btn.setAttribute('aria-expanded','true');panel.scrollIntoView({behavior:'smooth',block:'start'});}
   btn.addEventListener('click',function(){if(panel.hidden)buka();else{panel.hidden=true;btn.setAttribute('aria-expanded','false');}});
   if(new URLSearchParams(location.search).get('daftar')==='1')setTimeout(buka,350);
-  var form=document.getElementById('rjDaftarForm'),note=document.getElementById('rjDaftarNote');
-  if(form&&note)form.addEventListener('submit',function(e){e.preventDefault();note.hidden=false;note.scrollIntoView({behavior:'smooth',block:'center'});});
 })();
 </script>
 <script>
